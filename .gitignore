@@ -1,0 +1,20 @@
+# Notes for the owner and the manager, not for the public
+/PLAN.md
+/CLAUDE.md
+/private/
+/.claude/settings.local.json
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Made by tools
+node_modules/
+dist/
+.venv/
+__pycache__/
+test-results/
+playwright-report/
+*.log
+.DS_Store
