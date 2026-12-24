@@ -2,9 +2,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { MARKS as BILL } from "../../check/companies.ts";
 import { MARKS, MODEL } from "../../check/prices.ts";
 import { shareCents } from "../model/cents.ts";
-import { answer, rangeOf, ranges } from "../model/model.ts";
+import { START, answer, rangeOf, ranges } from "../model/model.ts";
 import { BOXES, cents, dollars, usd } from "./boxes.ts";
 import { inside } from "./details.ts";
 import { money } from "./money.ts";
@@ -146,4 +147,18 @@ test("what the page says about the tests is what the tests found", () => {
     `${after.outsider.shoes} of the ${p.all.shoes} look like wholesale prices, not factory prices. Without them it’s ${pct(after.without_outsider.middle)}`,
     `only ${p.all.inside} of the ${p.all.shoes} lie between ${Math.round(100 * MARKS.low)}% and ${pct(MARKS.high)}`,
   ]) assert.ok(page.includes(said), said);
+
+  const c = read("companies"), others = read("companies-after").other_readings, needed = Math.ceil(BILL.hits * c.counted - 1e-9);
+  assert.ok(page.includes(`<h3>What shoe companies say tariffs cost them</h3><p><strong>${c.verdict === "missed" ? "Missed" : "Passed"}.</strong>`));
+  for (const o of others) assert.equal(o.verdict, "missed", o.reading); // no other reading of the rules would have saved it
+  for (const said of [
+    `Only ${c.hits} of the ${c.counted} bills came within about a third of the company’s own figure, and ${needed} had to`,
+    `The middle bill is ${Math.round(100 * (c.middle - 1))}% too high`,
+  ]) assert.ok(page.includes(said), said);
+
+  // All three lean the same way: customs charged less than the table, factories get less than the model, companies say less than their bills.
+  const smaller = (last.charged / last.table) * (p.all.middle / MODEL), { duty } = ranges(START).after, today = answer(START).after.duty * smaller;
+  assert.ok(last.charged < last.table && p.all.middle < MODEL && c.middle > 1);
+  assert.ok(page.includes(`it would be about ${Math.round(100 * (1 - smaller))}% smaller, just under the range that this page calls likely`));
+  assert.ok(today < duty.low && today > 0.95 * duty.low, `${today} and ${duty.low}`);
 });

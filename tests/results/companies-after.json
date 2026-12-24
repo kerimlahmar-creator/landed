@@ -1,0 +1,57 @@
+{
+ "too_high": [
+  "Crocs",
+  "ASICS",
+  "Deckers",
+  "On",
+  "Steve Madden",
+  "Wolverine World Wide",
+  "Genesco"
+ ],
+ "too_low": [
+  "Birkenstock",
+  "Weyco",
+  "Rocky Brands"
+ ],
+ "days_of_stock": {
+  "least_of_the_too_low": 170,
+  "most_of_the_too_high": 168
+ },
+ "other_readings": [
+  {
+   "reading": "Genesco with only the brands it imports itself",
+   "verdict": "missed",
+   "hits": 3,
+   "counted": 10,
+   "middle": 1.2175240713069486
+  },
+  {
+   "reading": "Crocs and Steve Madden: the part without a country comes from where US imports do",
+   "verdict": "missed",
+   "hits": 2,
+   "counted": 10,
+   "middle": 1.4421081960989803
+  },
+  {
+   "reading": "without Weyco, whose figure is what it paid at customs",
+   "verdict": "missed",
+   "hits": 2,
+   "counted": 9,
+   "middle": 1.5345006303194588
+  },
+  {
+   "reading": "without the two forecasts, Deckers and ASICS",
+   "verdict": "missed",
+   "hits": 1,
+   "counted": 8,
+   "middle": 1.8228566642292097
+  },
+  {
+   "reading": "without Birkenstock, whose bill could only be zero",
+   "verdict": "missed",
+   "hits": 2,
+   "counted": 9,
+   "middle": 1.5345006303194588
+  }
+ ]
+}

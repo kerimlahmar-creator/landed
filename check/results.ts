@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { MARKS as BILL, type score as scoreCompanies } from "./companies.ts";
 import type { After } from "./customs-after.ts";
 import { MARKS, type score } from "./customs.ts";
+import type { CompaniesAfter } from "./companies-after.ts";
 import type { PricesAfter } from "./prices-after.ts";
 import { MARKS as SHARE, MODEL, RIVAL, type score as scorePrices, type Shoe } from "./prices.ts";
 
@@ -135,9 +136,14 @@ function prices(r: Prices, after: PricesAfter | null): { wrong: string[]; text: 
   return { wrong, text: text.join("\n\n") };
 }
 
-function companies(r: Companies): { wrong: string[]; text: string } {
+function companies(r: Companies, after: CompaniesAfter | null): { wrong: string[]; text: string } {
   const wrong: string[] = [], counted = r.companies.filter((c) => c.counted), ratio = (x: number) => x.toFixed(2);
-  if (r.verdict === "missed") wrong.push(`**Test 3 missed.** ${r.hits} of ${r.counted} bills are within a third or so of the company's own figure, and the middle one is ${ratio(r.middle)} times it.`);
+  if (r.verdict === "missed") wrong.push(`**Test 3 missed.** Only ${r.hits} of ${r.counted} bills lie between two thirds and one and a half times what the company says itself, and two thirds of them had to. The middle one is ${ratio(r.middle)} times the company's figure. So this model is no good for the bill of a whole company.`);
+  if (r.verdict === "missed" && after) {
+    const { other_readings: others, days_of_stock: stock } = after, hits = others.map((o) => o.hits);
+    if (others.every((o) => o.verdict === "missed")) wrong.push(`**Test 3 doesn't miss because of one choice.** The rules left some points open. Read ${others.length} other ways, it still misses, with ${Math.min(...hits)} to ${Math.max(...hits)} hits.`);
+    if (stock.least_of_the_too_low > stock.most_of_the_too_high) wrong.push(`**The model gets the timing wrong.** The bills of ${new Intl.ListFormat("en-GB").format(after.too_low)} are too low, and these are the companies whose stock lasts longest, ${stock.least_of_the_too_low} days or more. The rules take it that every shoe was brought in that long before it was sold. The other ${after.too_high.length} bills are too high, and this test can't say why.`);
+  }
   if (r.verdict === "can't tell") wrong.push(`**Test 3 can't tell.** Only ${r.counted} companies count, and ${BILL.fewest} were needed.`);
   const far = [...counted].sort((a, b) => Math.abs(Math.log(b.ratio)) - Math.abs(Math.log(a.ratio)))[0];
   if (far) wrong.push(`**The bill that is furthest off:** ${far.company}. The model says ${money(far.bill, far.currency)}, the company ${money(far.said, far.currency)}.`);
@@ -163,6 +169,11 @@ function companies(r: Companies): { wrong: string[]; text: string } {
       "- **Shoes made in Germany or Portugal** take Italy's rates, because the whole EU has one tariff deal. A company's countries that aren't in the tariff table are left out, and the others are scaled up to 100%.",
     ].join("\n"),
   );
+  if (after) text.push(
+    "### Read another way",
+    "Worked out after the test, so it doesn't count. Each row changes one of the choices above.",
+    table(["Reading", "Hits", "Middle", "Verdict"], after.other_readings.map((o) => [o.reading, `${o.hits} of ${o.counted}`, ratio(o.middle), o.verdict])),
+  );
   if (r.left_out.length) text.push("### Left out", table(["Company", "Why"], r.left_out.map((l) => [l.company, l.why])));
   return { wrong, text: text.join("\n\n") };
 }
@@ -170,9 +181,14 @@ function companies(r: Companies): { wrong: string[]; text: string } {
 const one = load<Customs>("customs"), two = load<Prices>("prices"), three = load<Companies>("companies");
 const first = one ? customs(one, load<After>("customs-after")) : { wrong: [], text: "## Test 1: what US customs really charged\n\nNot run yet." };
 const second = two ? prices(two, load<PricesAfter>("prices-after")) : { wrong: [], text: "## Test 2: factory prices that customs made public\n\nNot run yet." };
-const third = three ? companies(three) : { wrong: [], text: "## Test 3: what shoe companies say tariffs cost them\n\nNot run yet." };
-// A test that missed or can't tell comes before the weak spots of one that passed.
-const wrong = [first, second, third].flatMap((t) => t.wrong).sort((a, b) => Number(/^\*\*Test \d/.test(b)) - Number(/^\*\*Test \d/.test(a)));
+const third = three ? companies(three, load<CompaniesAfter>("companies-after")) : { wrong: [], text: "## Test 3: what shoe companies say tariffs cost them\n\nNot run yet." };
+// A test that missed or can't tell comes first, then one that passed only just, then what all three have in common.
+const rank = (w: string) => [/^\*\*Test \d (missed|can't tell)/, /^\*\*(Test 3|The model gets the timing)/, /^\*\*Test \d/, /^\*\*All three/].findIndex((r) => r.test(w)) >>> 0;
+const lean: string[] = [], last = one?.by_year.at(-1);
+if (last && two && three && last.charged < last.table && two.all.middle < MODEL && three.middle > 1) lean.push(
+  `**All three tests lean the same way.** In ${last.year} customs charged ${pct(1 - last.charged / last.table)} less than the table expects. Real factories get ${pct(two.all.middle)} of the list price, not ${pct(MODEL)}. And the middle bill of a company is ${three.middle.toFixed(2)} times its own figure. So the tariff in dollars on the site is probably a little too high. Going by tests 1 and 2 alone, it would be about ${Math.round(100 * (1 - (last.charged / last.table) * (two.all.middle / MODEL)))}% smaller.`,
+);
+const wrong = [...lean, ...[first, second, third].flatMap((t) => t.wrong)].sort((a, b) => rank(a) - rank(b));
 const page = [
   "# How it did",
   "Written by `check/results.ts` from the numbers in `tests/results`. Nobody edits this file by hand. What counts as a pass was fixed in [the rules](SPEC.md#5-how-it-is-judged) before anyone opened a result.",

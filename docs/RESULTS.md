@@ -4,7 +4,11 @@ Written by `check/results.ts` from the numbers in `tests/results`. Nobody edits 
 
 ## What it got wrong
 
+- **Test 3 missed.** Only 2 of 10 bills lie between two thirds and one and a half times what the company says itself, and two thirds of them had to. The middle one is 1.38 times the company's figure. So this model is no good for the bill of a whole company.
+- **Test 3 doesn't miss because of one choice.** The rules left some points open. Read 5 other ways, it still misses, with 1 to 3 hits.
+- **The model gets the timing wrong.** The bills of Birkenstock, Weyco and Rocky Brands are too low, and these are the companies whose stock lasts longest, 170 days or more. The rules take it that every shoe was brought in that long before it was sold. The other 7 bills are too high, and this test can't say why.
 - **Test 2 passed only just.** 3 of its 30 shoes, all Adidas, were to come [from Dubai](https://rulings.cbp.gov/ruling/N340597), for a company that isn't Adidas. It paid more than half the list price, which looks like a wholesale price and not what a factory gets. The rules didn't foresee that, so they count. Without them the factory gets 19.4% in the middle, and the test would have missed.
+- **All three tests lean the same way.** In 2026 customs charged 2.7% less than the table expects. Real factories get 21.2% of the list price, not 23.3%. And the middle bill of a company is 1.38 times its own figure. So the tariff in dollars on the site is probably a little too high. Going by tests 1 and 2 alone, it would be about 12% smaller.
 - **The tariff table is worst in the years that matter most.** In 2025, only 76.3% of the quiet cases are within half a point. In 2026, only 63.9% of the quiet cases are within half a point. The 93.1% for all years together comes from the calm ones.
 - **When it is off, it is nearly always too high:** in 925 of 982 quiet cases. In 2026 customs charged 2.7% less than the table expects.
 - **In 982 of 14,166 quiet cases** the table is off by more than half a point. The biggest by value: 6404.11.90 from Vietnam in 2026 (customs charged 31.1%, the table says 32.2%); 6404.11.90 from Vietnam in 2025 (customs charged 36.0%, the table says 36.9%); 6404.11.90 from China in 2018 (customs charged 19.4%, the table says 20.0%).
@@ -12,6 +16,7 @@ Written by `check/results.ts` from the numbers in `tests/results`. Nobody edits 
 - **A lot hangs on single brands in test 2.** With any one of the 16 brands left out, the middle lies between 19.2% and 23.4%. Without Adidas, or without HMH, the test would have missed. Without any one of the other 14, it still passes.
 - **The factory's part in the model is probably a little too high.** The model says 23.3%, and the middle of the real shoes is 21.2%. If each brand counts once, it is 20.0%. The model stays as it is, because its numbers were fixed before the test.
 - **Single shoes are far from the middle.** Only 7 of 30 lie in the range that the model shows. The factory's part goes from 12.1% to 60.0%.
+- **The bill that is furthest off:** Birkenstock. The model says €0, the company €6.3 million.
 
 ## Test 1: what US customs really charged
 
@@ -190,7 +195,65 @@ Each shoe is counted at the first point where it fell out.
 
 ## Test 3: what shoe companies say tariffs cost them
 
-Not run yet.
+Do the split and the tariff table together give the right size of the bill for a whole company? The model's bills were worked out from yearly reports and the tariff table, and committed, before anyone on the model's side opened the companies' own figures.
+
+**Missed.** 2 of 10 bills lie between two thirds and one and a half times the company's own figure (two thirds of them were needed). The middle one is 1.38 times it (0.75 to 1.33 was needed).
+
+This test counts for less than the other two. The AI that wrote the rules may have seen some of these figures in training. Nike's was partly known, so it is shown and doesn't count.
+
+| Company | Period | New duties | The model's bill | The company says | Model / company | Hit |
+|---|---:|---:|---:|---:|---:|---:|
+| Birkenstock | fiscal year 2025 | 0.0% | €0 | [€6.3 million](https://www.sec.gov/Archives/edgar/data/1977102/000119312525323615/birk-ex99_1.htm), 0.3 points of margin | 0.00 | **no** |
+| Weyco | year 2025 | 5.4% | $5.6 million | [$16.0 million](https://www.sec.gov/Archives/edgar/data/106532/000110465926027690/weys-20251231x10k.htm) | 0.35 | **no** |
+| Rocky Brands | year 2025 | 2.9% | $6.8 million | [$10.9 million](https://www.fool.com/earnings/call-transcripts/2026/04/21/rocky-brands-rcky-q4-2025-earnings-transcript/) | 0.62 | **no** |
+| Crocs | year 2025 | 8.4% | $63.9 million | [$52.5 million](https://www.sec.gov/Archives/edgar/data/1334036/000133403626000006/crox-20251231.htm), 1.3 points of margin | 1.22 | yes |
+| ASICS | year 2025 | 5.5% | $16.2 million | [$13.3 million](https://assets.asics.com/system/libraries/4078/Consolidated%20Financial%20Summary%20For%20The%20Third%20Quarter%20and%20The%20Nine%20Months%20Ended%20September%2030,%202025_with%20script.pdf) | 1.22 | yes |
+| Deckers | fiscal year 2026 | 14.7% | $168.8 million | [$110.0 million](https://www.fool.com/earnings/call-transcripts/2026/01/29/deckers-deck-q3-2026-earnings-call-transcript/) | 1.53 | **no** |
+| On | first quarter of 2026 | 14.0% | CHF 20.2 million | [CHF 8.3 million](https://www.fool.com/earnings/call-transcripts/2026/05/12/on-onon-q1-2026-earnings-call-transcript/), 1 points of margin | 2.43 | **no** |
+| Steve Madden | year 2025 | 19.4% | $156.2 million | [$55.1 million](https://www.sec.gov/Archives/edgar/data/913241/000162828026032774/shoo-20260331.htm) | 2.84 | **no** |
+| Wolverine World Wide | fiscal year 2025 | 9.6% | $38.7 million | [$10.0 million](https://www.fool.com/earnings/call-transcripts/2026/02/26/wolverine-www-q4-2025-earnings-call-transcript/) | 3.87 | **no** |
+| Genesco | fiscal year 2026 | 10.1% | $83.7 million | [$16.0 million](https://www.fool.com/earnings/call-transcripts/2026/06/01/genesco-gco-q1-2027-earnings-transcript/) | 5.23 | **no** |
+| Genesco, only the brands it imports itself (doesn't count) | fiscal year 2026 | 10.1% | $19.1 million | [$16.0 million](https://www.fool.com/earnings/call-transcripts/2026/06/01/genesco-gco-q1-2027-earnings-transcript/) | 1.19 | yes |
+| Nike (doesn't count) | third quarter of fiscal 2026 | 20.2% | $457.5 million | [$338.4 million](https://s1.q4cdn.com/806093406/files/doc_financials/2026/q3/NIKE-Inc-Q3FY26-OFFICIAL-Transcript.pdf), 3 points of margin | 1.35 | yes |
+
+The rival is a common mistake: the extra duty times the US sales. It hits 2 of 10, and its middle bill is 3.94 times the company's figure.
+
+Sales are those in the US (Birkenstock, Weyco, Rocky Brands, Crocs, ASICS, Deckers, Steve Madden, Wolverine World Wide); Americas (On); North America (Genesco, Nike); own brands (Genesco, only the brands it imports itself). No shares by country in the yearly report, so US shoe imports of 2024 stand in: Weyco, Rocky Brands, ASICS, Deckers, Wolverine World Wide, Genesco, Genesco, only the brands it imports itself.
+
+### How the rules were read, settled before the figures were opened
+
+- **Genesco** runs shops that mostly sell other companies' brands, and its figure covers only the brands it imports itself. The rules say the company's US sales, so all of them count here, although that makes the bill too big. The row with only its own brands stands beside it and doesn't count.
+- **Weyco's** figure is what it paid at customs in the year, not what had reached its cost of sales by then.
+- **Deckers' and ASICS's** figures are forecasts that they made shortly before the end of the year in question. Neither has given the final amount in so many words.
+- **Crocs and Steve Madden** give a number for only part of what they buy: 52% (Vietnam and China) and 77% (China). Those parts are scaled up to 100%, so Steve Madden counts as all China, which makes its bill bigger.
+- **Birkenstock's** stock lasts 307 days, so by the rules nothing that it sold in its year had paid a new duty yet, and the bill is zero. That was clear before its figure was opened: it could only miss.
+- **Shoes made in Germany or Portugal** take Italy's rates, because the whole EU has one tariff deal. A company's countries that aren't in the tariff table are left out, and the others are scaled up to 100%.
+
+### Read another way
+
+Worked out after the test, so it doesn't count. Each row changes one of the choices above.
+
+| Reading | Hits | Middle | Verdict |
+|---|---:|---:|---:|
+| Genesco with only the brands it imports itself | 3 of 10 | 1.22 | missed |
+| Crocs and Steve Madden: the part without a country comes from where US imports do | 2 of 10 | 1.44 | missed |
+| without Weyco, whose figure is what it paid at customs | 2 of 9 | 1.53 | missed |
+| without the two forecasts, Deckers and ASICS | 1 of 8 | 1.82 | missed |
+| without Birkenstock, whose bill could only be zero | 2 of 9 | 1.53 | missed |
+
+### Left out
+
+| Company | Why |
+|---|---:|
+| Caleres | figures for named periods are after countermeasures and cover one division |
+| Designer Brands | no figure for a named period |
+| Skechers | no figure for tariffs alone; stopped filing reports in March 2026 |
+| Puma | figures for the named year are after countermeasures |
+| Adidas | figures for the named year and quarter are after countermeasures; the one before them covers half a year |
+| VF | less than half of sales are shoes |
+| Under Armour | less than half of sales are shoes |
+| Columbia | less than half of sales are shoes |
+| Amer Sports | less than half of sales are shoes |
 
 ## Looked at before the rules were written, so not a test
 
