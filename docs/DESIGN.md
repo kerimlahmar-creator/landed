@@ -8,7 +8,7 @@ Everything below the shoe stays in that world: the same liquids in a tall straig
 - **A layer's volume is its amount.** Not its height: the shoe is wider at some heights than at others. A count of random points in the shoe has to give each amount back within a few cents.
 - **In a straight glass, height is money**, and in the tube, length is.
 - **What lies on the table is what the pair costs on top of $120.** It is part of the list price and not a ninth cost, so it stands under the list, on a line that starts at the puddle. Below $120 the shoe isn't full.
-- **One price is the price.** The list price is the biggest amount beside the shoe, because it is what fills the shoe. What you pay stands above it, and the average discount between the two.
+- **One price is the price.** The list price is the biggest amount beside the shoe, because it is what fills the shoe. What you pay and the average discount add up to it.
 - **$120 is the price of one pair:** knit, for sports, from Vietnam, in 2024. For any other pair the page says whose price it is.
 - **Every amount also stands in words**, on a line that starts at its layer. Color alone never says anything.
 - The amounts change at once. The liquid takes a moment to follow.
