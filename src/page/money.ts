@@ -17,8 +17,11 @@ export interface Money {
   /** What customs takes more than in 2024, and who pays for that. The four add up to it. */
   rise: number;
   pays: { factory: number; shoppers: number; brand: number; store: number };
-  /** The tariff in percent of the factory's price. */
+  /** The average price in the store: the list price without the discount. The layers below the discount add up to it. */
+  paid: number;
+  /** The duty in percent of the factory's price, cents a pair included. The port fees come on top. */
   percent: number;
+  fees: number;
   /** The part of it that came after 2024 or was there on top of the base rate, in points. */
   extra: number;
 }
@@ -35,9 +38,9 @@ export function money(choice: Choice): Money {
   const list = add(now), was = add(before), shoppers = list - was, { pays } = found.since_2024;
   const others = shareCents([pays.factory, pays.brand, pays.store], pays.factory + pays.brand + pays.store), [factory, brand, store] = others.parts as [number, number, number];
   const rise = shoppers + others.total;
-  const { base_percent, extras } = found.rate.after, extra = add(extras.map((x) => x.percent));
+  const { after } = found, extra = add(found.rate.after.extras.map((x) => x.percent));
   const made: Money = {
-    choice, settings, answer: found, list, was, rise, extra, percent: +(base_percent + extra).toFixed(1),
+    choice, settings, answer: found, list, was, rise, extra, paid: list - now.at(-1)!, percent: +((100 * after.duty) / after.factory_price).toFixed(1), fees: Math.round(after.fees * 100),
     layers: BOXES.map(({ id, name, what }, i) => ({ id, name, what, cents: now[i]! })),
     pays: { factory, shoppers, brand, store },
   };

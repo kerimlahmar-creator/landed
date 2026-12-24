@@ -1,13 +1,15 @@
-/** Follows a finger or a mouse from where it goes down until it lets go. begin returns what to do on every move; it gets null at the end. */
-export function drag(on: HTMLElement, begin: (down: PointerEvent) => ((move: PointerEvent | null) => void) | null): void {
+/** Follows a finger or a mouse from where it goes down until it lets go. begin returns what to do on every move; it gets null at the end.
+ *  slack: how far a finger goes sideways before it counts, so that the page can still be scrolled from here. */
+export function drag(on: HTMLElement, begin: (down: PointerEvent) => ((move: PointerEvent | null) => void) | null, slack = 0): void {
   on.addEventListener("pointerdown", (down) => {
     if (down.button) return;
     const go = begin(down);
     if (!go) return;
+    let going = !slack || down.pointerType === "mouse";
     on.setPointerCapture(down.pointerId);
     const page = document.documentElement.classList; page.add("held"); // a pull that leaves the knob must not mark text
     const off = new AbortController(), end = () => { off.abort(); page.remove("held"); go(null); };
-    on.addEventListener("pointermove", go, off);
+    on.addEventListener("pointermove", (e) => { going ||= Math.abs(e.clientX - down.clientX) > slack; if (going) go(e); }, off);
     on.addEventListener("pointerup", end, off);
     on.addEventListener("pointercancel", end, off);
   });

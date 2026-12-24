@@ -79,6 +79,39 @@ test("rates by day, as the research note has them", () => {
   near(whole("ITA", "2025-08-20", "2025-08-01", "6403.99.60"), 18.5);
 });
 
+test("goods at sea, on the last day of each rule and on the day after", () => {
+  // Dates and rates as the notices have them (docs/research/duties.md, section 2), each beside its neighbor. Base rate 20%.
+  const extra = (country: string, entered: string, loaded = entered) => +(100 * rateOn("6404.11.90", country, 28, entered, loaded).whole - 20).toFixed(6);
+  const days: [country: string, entered: string, loaded: string, points: number][] = [
+    // Reciprocal duty: 10 points for goods loaded from April 5, 2025. Loaded before, it stayed off until June 15
+    ["VNM", "2025-04-04", "2025-04-04", 0], ["VNM", "2025-04-05", "2025-04-05", 10], ["VNM", "2025-04-05", "2025-04-04", 0], ["VNM", "2025-06-15", "2025-04-04", 0], ["VNM", "2025-06-16", "2025-04-04", 10],
+    // One day at 46. Loaded before April 9 it was 10, and before April 5 nothing: the earlier loading day decides
+    ["VNM", "2025-04-09", "2025-04-09", 46], ["VNM", "2025-04-09", "2025-04-08", 10], ["VNM", "2025-04-09", "2025-04-04", 0], ["VNM", "2025-04-10", "2025-04-10", 10],
+    ["CHN", "2025-05-13", "2025-04-10", 7.5 + 20 + 125], ["CHN", "2025-05-13", "2025-04-09", 7.5 + 20 + 10], ["CHN", "2025-05-13", "2025-04-04", 7.5 + 20], ["CHN", "2025-05-14", "2025-04-10", 7.5 + 20 + 10],
+    // From 10 to 20 on August 7. Goods already loaded kept the 10 until October 4
+    ["VNM", "2025-08-06", "2025-08-06", 10], ["VNM", "2025-08-07", "2025-08-07", 20], ["VNM", "2025-10-04", "2025-08-06", 10], ["VNM", "2025-10-05", "2025-08-06", 20],
+    // India's second 25 points, on August 27, and its last day
+    ["IND", "2025-08-27", "2025-08-27", 50], ["IND", "2025-09-16", "2025-08-26", 25], ["IND", "2025-09-17", "2025-08-26", 50], ["IND", "2026-02-06", "2026-02-06", 50], ["IND", "2026-02-07", "2026-02-07", 25],
+    // China's first 10 points began on February 4, 2025, for goods loaded from February 1. They became 20 on March 4
+    ["CHN", "2025-02-03", "2025-02-03", 7.5], ["CHN", "2025-02-04", "2025-02-01", 17.5], ["CHN", "2025-03-06", "2025-01-31", 7.5], ["CHN", "2025-03-07", "2025-01-31", 27.5], ["CHN", "2025-03-03", "2025-02-20", 17.5], ["CHN", "2025-03-04", "2025-02-20", 27.5],
+    // February 24, 2026: the old duties end and 10 points take their place. July 24: 12.5 points for Vietnam. Four days of grace each time
+    ["VNM", "2026-02-23", "2026-02-23", 20], ["VNM", "2026-02-24", "2026-02-24", 10], ["VNM", "2026-02-27", "2026-02-23", 0], ["VNM", "2026-02-28", "2026-02-23", 10],
+    ["VNM", "2026-07-23", "2026-07-23", 10], ["VNM", "2026-07-24", "2026-07-24", 12.5], ["VNM", "2026-07-27", "2026-07-23", 0], ["VNM", "2026-07-28", "2026-07-23", 12.5],
+  ];
+  for (const [country, entered, loaded, points] of days) assert.equal(extra(country, entered, loaded), points, `${country}, loaded ${loaded}, entered ${entered}`);
+  // Italy's deal lifts the whole duty to 15%, so 20% stays 20% and 8.5% becomes 15%. Goods that were at sea paid 10 points on top
+  const italy = (line: string, entered: string, loaded = entered) => +(100 * rateOn(line, "ITA", 28, entered, loaded).whole).toFixed(6);
+  assert.deepEqual([italy("6404.11.90", "2025-08-07"), italy("6403.99.60", "2025-08-07"), italy("6403.99.60", "2025-10-04", "2025-08-06"), italy("6403.99.60", "2025-10-05", "2025-08-06"), italy("6403.99.60", "2026-07-24"), italy("6403.99.60", "2026-07-27", "2026-07-23")], [20, 15, 18.5, 15, 10, 8.5]);
+});
+
+test("markups in percent, for comparison: $108 paid for $34.46 at the door, times what the door price rose", () => {
+  near(answer(START).since_2024.percent_markups, (108 / 34.46199) * 3.2711, 0.0005);
+  assert.equal(answer(change({ tariff: "2024" })).since_2024.percent_markups, 0);
+  // the pair in the middle is this pair in 2024, with its own price in the store
+  const s = change({ country: "CHN" }), first = answer(change({ country: "CHN", tariff: "2024" })).after, last = answer(s).after;
+  near(answer(s).since_2024.percent_markups, (first.paid / first.landed) * (last.landed - first.landed), 1e-9);
+});
+
 test("the edges between cheap and dear shoes", () => {
   const duty = (value: number, use: "sport" | "casual") => {
     const line = pickLine({ upper: "textile", use, band: false }, value);

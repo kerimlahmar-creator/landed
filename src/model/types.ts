@@ -57,7 +57,7 @@ export interface Rate {
 export interface Change {
   bill: Bill;
   pays: Pays;
-  /** Who pays if the shopper's share is the lowest and the highest that studies found. */
+  /** Who pays if the shopper's share is the lowest that a study found, and if it is everything. */
   pays_low_share: Pays;
   pays_high_share: Pays;
 }
@@ -67,7 +67,10 @@ export interface Answer extends Change {
   before: Pair;
   after: Pair;
   /** The same for the tariff alone: from this shoe and country in 2024 to the pair after. */
-  since_2024: Change;
+  since_2024: Change & {
+    /** What the shopper would pay if the brand and the store kept their markups in percent. For comparison only. */
+    percent_markups: number;
+  };
   rate: { before: Rate; after: Rate };
 }
 

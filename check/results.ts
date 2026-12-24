@@ -1,14 +1,19 @@
 // Writes docs/RESULTS.md from the numbers in tests/results, misses first, so that nobody can round them up.
 //   node check/results.ts           writes the file
-//   node check/results.ts --check   fails if the file doesn't match the numbers
+//   node check/results.ts --check   works out every result again from the records, and fails if one of them, or this file, doesn't match
+import { execFile } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { promisify } from "node:util";
+import duties from "../data/duties.json" with { type: "json" };
 import { MARKS as BILL, type score as scoreCompanies } from "./companies.ts";
+import { RESULTS } from "./again.ts";
 import type { After } from "./customs-after.ts";
-import { MARKS, type score } from "./customs.ts";
+import { MARKS, read, type score } from "./customs.ts";
 import type { CompaniesAfter } from "./companies-after.ts";
 import type { PricesAfter } from "./prices-after.ts";
 import { MARKS as SHARE, MODEL, RIVAL, type score as scorePrices, type Shoe } from "./prices.ts";
+import { problems } from "./records.ts";
 
 type Customs = ReturnType<typeof score>;
 type Prices = ReturnType<typeof scorePrices>;
@@ -45,15 +50,20 @@ function customs(r: Customs, after: After | null): { wrong: string[]; text: stri
   const weak = r.by_year.filter((y) => y.quiet.cases && y.quiet.close < MARKS.quiet_share);
   if (weak.length) wrong.push(`**The tariff table is worst in the years that matter most.** ${weak.map((y) => `In ${y.year}, only ${pct(y.quiet.close)} of the quiet cases are within half a point.`).join(" ")} The ${pct(got.quiet_share)} for all years together comes from the calm ones.`);
   if (after) wrong.push(`**When it is off, it is nearly always too high:** in ${count(after.all.table_too_high)} of ${count(after.all.off)} quiet cases. In 2026 customs charged ${pct(1 - year("2026").charged / year("2026").table)} less than the table expects.`);
+  if (after?.this_shoe.missed) {
+    const { this_shoe: s, by_value } = after, newest = Object.keys(by_value.by_year).at(-1)!;
+    wrong.push(`**The shoe that the site opens with is one of the misses.** It is line ${s.line} from ${COUNTRY[s.country]}. In ${s.missed === s.months ? `all ${s.months}` : `${s.missed} of ${s.months}`} quiet months since October 2025 the table was ${s.least.toFixed(1)} to ${s.most.toFixed(1)} points too high for it. In the ${s.before.months} quiet months before February 2025 it missed ${s.before.missed} times.`);
+    wrong.push(`**Counted in dollars, the table does worse.** The test counts each case once, however many shoes came in. By value, ${pct(by_value.all)} are within half a point and not ${pct(got.quiet_share)}, and in ${newest} it is ${pct(by_value.by_year[newest]!)} and not ${pct(year(newest).quiet.close)}.`);
+  }
   const top = r.misses.slice(0, 3).map((m) => `${m.line} from ${COUNTRY[m.country!]} in ${m.year} (customs charged ${m.real.toFixed(1)}%, the table says ${m.table.toFixed(1)}%)`);
   if (off) wrong.push(`**In ${count(off)} of ${count(cases.quiet)} quiet cases** the table is off by more than half a point. The biggest by value: ${top.join("; ")}.`);
   const worst = [...r.by_month].sort((a, b) => b.middle - a.middle)[0];
   if (worst) wrong.push(`**The worst month is ${worst.month},** with a middle miss of ${points(worst.middle)} points.`);
 
   const text = [
-    "## Test 1: what US customs really charged",
-    "Does the tariff table give the rate that shoes really paid? One line in one country in one month is a case. In a quiet case, every day of the month has the same rate. In a moving one, it depends on the day a ship came in and the day it was loaded.",
-    `**${r.pass ? "Passed." : "Missed."}** ${count(cases.quiet + cases.moving + cases.moving_before)} cases from ${r.months[0]} to ${r.months[1]}, with shoes worth ${money(r.value)}.`,
+    "## Test 1: what customs records show",
+    "Does the tariff table give the rate in the import records? One line in one country in one month is a case. In a quiet case, every day of the month has the same rate. In a moving one, it depends on the day a ship came in and the day it was loaded. The records hold the duty as it was worked out from the import papers. What was paid in the end, after corrections and refunds, isn't in them.",
+    `**${r.pass ? "Passed." : "Missed."}** ${count(cases.quiet + cases.moving + cases.moving_before)} cases from ${r.months[0]} to ${r.months[1]}, with shoes worth ${money(r.value)}. From October 2018 to December 2020, ${duties.cut_by_congress.lines.length} of the ${duties.lines.length} lines are left out, the one that the site opens with among them, because Congress had cut the duty on some of the shoes in them.`,
     table(["Mark", "Needed", "Got", "Reached"], [
       ["Quiet cases within half a point", "at least 90%", pct(got.quiet_share), reached(marks.quiet)],
       ["Middle miss in moving cases since February 2025", "at most 2 points", `${points(got.middle)} points`, reached(marks.moving)],
@@ -109,7 +119,10 @@ function prices(r: Prices, after: PricesAfter | null): { wrong: string[]; text: 
   const { all } = r, wrong: string[] = [], range = `${pct(SHARE.low, 0)} to ${pct(SHARE.high)}`;
   if (r.verdict === "missed") wrong.push(`**Test 2 missed.** The factory gets ${pct(all.middle)} of the list price in the middle of ${all.shoes} real shoes. The rules allow ${range}.`);
   if (r.verdict === "can't tell") wrong.push(`**Test 2 can't tell.** Only ${all.shoes} shoes count, and ${SHARE.fewest} were needed.`);
-  if (after && after.without_outsider.verdict !== r.verdict) wrong.push(`**Test 2 passed only just.** ${after.outsider.shoes} of its ${all.shoes} shoes, all ${after.outsider.brands.join(" and ")}, were to come [from Dubai](https://rulings.cbp.gov/ruling/${after.outsider.ruling}), for a company that isn't ${after.outsider.brands.join(" or ")}. It paid more than half the list price, which looks like a wholesale price and not what a factory gets. The rules didn't foresee that, so they count. Without them the factory gets ${pct(after.without_outsider.middle)} in the middle, and the test would have missed.`);
+  if (after && after.without_outsider.verdict !== r.verdict) {
+    wrong.push(`**Test 2 passed only just.** ${after.outsider.shoes} of its ${all.shoes} shoes, all ${after.outsider.brands.join(" and ")}, were to come [from Dubai](https://rulings.cbp.gov/ruling/${after.outsider.ruling}), for a company that isn't ${after.outsider.brands.join(" or ")}. It paid more than half the list price, which looks like a wholesale price and not what a factory gets. The rules didn't foresee that, so they count. Without them the factory gets ${pct(after.without_outsider.middle)} in the middle, and the test would have missed.`);
+    if (after.without_climbing.verdict !== r.verdict) wrong.push(`**Test 2 also hangs on climbing shoes.** ${after.climbing.shoes} of its shoes, the ${new Intl.ListFormat("en-GB").format(after.climbing.styles)} by ${after.climbing.brands.join(" and ")}, are made for rock climbing, and aren't what most people would call a sneaker. The rules let them in. Without them the middle is ${pct(after.without_climbing.middle)}, and without them and the ${after.outsider.brands.join(" and ")} shoes ${pct(after.without_both.middle)}. Both would have been a miss.`);
+  }
   if (after) wrong.push(`**A lot hangs on single brands in test 2.** With any one of the ${after.one_brand_left_out.brands} brands left out, the middle lies between ${pct(after.one_brand_left_out.lowest)} and ${pct(after.one_brand_left_out.highest)}. Without ${after.one_brand_left_out.missed_without.join(", or without ")}, the test would have missed. Without any one of the other ${after.one_brand_left_out.brands - after.one_brand_left_out.missed_without.length}, it still passes.`);
   if (r.verdict === "passed" && all.middle < MODEL) wrong.push(`**The factory's part in the model is probably a little too high.** The model says ${pct(MODEL)}, and the middle of the real shoes is ${pct(all.middle)}. If each brand counts once, it is ${pct(r.each_brand_once.middle)}. The model stays as it is, because its numbers were fixed before the test.`);
   if (all.shoes) wrong.push(`**Single shoes are far from the middle.** Only ${all.inside} of ${all.shoes} lie in the range that the model shows. The factory's part goes from ${pct(all.lowest)} to ${pct(all.highest)}.`);
@@ -149,7 +162,7 @@ function companies(r: Companies, after: CompaniesAfter | null): { wrong: string[
   if (far) wrong.push(`**The bill that is furthest off:** ${far.company}. The model says ${money(far.bill, far.currency)}, the company ${money(far.said, far.currency)}.`);
   const text = [
     "## Test 3: what shoe companies say tariffs cost them",
-    "Do the split and the tariff table together give the right size of the bill for a whole company? The model's bills were worked out from yearly reports and the tariff table, and committed, before anyone on the model's side opened the companies' own figures.",
+    "Do the split and the tariff table together give the right size of the bill for a whole company? The model's bills were worked out from yearly reports and the tariff table, and committed, before anyone who worked on them had seen the companies' own figures. Another AI agent had collected those and kept them apart.",
     counted.length ? `${verdict(r.verdict)} ${r.hits} of ${r.counted} bills lie between two thirds and one and a half times the company's own figure (two thirds of them were needed). The middle one is ${ratio(r.middle)} times it (${BILL.middle[0]} to ${BILL.middle[1]} was needed).` : `${verdict(r.verdict)} No company counts, and ${BILL.fewest} were needed.`,
     "This test counts for less than the other two. The AI that wrote the rules may have seen some of these figures in training. Nike's was partly known, so it is shown and doesn't count.",
   ];
@@ -162,11 +175,21 @@ function companies(r: Companies, after: CompaniesAfter | null): { wrong: string[
     "### How the rules were read, settled before the figures were opened",
     [
       "- **Genesco** runs shops that mostly sell other companies' brands, and its figure covers only the brands it imports itself. The rules say the company's US sales, so all of them count here, although that makes the bill too big. The row with only its own brands stands beside it and doesn't count.",
-      "- **Weyco's** figure is what it paid at customs in the year, not what had reached its cost of sales by then.",
+      "- **Weyco's and Genesco's** figures are what they paid at customs, not what had reached their cost of sales by then.",
       "- **Deckers' and ASICS's** figures are forecasts that they made shortly before the end of the year in question. Neither has given the final amount in so many words.",
       "- **Crocs and Steve Madden** give a number for only part of what they buy: 52% (Vietnam and China) and 77% (China). Those parts are scaled up to 100%, so Steve Madden counts as all China, which makes its bill bigger.",
       "- **Birkenstock's** stock lasts 307 days, so by the rules nothing that it sold in its year had paid a new duty yet, and the bill is zero. That was clear before its figure was opened: it could only miss.",
       "- **Shoes made in Germany or Portugal** take Italy's rates, because the whole EU has one tariff deal. A company's countries that aren't in the tariff table are left out, and the others are scaled up to 100%.",
+    ].join("\n"),
+  );
+  if (r.companies.length) text.push(
+    "### Figures that aren't in the source word for word",
+    "Three were worked out from what the company says, so a search for the number finds nothing.",
+    [
+      "- **Wolverine World Wide, $10.0 million.** Its call says that tariffs will cost about $60 million in 2026, and that this is $50 million more than in 2025.",
+      "- **Genesco, $16.0 million.** Its call says that it expects $23 to $25 million back, and that about two thirds of that is for the year before.",
+      "- **ASICS, $13.3 million.** Its report says 2.0 billion yen.",
+      "- **Crocs, Birkenstock, On and Nike** give points of margin. The table shows them, and what they come to in money on the sales of that period.",
     ].join("\n"),
   );
   if (after) text.push(
@@ -178,15 +201,17 @@ function companies(r: Companies, after: CompaniesAfter | null): { wrong: string[
   return { wrong, text: text.join("\n\n") };
 }
 
-const one = load<Customs>("customs"), two = load<Prices>("prices"), three = load<Companies>("companies");
-const first = one ? customs(one, load<After>("customs-after")) : { wrong: [], text: "## Test 1: what US customs really charged\n\nNot run yet." };
-const second = two ? prices(two, load<PricesAfter>("prices-after")) : { wrong: [], text: "## Test 2: factory prices that customs made public\n\nNot run yet." };
+const one = load<Customs>("customs"), two = load<Prices>("prices"), three = load<Companies>("companies"), twoAfter = load<PricesAfter>("prices-after");
+const first = one ? customs(one, load<After>("customs-after")) : { wrong: [], text: "## Test 1: what customs records show\n\nNot run yet." };
+const second = two ? prices(two, twoAfter) : { wrong: [], text: "## Test 2: factory prices that customs made public\n\nNot run yet." };
 const third = three ? companies(three, load<CompaniesAfter>("companies-after")) : { wrong: [], text: "## Test 3: what shoe companies say tariffs cost them\n\nNot run yet." };
 // A test that missed or can't tell comes first, then one that passed only just, then what all three have in common.
-const rank = (w: string) => [/^\*\*Test \d (missed|can't tell)/, /^\*\*(Test 3|The model gets the timing)/, /^\*\*Test \d/, /^\*\*All three/].findIndex((r) => r.test(w)) >>> 0;
+const rank = (w: string) => [/^\*\*Test \d (missed|can't tell)/, /^\*\*(Test 3|The model gets the timing)/, /^\*\*Test \d/, /^\*\*(All three|None of the three)/].findIndex((r) => r.test(w)) >>> 0;
 const lean: string[] = [], last = one?.by_year.at(-1);
+const smaller = (factory: number) => Math.round(100 * (1 - (last!.charged / last!.table) * (factory / MODEL)));
 if (last && two && three && last.charged < last.table && two.all.middle < MODEL && three.middle > 1) lean.push(
-  `**All three tests lean the same way.** In ${last.year} customs charged ${pct(1 - last.charged / last.table)} less than the table expects. Real factories get ${pct(two.all.middle)} of the list price, not ${pct(MODEL)}. And the middle bill of a company is ${three.middle.toFixed(2)} times its own figure. So the tariff in dollars on the site is probably a little too high. Going by tests 1 and 2 alone, it would be about ${Math.round(100 * (1 - (last.charged / last.table) * (two.all.middle / MODEL)))}% smaller.`,
+  `**All three tests lean the same way.** In ${last.year} customs charged ${pct(1 - last.charged / last.table)} less than the table expects. Real factories get ${pct(two.all.middle)} of the list price, not ${pct(MODEL)}. And the middle bill of a company is ${three.middle.toFixed(2)} times its own figure. So the tariff in dollars on the site is probably a little too high. Going by tests 1 and 2 alone, it would be about ${smaller(two.all.middle)}% smaller${twoAfter ? `, or ${smaller(twoAfter.without_outsider.middle)}% without the ${twoAfter.outsider.shoes} ${twoAfter.outsider.brands.join(" and ")} shoes that look like wholesale prices` : ""}.`,
+  "**None of the three looks at who pays.** That the factory pays 5% of the rise and shoppers 70% of the rest is an assumption. The nearest thing to a check is the official price index for shoes, at the end of this page.",
 );
 const wrong = [...lean, ...[first, second, third].flatMap((t) => t.wrong)].sort((a, b) => rank(a) - rank(b));
 const page = [
@@ -205,12 +230,21 @@ const page = [
   ].join("\n"),
 ].join("\n\n") + "\n";
 
+const csv = readFileSync(join(root, "tests/imports.csv"), "utf8"), broken = problems(csv, read(csv));
+if (broken.length) {
+  console.error(`tests/imports.csv isn't whole, so nothing here can be trusted. ${broken.length} problems, such as:\n  ${broken.slice(0, 5).join("\n  ")}`);
+  process.exit(1);
+}
 if (process.argv.includes("--check")) {
-  if (!existsSync(OUT) || readFileSync(OUT, "utf8") !== page) {
-    console.error("docs/RESULTS.md doesn't match the numbers. Run: node check/results.ts");
-    process.exit(1);
-  }
-  console.log("docs/RESULTS.md matches the numbers.");
+  // Every result once more from the records, side by side, because the first test alone takes some seconds.
+  const run = promisify(execFile), wrongFiles: string[] = [];
+  await Promise.all(Object.keys(RESULTS).map(async (name) => {
+    const { stdout } = await run(process.execPath, [join(import.meta.dirname, "again.ts"), name], { maxBuffer: 1e8 }), file = join(root, `tests/results/${name}.json`);
+    if (!existsSync(file) || readFileSync(file, "utf8") !== stdout) wrongFiles.push(`tests/results/${name}.json isn't what the records give. Run: node check/${name}.ts`);
+  }));
+  if (!existsSync(OUT) || readFileSync(OUT, "utf8") !== page) wrongFiles.push("docs/RESULTS.md doesn't match the results. Run: node check/results.ts");
+  if (wrongFiles.length) { console.error(wrongFiles.join("\n")); process.exit(1); }
+  console.log(`All ${Object.keys(RESULTS).length} results come out the same again, and docs/RESULTS.md matches them.`);
 } else {
   writeFileSync(OUT, page);
   console.log(`Wrote ${OUT}`);

@@ -63,8 +63,8 @@ test("quiet and moving months are told apart", () => {
   assert.ok(Math.abs(cheap.table - 30) < 1e-9); // 20% and 90 cents on $9
 });
 
+const row = (more: Partial<Row>): Row => ({ month: "2024-07", line: "6404.11.90", country: "VNM", code: "69", pairs: 10_000, value: 250_000, duty: 50_000, held_back: false, ...more });
 test("what the rules leave out is left out, and counted", () => {
-  const row = (more: Partial<Row>): Row => ({ month: "2024-07", line: "6404.11.90", country: "VNM", code: "69", pairs: 10_000, value: 250_000, duty: 50_000, held_back: false, ...more });
   const { cases, by_congress, left_out } = sift([
     row({}), row({ code: "79", value: 900_000, duty: 0 }), // the same case, with a part that has no duty worked out
     row({ country: "CHN", value: 99_999 }),
@@ -75,6 +75,17 @@ test("what the rules leave out is left out, and counted", () => {
   assert.deepEqual(cases.map((c) => [c.country, c.line, c.month, c.real]), [["VNM", "6404.11.90", "2024-07", 20], ["ITA", "6404.11.90", "2024-07", 20], ["VNM", "6402.99.31", "2018-09", 20]]);
   assert.deepEqual(by_congress.map((c) => c.month), ["2019-05"]);
   assert.deepEqual(left_out, { no_duty: { cases: 1, value: 900_000 }, small: { cases: 1, value: 99_999 }, held_back: { cases: 2, value: 500_000 } });
+});
+
+test("the parts of a case are put together, whatever their rate code, and one hidden part is enough to leave it out", () => {
+  const { cases, left_out } = sift([row({ code: "61" }), row({ code: "10", duty: 0 }), row({ line: "6404.11.89" }), row({ line: "6404.11.89", code: "61", held_back: true })]);
+  assert.deepEqual(cases.map((c) => [c.line, c.value, c.real]), [["6404.11.90", 500_000, 10]]);
+  assert.deepEqual(left_out.held_back, { cases: 1, value: 500_000 });
+});
+
+test("of the months in which the rate changed, only those since February 2025 are judged", () => {
+  const { cases, by_month } = score([row({ month: "2020-02", line: "6402.91.90", country: "CHN" }), row({ month: "2025-08" })]);
+  assert.deepEqual(cases, { quiet: 0, moving: 1, moving_before: 1 }); assert.deepEqual(by_month.map((m) => m.month), ["2025-08"]);
 });
 
 test("a file is read back as it was written", () => {

@@ -15,106 +15,150 @@
   <body>
     <main>
       <section id="bottle" aria-labelledby="title">
+        <h1 id="title"><span>Who gets</span> <span>your $120?</span></h1>
         <canvas aria-hidden="true"></canvas>
         <svg id="lines" aria-hidden="true"></svg>
-        <h1 id="title"><span>Who gets</span> <span>your $120?</span></h1>
         <noscript><img class="still" src="./src/page/still.webp" width="1500" height="860" alt="A sneaker made of clear glass, filled with eight layers of colored liquid. A little has run over onto the table." /></noscript>
+        <p id="wait" aria-hidden="true">The glass shoe is on its way</p>
         <button id="turn" type="button" aria-label="Shake the glass shoe"></button>
+        <div id="scale" aria-hidden="true"></div>
         <div id="pull" role="slider" tabindex="0" aria-label="Pull the tariff up or down" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0"><i></i><b id="rate"></b></div>
         <p id="base" aria-hidden="true"></p>
         <ul id="list" role="list"><!--list--></ul>
         <p id="short"><!--first--></p>
-        <p id="hint"></p>
-        <p id="by">Kerim Lahmar’s project, made with Claude. The amounts are estimates from company accounts and customs records. <a href="#sources">Sources</a></p>
-      </section>
-
-      <section id="who" aria-labelledby="who-title">
-        <h2 id="who-title">Who pays for the rise?</h2>
-        <div class="says">
-          <p class="ask">US tariff <!--day--></p>
-          <p id="who-says"><!--who--></p>
-          <p id="loss" hidden></p>
-        </div>
-        <div class="rise">
-        <div class="bench">
-          <div class="names">
-            <ul id="payers" role="list"><!--payers--></ul>
-            <svg id="reach" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><!--reach--></svg>
-          </div>
-          <div id="tube">
-            <div id="glow" aria-hidden="true"><!--parts--></div>
-            <div id="parts" aria-hidden="true"><!--parts--></div>
-            <div id="etched" aria-hidden="true"><!--etched--></div>
-            <div id="factory-part" class="knob" role="slider" tabindex="0" aria-label="What the factory pays" aria-valuemin="0" aria-valuemax="50" aria-valuenow="5"><i></i><span>The factory pays <b>5%</b></span></div>
-            <div id="shopper-part" class="knob" role="slider" tabindex="0" aria-label="What shoppers pay of the rest" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><i></i><span>Shoppers pay <b>70%</b> <small>of the rest</small></span></div>
-          </div>
-        </div>
-        <div class="studies">
-          <p>No study turned up that measured this for shoes. These did for other goods, and they disagree. Try what each of them found.</p>
-          <div>
-            <h3>What the factory pays</h3>
-            <ul role="list"><!--factory--></ul>
-          </div>
-          <div>
-            <h3>What shoppers pay of the rest</h3>
-            <ul role="list"><!--shopper--></ul>
-            <p>White marks in the tube show these results. Where there are two, the second assumes that shoes go up by the same percent as the goods in the study.</p>
-          </div>
-        </div>
+        <div id="foot">
+          <p id="changed" role="status"></p>
+          <p id="hint"></p>
+          <p id="by">Kerim Lahmar’s project, made with Claude. The amounts are estimates, and the tariff is <a href="#lean">probably a little too high</a>. <a href="#sources">Sources</a></p>
         </div>
       </section>
 
       <section id="straight" aria-labelledby="straight-title">
-        <h2 id="straight-title">The same money in a straight glass</h2>
-        <p class="lead">In the shoe, a layer’s volume is its amount, and that is hard to judge by eye. Here, height is money.</p>
-        <dl id="choices"><!--choices--></dl>
-        <div id="open">
-          <ul data-side="right" role="list"><!--right--></ul>
+        <div class="intro">
+          <h2 id="straight-title">Where every dollar goes</h2>
+          <p class="lead">The same money in a straight glass. Here, height is money. Open a layer to see what is in it.</p>
+          <dl id="choices"><!--choices--></dl>
+        </div>
+        <div class="stage">
           <div id="glass"><!--glass--></div>
-          <ul data-side="left" role="list"><!--left--></ul>
+          <div id="open"><!--blocks--></div>
           <svg id="threads" aria-hidden="true"></svg>
+        </div>
+      </section>
+
+      <section id="who" aria-labelledby="who-title">
+        <h2 id="who-title">Who pays for the rise?</h2>
+        <div class="ask">
+          <p>US tariff <!--tariff--></p>
+          <p id="rise"><!--rise--></p>
+        </div>
+        <div class="pays">
+          <div class="bench">
+            <div class="names">
+              <ul id="payers" role="list"><!--payers--></ul>
+              <svg id="reach" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><!--reach--></svg>
+            </div>
+            <div id="tube">
+              <div id="glow" aria-hidden="true"><!--parts--></div>
+              <div id="parts" aria-hidden="true"><!--parts--></div>
+              <div id="etched" aria-hidden="true"><!--etched--></div>
+              <div id="factory-part" class="knob" role="slider" tabindex="0" aria-label="What the factory pays" aria-valuemin="0" aria-valuemax="50" aria-valuenow="5"><i></i><span>The factory <small>pays <b>5%</b></small></span></div>
+              <div id="shopper-part" class="knob" role="slider" tabindex="0" aria-label="What shoppers pay of the rest" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><i></i><span>Shoppers pay <b>70%</b> <small>of the rest</small></span></div>
+            </div>
+          </div>
+          <div class="studies">
+            <div class="says">
+              <p id="who-says"><!--who--></p>
+              <p id="loss" hidden></p>
+            </div>
+            <div>
+              <h3>What the factory pays</h3>
+              <p>Ten of the twelve studies we found put it between nothing and a fifth. Two found more, 36% and 47%, so the knob stops at 50%.</p>
+              <ul id="factory-found" role="list"><!--factory--></ul>
+            </div>
+            <div>
+              <h3>What shoppers pay of the rest</h3>
+              <p>Here the results are far apart. For shoes alone there is only a hint, 12%. In stores, shoes cost 0.1% less in November 2025 than a year before. The year after that they went up 3.6%.</p>
+              <ul id="shopper-found" role="list"><!--shopper--></ul>
+              <p>White marks in the tube show these results. Where a study has two buttons, the second assumes that shoes go up by the same percent as the goods in the study.</p>
+              <p><strong>It can also be more than 100%.</strong> Shoppers paid 134% of <a href="https://bfi.uchicago.edu/insights/who-pays-for-tariffs-along-the-supply-chain-evidence-from-european-wine-tariffs/">the 2019 tariff on wine</a>, and 108% to 225% of <a href="https://www.aeaweb.org/research/washing-machines-2018-tariffs-effect">the 2018 tariff on washing machines</a>. This page stops at 100%. <span id="more"><!--more--></span></p>
+            </div>
+          </div>
         </div>
       </section>
 
       <section id="how" aria-labelledby="how-title">
         <h2 id="how-title">How it works</h2>
         <p class="lead">One pair on its way from the factory to you, and what it has cost by then.</p>
-        <ol class="way">
-          <li><div class="cup" data-cup="factory_price"></div><h3>What the factory asks <b data-sum="factory_price"></b></h3><p>For materials, workers, running the factory and a small profit. No big brand publishes it. The sources say 20% to 27% of the list price, and the model takes the middle.</p></li>
+        <ol class="way-of">
+          <li><div class="cup" data-cup="factory_price"></div><h3>What the factory asks <b data-sum="factory_price"></b></h3><p>For materials, workers, running the factory and a small profit. No big brand publishes it. Seven published breakdowns say 20% to 25% of the list price. The model takes 23.3%, and allows for up to 26.7%.</p></li>
           <li><div class="cup" data-cup="landed"></div><h3>After US customs <b data-sum="landed"></b></h3><p>Sea freight, the tariff and two small port fees come on top. The tariff is a percentage of the factory’s price, not of the price in the store.</p></li>
           <li><div class="cup" data-cup="wholesale"></div><h3>What the store pays <b data-sum="wholesale"></b></h3><p>The brand’s part pays for marketing, design, warehouses, offices and tax. What is left is its profit.</p></li>
-          <li><div class="cup" data-cup="paid"></div><h3>What you pay <b data-sum="paid"></b></h3><p>The store’s part pays for staff and rent. What is left is its profit.</p></li>
+          <li><div class="cup" data-cup="paid"></div><h3>What you pay <b data-sum="paid"></b></h3><p>The store’s part pays for staff and rent. What is left is its profit. A brand that sells you the pair itself keeps this part too.</p></li>
           <li><div class="cup" data-cup="list"></div><h3>What the tag says <b data-sum="list"></b></h3><p>The average pair sells below its list price. Nobody gets the difference.</p></li>
         </ol>
         <div class="notes">
-          <p><strong>When the tariff goes up,</strong> the factory cuts its price a little and shoppers pay a part. The brand and the store split the rest in half.</p>
-          <p><strong>The tariff table</strong> has every extra US duty on these shoes since 2017, for eight countries. “Today” is December 23, 2026.</p>
+          <p><strong>When the tariff goes up,</strong> the factory cuts its price a little and shoppers pay a part. The brand and the store split the rest in half. All three parts are assumptions. The first two are yours to set.</p>
+          <p><strong>Only the tariff is of December 2026.</strong> Every other cost is that of 2024. Since then shoes have become 5.7% dearer to import, before any tariff. On the $120 pair from Vietnam that would be about $1.60.</p>
+          <p><strong>The tariff table</strong> has every extra US duty on these shoes since 2017, for eight countries. “Dec 2026” is December 23.</p>
           <p><strong>“Likely”</strong> comes from 2,000 runs, each with another mix of the low and high costs in the sources. One run in twenty was lower than the range, and one in twenty was higher.</p>
         </div>
       </section>
 
       <section id="tests" aria-labelledby="tests-title">
         <h2 id="tests-title">How it was tested</h2>
-        <div class="text">
-          <p><strong>Written twice.</strong> Two programs in two languages, by two AI agents who shared only the rules. For 100 made-up pairs they give the same 16,304 numbers.</p>
-          <p><strong>Three tests against the real world.</strong> What counts as a pass was fixed before anyone opened a result.</p>
-          <ol>
-            <li><h3>What customs really charged</h3><p><strong>Passed.</strong> Every month of US import records since 2017, $168 billion worth of shoes, against the tariff table. In months with one steady rate, 93% of the table’s rates are within half a point. While rates were changing, the table is typically off by 1.1 points, and the rate printed in the law by 4.0.</p><p><strong>Weak spot:</strong> in 2026 only 64% are within half a point. The table is nearly always a little too high: customs charged 2.7% less than it expects.</p></li>
-            <li><h3>Factory prices that customs made public</h3><p><strong>Passed, but only just.</strong> When a company asks how a shoe will be taxed, the answer sometimes prints the factory price. In the middle of 30 such shoes, the factory gets 21.2% of the list price. The model says 23.3%, and anything from 20% to 26.7% was a pass.</p><p><strong>Weak spot:</strong> 3 of the 30 look like wholesale prices, not factory prices. Without them it’s 19.4%, and that would have been a miss. Single shoes vary a lot, too: only 7 of the 30 lie between 20% and 26.7%.</p></li>
-            <li><h3>What shoe companies say tariffs cost them</h3><p><strong>Missed.</strong> The model worked out the tariff bill of ten shoe companies before anyone opened what they say themselves. Only 2 of the 10 bills came within about a third of the company’s own figure, and 7 had to. The middle bill is 38% too high.</p><p><strong>What that means:</strong> don’t use this model for the bill of a whole company.</p></li>
-          </ol>
-          <p><strong>All three lean the same way.</strong> The tariff on this page is probably a little too high. Going by the first two tests alone, it would be about 12% smaller, just under the range that this page calls likely. The numbers stay as they are, because they were fixed before the tests.</p>
+        <div id="lean">
+          <p class="big">The tariff on this page is probably a little too high.</p>
+          <p>Three tests against the real world all lean that way. Going by the first two, it would be about 12% smaller, or 19% if three odd prices are left out. Both are under the range that this page calls likely. The numbers stay as they are, because they were fixed before the tests.</p>
+          <p>None of the tests can say who pays for the rise.</p>
+        </div>
+        <ol class="trials">
+          <li>
+            <div>
+              <h3>What customs records show</h3>
+              <p class="verdict">Passed</p>
+              <p>US import records say how much duty was worked out for each kind of shoe, country and month: $168 billion worth of shoes since 2017. In months with one steady rate, 93% of the table’s rates are within half a point. While rates were changing, the table is typically off by 1.1 points, and the rate printed in the law by 4.0.</p>
+              <p><strong>Weak spot:</strong> the newest years, and nearly always on the high side. The shoe on this page is one of the misses. In all 11 steady months since October 2025, the table was 0.5 to 2.4 points too high for it.</p>
+              <p class="fine">Each kind of shoe from each country counts once a month, however many came in. By value, the 93% would be 90%, and the 64% of 2026 would be 48%. From October 2018 to December 2020, 24 of the 54 kinds are left out, because Congress had cut the duty on some shoes among them.</p>
+            </div>
+            <!--tubes-->
+          </li>
+          <li>
+            <div>
+              <h3>Factory prices that customs made public</h3>
+              <p class="verdict">Passed, but only just</p>
+              <p>When a company asks how a shoe will be taxed, the answer sometimes prints the factory price. For 30 such shoes we found the list price too. In the middle of them, the factory got 21.2%. The model says 23.3%, and anything from 20% to 26.7% was a pass.</p>
+              <p><strong>Weak spot:</strong> it hangs on a few shoes. Three from Adidas look like wholesale prices. Three others are for rock climbing. Without either three, the middle is 19.4%, a miss. Single shoes vary a lot, too: only 7 of the 30 lie in the gray band.</p>
+            </div>
+            <!--drops-->
+          </li>
+          <li>
+            <div>
+              <h3>What shoe companies say tariffs cost them</h3>
+              <p class="verdict">Missed</p>
+              <p>The model worked out the tariff bill of ten shoe companies before anyone working on it saw what they say themselves. Only 2 of the 10 bills came within about a third of the company’s own figure, and 7 had to. The middle bill is 38% too high.</p>
+              <p><strong>What that means:</strong> don’t use this model for the bill of a whole company.</p>
+            </div>
+            <!--bills-->
+          </li>
+        </ol>
+        <div class="notes two">
+          <p><strong>What counts as a pass</strong> was written down before anyone opened a result, and hasn’t changed since.</p>
+          <p><strong>The model was written twice,</strong> in two languages, by two AI agents who shared only the rules and the data. For 100 made-up pairs they give the same 16,304 numbers.</p>
         </div>
       </section>
 
       <section id="limits" aria-labelledby="limits-title">
         <h2 id="limits-title">What it can’t tell you</h2>
-        <ul class="text" role="list">
+        <ul role="list">
           <li><strong>What any real shoe costs to make.</strong> Brands keep that secret, and one model can be far from the middle.</li>
+          <li><strong>What a pair costs today.</strong> Only the tariff is new. Every other cost is that of 2024.</li>
           <li><strong>What a tariff costs a whole company.</strong> The third test tried that, and missed.</li>
-          <li><strong>Who pays for shoes in particular.</strong> That is why the two parts are yours to set.</li>
+          <li><strong>Who pays for shoes in particular.</strong> Nobody has measured it well. That is why the two parts are yours to set.</li>
+          <li><strong>What happens if markups are percentages.</strong> Here the brand and the store add dollars. If they add a percentage, shoppers pay for the tariff and more.</li>
+          <li><strong>Shoes that a brand sells itself.</strong> The split is for a pair that a store buys and sells on.</li>
           <li><strong>Cheap and very expensive shoes.</strong> The shares are the same at every price, so it gets rougher the further you go from $120.</li>
-          <li><strong>What moving a factory really costs.</strong> Only pay and freight change with the country.</li>
+          <li><strong>When a brand would move its factory.</strong> Only pay and freight change with the country here. A real move costs much more.</li>
           <li><strong>When prices move.</strong> It can’t say how long that takes.</li>
           <li><strong>How many pairs are sold.</strong> Dearer shoes sell less, and the model leaves that out.</li>
           <li><strong>Whether a tariff is a good idea.</strong> Jobs, trade talks and what other countries do are not in here.</li>

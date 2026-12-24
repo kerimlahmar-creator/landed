@@ -96,7 +96,7 @@ export function check(s: Settings): void {
 }
 
 const found = studies.shopper_share.map((x) => x.share);
-/** The lowest and highest share that studies found shoppers pay, for goods of all kinds. */
+/** The lowest share that a study found shoppers pay, and the highest that the model allows. */
 export const LOWEST_FOUND = Math.min(...found), HIGHEST_FOUND = Math.max(...found);
 
 const acrossStudies = ({ bill, pays, rise }: Pick<Once, "bill" | "pays" | "rise">): Change => ({
@@ -110,8 +110,9 @@ export function answer(s: Settings): Answer {
   check(s);
   const { before, after, rate, ...whole } = once(s, middle);
   // the same shoe from the same country with its tariff of 2024, so that only the tariff differs
-  const tariffOnly = once({ ...s, before: { ...s.after, tariff: "2024" } }, middle);
-  return { before, after, rate, ...acrossStudies(whole), since_2024: acrossStudies(tariffOnly) };
+  const inBetween: Shoe = { ...s.after, tariff: "2024" }, tariffOnly = once({ ...s, before: inBetween }, middle);
+  const { paid, landed } = once({ ...s, after: inBetween }, middle).after;
+  return { before, after, rate, ...acrossStudies(whole), since_2024: { ...acrossStudies(tariffOnly), percent_markups: (paid / landed) * (after.landed - landed) } };
 }
 
 /** The 100th and the 1,900th of 2,000 values, stretched so that the main number is never outside. */

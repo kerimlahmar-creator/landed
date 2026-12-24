@@ -13,6 +13,7 @@
     "types": "tsc --noEmit",
     "test": "node --test \"src/**/*.test.ts\" \"check/**/*.test.ts\"",
     "test:twice": "node check/compare.mjs",
+    "test:page": "node check/page.ts",
     "data": "node scripts/make-data.mjs",
     "data:check": "node scripts/make-data.mjs --check"
   },

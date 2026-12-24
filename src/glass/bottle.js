@@ -7,8 +7,12 @@ const MIDDLE = 149, SUM = 1024, SUM_LOW = 8, SUM_HIGH = 94;
 
 /** shoe.bin: a line of facts, then two grids of distances and a picture of how much sky the table sees. */
 async function readShape() {
-  const packed = await fetch(new URL("./shoe.bin", import.meta.url));
-  const raw = await new Response(packed.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  let raw;
+  try { // the download has a time limit, because a page that waits for ever looks broken
+    const packed = await fetch(new URL("./shoe.bin", import.meta.url), { signal: AbortSignal.timeout(20000) });
+    if (!packed.ok) throw new Error(`The server says ${packed.status}.`);
+    raw = await new Response(packed.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  } catch (why) { throw Object.assign(new Error("The glass shoe didn’t load.", { cause: why }), { lost: true }); }
   const long = new DataView(raw).getUint32(0, true), facts = JSON.parse(new TextDecoder().decode(new Uint8Array(raw, 4, long)));
   const [nx, ny, nz] = facts.n, count = nx * ny * nz, grid = new Float32Array(count * 2);
   let at = 4 + long;

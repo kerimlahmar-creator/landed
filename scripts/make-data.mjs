@@ -48,7 +48,7 @@ const duties = {
   about: "US tariffs on sneakers. Made by scripts/make-data.mjs from docs/research/duties.md. Percent of customs value.",
   as_of: "2026-12-23",
   lines, extras,
-  proposed: { about: "Proposed on December 3, 2026, not in force. Takes the place of the forced labor duty. Each rate is a ceiling (up to).", replaces: "Forced labor duty (Section 301)", percent: { VNM: 35, CHN: 20, IDN: 18, KHM: 18, IND: 25 },
+  proposed: { about: "Proposed on November 25, 2026, not in force. Takes the place of the forced labor duty. Each rate is a ceiling (up to).", replaces: "Forced labor duty (Section 301)", percent: { VNM: 35, CHN: 20, IDN: 18, KHM: 18, IND: 25 },
     // the second rate that each notice names. The model doesn't use it, the page mentions it
     other: { VNM: { percent: 20, agreement: true }, CHN: { percent: 40, agreement: false }, IDN: { percent: 25, agreement: false }, KHM: { percent: 25, agreement: false }, IND: { percent: 17, agreement: true } } },
   settings: { "2024": "2024-07-01", "2025-10": "2025-10-15", today: "2026-12-23" },
@@ -91,22 +91,24 @@ const costs = {
     store_costs: { staff: 0.4, rent: 0.25, other: 0.35 },
   },
   sliders: { price: [40, 120, 200], shopper_share: [0, 0.7, 1], factory_share: [0, 0.05, 0.5], own_tariff: [0, 200] },
-  // What studies of all goods found, for marks on the two sliders. None is about shoes alone. Details: duties 4.
+  // What studies found, for marks on the two sliders. Only the 12% is about shoes. Details: duties 4.
   // same_percent: the share of the dollars if shoe prices rose by the same percent as in the study. For the pair at the start,
   // with $108 paid and $28 of customs value: 0.7% x 108 / (20% x 28), and 25% x 108 x ln(1.3297 / 1.2047) / (12.5% x 28).
   studies: {
     shopper_share: [
-      { share: 0.07, same_percent: 0.14, who: "Cavallo, Gopinath, Neiman, Tang", published: 2021, about: "2018 to 2020, two big stores. Worked out from their 0.7% rise, if import cost is half of the shelf price", url: "https://www.hbs.edu/ris/Publication%20Files/aeri.20190536_7e3e09a3-dc15-4bae-b042-c6519f7e1ef5.pdf" },
-      { share: 0.45, same_percent: 0.76, who: "Cavallo, Llamas, Vazquez", published: 2026, about: "First seven months of 2025, five big stores", url: "https://www.pricinglab.org/files/TrackingTariffs_Cavallo_Llamas_Vazquez-2026.pdf" },
-      { share: 0.7, who: "Congressional Budget Office", published: 2026, about: "What it assumes for a budget forecast, not a measurement", url: "https://web.archive.org/web/20260211194322id_/https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf" },
-      { share: 1, who: "Minton, Ray, Somale (Federal Reserve)", published: 2026, about: "2025, official prices after seven months. The authors call it tentative", url: "https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-20260408.html" },
+      { share: 0.07, same_percent: 0.14, who: "Cavallo, Gopinath, Neiman, Tang", published: 2021, about: "Two big stores, 2018 to 2020. Worked out from their 0.7% rise, if import cost is half of the shelf price", url: "https://www.hbs.edu/ris/Publication%20Files/aeri.20190536_7e3e09a3-dc15-4bae-b042-c6519f7e1ef5.pdf" },
+      { share: 0.12, who: "Minton, Ray, Somale (Federal Reserve)", published: 2026, about: "Shoes alone, January 2025 to February 2026. A hint at most: it is one row of 58, and single rows run from −33% to 365%", url: "https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-accessible-20260408.htm" },
+      { share: 0.45, same_percent: 0.76, who: "Cavallo, Llamas, Vazquez", published: 2026, about: "Five big stores, the first seven months of 2025", url: "https://www.pricinglab.org/files/TrackingTariffs_Cavallo_Llamas_Vazquez-2026.pdf" },
+      { share: 0.7, who: "Congressional Budget Office", published: 2026, about: "All goods in the near term. An assumption for a budget forecast, not a measurement. In the end it expects 95%, because US rivals raise their prices too", url: "https://web.archive.org/web/20260211194322id_/https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf" },
+      { share: 1, who: "Minton, Ray, Somale (Federal Reserve)", published: 2026, about: "All goods, official prices of 2025 after seven months. The authors call it tentative", url: "https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-20260408.html" },
     ],
     factory_share: [
-      { share: 0, who: "Ahn, Rotunno, Ruta (IMF)", published: 2026, about: "2025, same variety of goods", url: "https://www.imf.org/-/media/files/publications/wp/2026/english/wpiea2026149-source-pdf.pdf.md" },
-      { share: 0.05, who: "Congressional Budget Office", published: 2026, about: "What it assumes for a budget forecast, not a measurement", url: "https://web.archive.org/web/20260211194322id_/https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf" },
-      { share: 0.1, who: "Fajgelbaum, Khandelwal", published: 2026, about: "2025, customs records by quarter", url: "https://www.brookings.edu/wp-content/uploads/2026/03/1_Fajgelbaum-Khandelwal_unembargoed.pdf" },
-      { share: 0.36, who: "Ganapati, Hottman", published: 2026, about: "2018 to 2019, counting discounts for big orders", url: "https://www.sganapati.com/files/Ganapati_Hottman_2026_Did_Foreigners_Pay_Americas_Tariffs.pdf" },
-      { share: 0.47, who: "Freund", published: 2026, about: "2025, customs records of 50 countries. The figure is from the Tax Foundation's review", url: "https://taxfoundation.org/blog/exporters-bore-higher-share-2025-tariffs-than-previously-estimated/" },
+      { share: 0, who: "Ahn, Rotunno, Ruta (IMF)", published: 2026, about: "All goods, 2025, for the same variety", url: "https://www.imf.org/-/media/files/publications/wp/2026/english/wpiea2026149-source-pdf.pdf.md" },
+      { share: 0.05, who: "Congressional Budget Office", published: 2026, about: "All goods. An assumption for a budget forecast, not a measurement", url: "https://web.archive.org/web/20260211194322id_/https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf" },
+      { share: 0.08, who: "Gopinath, Neiman", published: 2026, about: "All goods, 2025. For clothing, the nearest thing to shoes, they get 16%", url: "https://www.aeaweb.org/articles?id=10.1257/jep.20251486" },
+      { share: 0.1, who: "Fajgelbaum, Khandelwal", published: 2026, about: "All goods, 2025, by quarter", url: "https://www.brookings.edu/wp-content/uploads/2026/03/1_Fajgelbaum-Khandelwal_unembargoed.pdf" },
+      { share: 0.36, who: "Ganapati, Hottman", published: 2026, about: "All goods, 2018 to 2019, counting the discounts for big orders", url: "https://www.sganapati.com/files/Ganapati_Hottman_2026_Did_Foreigners_Pay_Americas_Tariffs.pdf" },
+      { share: 0.47, who: "Freund", published: 2026, about: "All goods, 2025, from 50 countries. The figure is from the Tax Foundation's review", url: "https://taxfoundation.org/blog/exporters-bore-higher-share-2025-tariffs-than-previously-estimated/" },
     ],
   },
 };

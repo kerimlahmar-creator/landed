@@ -3,6 +3,7 @@
 // authors who didn't see each other's code. This runs both on made-up shoes and compares every number.
 //   node check/compare.mjs
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const here = import.meta.dirname, CLOSE = 1e-9;
@@ -41,9 +42,19 @@ const cases = [
   ["tariff over 200", settings({ after: shoe({ tariff: 201 }) })],
 ];
 
-const input = JSON.stringify(cases.map(([, s]) => s));
-const run = (command, ...args) => JSON.parse(execFileSync(command, args, { input, cwd: here, maxBuffer: 1 << 28 }));
-const ours = run(process.execPath, join(here, "run.ts")), theirs = run("python3", join(here, "landed.py"));
+// ---- Goods at sea: the rate on one day, for a pair that was loaded on another. The days on which a rule begins or ends,
+// with the day before and the day after, all against each other, and then every tariff line on random days.
+const duties = JSON.parse(readFileSync(join(here, "../data/duties.json"), "utf8")), DAY = 86_400_000, FROM = Date.UTC(2017, 0, 1), TO = Date.UTC(2026, 11, 31);
+const iso = (ms) => new Date(ms).toISOString().slice(0, 10), LINES = duties.lines.map((l) => l.line), worth = () => Math.round(100 * (2 + 58 * random())) / 100;
+const rates = [];
+for (const country of Object.keys(duties.sea_days)) {
+  const extras = duties.extras.filter((x) => x.country === country);
+  const edges = [...new Set(extras.flatMap((x) => [x.first, x.last, ...x.at_sea.flatMap((r) => [r.loaded_before, r.entered_before])]).filter(Boolean).flatMap((d) => [-1, 0, 1].map((by) => iso(Date.parse(d) + by * DAY))))].sort();
+  for (const entered of edges) for (const loaded of edges) if (loaded <= entered) rates.push({ line: pick(LINES), country, value: worth(), entered, loaded });
+  for (const line of LINES) for (let i = 0; i < 8; i++) { const entered = FROM + Math.floor(random() * ((TO - FROM) / DAY + 1)) * DAY; rates.push({ line, country, value: worth(), entered: iso(entered), loaded: iso(entered - Math.floor(random() * 61) * DAY) }); }
+}
+
+const ask = (list, ...flag) => { const input = JSON.stringify(list), run = (command, file) => JSON.parse(execFileSync(command, [join(here, file), ...flag], { input, cwd: here, maxBuffer: 1 << 28 })); return [run(process.execPath, "run.ts"), run("python3", "landed.py")]; };
 
 let compared = 0, worst = 0, worstAt = "";
 const wrong = [];
@@ -57,8 +68,12 @@ function same(a, b, path) {
     for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) same(a[key], b[key], `${path}.${key}`);
   } else if (a !== b && !path.endsWith(".name")) wrong.push(`${path}: ${JSON.stringify(a)} and ${JSON.stringify(b)}`);
 }
+const count = (n) => n.toLocaleString("en-US");
+const [ours, theirs] = ask(cases.map(([, s]) => s));
 cases.forEach(([name], i) => same(ours[i], theirs[i], name));
-
-console.log(`${cases.length} made-up cases, ${compared.toLocaleString("en-US")} numbers compared. Biggest gap: ${worst.toExponential(1)}${worstAt && ` (${worstAt})`}`);
+console.log(`${cases.length} made-up pairs, ${count(compared)} numbers compared`);
+const [here_, there] = ask(rates, "--rates"), before = compared;
+rates.forEach((r, i) => same(here_[i], there[i], Object.values(r).join(" ")));
+console.log(`${count(rates.length)} days of entry and loading, ${count(compared - before)} numbers compared. Biggest gap: ${worst.toExponential(1)}${worstAt && ` (${worstAt})`}`);
 console.log(wrong.length ? `${wrong.length} differences:\n  ${wrong.slice(0, 40).join("\n  ")}` : "Both versions agree on every number.");
 process.exitCode = wrong.length ? 1 : 0;

@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { BOXES, cents, usd } from "../src/page/boxes.ts";
+import costs from "../data/costs.json" with { type: "json" };
 import { money } from "../src/page/money.ts";
 import { OPENS } from "../src/page/state.ts";
 import { MARKS as BILL } from "./companies.ts";
@@ -19,18 +20,36 @@ test("the split in the README is the one the site opens with", () => {
   BOXES.forEach(({ id, name }, i) => assert.ok(readme.includes(`| ${names[id] ?? name} | ${usd(old[i]!)} | ${usd(now[i]!)} |`), name));
   const sum = (list: number[]) => usd(list.reduce((a, b) => a + b, 0));
   assert.ok(readme.includes(`| **List price** | **${sum(old)}** | **${sum(now)}** |`));
+  assert.ok(readme.includes(`| **What you pay** | **${sum(old.slice(0, -1))}** | **${sum(now.slice(0, -1))}** |`)); // the discount is the last one
+  assert.equal(BOXES.at(-1)!.id, "discount");
   assert.ok(readme.includes(`the factory pays ${OPENS.factory}% of the rise and shoppers pay ${OPENS.shopper}% of the rest`));
+  // where the two shares come from, and the one number for shoes
+  const { factory_share, shopper_share } = costs.studies, budget = [factory_share, shopper_share].map((l) => (l as { who: string; share: number; url: string }[]).find((s) => s.who === "Congressional Budget Office")!);
+  assert.deepEqual(budget.map((s) => 100 * s.share), [OPENS.factory, OPENS.shopper]); for (const s of budget) assert.ok(readme.includes(`[Congressional Budget Office](${s.url})`));
+  const shoes = shopper_share.find((s) => s.about.startsWith("Shoes alone"))!; assert.ok(readme.includes(`only [a hint](${shoes.url}), and it is much lower, ${100 * shoes.share}%`));
 });
 
 test("the README says what the tests found", () => {
-  const customs = result("customs"), last = customs.by_year.at(-1), prices = result("prices"), after = result("prices-after"), bills = result("companies");
-  assert.deepEqual([customs.pass, prices.verdict, after.without_outsider.verdict, bills.verdict], [true, "passed", "missed", "missed"]);
+  const customs = result("customs"), records = result("customs-after"), last = customs.by_year.at(-1), prices = result("prices"), after = result("prices-after"), bills = result("companies"), whole = (x: number) => `${Math.round(100 * x)}%`;
+  assert.deepEqual([customs.pass, prices.verdict, after.without_outsider.verdict, after.without_climbing.verdict, bills.verdict], [true, "passed", "missed", "missed", "missed"]);
+  assert.deepEqual([after.outsider.shoes, after.climbing.shoes, after.outsider.brands], [3, 3, ["Adidas"]]); assert.equal(pct(after.without_outsider.middle), pct(after.without_climbing.middle));
+  const { this_shoe: ours, by_value } = records, smaller = (middle: number) => whole(1 - (last.charged / last.table) * (middle / MODEL)); assert.equal(ours.missed, ours.months); assert.equal(last.year, "2026");
   for (const said of [
-    `Only ${bills.hits} of the ${bills.counted} bills came within about a third of what the company says itself, and ${Math.ceil(BILL.hits * bills.counted - 1e-9)} had to`,
-    `In the middle of ${prices.all.shoes} such shoes it is ${pct(prices.all.middle)} of the list price. The model says ${pct(MODEL)}, and ${100 * MARKS.low}% to ${pct(MARKS.high)} was a pass`,
-    `${Math.round(100 * customs.got.quiet_share)}% of the tariff table's rates are within half a point of what customs charged, on $${Math.round(customs.value / 1e9)} billion worth of shoes in all. In ${last.year}, only ${Math.round(100 * last.quiet.close)}% are`,
-    `it would be about ${Math.round(100 * (1 - (last.charged / last.table) * (prices.all.middle / MODEL)))}% smaller`,
+    `Only ${bills.hits} of the ${bills.counted} bills came within about a third of the company's own figure, and ${Math.ceil(BILL.hits * bills.counted - 1e-9)} had to`,
+    `In the middle of ${prices.all.shoes} real shoes, the factory got ${pct(prices.all.middle)} of the list price. The model says ${pct(MODEL)}, and ${100 * MARKS.low}% to ${pct(MARKS.high)} was a pass`,
+    `Without either three, the middle is ${pct(after.without_outsider.middle)}, a miss`,
+    `${whole(customs.got.quiet_share)} of the tariff table's rates are within half a point of the records, on $${Math.round(customs.value / 1e9)} billion worth of shoes in all. In ${last.year}, only ${whole(last.quiet.close)} are`,
+    `By value it would be ${whole(by_value.all)}, and ${whole(by_value.by_year[last.year])} in ${last.year}`,
+    `in all ${ours.months} steady months since October 2025, the table was ${ours.least.toFixed(1)} to ${ours.most.toFixed(1)} points too high for it`,
+    `it would be about ${smaller(prices.all.middle)} smaller, or ${smaller(after.without_outsider.middle)} without the three odd prices from Adidas`,
   ]) assert.ok(readme.includes(said), said);
+});
+
+test("every command in the README is there", () => {
+  const { scripts } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  for (const [, name] of readme.matchAll(/npm (?:run )?(?!install)([a-z:]+)/g)) assert.ok(name! in scripts, name);
+  for (const [, file] of readme.matchAll(/(check\/[a-z-]+\.\w+)/g)) assert.ok(existsSync(join(root, file!)), file);
+  for (const name of ["customs", "prices", "companies"]) assert.ok(existsSync(join(root, `check/${name}-after.ts`)), name);
 });
 
 test("every file that the README links to is there, and so is the heading", () => {

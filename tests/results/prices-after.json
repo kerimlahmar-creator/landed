@@ -18,6 +18,43 @@
   "inside": 7,
   "closer": "model"
  },
+ "climbing": {
+  "rulings": [
+   "N322578",
+   "N322579"
+  ],
+  "shoes": 3,
+  "styles": [
+   "Advance",
+   "Altura",
+   "Mantra"
+  ],
+  "brands": [
+   "HMH"
+  ]
+ },
+ "without_climbing": {
+  "verdict": "missed",
+  "shoes": 27,
+  "middle": 0.19445635090727248,
+  "lowest": 0.12133333333333333,
+  "quarter": 0.17924358974358973,
+  "three_quarters": 0.2593560933448574,
+  "highest": 0.6,
+  "inside": 6,
+  "closer": "model"
+ },
+ "without_both": {
+  "verdict": "missed",
+  "shoes": 24,
+  "middle": 0.18772837552742616,
+  "lowest": 0.12133333333333333,
+  "quarter": 0.17684259259259258,
+  "three_quarters": 0.23620796060359628,
+  "highest": 0.3872727272727273,
+  "inside": 6,
+  "closer": "model"
+ },
  "price_years": {
   "within_one": 26,
   "further": 3,

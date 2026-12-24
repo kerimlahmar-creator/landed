@@ -180,29 +180,36 @@
     "same_percent": 0.14,
     "who": "Cavallo, Gopinath, Neiman, Tang",
     "published": 2021,
-    "about": "2018 to 2020, two big stores. Worked out from their 0.7% rise, if import cost is half of the shelf price",
+    "about": "Two big stores, 2018 to 2020. Worked out from their 0.7% rise, if import cost is half of the shelf price",
     "url": "https://www.hbs.edu/ris/Publication%20Files/aeri.20190536_7e3e09a3-dc15-4bae-b042-c6519f7e1ef5.pdf"
+   },
+   {
+    "share": 0.12,
+    "who": "Minton, Ray, Somale (Federal Reserve)",
+    "published": 2026,
+    "about": "Shoes alone, January 2025 to February 2026. A hint at most: it is one row of 58, and single rows run from −33% to 365%",
+    "url": "https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-accessible-20260408.htm"
    },
    {
     "share": 0.45,
     "same_percent": 0.76,
     "who": "Cavallo, Llamas, Vazquez",
     "published": 2026,
-    "about": "First seven months of 2025, five big stores",
+    "about": "Five big stores, the first seven months of 2025",
     "url": "https://www.pricinglab.org/files/TrackingTariffs_Cavallo_Llamas_Vazquez-2026.pdf"
    },
    {
     "share": 0.7,
     "who": "Congressional Budget Office",
     "published": 2026,
-    "about": "What it assumes for a budget forecast, not a measurement",
+    "about": "All goods in the near term. An assumption for a budget forecast, not a measurement. In the end it expects 95%, because US rivals raise their prices too",
     "url": "https://web.archive.org/web/20260211194322id_/https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf"
    },
    {
     "share": 1,
     "who": "Minton, Ray, Somale (Federal Reserve)",
     "published": 2026,
-    "about": "2025, official prices after seven months. The authors call it tentative",
+    "about": "All goods, official prices of 2025 after seven months. The authors call it tentative",
     "url": "https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-20260408.html"
    }
   ],
@@ -211,35 +218,42 @@
     "share": 0,
     "who": "Ahn, Rotunno, Ruta (IMF)",
     "published": 2026,
-    "about": "2025, same variety of goods",
+    "about": "All goods, 2025, for the same variety",
     "url": "https://www.imf.org/-/media/files/publications/wp/2026/english/wpiea2026149-source-pdf.pdf.md"
    },
    {
     "share": 0.05,
     "who": "Congressional Budget Office",
     "published": 2026,
-    "about": "What it assumes for a budget forecast, not a measurement",
+    "about": "All goods. An assumption for a budget forecast, not a measurement",
     "url": "https://web.archive.org/web/20260211194322id_/https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf"
+   },
+   {
+    "share": 0.08,
+    "who": "Gopinath, Neiman",
+    "published": 2026,
+    "about": "All goods, 2025. For clothing, the nearest thing to shoes, they get 16%",
+    "url": "https://www.aeaweb.org/articles?id=10.1257/jep.20251486"
    },
    {
     "share": 0.1,
     "who": "Fajgelbaum, Khandelwal",
     "published": 2026,
-    "about": "2025, customs records by quarter",
+    "about": "All goods, 2025, by quarter",
     "url": "https://www.brookings.edu/wp-content/uploads/2026/03/1_Fajgelbaum-Khandelwal_unembargoed.pdf"
    },
    {
     "share": 0.36,
     "who": "Ganapati, Hottman",
     "published": 2026,
-    "about": "2018 to 2019, counting discounts for big orders",
+    "about": "All goods, 2018 to 2019, counting the discounts for big orders",
     "url": "https://www.sganapati.com/files/Ganapati_Hottman_2026_Did_Foreigners_Pay_Americas_Tariffs.pdf"
    },
    {
     "share": 0.47,
     "who": "Freund",
     "published": 2026,
-    "about": "2025, customs records of 50 countries. The figure is from the Tax Foundation's review",
+    "about": "All goods, 2025, from 50 countries. The figure is from the Tax Foundation's review",
     "url": "https://taxfoundation.org/blog/exporters-bore-higher-share-2025-tariffs-than-previously-estimated/"
    }
   ]

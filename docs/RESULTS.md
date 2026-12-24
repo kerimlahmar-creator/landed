@@ -8,9 +8,13 @@ Written by `check/results.ts` from the numbers in `tests/results`. Nobody edits 
 - **Test 3 doesn't miss because of one choice.** The rules left some points open. Read 5 other ways, it still misses, with 1 to 3 hits.
 - **The model gets the timing wrong.** The bills of Birkenstock, Weyco and Rocky Brands are too low, and these are the companies whose stock lasts longest, 170 days or more. The rules take it that every shoe was brought in that long before it was sold. The other 7 bills are too high, and this test can't say why.
 - **Test 2 passed only just.** 3 of its 30 shoes, all Adidas, were to come [from Dubai](https://rulings.cbp.gov/ruling/N340597), for a company that isn't Adidas. It paid more than half the list price, which looks like a wholesale price and not what a factory gets. The rules didn't foresee that, so they count. Without them the factory gets 19.4% in the middle, and the test would have missed.
-- **All three tests lean the same way.** In 2026 customs charged 2.7% less than the table expects. Real factories get 21.2% of the list price, not 23.3%. And the middle bill of a company is 1.38 times its own figure. So the tariff in dollars on the site is probably a little too high. Going by tests 1 and 2 alone, it would be about 12% smaller.
+- **Test 2 also hangs on climbing shoes.** 3 of its shoes, the Advance, Altura and Mantra by HMH, are made for rock climbing, and aren't what most people would call a sneaker. The rules let them in. Without them the middle is 19.4%, and without them and the Adidas shoes 18.8%. Both would have been a miss.
+- **All three tests lean the same way.** In 2026 customs charged 2.7% less than the table expects. Real factories get 21.2% of the list price, not 23.3%. And the middle bill of a company is 1.38 times its own figure. So the tariff in dollars on the site is probably a little too high. Going by tests 1 and 2 alone, it would be about 12% smaller, or 19% without the 3 Adidas shoes that look like wholesale prices.
+- **None of the three looks at who pays.** That the factory pays 5% of the rise and shoppers 70% of the rest is an assumption. The nearest thing to a check is the official price index for shoes, at the end of this page.
 - **The tariff table is worst in the years that matter most.** In 2025, only 76.3% of the quiet cases are within half a point. In 2026, only 63.9% of the quiet cases are within half a point. The 93.1% for all years together comes from the calm ones.
 - **When it is off, it is nearly always too high:** in 925 of 982 quiet cases. In 2026 customs charged 2.7% less than the table expects.
+- **The shoe that the site opens with is one of the misses.** It is line 6404.11.90 from Vietnam. In all 11 quiet months since October 2025 the table was 0.5 to 2.4 points too high for it. In the 70 quiet months before February 2025 it missed 3 times.
+- **Counted in dollars, the table does worse.** The test counts each case once, however many shoes came in. By value, 89.8% are within half a point and not 93.1%, and in 2026 it is 47.6% and not 63.9%.
 - **In 982 of 14,166 quiet cases** the table is off by more than half a point. The biggest by value: 6404.11.90 from Vietnam in 2026 (customs charged 31.1%, the table says 32.2%); 6404.11.90 from Vietnam in 2025 (customs charged 36.0%, the table says 36.9%); 6404.11.90 from China in 2018 (customs charged 19.4%, the table says 20.0%).
 - **The worst month is 2025-05,** with a middle miss of 2.36 points.
 - **A lot hangs on single brands in test 2.** With any one of the 16 brands left out, the middle lies between 19.2% and 23.4%. Without Adidas, or without HMH, the test would have missed. Without any one of the other 14, it still passes.
@@ -18,11 +22,11 @@ Written by `check/results.ts` from the numbers in `tests/results`. Nobody edits 
 - **Single shoes are far from the middle.** Only 7 of 30 lie in the range that the model shows. The factory's part goes from 12.1% to 60.0%.
 - **The bill that is furthest off:** Birkenstock. The model says €0, the company €6.3 million.
 
-## Test 1: what US customs really charged
+## Test 1: what customs records show
 
-Does the tariff table give the rate that shoes really paid? One line in one country in one month is a case. In a quiet case, every day of the month has the same rate. In a moving one, it depends on the day a ship came in and the day it was loaded.
+Does the tariff table give the rate in the import records? One line in one country in one month is a case. In a quiet case, every day of the month has the same rate. In a moving one, it depends on the day a ship came in and the day it was loaded. The records hold the duty as it was worked out from the import papers. What was paid in the end, after corrections and refunds, isn't in them.
 
-**Passed.** 15,095 cases from 2017-01 to 2026-10, with shoes worth $167.87 billion.
+**Passed.** 15,095 cases from 2017-01 to 2026-10, with shoes worth $167.87 billion. From October 2018 to December 2020, 24 of the 54 lines are left out, the one that the site opens with among them, because Congress had cut the duty on some of the shoes in them.
 
 | Mark | Needed | Got | Reached |
 |---|---:|---:|---:|
@@ -195,7 +199,7 @@ Each shoe is counted at the first point where it fell out.
 
 ## Test 3: what shoe companies say tariffs cost them
 
-Do the split and the tariff table together give the right size of the bill for a whole company? The model's bills were worked out from yearly reports and the tariff table, and committed, before anyone on the model's side opened the companies' own figures.
+Do the split and the tariff table together give the right size of the bill for a whole company? The model's bills were worked out from yearly reports and the tariff table, and committed, before anyone who worked on them had seen the companies' own figures. Another AI agent had collected those and kept them apart.
 
 **Missed.** 2 of 10 bills lie between two thirds and one and a half times the company's own figure (two thirds of them were needed). The middle one is 1.38 times it (0.75 to 1.33 was needed).
 
@@ -223,11 +227,20 @@ Sales are those in the US (Birkenstock, Weyco, Rocky Brands, Crocs, ASICS, Decke
 ### How the rules were read, settled before the figures were opened
 
 - **Genesco** runs shops that mostly sell other companies' brands, and its figure covers only the brands it imports itself. The rules say the company's US sales, so all of them count here, although that makes the bill too big. The row with only its own brands stands beside it and doesn't count.
-- **Weyco's** figure is what it paid at customs in the year, not what had reached its cost of sales by then.
+- **Weyco's and Genesco's** figures are what they paid at customs, not what had reached their cost of sales by then.
 - **Deckers' and ASICS's** figures are forecasts that they made shortly before the end of the year in question. Neither has given the final amount in so many words.
 - **Crocs and Steve Madden** give a number for only part of what they buy: 52% (Vietnam and China) and 77% (China). Those parts are scaled up to 100%, so Steve Madden counts as all China, which makes its bill bigger.
 - **Birkenstock's** stock lasts 307 days, so by the rules nothing that it sold in its year had paid a new duty yet, and the bill is zero. That was clear before its figure was opened: it could only miss.
 - **Shoes made in Germany or Portugal** take Italy's rates, because the whole EU has one tariff deal. A company's countries that aren't in the tariff table are left out, and the others are scaled up to 100%.
+
+### Figures that aren't in the source word for word
+
+Three were worked out from what the company says, so a search for the number finds nothing.
+
+- **Wolverine World Wide, $10.0 million.** Its call says that tariffs will cost about $60 million in 2026, and that this is $50 million more than in 2025.
+- **Genesco, $16.0 million.** Its call says that it expects $23 to $25 million back, and that about two thirds of that is for the year before.
+- **ASICS, $13.3 million.** Its report says 2.0 billion yen.
+- **Crocs, Birkenstock, On and Nike** give points of margin. The table shows them, and what they come to in money on the sales of that period.
 
 ### Read another way
 

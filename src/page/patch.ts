@@ -14,8 +14,8 @@ function same(old: Node, next: Node): void {
     else if (!(n instanceof Element) || !(o instanceof Element)) { if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; }
     else {
       if (o.getAttribute("data-pick")) return; // a menu looks after itself
-      for (const { name, value } of n.attributes) if (o.getAttribute(name) !== value) o.setAttribute(name, value);
-      for (const { name } of [...o.attributes]) if (!n.hasAttribute(name)) o.removeAttribute(name);
+      for (const { name, value } of n.attributes) if (name !== "open" && o.getAttribute(name) !== value) o.setAttribute(name, value);
+      for (const { name } of [...o.attributes]) if (name !== "open" && !n.hasAttribute(name)) o.removeAttribute(name); // what is open is up to the visitor
       same(o, n);
     }
   });
