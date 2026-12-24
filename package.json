@@ -12,7 +12,7 @@
     "build": "vite build",
     "types": "tsc --noEmit",
     "test": "node --test \"src/**/*.test.ts\"",
-    "test:check": "python3 -m unittest discover -s check",
+    "test:twice": "node check/compare.mjs",
     "data": "node scripts/make-data.mjs",
     "data:check": "node scripts/make-data.mjs --check"
   },
