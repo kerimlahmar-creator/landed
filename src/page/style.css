@@ -49,7 +49,7 @@ h1 { margin: clamp(14px, 3svh, 36px) 0 16px; font-size: clamp(44px, 5.6vw, 96px)
 .marks span { position: absolute; right: 12px; top: 50%; translate: 0 -54%; font: 500 15px/1 "Barlow Semi Condensed", sans-serif; }
 .boxes { position: absolute; top: 0; bottom: 0; }
 .lid { position: absolute; background: #fdeaee; clip-path: polygon(1.4% 0, 98.6% 0, 100% 100%, 0 100%); }
-.box { position: absolute; left: 0; right: 0; background: var(--paint); color: var(--mark, #fff); }
+.box { position: absolute; left: 0; right: 0; background: var(--paint); color: var(--mark, #fff); isolation: isolate; } /* or the box above covers the tab of the tariff */
 [data-box="materials"] { --paint: var(--green); }
 [data-box="workers"] { --paint: var(--marigold); --mark: var(--ink); }
 [data-box="factory"] { --paint: var(--slate); }
