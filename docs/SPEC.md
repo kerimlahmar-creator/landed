@@ -24,12 +24,15 @@ The pair here is an ordinary low sneaker with laces, men's size 9. A contract fa
 | `use` | sport, casual | sport |
 | `band` | true if rubber climbs the side by a quarter inch or more, around at least 60% of the shoe | false |
 | `tariff` | `2024`, `2025-10`, `today`, `proposed`, or a number from 0 to 200 | before: `2024`. After: `today` |
-| `shopper_share` | how much of the rise in cost the shopper pays, 0.45 to 1 | 0.70 |
+| `shopper_share` | how much of the rise in cost the shopper pays, 0 to 1 | 0.70 |
 | `factory_share` | how much of the tariff the factory absorbs by cutting its price, 0 to 0.5 | 0.05 |
 
 `country`, `upper`, `use`, `band` and `tariff` are set separately for before and after. The rest are shared.
 
-- 70% and 5% are what the Congressional Budget Office assumes for all goods [duties 4]. No study has measured either for shoes. The limits of the two sliders are the lowest and highest results found.
+- 70% and 5% are what the Congressional Budget Office assumes for all goods [duties 4]. I found no study that measured either for shoes.
+- The shopper's slider runs from nothing to everything. Studies of other goods put this share anywhere from about 7% (two big stores, 2018 to 2020) over 45% (five big stores, the first months of 2025) to nearly all of it (official prices, 2025).
+- The factory's slider runs from 0 to a half, the lowest and highest results found.
+- `data/costs.json` lists these studies under `studies`, so that the page can mark them on the sliders.
 
 ### 2.2 The cost numbers
 
@@ -61,7 +64,7 @@ They live in `data/costs.json`, and nowhere else. `mid` is used for every main n
 Hours are from [costs 2], freight from [costs 5].
 
 Fixed splits, only for showing detail. They have no range, because the sources are too thin for one:
-- **Materials by part:** upper 0.42, midsole 0.17, outsole 0.12, laces and trim 0.11, box and labels 0.09, glue 0.05, insole 0.04 [costs 1].
+- **Materials by part:** upper 0.39, midsole 0.17, laces and trim 0.16, outsole 0.11, box and labels 0.08, glue 0.05, insole 0.04 [costs 1]. This is the average of three makers, if Yue Yuen's "other" holds its boxes and glue. No maker's figures match it exactly.
 - **Running the factory:** workshop 0.48, office and development 0.52 (from 0.12 and 0.13).
 - **Brand costs:** marketing 0.30, warehouses 0.20, design 0.04, staff, offices and the rest 0.46 [costs 6].
 - **Store costs:** staff 0.40, rent 0.25, the rest 0.35 [costs 8].
@@ -72,6 +75,7 @@ It lives in `data/duties.json`, and nowhere else. It holds:
 - **`lines`:** the base rate of every tariff line, in percent of customs value plus cents per pair.
 - **`extras`:** every extra duty since January 1, 2017. Each has a country, the lines it covers, the percent, a way of adding (`add` or `raise_to`), the first and last day, and the rules for goods already at sea.
 - **`proposed`:** the rates proposed on December 3, 2026.
+- **`cut_by_congress`:** 24 lines where Congress lowered the duty for some of the shoes from October 13, 2018 to December 31, 2020 ([Public Law 115-239](https://www.govinfo.gov/content/pkg/PLAW-115publ239/html/PLAW-115publ239.htm)). Only test 1 uses this.
 - **`sea_days`:** the shortest and longest trip by ship, in days. China 15 to 45. Vietnam, Indonesia and Cambodia 20 to 45. India and Bangladesh 25 to 45. Italy 14 to 25. From a freight company's table for the West and East Coast ([Dimerco](https://dimerco.com/blog-post/a-guide-to-international-freight-transit-times-from-asia-to-usa/), opened December 23, 2026). It has no row for Cambodia (I use its Southeast Asia row) or Bangladesh (India's). Italy: 14 days is the quickest ship from Genoa to New York on [Fluent Cargo](https://fluentcargo.com/routes/genoa-it/new-york-us) (opened the same day), 25 is a choice. Only test 1 uses this.
 
 Both data files are made from the two notes by `scripts/make-data.mjs`.
@@ -176,7 +180,7 @@ Brand costs, store costs and the discount keep their dollars from before. The re
 
 `bill.total` always equals the four `pays` together. If only the tariff changes, `bill.total` is what the US Treasury gains per pair.
 
-**Across studies:** `pays` is worked out again with `shopper_share` at 0.45 and at 1, everything else as set. The page shows both beside the main answer.
+**Across studies:** `pays` is worked out again with `shopper_share` at 0.07 and at 1, everything else as set. These are the lowest and highest results found. The page shows both beside the main answer.
 
 ### 3.8 Ranges, and what is shown
 
@@ -190,7 +194,7 @@ Brand costs, store costs and the discount keep their dollars from before. The re
 
 The model runs on each mix. For every output, sort the 2,000 results and take the 100th and the 1,900th. What the visitor sets is never varied. The range isn't a probability that anyone measured, since low and high are my reading of the sources. The page calls it "likely between".
 
-**Rounding.** Dollars are shown to the cent. The rows of a split must add up to the list price that is shown: cut every row down to whole cents (towards minus infinity), then give the missing cents, one each, to the rows that lost the most. If two lost the same, the higher row on the list comes first.
+**Rounding.** Dollars are shown to the cent. The list price is rounded to the nearest cent, and half a cent goes up. The rows of a split must add up to the list price that is shown: cut every row down to whole cents (towards minus infinity), then give the missing cents, one each, to the rows that lost the most. If two lost the same, the higher row on the list comes first.
 
 **Losses.** With a very high tariff the brand, the store or the factory can end below zero. The number is shown as a loss. A bar can't draw it, so the bar leaves that slice out and says so.
 
@@ -216,7 +220,7 @@ The bill is $3.4544: the shopper pays 2.3212, the brand and the store 0.4974 eac
 In dollars per pair. Each number has `mid`, `low` and `high`.
 
 - **`before` and `after`:** `materials`, `workers`, `running`, `factory_profit`, `freight`, `duty`, `fees`, `brand_costs`, `brand_tax`, `brand_profit`, `store_costs`, `store_profit`, `discount`. These add up to `list`. Also `cost`, `factory_price`, `landed`, `wholesale`, `paid`, `list`.
-- **`change`:** `bill` and `pays` as in 3.7, and `pays_low_share` and `pays_high_share` for the shopper's share at 0.45 and 1 (middle only).
+- **`change`:** `bill` and `pays` as in 3.7, and `pays_low_share` and `pays_high_share` for the shopper's share at 0.07 and 1 (middle only).
 - **`rate`,** for before and after: the line, base percent, base cents, each extra duty with its name and percent, and the whole rate `t` (middle only).
 
 A setting outside its limits is an error, never a guess.
@@ -229,8 +233,12 @@ Three tests, all locked before anyone opened a result. `docs/RESULTS.md` is writ
 
 **The question.** Does the tariff table with its rules give the rate that shoes really paid?
 
-- **Records:** US imports for consumption by tariff line, country and month, from January 2017 to the newest month published: pairs, customs value, calculated duty. From the US International Trade Commission's DataWeb, as a guest.
-- **Which ones:** all lines in `data/duties.json`, and China, Vietnam, Indonesia, Cambodia, India, Bangladesh and Italy. Mexico is out, because the records don't say which pairs met the trade agreement. A line in one country in one month is one *case*. It counts if its customs value is at least $100,000. Out: line 6404.11.20 from October 2018 to December 2020, when Congress freed a part of it that the records don't show.
+- **Records:** US imports for consumption by tariff line, country, rate code and month, from January 2017 to the newest month published: pairs, customs value, calculated duty. From the US International Trade Commission's DataWeb, as a guest. If that fails, the same records from the Census Bureau's monthly files.
+- **Which ones:** all lines in `data/duties.json`, and China, Vietnam, Indonesia, Cambodia, India, Bangladesh and Italy. Mexico is out, because the records don't say which pairs met the trade agreement. A line in one country in one month is one *case*. It counts if its customs value is at least $100,000.
+- **Left out,** decided before anyone opened a result. `RESULTS.md` says how much value each of these takes away, and shows the second one apart:
+  - Rows with rate codes 70 and 79. There the records give a value but no duty was worked out ([Census](https://www.census.gov/foreign-trade/reference/rpcodes.html)).
+  - The 24 lines in `cut_by_congress` from October 2018 to December 2020. The records don't say which pairs got the lower duty.
+  - Cases where the records hold back a number of pairs, if the line has a duty in cents. `V` would be wrong.
 - **Real rate:** calculated duty divided by customs value, in percent.
 - **Predicted rate:** `V` is customs value divided by pairs. Take every day of the month as the day of entry, and for each day every whole number of days at sea from the shortest to the longest in `sea_days`. The prediction is the plain average of `100 x duty(V) / V` over all of them. The line is given, not picked.
 - **Quiet cases:** every day and trip gives the same rate. **Moving cases:** all others.
@@ -251,6 +259,7 @@ When a company asks US customs how a shoe will be taxed, the answer is published
 
 - **Which ones:** the 826 rulings in `tests/rulings.json`. These are all rulings from January 2012 to December 23, 2026 that a public search finds for `footwear AND "f.o.b"`.
 - **A shoe counts if** the ruling gives an exact F.O.B. price for that style (not only "over $12"), puts it in one of the lines 6402.91, 6402.99, 6403.91, 6403.99, 6404.11 or 6404.19, and describes a shoe for adults with laces and a closed toe and heel. Out: boots, slippers, sandals, safety shoes, and shoes with cleats or spikes.
+- **The chain must be the one drawn here,** with a brand and then a store. If only the brand itself or one store chain sells the shoe, there is one margin instead of two. Whoever looks for the list price also settles this, still without the factory price. Those shoes are shown apart and don't count.
 - **List price:** the maker's full US price for that style, before any sale, from a page that can be linked. Whoever looks for it is not told the factory price. No price found, or a list price under $40 or over $250: the shoe doesn't count, and is listed.
 - **Measure:** the middle (median) of factory price divided by list price.
 - **Rival:** the best-known breakdown, a 2014 handout by a Nike manager: 25%.
@@ -281,14 +290,14 @@ When a company asks US customs how a shoe will be taxed, the answer is published
 
 - **The rules were written by an AI, Claude.** It may have seen some of these numbers in training. It remembers roughly what Nike, and perhaps others, said about tariff costs. So Nike is shown in test 3 but not counted, and test 3 counts for less than the other two.
 - For test 1 nobody opened a duty column. The base rates and dates are law, so quiet cases were expected to fit.
-- For test 2, the factory prices of six shoes stood in the research note, without list prices. While checking whether the test could work, a script counted rulings with every amount hidden.
+- For test 2, the factory prices of six shoes stood in the research note, without list prices. The rule about the chain came after the fact-check, which showed that shorter chains give the factory a bigger part. While checking whether the test could work, a script counted rulings with every amount hidden.
 
 ### Looked at before the rules were written, so not a test
 
 `RESULTS.md` shows these too, under this name:
-- **The chain against US national accounts of 2017:** landed 35.5%, wholesale 19.7%, retail 43.3% of what people paid [costs, "The whole chain"].
+- **The chain against US national accounts of 2017:** landed 35.5%, wholesale 19.7%, retail 43.3% of what people paid, sales tax included [costs, "The whole chain"]. The model has 31.9%, 23.6% and 44.4% of what is paid before tax.
 - **Shoe prices in shops.** The official index moved -0.1% from November 2024 to November 2025, and +3.6% in the year after [duties 4]. The model has no clock, but it expects dearer shoes after a tariff like that of 2025. In the first year that didn't happen.
-- **Import prices of shoes** rose 1.7% in the first of those years [duties 4]. That fits a small `factory_share`.
+- **Import prices of shoes** dipped 1.4% in spring 2025, were back by July, and rose 1.7% over the first of those years [duties 4]. That fits a small `factory_share`.
 
 ## 6. What it can't tell you
 
@@ -300,8 +309,8 @@ When a company asks US customs how a shoe will be taxed, the answer is published
 - **When prices move.** The model has a before and an after, and no clock. Prices in shops follow slowly, and they fall more slowly than they rise.
 - **How many pairs are sold.** Dearer shoes sell less. Everything here is per pair sold.
 - **Shoes that the brand sells itself.** The brand then keeps the store's part and also pays for the shop. The split between the two is not drawn.
-- **Refunds.** The 2025 tariffs were struck down and are being paid back to importers, not to shoppers. The setting `2025-10` shows what was paid at the time.
-- **Who pays for shoes in particular.** No study has measured it. The two sliders are there for that reason.
+- **Refunds.** The Supreme Court struck down the 2025 tariffs. Importers who ask get the money back, and shoppers don't. The setting `2025-10` shows what was paid at the time.
+- **Who pays for shoes in particular.** I found no study that measured it. The two sliders are there for that reason.
 - **Whether a tariff is a good idea.** Jobs, trade talks and other countries' answers are not in here.
 
 ## 7. Changes

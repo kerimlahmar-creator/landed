@@ -37,7 +37,7 @@ I ran about 18 web searches and opened each piece below. GitHub lists 0 projects
 **[UrbanStyle Footwear, "How Much Does It Cost to Make a Shoe?"](https://urbanstylefootwear.com/how-much-does-it-cost-to-make-a-shoe/)**, Abdul Vahith, updated October 26, 2026.
 
 - What it is: a long article with a $100 sneaker split into steps ($20.00 to the factory, $0.69 freight and insurance, $50.00 to the store).
-- Does well: each figure has a source and a grade from B to E. Six ready scenarios sit behind buttons, such as sold direct, made in Indonesia, or a $165 running shoe. The data file (81 rows) is free to use with credit. It also traced the famous $100 Nike split to a 2014 interview.
+- Does well: each figure has a source and a grade from B to E. Six ready scenarios sit behind buttons, such as sold direct, made in Indonesia, or a $165 running shoe. The data file (81 rows) is free to use with credit. It also traced the famous $100 Nike split to a 2014 interview. (The cost note found a photo of the sheet itself: a handout from a 2014 workshop.)
 - Lacks: no shoe picture that comes apart. You cannot type a price, country or tariff. The scenarios show single numbers, not ranges. I searched its text and found nothing on who absorbs a tariff (mine). The address stays the same when you pick a scenario (my test).
 - Who gains: the author runs a footwear site.
 - **Warning:** it prints numbers close to the two blind tests. Whoever writes the rules should not open it before the rules are frozen.

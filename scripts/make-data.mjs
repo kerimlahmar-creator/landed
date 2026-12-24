@@ -28,7 +28,7 @@ const AT_SEA = [
   { law: /reciprocal/, start: ["2025-08-07"], rules: [{ loaded_before: "2025-08-07", entered_before: "2025-10-05", percent: 10, how: "add" }] },
   { law: /Russian oil/, start: ["2025-08-27"], rules: [{ loaded_before: "2025-08-27", entered_before: "2025-09-17", percent: 0 }] },
   { law: /Section 122/, start: ["2026-02-24"], rules: [{ loaded_before: "2026-02-24", entered_before: "2026-02-28", percent: 0 }] },
-  { law: /forced labor/, start: ["2026-07-24"], not: "ITA", rules: [{ loaded_before: "2026-07-24", entered_before: "2026-07-28", percent: 0 }] },
+  { law: /forced labor/, start: ["2026-07-24"], rules: [{ loaded_before: "2026-07-24", entered_before: "2026-07-28", percent: 0 }] },
 ];
 const NAMES = [[/List 4A/, "China technology case (Section 301)"], [/fentanyl/, "Fentanyl duty (IEEPA)"], [/reciprocal/, "Reciprocal duty (IEEPA)"], [/Russian oil/, "Russian oil duty (IEEPA)"], [/southern border/, "Border duty (IEEPA)"], [/Section 122/, "10% surcharge (Section 122)"], [/forced labor/, "Forced labor duty (Section 301)"]];
 
@@ -37,7 +37,7 @@ const extras = extra.map((r) => {
   if (scope !== "all") for (const l of scope) if (!known.has(l)) throw new Error(`${l} is in an extra duty but has no base rate`);
   const name = NAMES.find(([re]) => re.test(r.authority))?.[1];
   if (!name) throw new Error(`No short name for ${r.authority}`);
-  const fits = AT_SEA.filter((a) => a.law.test(r.authority) && a.start.includes(r.start) && (!a.country || a.country === r.country_iso3) && a.not !== r.country_iso3);
+  const fits = AT_SEA.filter((a) => a.law.test(r.authority) && a.start.includes(r.start) && (!a.country || a.country === r.country_iso3));
   const rules = (fits.find((a) => a.country) ?? fits[0])?.rules ?? [];
   if (/oaded before/.test(r.exemptions ?? "") !== rules.length > 0) throw new Error(`Goods at sea: ${r.country_iso3} ${r.authority} ${r.start} says one thing in the note and another here`);
   if (!["add", "raise_total_to"].includes(r.combine)) throw new Error(`How to add ${r.combine}?`);
@@ -51,6 +51,8 @@ const duties = {
   proposed: { about: "Proposed on December 3, 2026, not in force. Takes the place of the forced labor duty.", replaces: "Forced labor duty (Section 301)", percent: { VNM: 35, CHN: 20, IDN: 18, KHM: 18, IND: 25 } },
   settings: { "2024": "2024-07-01", "2025-10": "2025-10-15", today: "2026-12-23" },
   port_fees_percent: { processing: 0.3464, harbor: 0.125 },
+  // Congress lowered the duty for some shoes on these lines. The import records don't say for which (Public Law 115-239, sections 1264 to 1328).
+  cut_by_congress: { first: "2018-10-13", last: "2020-12-31", lines: ["6402.91.40", "6402.91.70", "6402.91.80", "6402.99.31", "6402.99.90", "6403.99.60", "6403.99.90", "6404.11.20", "6404.11.41", "6404.11.51", "6404.11.61", "6404.11.69", "6404.11.71", "6404.11.81", "6404.11.90", "6404.19.36", "6404.19.37", "6404.19.39", "6404.19.42", "6404.19.52", "6404.19.72", "6404.19.82", "6404.19.87", "6404.19.90"] },
   sea_days: { CHN: [15, 45], VNM: [20, 45], IDN: [20, 45], KHM: [20, 45], IND: [25, 45], BGD: [25, 45], ITA: [14, 25] },
 };
 
@@ -81,12 +83,28 @@ const costs = {
     IND: { name: "India", hour: 2.17, freight: 0.76 },
   },
   detail: {
-    materials: { upper: 0.42, midsole: 0.17, outsole: 0.12, laces: 0.11, box: 0.09, glue: 0.05, insole: 0.04 },
+    materials: { upper: 0.39, midsole: 0.17, laces: 0.16, outsole: 0.11, box: 0.08, glue: 0.05, insole: 0.04 },
     running: { workshop: 0.48, office: 0.52 },
     brand_costs: { marketing: 0.3, warehouses: 0.2, design: 0.04, other: 0.46 },
     store_costs: { staff: 0.4, rent: 0.25, other: 0.35 },
   },
-  sliders: { price: [40, 120, 200], shopper_share: [0.45, 0.7, 1], factory_share: [0, 0.05, 0.5], own_tariff: [0, 200] },
+  sliders: { price: [40, 120, 200], shopper_share: [0, 0.7, 1], factory_share: [0, 0.05, 0.5], own_tariff: [0, 200] },
+  // What studies of all goods found, for marks on the two sliders. None is about shoes alone. Details: duties 4.
+  studies: {
+    shopper_share: [
+      { share: 0.07, who: "Cavallo, Gopinath, Neiman, Tang", published: 2021, about: "2018 to 2020, two big stores. Worked out from their 0.7% rise, if import cost is half of the shelf price", url: "https://www.hbs.edu/ris/Publication%20Files/aeri.20190536_7e3e09a3-dc15-4bae-b042-c6519f7e1ef5.pdf" },
+      { share: 0.45, who: "Cavallo, Llamas, Vazquez", published: 2026, about: "First seven months of 2025, five big stores", url: "https://www.pricinglab.org/files/TrackingTariffs_Cavallo_Llamas_Vazquez-2026.pdf" },
+      { share: 0.7, who: "Congressional Budget Office", published: 2026, about: "What it assumes for a budget forecast, not a measurement", url: "https://web.archive.org/web/20260211194322id_/https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf" },
+      { share: 1, who: "Minton, Ray, Somale (Federal Reserve)", published: 2026, about: "2025, official prices after seven months. The authors call it tentative", url: "https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-20260408.html" },
+    ],
+    factory_share: [
+      { share: 0, who: "Ahn, Rotunno, Ruta (IMF)", published: 2026, about: "2025, same variety of goods", url: "https://www.imf.org/-/media/files/publications/wp/2026/english/wpiea2026149-source-pdf.pdf.md" },
+      { share: 0.05, who: "Congressional Budget Office", published: 2026, about: "What it assumes for a budget forecast, not a measurement", url: "https://web.archive.org/web/20260211194322id_/https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf" },
+      { share: 0.1, who: "Fajgelbaum, Khandelwal", published: 2026, about: "2025, customs records by quarter", url: "https://www.brookings.edu/wp-content/uploads/2026/03/1_Fajgelbaum-Khandelwal_unembargoed.pdf" },
+      { share: 0.36, who: "Ganapati, Hottman", published: 2026, about: "2018 to 2019, counting discounts for big orders", url: "https://www.sganapati.com/files/Ganapati_Hottman_2026_Did_Foreigners_Pay_Americas_Tariffs.pdf" },
+      { share: 0.47, who: "Freund", published: 2026, about: "2025, customs records of 50 countries. The figure is from the Tax Foundation's review", url: "https://taxfoundation.org/blog/exporters-bore-higher-share-2025-tariffs-than-previously-estimated/" },
+    ],
+  },
 };
 
 let wrong = 0;
