@@ -18,6 +18,11 @@
   "inside": 7,
   "closer": "model"
  },
+ "price_years": {
+  "within_one": 26,
+  "further": 3,
+  "unknown": 1
+ },
  "one_brand_left_out": {
   "brands": 16,
   "lowest": 0.19216488431439574,

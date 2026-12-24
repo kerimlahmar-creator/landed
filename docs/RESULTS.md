@@ -124,6 +124,8 @@ Does the factory get 20% to 27% of the list price? Some customs rulings print a 
 
 Half of the shoes lie between 18.0% and 27.7%. The model says 23.3%, the best-known breakdown 25%, and the model is closer. If each of the 16 brands counts once, the middle is 20.0%.
 
+26 of the list prices are from the ruling's year or one year off, 3 are further off, and 1 has no year. For 76 more shoes that fit the rules, nobody found a US list price, so the test leans towards brands whose old prices are still on the web.
+
 | Shoe | Ruling | Year | Factory price | List price | Factory's part |
 |---|---:|---:|---:|---:|---:|
 | Diesel S-Racer LC Y02873 P4438 H8960 | [N326863](https://rulings.cbp.gov/ruling/N326863) | 2022 | $27.30 | [$225.00](https://web.archive.org/web/20250118195526/https://shop.diesel.com/en/sneakers/s-racer-lc-blue/Y02873P4438H8960.html) | 12.1% |

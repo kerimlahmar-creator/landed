@@ -123,6 +123,7 @@ function prices(r: Prices, after: PricesAfter | null): { wrong: string[]; text: 
   ];
   if (all.shoes) text.push(
     `Half of the shoes lie between ${pct(all.quarter)} and ${pct(all.three_quarters)}. The model says ${pct(MODEL)}, the best-known breakdown ${pct(RIVAL, 0)}, and the ${r.closer === "model" ? "model" : "breakdown"} is closer. If each of the ${r.each_brand_once.brands} brands counts once, the middle is ${pct(r.each_brand_once.middle)}.`,
+    ...(after ? [`${after.price_years.within_one} of the list prices are from the ruling's year or one year off, ${after.price_years.further} are further off, and ${after.price_years.unknown} has no year. For ${why.get("No list price found")} more shoes that fit the rules, nobody found a US list price, so the test leans towards brands whose old prices are still on the web.`] : []),
     rows(r.shoes),
   );
   if (r.one_seller.length) text.push(

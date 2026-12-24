@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { MARKS, MODEL } from "../../check/prices.ts";
 import { shareCents } from "../model/cents.ts";
 import { answer, rangeOf, ranges } from "../model/model.ts";
 import { BOXES, cents, dollars, usd } from "./boxes.ts";
@@ -134,5 +135,15 @@ test("what the page says about the tests is what the tests found", () => {
     `off by ${r.got.middle.toFixed(1)} points, and the rate printed in the law by ${r.got.rival.toFixed(1)}`,
     `in ${last.year} only ${Math.round(100 * last.quiet.close)}% are within half a point`,
     `customs charged ${(100 * (1 - last.charged / last.table)).toFixed(1)}% less than it expects`,
+  ]) assert.ok(page.includes(said), said);
+
+  const p = read("prices"), after = read("prices-after"), pct = (x: number) => `${(100 * x).toFixed(1)}%`;
+  assert.ok(page.includes(`<h3>Factory prices that customs made public</h3><p><strong>${p.verdict === "passed" ? "Passed, but only just" : "Missed"}.</strong>`));
+  assert.deepEqual([after.without_outsider.verdict, p.verdict], ["missed", "passed"]); // that is what "only just" and "a miss" stand on
+  for (const said of [
+    `In the middle of ${p.all.shoes} such shoes, the factory gets ${pct(p.all.middle)} of the list price`,
+    `The model says ${pct(MODEL)}, and anything from ${Math.round(100 * MARKS.low)}% to ${pct(MARKS.high)} was a pass`,
+    `${after.outsider.shoes} of the ${p.all.shoes} look like wholesale prices, not factory prices. Without them it’s ${pct(after.without_outsider.middle)}`,
+    `only ${p.all.inside} of the ${p.all.shoes} lie between ${Math.round(100 * MARKS.low)}% and ${pct(MARKS.high)}`,
   ]) assert.ok(page.includes(said), said);
 });
