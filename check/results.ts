@@ -158,6 +158,8 @@ function companies(r: Companies): { wrong: string[]; text: string } {
       "- **Genesco** runs shops that mostly sell other companies' brands, and its figure covers only the brands it imports itself. The rules say the company's US sales, so all of them count here, although that makes the bill too big. The row with only its own brands stands beside it and doesn't count.",
       "- **Weyco's** figure is what it paid at customs in the year, not what had reached its cost of sales by then.",
       "- **Deckers' and ASICS's** figures are forecasts that they made shortly before the end of the year in question. Neither has given the final amount in so many words.",
+      "- **Crocs and Steve Madden** give a number for only part of what they buy: 52% (Vietnam and China) and 77% (China). Those parts are scaled up to 100%, so Steve Madden counts as all China, which makes its bill bigger.",
+      "- **Birkenstock's** stock lasts 307 days, so by the rules nothing that it sold in its year had paid a new duty yet, and the bill is zero. That was clear before its figure was opened: it could only miss.",
       "- **Shoes made in Germany or Portugal** take Italy's rates, because the whole EU has one tariff deal. A company's countries that aren't in the tariff table are left out, and the others are scaled up to 100%.",
     ].join("\n"),
   );
