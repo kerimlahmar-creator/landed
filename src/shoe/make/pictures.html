@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Photo studio for the shoe</title>
+<style>body { margin: 0 } canvas { display: block; width: 100vw; height: 100vh }</style>
+<canvas></canvas>
+<script type="module">
+  import * as THREE from "three";
+  import { FOV } from "../lens.ts";
+  import { makeShoe } from "../shoe.js";
+  import { makeStage } from "../stage.js";
+  const q = new URLSearchParams(location.search), canvas = document.querySelector("canvas");
+  const stage = makeStage(canvas), shoe = await makeShoe(THREE), apart = +(q.get("apart") ?? 0), scale = +q.get("scale");
+  shoe.explode(apart);
+  stage.view.apart = apart;
+  stage.view.yaw = (-23 * Math.PI) / 180;
+  // the middle of the shoe is in the middle of the picture, seen from as far away as on the page
+  const lean = ((apart ? 16 : 11) * Math.PI) / 180, tall = apart ? 402 : 134, far = innerHeight / 2 / Math.tan((FOV * Math.PI) / 360) / scale;
+  const ground = innerHeight / 2 + ((tall / 2) * Math.cos(lean) * scale * far) / (far + (tall / 2) * Math.sin(lean));
+  stage.view.place = () => ({ scale, lean, tall, x: innerWidth / 2, ground, lid: { wide: 2000, deep: 2000, x: 0 } });
+  const paper = Object.assign(document.createElement("canvas"), { width: innerWidth, height: +(q.get("cut") ?? innerHeight) });
+  stage.onRest = () => {
+    if (window.PICTURE) return;
+    paper.getContext("2d").drawImage(canvas, 0, (paper.height - innerHeight) / 2);
+    const edges = Object.fromEntries(Object.keys(shoe.parts).map((id) => [id, stage.where(id, shoe.edge(id, stage.view.yaw))]).map(([id, p]) => [id, [Math.round(p.x), Math.round(p.y)]]));
+    window.PICTURE = { url: paper.toDataURL("image/webp", 0.86), edges };
+  };
+  stage.size(innerWidth, innerHeight, 1);
+  stage.put(shoe);
+</script>
