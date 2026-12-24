@@ -3,6 +3,7 @@
 //   node check/results.ts --check   fails if the file doesn't match the numbers
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import type { After } from "./customs-after.ts";
 import { MARKS, type score } from "./customs.ts";
 
 type Customs = ReturnType<typeof score>;
@@ -27,13 +28,16 @@ function table(head: string[], rows: (string | number)[][]): string {
 }
 const reached = (yes: boolean) => (yes ? "yes" : "**no**");
 
-function customs(r: Customs): { wrong: string[]; text: string } {
+function customs(r: Customs, after: After | null): { wrong: string[]; text: string } {
   const { got, marks, cases, left_out } = r;
   const off = r.misses.reduce((n, m) => n + m.months, 0), gain = 1 - got.middle / got.rival;
-  const wrong: string[] = [];
+  const wrong: string[] = [], year = (y: string) => r.by_year.find((x) => x.year === y)!;
   if (!marks.quiet) wrong.push(`**Test 1 missed.** Only ${pct(got.quiet_share)} of the quiet cases are within half a point. 90% were needed.`);
   if (!marks.moving) wrong.push(`**Test 1 missed.** When rates were moving, the middle miss is ${points(got.middle)} points. At most 2 were allowed.`);
   if (!marks.rival) wrong.push(`**Test 1 missed.** When rates were moving, counting the days at sea ${gain > 0 ? `took only ${pct(gain, 0)} off` : "didn't shrink"} the miss of the simple rival. A quarter was needed.`);
+  const weak = r.by_year.filter((y) => y.quiet.cases && y.quiet.close < MARKS.quiet_share);
+  if (weak.length) wrong.push(`**The table is worst in the years that matter most.** ${weak.map((y) => `In ${y.year}, only ${pct(y.quiet.close)} of the quiet cases are within half a point.`).join(" ")} The ${pct(got.quiet_share)} for all years together comes from the calm ones.`);
+  if (after) wrong.push(`**When it is off, it is nearly always too high:** in ${count(after.all.table_too_high)} of ${count(after.all.off)} quiet cases. In 2026 customs charged ${pct(1 - year("2026").charged / year("2026").table)} less than the table expects.`);
   const top = r.misses.slice(0, 3).map((m) => `${m.line} from ${COUNTRY[m.country!]} in ${m.year} (customs charged ${m.real.toFixed(1)}%, the table says ${m.table.toFixed(1)}%)`);
   if (off) wrong.push(`**In ${count(off)} of ${count(cases.quiet)} quiet cases** the table is off by more than half a point. The biggest by value: ${top.join("; ")}.`);
   const worst = [...r.by_month].sort((a, b) => b.middle - a.middle)[0];
@@ -72,11 +76,19 @@ function customs(r: Customs): { wrong: string[]; text: string } {
     ]),
   );
   if (r.by_congress.cases) text.push(`Of those last cases, ${pct(r.by_congress.close)} are within half a point. Their middle miss is ${points(r.by_congress.middle)} points.`);
+  if (after) {
+    const { y2025: a, y2026: b } = after;
+    text.push(
+      "### Looked at afterwards, so not a test",
+      `Why is the table too high? In 2026, ${count(b.right_for_extra)} of the ${count(b.off)} quiet cases that missed are right if only the shoes count that paid an extra duty. So some shoes came in with nothing but the base duty: ${pct(b.base_only_worth)} of the worth in those cases. The records don't say why. In 2025 that explains only ${count(a.right_for_extra)} of ${count(a.off)}. What is behind the others is not known.`,
+      `Most of these misses are small. Within 1 point are ${pct(a.within_1)} of the quiet cases in 2025 and ${pct(b.within_1)} in 2026, and within 2 points ${pct(a.within_2)} and ${pct(b.within_2)}.`,
+    );
+  }
   return { wrong, text: text.join("\n\n") };
 }
 
 const one = load<Customs>("customs");
-const first = one ? customs(one) : { wrong: [], text: "## Test 1: what US customs really charged\n\nNot run yet." };
+const first = one ? customs(one, load<After>("customs-after")) : { wrong: [], text: "## Test 1: what US customs really charged\n\nNot run yet." };
 const page = [
   "# How it did",
   "Written by `check/results.ts` from the numbers in `tests/results`. Nobody edits this file by hand. What counts as a pass was fixed in [the rules](SPEC.md#5-how-it-is-judged) before anyone opened a result.",

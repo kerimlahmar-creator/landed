@@ -4,6 +4,8 @@ Written by `check/results.ts` from the numbers in `tests/results`. Nobody edits 
 
 ## What it got wrong
 
+- **The table is worst in the years that matter most.** In 2025, only 76.3% of the quiet cases are within half a point. In 2026, only 63.9% of the quiet cases are within half a point. The 93.1% for all years together comes from the calm ones.
+- **When it is off, it is nearly always too high:** in 925 of 982 quiet cases. In 2026 customs charged 2.7% less than the table expects.
 - **In 982 of 14,166 quiet cases** the table is off by more than half a point. The biggest by value: 6404.11.90 from Vietnam in 2026 (customs charged 31.1%, the table says 32.2%); 6404.11.90 from Vietnam in 2025 (customs charged 36.0%, the table says 36.9%); 6404.11.90 from China in 2018 (customs charged 19.4%, the table says 20.0%).
 - **The worst month is 2025-05,** with a middle miss of 2.36 points.
 
@@ -103,6 +105,12 @@ The 20 biggest by value, out of 291. All of them are in `tests/results/customs.j
 | The 24 lines that Congress cut in part, October 2018 to December 2020 | 2,241 | $31.30 billion |
 
 Of those last cases, 85.0% are within half a point. Their middle miss is 0.00 points.
+
+### Looked at afterwards, so not a test
+
+Why is the table too high? In 2026, 341 of the 465 quiet cases that missed are right if only the shoes count that paid an extra duty. So some shoes came in with nothing but the base duty: 9.3% of the worth in those cases. The records don't say why. In 2025 that explains only 93 of 305. What is behind the others is not known.
+
+Most of these misses are small. Within 1 point are 83.7% of the quiet cases in 2025 and 79.6% in 2026, and within 2 points 91.0% and 92.5%.
 
 ## Test 2: factory prices that customs made public
 
