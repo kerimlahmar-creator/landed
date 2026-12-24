@@ -22,9 +22,10 @@ const COUNTRY: Record<string, string> = { VNM: "Vietnam", CHN: "China", IDN: "In
 const pct = (x: number, digits = 1) => `${(100 * x).toFixed(digits)}%`;
 const points = (x: number | null) => (x === null || Number.isNaN(x) ? "" : x.toFixed(2));
 const count = (n: number) => n.toLocaleString("en-US");
-function money(x: number): string {
-  if (x >= 1e9) return `$${(x / 1e9).toFixed(2)} billion`;
-  return x >= 1e6 ? `$${(x / 1e6).toFixed(1)} million` : `$${count(Math.round(x))}`;
+function money(x: number, currency = "USD"): string {
+  const sign = currency === "USD" ? "$" : currency === "EUR" ? "€" : `${currency} `;
+  if (x >= 1e9) return `${sign}${(x / 1e9).toFixed(2)} billion`;
+  return x >= 1e6 ? `${sign}${(x / 1e6).toFixed(1)} million` : `${sign}${count(Math.round(x))}`;
 }
 function table(head: string[], rows: (string | number)[][]): string {
   const line = (cells: (string | number)[]) => `| ${cells.join(" | ")} |`;
@@ -127,7 +128,7 @@ function companies(r: Companies): { wrong: string[]; text: string } {
   if (r.verdict === "missed") wrong.push(`**Test 3 missed.** ${r.hits} of ${r.counted} bills are within a third or so of the company's own figure, and the middle one is ${ratio(r.middle)} times it.`);
   if (r.verdict === "can't tell") wrong.push(`**Test 3 can't tell.** Only ${r.counted} companies count, and ${BILL.fewest} were needed.`);
   const far = [...counted].sort((a, b) => Math.abs(Math.log(b.ratio)) - Math.abs(Math.log(a.ratio)))[0];
-  if (far) wrong.push(`**The bill that is furthest off:** ${far.company}. The model says ${money(far.bill)}, the company ${money(far.said)}.`);
+  if (far) wrong.push(`**The bill that is furthest off:** ${far.company}. The model says ${money(far.bill, far.currency)}, the company ${money(far.said, far.currency)}.`);
   const text = [
     "## Test 3: what shoe companies say tariffs cost them",
     "Do the split and the tariff table together give the right size of the bill for a whole company? The model's bills were worked out from yearly reports and the tariff table, and committed, before anyone on the model's side opened the companies' own figures.",
@@ -135,9 +136,18 @@ function companies(r: Companies): { wrong: string[]; text: string } {
     "This test counts for less than the other two. The AI that wrote the rules may have seen some of these figures in training. Nike's was partly known, so it is shown and doesn't count.",
   ];
   if (r.companies.length) text.push(
-    table(["Company", "Period", "New duties", "The model's bill", "The company says", "Model / company", "Hit"], r.companies.map((c) => [c.counted ? c.company : `${c.company} (doesn't count)`, c.period, `${c.extra.toFixed(1)}%`, money(c.bill), c.unit === "points" ? `[${money(c.said)}](${c.url}), ${c.figure} points of margin` : `[${money(c.said)}](${c.url})`, ratio(c.ratio), c.hit ? "yes" : "**no**"])),
+    table(["Company", "Period", "New duties", "The model's bill", "The company says", "Model / company", "Hit"], r.companies.map((c) => [c.counted ? c.company : `${c.company} (doesn't count)`, c.period, `${c.extra.toFixed(1)}%`, money(c.bill, c.currency), c.unit === "points" ? `[${money(c.said, c.currency)}](${c.url}), ${c.figure} points of margin` : `[${money(c.said, c.currency)}](${c.url})`, ratio(c.ratio), c.hit ? "yes" : "**no**"])),
     `The rival is a common mistake: the extra duty times the US sales. It hits ${r.rival.hits} of ${r.counted}, and its middle bill is ${ratio(r.rival.middle)} times the company's figure.`,
     `Sales are those in ${[...new Set(r.companies.map((c) => c.covers))].map((w) => `${w === "US" ? "the US" : w} (${r.companies.filter((c) => c.covers === w).map((c) => c.company).join(", ")})`).join("; ")}. ${r.companies.some((c) => !c.own_countries) ? `No shares by country in the yearly report, so US shoe imports of 2024 stand in: ${r.companies.filter((c) => !c.own_countries).map((c) => c.company).join(", ")}.` : ""}`.trim(),
+  );
+  if (r.companies.length) text.push(
+    "### How the rules were read, settled before the figures were opened",
+    [
+      "- **Genesco** runs shops that mostly sell other companies' brands, and its figure covers only the brands it imports itself. The rules say the company's US sales, so all of them count here, although that makes the bill too big. The row with only its own brands stands beside it and doesn't count.",
+      "- **Weyco's** figure is what it paid at customs in the year, not what had reached its cost of sales by then.",
+      "- **Deckers' and ASICS's** figures are forecasts that they made shortly before the end of the year in question. Neither has given the final amount in so many words.",
+      "- **Shoes made in Germany or Portugal** take Italy's rates, because the whole EU has one tariff deal. A company's countries that aren't in the tariff table are left out, and the others are scaled up to 100%.",
+    ].join("\n"),
   );
   if (r.left_out.length) text.push("### Left out", table(["Company", "Why"], r.left_out.map((l) => [l.company, l.why])));
   return { wrong, text: text.join("\n\n") };

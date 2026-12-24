@@ -16,7 +16,7 @@ function invent(n: number): Company[] {
   return Array.from({ length: n }, (_, i) => {
     const us = 1e8 * (1 + 30 * random()), sales = us * (4 + random()), cost = sales * (0.42 + 0.2 * random()), long = i % 3 === 0;
     return {
-      company: `Company ${i}`, counts: "yes", why_not: "", period: "", start: long ? "2025-01-01" : "2025-10-01", end: "2025-12-31",
+      company: `Company ${i}`, counts: "yes", why_not: "", period: "", currency: "USD", start: long ? "2025-01-01" : "2025-10-01", end: "2025-12-31",
       us_sales: us, covers: "US", all_sales: us * 1.8, year_sales: sales, year_cost: cost, year_stock: cost * (0.2 + 0.15 * random()),
       shares: (i % 2 ? { VNM: 40 + 30 * random(), CHN: 30 * random(), IDN: 20 } : {}) as Record<string, number>,
     };
@@ -55,7 +55,7 @@ test("only duties that began in 2025 or later count", () => {
 });
 
 test("a company's bill is what the rules say", () => {
-  const c: Company = { company: "A", counts: "yes", why_not: "", period: "", start: "2025-12-01", end: "2025-12-10", us_sales: 1000, covers: "US", all_sales: 2000, year_sales: 100, year_cost: 50, year_stock: 5, shares: { VNM: 3, THA: 6, CHN: 1 } };
+  const c: Company = { company: "A", counts: "yes", why_not: "", period: "", currency: "USD", start: "2025-12-01", end: "2025-12-10", us_sales: 1000, covers: "US", all_sales: 2000, year_sales: 100, year_cost: 50, year_stock: 5, shares: { VNM: 3, THA: 6, CHN: 1 } };
   const p = predict(c, imports);
   assert.equal(p.days_of_stock, 37); // 36.5, rounded
   assert.deepEqual(p.weights, { VNM: 0.75, CHN: 0.25 }); // Thailand isn't in the table
@@ -83,9 +83,10 @@ test("the tables are read as they were written", () => {
   assert.deepEqual(readShares("VNM 45; CHN 20.5"), { VNM: 45, CHN: 20.5 });
   assert.deepEqual(readShares(""), {});
   assert.deepEqual(weigh({ VNM: 1, XXX: 9 }), { VNM: 1 });
-  const head = "company,counts,why_not,period,period_start,period_end,us_sales,us_covers,all_sales,year_sales,year_cost,year_stock,shares";
-  assert.throws(() => readCompanies(`${head}\nA,yes,,Q4,2025-10-01,2025-12-31,1,US,2,,3,4,\n`), /year_sales/);
-  assert.equal(readCompanies(`${head}\nA,yes,,Q4,2025-10-01,2025-12-31,1,US,2,5,3,4,VNM 1\n`)[0]!.year_stock, 4);
+  assert.deepEqual(weigh({ DEU: 60, PRT: 15, ITA: 5, IND: 20 }), { ITA: 0.8, IND: 0.2 }); // one deal for the whole EU
+  const head = "company,counts,why_not,period,period_start,period_end,currency,us_sales,us_covers,all_sales,year_sales,year_cost,year_stock,shares";
+  assert.throws(() => readCompanies(`${head}\nA,yes,,Q4,2025-10-01,2025-12-31,USD,1,US,2,,3,4,\n`), /year_sales/);
+  assert.equal(readCompanies(`${head}\nA,yes,,Q4,2025-10-01,2025-12-31,USD,1,US,2,5,3,4,VNM 1\n`)[0]!.year_stock, 4);
   const sum = Object.values(imports).reduce((a, b) => a + b, 0);
   assert.ok(Math.abs(sum - 1) < 1e-9 && imports.VNM! > imports.IND!);
 });

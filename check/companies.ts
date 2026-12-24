@@ -17,6 +17,8 @@ export interface Company {
   counts: string;
   why_not: string;
   period: string; start: string; end: string;
+  /** Of the sales in the period, and of a figure in money. */
+  currency: string;
   /** Sales in the period: in the US (or what `covers` says), and of the whole company. */
   us_sales: number | null; covers: string; all_sales: number | null;
   /** The last full year before February 2025: sales, cost of sales, stock at its end. */
@@ -52,10 +54,17 @@ export function newDuties(country: string, entered: number): number {
   return rate;
 }
 
+/** The EU has one tariff deal for all its members, and Italy's rows hold it. */
+const EU = new Set(["DEU", "PRT", "ESP", "FRA", "AUT", "POL", "ROU", "SVK", "HUN", "BGR", "HRV", "SVN", "CZE", "NLD", "BEL"]);
 /** Weights of the countries that the tariff table covers. They add up to 1. */
 export function weigh(shares: Record<string, number>): Record<string, number> {
-  const inside = Object.entries(shares).filter(([c, s]) => c in seaDays && s > 0), sum = inside.reduce((n, [, s]) => n + s, 0);
-  return Object.fromEntries(inside.map(([c, s]) => [c, s / sum]));
+  const inside: Record<string, number> = {};
+  for (const [c, s] of Object.entries(shares)) {
+    const row = EU.has(c) ? "ITA" : c;
+    if (row in seaDays && s > 0) inside[row] = (inside[row] ?? 0) + s;
+  }
+  const sum = Object.values(inside).reduce((n, s) => n + s, 0);
+  return Object.fromEntries(Object.entries(inside).map(([c, s]) => [c, s / sum]));
 }
 /** US imports of shoes in 2024 by country, for companies that give no shares of their own. */
 export function imports2024(rows: Row[]): Record<string, number> {
@@ -88,7 +97,7 @@ export function score(companies: Company[], figures: Stated[], elsewhere: Record
     if (!f) throw new Error(`${c.company}: no figure`);
     if (f.unit === "points" && c.all_sales === null) throw new Error(`${c.company}: points of margin, but no sales of the whole company`);
     const p = predict(c, elsewhere), said = f.unit === "points" ? (f.figure / 100) * c.all_sales! : f.figure, ratio = p.bill / said;
-    return [{ company: c.company, counted: c.counts === "yes", period: c.period, start: c.start, end: c.end, covers: c.covers, us_sales: c.us_sales, ...p, said, figure: f.figure, unit: f.unit, url: f.url, ratio, hit: ratio >= MARKS.hit[0] && ratio <= MARKS.hit[1], rival_ratio: p.rival / said }];
+    return [{ company: c.company, counted: c.counts === "yes", period: c.period, start: c.start, end: c.end, currency: c.currency, covers: c.covers, us_sales: c.us_sales, ...p, said, figure: f.figure, unit: f.unit, url: f.url, ratio, hit: ratio >= MARKS.hit[0] && ratio <= MARKS.hit[1], rival_ratio: p.rival / said }];
   });
   const counted = rows.filter((r) => r.counted), ratios = counted.map((r) => r.ratio), rivals = counted.map((r) => r.rival_ratio);
   const inside = (r: number) => r >= MARKS.hit[0] && r <= MARKS.hit[1];
@@ -109,7 +118,7 @@ export const readCompanies = (csv: string): Company[] =>
   parse(csv).map((r) => {
     const need = (key: string) => { const n = number(r[key]); if (n === null && r.counts !== "no") throw new Error(`${r.company}: ${key} is empty`); return n ?? 0; };
     return {
-      company: r.company!, counts: r.counts!, why_not: r.why_not!, period: r.period!, start: r.period_start!, end: r.period_end!,
+      company: r.company!, counts: r.counts!, why_not: r.why_not!, period: r.period!, start: r.period_start!, end: r.period_end!, currency: r.currency!,
       us_sales: number(r.us_sales), covers: r.us_covers!, all_sales: number(r.all_sales), year_sales: need("year_sales"), year_cost: need("year_cost"), year_stock: need("year_stock"), shares: readShares(r.shares!),
     };
   });
@@ -123,7 +132,7 @@ if (import.meta.main) {
   const root = join(import.meta.dirname, ".."), file = (n: string) => readFileSync(join(root, "tests", n), "utf8");
   const companies = readCompanies(file("company-inputs.csv")), elsewhere = imports2024(read(file("imports.csv")));
   if (process.argv.includes("--predict")) {
-    for (const c of companies) if (c.counts !== "no" && c.us_sales !== null) { const p = predict(c, elsewhere); console.log(c.company, c.period, `${p.days_of_stock} days of stock, cost of sales ${(100 * p.cost_share).toFixed(1)}%, new duties ${p.extra.toFixed(1)}%, bill ${(p.bill / 1e6).toFixed(1)} million`); }
+    for (const c of companies) if (c.counts !== "no" && c.us_sales !== null) { const p = predict(c, elsewhere); console.log(c.company, c.period, `${p.days_of_stock} days of stock, cost of sales ${(100 * p.cost_share).toFixed(1)}%, new duties ${p.extra.toFixed(1)}%, bill ${c.currency} ${(p.bill / 1e6).toFixed(1)} million`, p.weights); }
   } else {
     const result = score(companies, readStated(file("company-figures.csv")), elsewhere);
     mkdirSync(join(root, "tests/results"), { recursive: true });
