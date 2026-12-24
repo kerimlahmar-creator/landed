@@ -10,7 +10,9 @@ export interface Bottle {
   /** The headline, white on black, as large as the picture. */
   type(page: HTMLCanvasElement): void;
   move(budget?: number, speed?: number): void;
-  rest(): number;
+  time(): Promise<number>;
+  drop(): void;
+  rest(split?: number): number;
   still(samples: number): void;
   edge(what: "glass" | "liquid", y: number, side?: 1 | -1, toward?: number): Spot;
   spot(X: number, y: number, Z?: number): Spot;

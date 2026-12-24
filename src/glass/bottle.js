@@ -24,7 +24,7 @@ async function readShape() {
 }
 
 export async function makeBottle(canvas, { small = false } = {}) {
-  const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance", preserveDrawingBuffer: true });
+  const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance", preserveDrawingBuffer: true, failIfMajorPerformanceCaveat: true }); // not in software: that takes seconds for each picture
   if (!gl) throw new Error("This browser can’t draw the bottle.");
   const deep = !!gl.getExtension("EXT_color_buffer_float"); if (!deep) gl.getExtension("EXT_color_buffer_half_float");
   gl.getExtension("OES_texture_float_linear");
@@ -157,21 +157,24 @@ export async function makeBottle(canvas, { small = false } = {}) {
     const hy = Math.tan(view.fov / 2), hx = (hy * view.w) / view.h, far = view.h / 2 / hy / view.scale, up = Math.sin(view.lean), flat = Math.cos(view.lean), mid = 52;
     return { eye: [0, mid + up * far, flat * far], right: [1, 0, 0], up: [0, flat, -up], ahead: [0, -up, -flat], mid, hx, hy, sx: -((view.x / view.w) * 2 - 1) * hx, sy: -(1 - (view.y / view.h) * 2) * hy };
   }
-  function expose(i, onto_, over, beam = fine) {
+  function expose(i, onto_, over, beam = fine, part = 0, parts = 1) {
     // the lamp is a small disc: every sample takes the light from another point of it
     const l = look.lamp, r = i ? Math.sqrt(radical(i, 5)) * look.lampSize : 0, a = i * 2.39996;
     lampNow = [l[0] + Math.cos(a) * r, l[1] + Math.sin(a) * r * 0.7, l[2] + Math.sin(a) * r * 0.7];
     gl.disable(gl.BLEND);
+    if (!part) { // the light on the table is the same for every part
     use(programs.rays); onto(beam); shared(over); put("uBeam", BEAM); put("uThin", look.thin); put("uCast", look.cast); put("uSteps", { int: 170 }); gl.drawArrays(gl.TRIANGLES, 0, 3);
     use(programs.net); onto(light); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
     bind(3, "uAt", beam.t[0]); bind(4, "uInk", beam.t[1]); bind(5, "uFlat", beam.t[2]); put("uCast", look.cast); put("uNet", { ints: beam.net }); put("uTable", TABLE); put("uLamp", lampNow); put("uBeam", BEAM);
     gl.drawArraysInstanced(gl.TRIANGLES, 0, 6 * (beam.w - 1) * (beam.h - 1), 2);
     gl.disable(gl.BLEND);
+    }
     use(programs.photo); onto(onto_); shared(over); bind(3, "uLight", light.t[0]); put("uTable", TABLE);
     const c = camera(); put("uEye", c.eye); put("uRight", c.right); put("uUp", c.up); put("uAhead", c.ahead); put("uLens", [c.hx, c.hy, c.sx, c.sy]);
     put("uJitter", i ? [radical(i, 2) - 0.5, radical(i, 3) - 0.5] : [0, 0]); put("uPixels", [onto_.w, onto_.h]);
     put("uMilk", [...look.milk, 0]); put("uDeep", look.deep); put("uTurned", turned()); put("uMix", [look.key, look.sky, 0, i]); bind(4, "uType", type); put("uSheet", look.sheet); put("uSteps", { int: small ? 190 : 260 });
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (parts > 1) { const y = (k) => Math.round((onto_.h * k) / parts); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, y(part), onto_.w, y(part + 1) - y(part)); }
+    gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.SCISSOR_TEST);
   }
   function show(from) { use(programs.print); onto(null); gl.disable(gl.BLEND); bind(3, "uShot", from.t[0]); bind(4, "uType", type); put("uGain", look.gain); gl.drawArrays(gl.TRIANGLES, 0, 3); }
   function blend(from, into, share) {
@@ -180,21 +183,21 @@ export async function makeBottle(canvas, { small = false } = {}) {
   }
   const add = (i) => blend(shot, sum, 1 / (i + 1));
 
-  let count = 0;
+  let count = 0, part = 0, parts = 1;
   const api = {
     facts, view, now, look, fill, heightOf, volumeAt, gl,
     size(w, h, ratio) {
       if (w === view.w && h === view.h && ratio === view.ratio && shot) return;
       Object.assign(view, { w, h, ratio }); canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio);
       for (const t of [shot, sum, quick, trail]) t?.drop();
-      shot = target(canvas.width, canvas.height); sum = target(canvas.width, canvas.height); quick = trail = null; count = 0;
+      shot = target(canvas.width, canvas.height); sum = target(canvas.width, canvas.height); quick = trail = null; count = part = 0;
     },
     /** The headline, white on black, as large as the picture. */
     type(page) {
       gl.deleteTexture(type); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
       type = texture(gl.TEXTURE_2D, gl.RGBA8, page.width, page.height, gl.RGBA, gl.UNSIGNED_BYTE, null);
       gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, page); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.generateMipmap(gl.TEXTURE_2D); count = 0;
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.generateMipmap(gl.TEXTURE_2D); count = part = 0;
     },
     /**
      * One fast picture of about so many pixels, for when something moves. A single sample sparkles, so it melts into the last ones:
@@ -204,10 +207,27 @@ export async function makeBottle(canvas, { small = false } = {}) {
       const q = Math.min(1, Math.sqrt(budget / (canvas.width * canvas.height))), w = Math.round((canvas.width * q) / 8) * 8, h = Math.round((canvas.height * q) / 8) * 8;
       let share = count ? 1 : 0.1 + 0.45 * Math.min(1, speed);
       if (!quick || quick.w !== w || quick.h !== h) { quick?.drop(); trail?.drop(); quick = target(w, h); trail = target(w, h); share = 1; }
-      expose(1 + (ticks++ % 24), quick, spill(), coarse); blend(quick, trail, share); show(trail); count = 0;
+      expose(1 + (ticks++ % 24), quick, spill(), coarse); blend(quick, trail, share); show(trail); count = part = 0;
     },
-    /** One more sample of a picture that rests. Gives back how many it has. */
-    rest() { const over = spill(); expose(count, shot, over); add(count); count++; show(sum); return count; },
+    /** Draws one picture and waits until it is there, without holding up the page. Gives back how long it took, in ms. */
+    async time() {
+      const from = performance.now(); api.move(Infinity);
+      const done = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush();
+      while (gl.getSyncParameter(done, gl.SYNC_STATUS) !== gl.SIGNALED && performance.now() - from < 3100) await new Promise((r) => setTimeout(r, 4));
+      gl.deleteSync(done); return performance.now() - from;
+    },
+    /** Gives the graphics chip back, with everything that still waits in line for it. */
+    drop() { gl.getExtension("WEBGL_lose_context")?.loseContext(); },
+    /**
+     * One more sample of a picture that rests, or only one of `split` bands of it, so that a slow computer can scroll and answer in between.
+     * The last moving picture stays until there are three samples, because one alone is grainy. Gives back how many it has.
+     */
+    rest(split = 1) {
+      if (!part) parts = split;
+      expose(count, shot, spill(), fine, part, parts);
+      if (++part < parts) return count;
+      part = 0; add(count); count++; if (count > 2) show(sum); return count;
+    },
     still(n) { count = 0; for (let i = 0; i < n; i++) { const over = spill(); expose(count, shot, over); add(count); count++; if (i % 8 === 7) gl.flush(); } show(sum); },
     /** The point of the glass or the liquid that is farthest to the right (side 1) or left (-1) at a height: [X, Z] in the room. toward: look a little more to the front, in radians. */
     edge(what, y, side = 1, toward = 0) {

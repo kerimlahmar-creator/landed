@@ -43,3 +43,9 @@ Short and plain. The page speaks about the pair, the factory and the shopper, ne
 
 ## Without the picture
 A browser that can't draw the shoe gets a photo of how it starts, with the same list, choices and sentences. Without JavaScript the page still says who gets what at today's tariff.
+
+## On slow computers
+
+- **The page never waits for the shoe.** The words and the list are there first. Two small pictures then show how fast the graphics chip is.
+- **While the shoe moves,** the picture gets coarser until it keeps up. **At rest,** 72 fine pictures are laid over each other. Each comes in bands, one per frame, so that the page still scrolls and answers in between. A slow chip stops after 24.
+- **No graphics chip, or one that is far too slow:** a still picture takes the shoe's place, and everything else works.

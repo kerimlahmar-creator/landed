@@ -71,21 +71,28 @@ export async function startShoe(store: Store): Promise<void> {
     b.now.ripple = [Math.min(1.1, m.chop), m.clock * 9]; b.now.wave = [Math.min(2.8, m.chop * 1.6), m.clock * 4.4];
     b.fill(m.cents.map((v) => Math.max(0, v) / brim()));
   }
-  let count = 0, before = 0, budget = 8e5, slow = 30, since = 0, asked = 0, inView = true;
+  let count = 0, before = 0, budget = 8e5, slow = 30, since = 0, asked = 0, inView = true, bands = 1, stopped = 0, enough = SAMPLES;
   const ask = () => { if (!asked && bottle && inView) asked = requestAnimationFrame(frame); };
   const wake = () => { count = 0; ask(); };
   function frame(t: number): void {
     asked = 0;
-    const b = bottle!, gap = t - before, dt = Math.min(0.1, before && gap < 250 ? gap / 1000 : 0.016); before = t;
+    const b = bottle; if (!b) return; // the graphics chip gave up
+    const gap = t - before, dt = Math.min(0.1, before && gap < 250 ? gap / 1000 : 0.016); before = t;
     if (restless(m)) {
       for (let i = 0, n = Math.ceil(dt / 0.004); i < n; i++) step(m, dt / n, calm.matches);
       if (!restless(m)) settle(m);
-      pose(b); route(b); b.move(budget, speed(m)); count = 0;
+      pose(b); route(b); b.move(budget, speed(m)); count = stopped = 0;
       // The picture gets coarser when the computer can't keep up, and finer when it can. In steps, because a new size starts without the last picture.
       slow = gap > 200 ? slow : slow * 0.9 + gap * 0.1;
       if (++since > 14 && (slow > 40 || (slow < 21 && budget < 2e6))) { budget = Math.min(2.4e6, Math.max(2e5, budget * (slow > 40 ? 0.7 : 1.3))); since = 0; }
       ask();
-    } else if (count < SAMPLES) { count = b.rest(); ask(); }
+    } else if (count < enough) {
+      // At rest it comes in bands, as many as it takes to leave the page free to scroll and answer. A slow computer also stops sooner.
+      if (!stopped) { stopped = t; enough = SAMPLES; }
+      else if (gap > 45) bands = Math.min(60, Math.ceil(bands * 1.4)); else if (gap < 22 && bands > 1) bands--;
+      const had = count; count = b.rest(bands); ask();
+      if (count === 4 && had === 3) enough = Math.max(24, Math.min(SAMPLES, Math.round(15000 / ((t - stopped) / 3))));
+    }
   }
 
   /** The headline as a mask for the picture, letter for letter where the page has it. The glass bends it. */
@@ -164,13 +171,23 @@ export async function startShoe(store: Store): Promise<void> {
   tell(); tellAmounts();
   /** A browser that can't draw the shoe still has the list, and the slider of the phone in place of the knob. */
   const plain = () => {
+    if (main.classList.contains("plain")) return;
     bottle = null; main.classList.remove("drawn"); main.classList.add("plain", "placed"); second.style.marginLeft = title.style.marginTop = title.style.fontSize = above.style.marginTop = ""; fitPicks();
     title.insertAdjacentHTML("afterend", $("#bottle noscript").textContent); say(hint, "This browser can’t draw the glass shoe, so this is a picture of how it starts. The amounts are right.");
   };
   canvas.addEventListener("webglcontextlost", plain);
   await document.fonts.load('700 100px "Funnel Display Variable"', title.textContent);
   place();
-  try { bottle = await makeBottle(canvas, { small: matchMedia("(max-width: 700px)").matches }); }
+  try { bottle = await makeBottle(canvas, { small: matchMedia("(max-width: 700px)").matches });
+    // Small pictures first, to see how fast this computer is. If they take ages, the big ones would hold up the whole page.
+    // A busy moment isn't a slow computer, and the very first picture takes longer everywhere, so there are a few tries.
+    const { w, h } = box, few = 1e5, from = performance.now(); let took = 0; Object.assign(bottle.view, seat); pose(bottle);
+    for (const [pixels, longest] of [[1e4, 300], [few, 900]] as const) {
+      bottle.size(w, h, Math.sqrt(pixels / (w * h)));
+      for (let tries = 1; (took = await bottle.time()) > longest; tries++) if (tries > 5 || performance.now() - from > 5000) { bottle.drop(); throw new Error(`Too slow for the glass shoe: ${Math.round(took)} ms for a small picture.`); }
+    }
+    budget = Math.max(2e5, Math.min(8e5, (few * 30) / took)); bands = Math.max(1, Math.min(60, Math.round((took * w * h * Math.min(devicePixelRatio || 1, 2) ** 2) / few / 35)));
+  }
   catch (why) { plain(); console.warn(why); return; }
   // each hint goes once it has been followed. By then the puddle may need the room
   const [shake, raise] = ["Turn the shoe to shake it up. ", "Move the red knob to raise the tariff."].map((textContent) => Object.assign(document.createElement("span"), { textContent })) as [HTMLElement, HTMLElement];
