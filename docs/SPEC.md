@@ -192,6 +192,8 @@ The model runs on each mix. For every output, sort the 2,000 results and take th
 
 **Rounding.** Dollars are shown to the cent. The rows of a split must add up to the list price that is shown: cut every row down to whole cents (towards minus infinity), then give the missing cents, one each, to the rows that lost the most. If two lost the same, the higher row on the list comes first.
 
+**Losses.** With a very high tariff the brand, the store or the factory can end below zero. The number is shown as a loss. A bar can't draw it, so the bar leaves that slice out and says so.
+
 **Example to check against.** Price 120, all settings as at the start, so Vietnam, knit, sport, from 2024 to today:
 
 | | Before | After |
