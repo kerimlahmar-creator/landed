@@ -11,7 +11,7 @@
     "dev": "vite",
     "build": "vite build",
     "types": "tsc --noEmit",
-    "test": "node --test \"src/**/*.test.ts\"",
+    "test": "node --test \"src/**/*.test.ts\" \"check/**/*.test.ts\"",
     "test:twice": "node check/compare.mjs",
     "data": "node scripts/make-data.mjs",
     "data:check": "node scripts/make-data.mjs --check"
