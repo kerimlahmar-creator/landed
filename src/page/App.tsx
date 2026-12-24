@@ -3,6 +3,7 @@ import { answer } from "../model/model.ts";
 import { studies } from "../model/numbers.ts";
 import { BOXES, cents, dollars, money } from "./boxes.ts";
 import { Pick, Range } from "./Controls.tsx";
+import { Inside } from "./Inside.tsx";
 import { isSlim, place, type Room } from "./layout.ts";
 import { setWord } from "./letters.ts";
 import { ShoeView } from "./ShoeView.tsx";
@@ -47,7 +48,7 @@ export function App() {
     return () => o.disconnect();
   }, []);
 
-  const result = answer(toSettings(c));
+  const settings = toSettings(c), result = answer(settings);
   const goal = dollars(result.after), start = dollars(result.before), now = cents(result.after), before = cents(result.before);
   const glide = useGlide([...goal, scaleFor(sum(goal))], { now: held });
   const heights = glide.slice(0, -1), full = glide.at(-1)!;
@@ -84,7 +85,7 @@ export function App() {
         <Name />
         <h1>Who gets your ${c.price}?</h1>
         <p>
-          Every box is as tall as the dollars in it. All you can touch, the shoe and its box, is the green one: {money(now[0]!)}.
+          Every box is as tall as the dollars in it. Open one to see what is inside. All you can touch is the green one: {money(now[0]!)}.
         </p>
       </header>
 
@@ -98,6 +99,7 @@ export function App() {
               changes={goal.map((x, i) => x - start[i]!)}
               full={full}
               slim={slim}
+              open={(id, amount) => <Inside id={id} cents={amount} answer={result} settings={settings} />}
               tariff={{ points: extra, says: `${percent(extra)} on top of ${percent(base)}, ${money(now[TARIFF]!)}`, onDrag: pull, onDrop: () => setHeld(false), onStep: step }}
             />
             <p className="price" style={{ left: placeAt(apart).left, top: placeAt(apart).top - placeAt(apart).lid, opacity: 1 - Math.min(1, apart * 4) }}>

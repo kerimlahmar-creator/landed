@@ -50,14 +50,16 @@ h1 { margin: clamp(14px, 3svh, 36px) 0 16px; font-size: clamp(44px, 5.6vw, 96px)
 .boxes { position: absolute; top: 0; bottom: 0; }
 .lid { position: absolute; background: #fdeaee; clip-path: polygon(1.4% 0, 98.6% 0, 100% 100%, 0 100%); }
 .box { position: absolute; left: 0; right: 0; background: var(--paint); color: var(--mark, #fff); }
-.box[data-box="materials"] { --paint: var(--green); }
-.box[data-box="workers"] { --paint: var(--marigold); --mark: var(--ink); }
-.box[data-box="factory"] { --paint: var(--slate); }
-.box[data-box="shipping"] { --paint: #fff; --mark: var(--ink); z-index: 2; }
-.box[data-box="tariff"] { --paint: var(--red); z-index: 1; }
-.box[data-box="brand"] { --paint: var(--cobalt); }
-.box[data-box="store"] { --paint: var(--sky); --mark: var(--ink); }
-.box[data-box="discount"] { --paint: #f3a9b8; --mark: var(--ink); }
+[data-box="materials"] { --paint: var(--green); }
+[data-box="workers"] { --paint: var(--marigold); --mark: var(--ink); }
+[data-box="factory"] { --paint: var(--slate); }
+[data-box="shipping"] { --paint: #fff; --mark: var(--ink); }
+.box[data-box="shipping"] { z-index: 2; }
+[data-box="tariff"] { --paint: var(--red); }
+.box[data-box="tariff"] { z-index: 1; }
+[data-box="brand"] { --paint: var(--cobalt); }
+[data-box="store"] { --paint: var(--sky); --mark: var(--ink); }
+[data-box="discount"] { --paint: #f3a9b8; --mark: var(--ink); }
 
 /* pressed steel. The ribs also run over the painted letters, but fainter. */
 .box:not([data-flat]) { --ribs: repeating-linear-gradient(90deg, rgb(8 14 40 / 0.26) 0 1.5px, rgb(8 14 40 / 0.1) 1.5px 7px, rgb(255 255 255 / 0.24) 7px 8.5px, transparent 8.5px 15px); }
@@ -76,20 +78,35 @@ h1 { margin: clamp(14px, 3svh, 36px) 0 16px; font-size: clamp(44px, 5.6vw, 96px)
   pointer-events: none;
 }
 .word { position: absolute; left: 22px; top: 50%; translate: 0 -50%; fill: none; stroke: currentColor; stroke-linejoin: miter; overflow: visible; }
-.box[data-box="discount"] .word { opacity: 0.36; }
+[data-box="discount"] .word { opacity: 0.36; }
 .plate { position: absolute; z-index: 2; right: 22px; top: 50%; translate: 0 -50%; text-align: right; line-height: 1.1; }
 .plate b { display: inline-block; font-size: clamp(13px, calc(var(--h) * 0.48), 27px); line-height: 1; }
 .plate em { font: 500 15px/1 "Barlow Semi Condensed", sans-serif; margin-left: 6px; }
 .plate small { display: none; margin-top: 4px; font-size: 14px; }
 .box[data-tall] .plate small { display: block; }
 .box[data-tall] .plate b { font-size: clamp(20px, calc(var(--h) * 0.4), 27px); }
-.box[data-box="brand"] .plate { top: 42%; }
+[data-box="brand"] .plate { top: 42%; }
 /* too thin for letters: the name stands beside it, among the marks */
 .box[data-flat] .plate { right: 100%; padding-right: 12px; font-size: 13px; line-height: 1.12; }
 .box[data-flat] .plate b { font-size: 13px; display: block; }
 .box[data-flat] .plate em { display: none; }
 .box[data-flat]::before { content: ""; position: absolute; right: 100%; width: 9px; top: 0; bottom: 0; background: var(--paint); }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.opener { position: absolute; inset: 0; z-index: 2; width: 100%; }
+.box[data-flat] .opener { inset: -7px 0 -5px -58px; width: auto; }
+.box:has(.opener:hover) .plate b, .box:has(.opener[data-popup-open]) .plate b { text-decoration: underline; text-underline-offset: 0.16em; text-decoration-thickness: 2px; }
+.opener:focus-visible { outline: 3px solid #fff; outline-offset: -4px; box-shadow: inset 0 0 0 7px var(--ink); }
+
+/* like the metal plate on the door of a real container */
+.float { z-index: 10; }
+.inside { width: min(330px, calc(100vw - 24px)); padding: 0 18px 14px; background: #fff; color: var(--ink); clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px); font-size: 16px; line-height: 1.35; }
+.inside-top { display: flex; justify-content: space-between; margin: 0 -18px 10px; padding: 9px 18px 10px; font-size: 20px; font-weight: 600; background: var(--paint); color: var(--mark, #fff); }
+.inside table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+.inside th { font-weight: 400; text-align: left; padding: 3px 12px 3px 0; }
+.inside td { font-weight: 600; text-align: right; vertical-align: top; padding: 3px 0; }
+.inside p { margin-top: 6px; }
+.inside .likely { font-size: 14px; color: #3a4061; }
 
 .grip { position: absolute; z-index: 3; right: 22px; bottom: calc(100% - 1px); height: 24px; padding: 0 10px 1px; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; background: var(--red); clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%, 0 6px); cursor: ns-resize; touch-action: none; }
 .grip svg { fill: none; stroke: currentColor; stroke-width: 2; }
@@ -146,7 +163,7 @@ h2 { font-size: 16px; font-weight: 500; margin-bottom: 6px; }
   .box { animation: land 0.62s calc(var(--i) * 105ms) backwards; }
   .lid { animation: land 0.62s 735ms backwards; }
   .shoe { animation: land 0.7s 0.98s backwards; }
-  .price b, .grip, .button { animation: show 0.4s 1.6s backwards; }
+  .price, .grip, .button { animation: show 0.4s 1.6s backwards; }
 }
 
 /* a narrow picture */

@@ -1,7 +1,7 @@
 // Who gets the money from a pair of sneakers, and who pays when something changes. docs/SPEC.md, section 3.
 import { countries, middle, mixes, studies, type Numbers } from "./numbers.ts";
 import { dutyOn, pickLine, PORT_FEES, rateFor } from "./tariff.ts";
-import type { Answer, Bill, Pair, Pays, Ranges, Rate, Settings, Shoe } from "./types.ts";
+import type { Answer, Bill, Pair, Pays, Range, Ranges, Rate, Settings, Shoe } from "./types.ts";
 
 /** 3.3 and 3.4: what the pair costs to make, and what it has cost once it is through customs. */
 function toTheStore(shoe: Shoe, price: number, factoryShare: number, n: Numbers) {
@@ -112,6 +112,16 @@ export function ranges(s: Settings): Ranges {
       return [key, { low: sorted[99]!, high: sorted[1899]! }];
     })) as { [K in keyof T]: { low: number; high: number } };
   return { before: range((o) => o.before), after: range((o) => o.after), bill: range((o) => o.bill), pays: range((o) => o.pays) };
+}
+
+/** The likely range of any sum, such as everything the store gets. Adding up the ranges of its parts would be too wide. */
+export function rangeOf(s: Settings, value: (after: Pair, before: Pair) => number): Range {
+  check(s);
+  const sorted = Float64Array.from(mixes(), (n) => {
+    const { before, after } = once(s, n);
+    return value(after, before);
+  }).sort();
+  return { low: sorted[99]!, high: sorted[1899]! };
 }
 
 /** Where the page starts: a knit running shoe from Vietnam, in 2024 and today. */

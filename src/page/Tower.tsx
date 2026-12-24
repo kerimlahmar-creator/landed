@@ -1,5 +1,6 @@
 // The price as a stack of containers. Every box is as tall as its dollars.
-import { useRef, type KeyboardEvent, type PointerEvent } from "react";
+import { Popover } from "@base-ui/react/popover";
+import { useRef, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { BOXES, money, type BoxId } from "./boxes.ts";
 import { setWord } from "./letters.ts";
 import type { Place } from "./layout.ts";
@@ -13,6 +14,8 @@ interface Props {
   changes: number[];
   full: number;
   slim: boolean;
+  /** What to show when a box is opened. */
+  open: (id: BoxId, cents: number) => ReactNode;
   tariff: { points: number; says: string; onDrag: (y: number) => void; onDrop: () => void; onStep: (by: number) => void };
 }
 
@@ -29,7 +32,7 @@ function Word({ word, w, h }: { word: string; w: number; h: number }) {
 
 const signed = (dollars: number) => `${dollars > 0 ? "+" : "−"}${Math.abs(dollars).toFixed(2)}`;
 
-export function Tower({ place, dollars, cents, changes, full, slim, tariff }: Props) {
+export function Tower({ place, dollars, cents, changes, full, slim, open, tariff }: Props) {
   const { unit, left, wide, base, sink, lid } = place;
   const stack = useRef<HTMLDivElement>(null);
   const offset = useRef<number | null>(null);
@@ -93,6 +96,20 @@ export function Tower({ place, dollars, cents, changes, full, slim, tariff }: Pr
                 {change !== 0 && <em>{signed(change)}</em>}
                 <small>{what}</small>
               </p>
+              <Popover.Root>
+                <Popover.Trigger className="opener" aria-label={`What is in ${name}, ${money(cents[i]!)}`} />
+                <Popover.Portal>
+                  <Popover.Positioner className="float" side="right" sideOffset={slim ? 6 : 14} collisionPadding={12}>
+                    <Popover.Popup className="inside" data-box={id}>
+                      <Popover.Title className="inside-top">
+                        {name}
+                        <b>{money(cents[i]!)}</b>
+                      </Popover.Title>
+                      {open(id, cents[i]!)}
+                    </Popover.Popup>
+                  </Popover.Positioner>
+                </Popover.Portal>
+              </Popover.Root>
               {id === ("tariff" satisfies BoxId) && (
                 <button
                   type="button"

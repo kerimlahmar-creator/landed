@@ -8,7 +8,7 @@ export function shareCents(dollars: readonly number[], total: number): { parts: 
   const lost = dollars.map((x, i) => x * 100 - parts[i]!);
   const order = dollars.map((_, i) => i).sort((a, b) => lost[b]! - lost[a]! || a - b); // the higher one wins a tie
   const missing = goal - parts.reduce((a, b) => a + b, 0);
-  for (const i of order.slice(0, missing)) parts[i]!++;
+  for (let k = 0; k < missing; k++) parts[order[k % order.length]!]!++;
   return { parts, total: goal };
 }
 

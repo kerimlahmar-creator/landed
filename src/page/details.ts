@@ -1,0 +1,42 @@
+// What is in each box, in dollars. docs/SPEC.md, 2.2, "Fixed splits".
+import data from "../../data/costs.json" with { type: "json" };
+import { PORT_FEES } from "../model/tariff.ts";
+import type { Answer, Settings } from "../model/types.ts";
+import { money, type BoxId } from "./boxes.ts";
+import { countryName, percent } from "./words.ts";
+
+export type Row = [name: string, dollars: number];
+
+/** The parts of a box in dollars. They add up to the box. */
+export function inside(id: BoxId, { after, rate }: Answer, settings: Settings): { rows: Row[]; note?: string } {
+  const { materials, running, brand_costs, store_costs } = data.detail;
+  const split = (names: Record<string, string>, shares: Record<string, number>, dollars: number): Row[] => Object.entries(names).map(([k, name]) => [name, shares[k]! * dollars]);
+  const { country } = settings.after;
+  switch (id) {
+    case "materials":
+      return { rows: split({ upper: "Upper, lining and tongue", midsole: "Foam midsole", laces: "Laces and trim", outsole: "Rubber sole", box: "Box and labels", glue: "Glue", insole: "Insole" }, materials, after.materials) };
+    case "workers": {
+      const hour = data.countries[country].hour;
+      return { rows: [], note: `About ${Math.round((after.workers / hour) * 60)} minutes of work. One hour costs the factory $${hour.toFixed(2)} in ${countryName(country)}.` };
+    }
+    case "factory":
+      return { rows: [...split({ workshop: "Machines, power, building", office: "Office and development" }, running, after.running), ["Profit before tax", after.factory_profit]] };
+    case "shipping":
+      return { rows: [], note: `Sea freight and insurance for one pair from ${countryName(country)}, in 2024.` };
+    case "tariff": {
+      const { base_percent, base_cents, extras } = rate.after;
+      const part = (p: number) => (after.factory_price * p) / 100;
+      const base = `Base rate, ${percent(base_percent)}${base_cents ? ` and ${base_cents}¢ a pair` : ""}`;
+      return {
+        rows: [[base, part(base_percent) + base_cents / 100], ...extras.filter((x) => x.percent > 0).map((x): Row => [`${x.name[0]!.toUpperCase()}${x.name.slice(1)}, ${percent(x.percent)}`, part(x.percent)]), ["Port fees", after.factory_price * PORT_FEES]],
+        note: `Taken on the factory’s price, ${money(Math.round(after.factory_price * 100))}, and not on the price in the store.`,
+      };
+    }
+    case "brand":
+      return { rows: [...split({ marketing: "Marketing", warehouses: "Warehouses", design: "Design", other: "Staff, offices, the rest" }, brand_costs, after.brand_costs), ["Income tax", after.brand_tax], ["Profit", after.brand_profit]] };
+    case "store":
+      return { rows: [...split({ staff: "Staff", rent: "Rent", other: "The rest" }, store_costs, after.store_costs), ["Profit before tax", after.store_profit]] };
+    case "discount":
+      return { rows: [], note: "What the average pair sells for below its list price. Nobody gets this money." };
+  }
+}
