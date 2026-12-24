@@ -7,7 +7,7 @@ import { BOXES, cents, dollars, usd } from "./boxes.ts";
 import { inside } from "./details.ts";
 import { money } from "./money.ts";
 import { BANDS, COUNTRIES, DAYS, OPENS, toSettings, UPPERS, USES, type Choice } from "./state.ts";
-import { losses, short, whoPays, type Piece } from "./words.ts";
+import { holds, losses, short, whoPays, type Piece } from "./words.ts";
 
 const choices: Choice[] = [];
 for (const { id: country } of COUNTRIES) for (const { id: upper } of UPPERS) for (const { id: use } of USES) for (const { id: band } of BANDS) for (const { id: day } of DAYS)
@@ -35,7 +35,7 @@ test("what is in a layer adds up to the layer", () => {
 
 const text = (pieces: Piece[]) => pieces.map((x) => (typeof x === "string" ? x : x.b)).join("");
 const read = (c: Choice) => text(whoPays(money(c)));
-const START_PAGE = "Today’s tariff takes $3.44 more than in 2024. If the factory takes 5% of that and shoppers pay 70% of the rest, it comes to $0.17 for the factory, $2.29 for shoppers, and $0.98 for the brand and the store. Studies of other goods put the shoppers’ part anywhere from $0.23 to $3.27.";
+const START_PAGE = "Today’s tariff takes $3.44 more than in 2024. If the factory pays 5% of that and shoppers 70% of the rest, it comes to $0.17 for the factory, $2.29 for shoppers, and $0.98 for the brand and the store. Studies of other goods put the shoppers’ part anywhere from $0.23 to $3.27.";
 
 test("the sentences about who pays never break, and never state an assumption as a finding", () => {
   assert.equal(read(OPENS), START_PAGE);
@@ -97,12 +97,28 @@ test("what the sentences say is what the layers show, to the cent", () => {
   }
 });
 
-test("the two sentences on the first screen never break", () => {
-  assert.equal(text(short(money(OPENS))), "Today’s tariff takes $3.44 more than in 2024. If the factory takes 5% of that and shoppers pay 70% of the rest, the list price goes from $120.00 to $122.29.");
+test("the first screen says who gets the most, what the workers get, and what the tariff does", () => {
+  const start = money(OPENS), amountIn = (s: string) => Math.round(+s.replace(/[$,]/g, "") * 100);
+  assert.equal(text(holds(start)), "This shoe holds your $120. The store gets the most, $47.51. The workers who made it get $5.32.");
+  assert.equal(text(short(start)), "Today’s tariff takes $3.44 more than in 2024. If shoppers pay 67% of that, $2.29 runs over the top.");
+  const kinds = new Set<string>();
   for (const c of choices) {
-    const s = text(short(money(c)));
-    assert.doesNotMatch(s, /NaN|undefined|Infinity|  |−/, s);
-    assert.match(s, /\.$/);
+    const m = money(c), who = text(holds(m)), what = text(short(m));
+    for (const s of [who, what]) { assert.doesNotMatch(s, /NaN|undefined|Infinity|  |−/, s); assert.match(s, /\.$/); }
+    const [, most, workers] = who.match(/the most, (\S+)\. The workers who made it get (\S+)\.$/)!.map(amountIn);
+    assert.equal(most, Math.max(...m.layers.filter((l) => l.id !== "discount").map((l) => l.cents)), who);
+    assert.equal(workers, m.layers.find((l) => l.id === "workers")!.cents, who);
+    const told = what.match(/^[^.]*? (\$[\d,.]+) (?:more|less) than in 2024\. If shoppers \S+ (\S+) of that, (.*)\.$/);
+    if (!told) { assert.match(what, /before the new tariffs|nobody (paid|pays|would pay) more/, what); continue; }
+    assert.equal(amountIn(told[1]!), Math.abs(m.rise), what);
+    kinds.add(told[3]!.replace(/\$[\d,.]+/g, "$"));
+    const part = m.pays.shoppers / m.rise, says = { none: 0, all: 1 }[told[2]!] ?? parseFloat(told[2]!) / 100;
+    assert.ok(Math.abs(part - says) <= 0.005 + 1.5 / Math.abs(m.rise) + 1e-9, `${what} It is ${part}.`);
+    const paid = told[3]!.match(/\$[\d,.]*\d/)!.map(amountIn)[0];
+    if (told[3]!.includes("over the top")) assert.equal(m.list, c.price * 100 + paid!, what);
+    else if (told[3]!.includes("list price")) assert.equal(m.list, paid, what);
+    else assert.equal(Math.abs(m.pays.shoppers), paid, what);
   }
+  assert.ok(kinds.size >= 7, [...kinds].join("; "));
   assert.equal(usd(-5), "−$0.05");
 });

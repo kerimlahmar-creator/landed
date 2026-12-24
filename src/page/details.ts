@@ -28,7 +28,7 @@ export function inside(id: BoxId, { answer: { after, rate }, settings }: Money):
       const part = (p: number) => (after.factory_price * p) / 100;
       const base = `Base rate, ${percent(base_percent)}${base_cents ? ` and ${base_cents}¢ a pair` : ""}`;
       return {
-        rows: [[base, part(base_percent) + base_cents / 100], ...extras.filter((x) => x.percent > 0).map((x): Row => [`${x.name[0]!.toUpperCase()}${x.name.slice(1)}, ${percent(x.percent)}`, part(x.percent)]), ["Port fees", after.factory_price * PORT_FEES]],
+        rows: [[base, part(base_percent) + base_cents / 100], ...extras.filter((x) => x.percent > 0).map((x): Row => [`${x.name[0]!.toUpperCase()}${x.name.slice(1).replace(/ \((IEEPA|Section 301)\)/, "")}, ${percent(x.percent)}`, part(x.percent)]), ["Port fees", after.factory_price * PORT_FEES]],
         note: `Taken on the factory’s price, ${usd(Math.round(after.factory_price * 100))}, and not on the price in the store.`,
       };
     }
@@ -37,6 +37,6 @@ export function inside(id: BoxId, { answer: { after, rate }, settings }: Money):
     case "store":
       return { rows: [...split({ staff: "Staff", rent: "Rent", other: "The rest" }, store_costs, after.store_costs), ["Profit before tax", after.store_profit]] };
     case "discount":
-      return { rows: [], note: "What the average pair sells for below its list price. Nobody gets this money." };
+      return { rows: [], note: "The average pair sells for this much less than its tag. Nobody gets this money." };
   }
 }

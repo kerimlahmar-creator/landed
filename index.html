@@ -19,12 +19,13 @@
         <svg id="lines" aria-hidden="true"></svg>
         <h1 id="title"><span>Who gets</span> <span>your $120?</span></h1>
         <noscript><img class="still" src="./src/page/still.webp" width="1500" height="860" alt="A sneaker made of clear glass, filled with eight layers of colored liquid. A little has run over onto the table." /></noscript>
-        <div id="turn" role="slider" tabindex="0" aria-label="Turn the glass shoe" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0"></div>
-        <div id="pull" role="slider" tabindex="0" aria-label="Pull the tariff up or down" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0"><i></i><span><b id="rate"></b> of the factory’s price</span></div>
+        <button id="turn" type="button" aria-label="Shake the glass shoe"></button>
+        <div id="pull" role="slider" tabindex="0" aria-label="Pull the tariff up or down" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0"><i></i><b id="rate"></b></div>
+        <p id="base" aria-hidden="true"></p>
         <ul id="list" role="list"><!--list--></ul>
-        <div hidden><li id="knob"><input id="slide" type="range" min="0" max="200" step="1" aria-label="Your own tariff" /><p id="share"></p></li></div>
         <p id="short"><!--first--></p>
         <p id="hint"></p>
+        <p id="by">Kerim Lahmar’s project, made with Claude. The amounts are estimates from company accounts and customs records. <a href="#sources">Sources</a></p>
       </section>
 
       <section id="who" aria-labelledby="who-title">
@@ -34,28 +35,32 @@
           <p id="who-says"><!--who--></p>
           <p id="loss" hidden></p>
         </div>
+        <div class="rise">
         <div class="bench">
-          <ul id="payers" role="list"><!--payers--></ul>
-          <svg id="reach" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><!--reach--></svg>
+          <div class="names">
+            <ul id="payers" role="list"><!--payers--></ul>
+            <svg id="reach" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><!--reach--></svg>
+          </div>
           <div id="tube">
             <div id="glow" aria-hidden="true"><!--parts--></div>
             <div id="parts" aria-hidden="true"><!--parts--></div>
             <div id="etched" aria-hidden="true"><!--etched--></div>
-            <div id="factory-part" class="knob" role="slider" tabindex="0" aria-label="What the factory takes" aria-valuemin="0" aria-valuemax="50" aria-valuenow="5"><i></i><span>The factory takes <b>5%</b></span></div>
+            <div id="factory-part" class="knob" role="slider" tabindex="0" aria-label="What the factory pays" aria-valuemin="0" aria-valuemax="50" aria-valuenow="5"><i></i><span>The factory pays <b>5%</b></span></div>
             <div id="shopper-part" class="knob" role="slider" tabindex="0" aria-label="What shoppers pay of the rest" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><i></i><span>Shoppers pay <b>70%</b> <small>of the rest</small></span></div>
           </div>
         </div>
         <div class="studies">
           <p>No study turned up that measured this for shoes. These did for other goods, and they disagree. Try what each of them found.</p>
           <div>
-            <h3>What the factory takes</h3>
+            <h3>What the factory pays</h3>
             <ul role="list"><!--factory--></ul>
           </div>
           <div>
             <h3>What shoppers pay of the rest</h3>
             <ul role="list"><!--shopper--></ul>
-            <p>The white marks in the tube are these. The second number is for shoes that go up by the same percent as the goods in the study.</p>
+            <p>White marks in the tube show these results. Where there are two, the second assumes that shoes go up by the same percent as the goods in the study.</p>
           </div>
+        </div>
         </div>
       </section>
 
@@ -108,20 +113,20 @@
           <li><strong>Who pays for shoes in particular.</strong> That is why the two parts are yours to set.</li>
           <li><strong>Cheap and very expensive shoes.</strong> The shares are the same at every price, so it gets rougher the further you go from $120.</li>
           <li><strong>What moving a factory really costs.</strong> Only pay and freight change with the country.</li>
-          <li><strong>When prices move.</strong> There is a before and an after, and no clock.</li>
-          <li><strong>How many pairs are sold.</strong> Dearer shoes sell less.</li>
+          <li><strong>When prices move.</strong> It can’t say how long that takes.</li>
+          <li><strong>How many pairs are sold.</strong> Dearer shoes sell less, and the model leaves that out.</li>
           <li><strong>Whether a tariff is a good idea.</strong> Jobs, trade talks and what other countries do are not in here.</li>
         </ul>
       </section>
     </main>
 
-    <footer aria-labelledby="sources-title">
+    <footer id="sources" aria-labelledby="sources-title">
       <h2 id="sources-title">Sources</h2>
       <div class="text">
         <dl>
-          <div><dt>Factory and materials</dt><dd>The 2024 accounts of three companies that make shoes for the big brands: <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0422/2025042201167.pdf">Yue Yuen</a>, <a href="https://static.cninfo.com.cn/finalpage/2025-04-11/1223057126.PDF">Huali</a> and <a href="https://www.fengtay.com/uploads/images/ir/financial-report/2024Q4.pdf">Feng Tay</a>. Seven published breakdowns of single shoes, such as <a href="https://weartesters.com/cost-breakdown-100-nike-sneaker/">Nike’s own from 2014</a>.</dd></div>
+          <div><dt>Factory and materials</dt><dd>The 2024 accounts of three companies that make shoes for the big brands: <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0422/2025042201167.pdf">Yue Yuen</a>, <a href="https://static.cninfo.com.cn/finalpage/2025-04-11/1223057126.PDF">Huali</a> and <a href="https://www.fengtay.com/uploads/images/ir/financial-report/2024Q4.pdf">Feng Tay</a>. Seven published breakdowns of single shoes, such as the <a href="https://weartesters.com/cost-breakdown-100-nike-sneaker/">cost sheet that a Nike director showed in 2014</a>. A sneaker blog keeps a photo of it.</dd></div>
           <div><dt>Workers</dt><dd>What an hour costs the factory: a <a href="https://www.jetro.go.jp/ext_images/en/reports/survey/pdf/2024/EN_Asia_and_Oceania_2024_r4.pdf">2024 survey</a> by Japan’s trade office. Their share of a pair: <a href="https://pdf.dfcfw.com/pdf/H2_AN202104181486194045_1.pdf">Huali’s prospectus</a>.</dd></div>
-          <div><dt>Shipping</dt><dd>US import records for 2024, from <a href="https://comtradeplus.un.org/">UN Comtrade</a>.</dd></div>
+          <div><dt>Shipping</dt><dd>US import records for 2024, from <a href="https://comtrade.un.org/en/">UN Comtrade</a>.</dd></div>
           <div><dt>US tariff</dt><dd>The <a href="https://hts.usitc.gov/">US tariff schedule</a>, and the notice behind each extra duty. The one in force now is <a href="https://www.federalregister.gov/documents/2026/07/28/2026-15181/notice-of-actions-in-section-301-investigations-of-acts-policies-and-practices-of-various-economies">91 FR 47318</a>.</dd></div>
           <div><dt>Brand</dt><dd>Annual reports for 2024: <a href="https://www.sec.gov/Archives/edgar/data/320187/000032018724000044/nke-20240531.htm">Nike</a>, <a href="https://www.sec.gov/Archives/edgar/data/1065837/000095017025030016/skx-20241231.htm">Skechers</a>, <a href="https://www.sec.gov/Archives/edgar/data/910521/000091052124000017/deck-20240331.htm">Deckers</a>, <a href="https://report.adidas-group.com/2024/en/group-management-report-financial-review/business-performance/income-statement.html">adidas</a>, <a href="https://annual-report.puma.com/2024/en/combined-management-report/economic-report/results-of-operations/index.html">Puma</a> and <a href="https://investors.on-running.com/files/doc_financials/2024/ar/Ex-99-3_Annual-Report_FY2024-Website.pdf">On</a>.</dd></div>
           <div><dt>Store</dt><dd>All US shoe stores in the <a href="https://www2.census.gov/programs-surveys/arts/tables/2022benchmarked/gmper.xlsx">Census retail survey</a>, and the accounts of <a href="https://www.sec.gov/Archives/edgar/data/850209/000143774924009866/floc20240203_10k.htm">Foot Locker</a>, <a href="https://www.sec.gov/Archives/edgar/data/14707/000001470724000012/cal-20240203x10k.htm">Famous Footwear</a> and <a href="https://www.sec.gov/Archives/edgar/data/895447/000095017024035337/scvl-20240203.htm">Shoe Carnival</a>.</dd></div>

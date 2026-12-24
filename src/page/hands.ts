@@ -5,10 +5,27 @@ export function drag(on: HTMLElement, begin: (down: PointerEvent) => ((move: Poi
     const go = begin(down);
     if (!go) return;
     on.setPointerCapture(down.pointerId);
-    const off = new AbortController(), end = () => { off.abort(); go(null); };
+    const page = document.documentElement.classList; page.add("held"); // a pull that leaves the knob must not mark text
+    const off = new AbortController(), end = () => { off.abort(); page.remove("held"); go(null); };
     on.addEventListener("pointermove", go, off);
     on.addEventListener("pointerup", end, off);
     on.addEventListener("pointercancel", end, off);
+  });
+}
+
+/** A line with a knob under a thumb. It follows a tap and a sideways pull, and lets the page scroll when the thumb goes up or down. knob: where the knob is. */
+export function sideways(on: HTMLElement, knob: () => number, set: (x: number) => void): void {
+  on.addEventListener("pointerdown", (down) => {
+    if (down.button) return;
+    const off = new AbortController(), near = down.clientX - knob(), grip = Math.abs(near) < 26 ? near : 0;
+    let going = down.pointerType === "mouse"; if (going) set(down.clientX - grip);
+    addEventListener("pointermove", (e) => {
+      const x = Math.abs(e.clientX - down.clientX), y = Math.abs(e.clientY - down.clientY);
+      if (!going && x > 6 && x > y) { going = true; on.setPointerCapture(e.pointerId); }
+      if (going) set(e.clientX - grip);
+    }, off);
+    addEventListener("pointerup", (e) => { off.abort(); if (!going && Math.hypot(e.clientX - down.clientX, e.clientY - down.clientY) < 6) set(e.clientX); }, off);
+    addEventListener("pointercancel", () => off.abort(), off);
   });
 }
 

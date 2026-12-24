@@ -24,7 +24,7 @@ export function in2024({ choice: c, answer: { bill, since_2024 } }: Money): Piec
   const pair = `In 2024, this pair from ${countryName(c.country)} cost`;
   const other = c.upper === "textile" && c.use === "sport" ? "one from Vietnam" : "a knit sports pair from Vietnam";
   if (total === 0) return [`${pair} the same once it was through customs as ${other}. `];
-  const why = (["pay", "shipping", "tariff"] as const).map((what, i) => [what, parts[i]!] as const).filter(([, n]) => n !== 0);
+  const why = (["pay", "shipping", "the tariff"] as const).map((what, i) => [what, parts[i]!] as const).filter(([, n]) => n !== 0);
   return [
     `${pair} `, amount(total), ` ${total > 0 ? "more" : "less"} once it was through customs than ${other}: `,
     ...why.flatMap(([what, n], i): Piece[] => [i === 0 ? "" : i === why.length - 1 ? " and " : ", ", amount(n), ` ${n > 0 ? "more" : "less"} for ${what}`]),
@@ -37,24 +37,35 @@ const NAMES = { "2025-10": "The October 2025 tariff", today: "Today’s tariff",
 /** The first words about the tariff: how much more it takes than in 2024. */
 function begins({ choice: c, rise }: Money): Piece[] {
   const past = c.day === "2025-10", would = c.day === "proposed" || c.day === "own";
-  if (rise === 0) return [`${NAMES[c.day as keyof typeof NAMES]} ${past ? "was" : would ? "would be" : "is"} the same as in 2024, so nobody pays more.`];
+  if (rise === 0) return [`${NAMES[c.day as keyof typeof NAMES]} ${past ? "was" : would ? "would be" : "is"} the same as in 2024, so nobody ${past ? "paid" : would ? "would pay" : "pays"} more.`];
   return [`${NAMES[c.day as keyof typeof NAMES]} ${past ? "took" : would ? "would take" : "takes"} ${c.day === "proposed" && rise > 0 ? "up to " : ""}`, amount(rise), ` ${rise > 0 ? "more" : "less"} than in 2024. `];
 }
 
 /** The shares are what the visitor assumes, so every sentence that rests on them starts with "if". */
 function assumed({ choice: c, rise }: Money): string {
   const now = c.day === "today", up = rise > 0;
-  const takes = up ? (now ? "takes" : "took") : now ? "keeps" : "kept", pay = up ? (now ? "pay" : "paid") : now ? "get" : "got";
+  const pays = up ? (now ? "pays" : "paid") : now ? "gets" : "got", pay = up ? (now ? "pay" : "paid") : now ? "get" : "got";
   const part = c.shopper === 0 ? "none" : c.shopper === 100 ? "all" : `${c.shopper}%`;
-  return c.factory === 0 ? `If shoppers ${pay} ${part} of that` : `If the factory ${takes} ${c.factory}% of that and shoppers ${pay} ${part} of the rest`;
+  return c.factory === 0 ? `If shoppers ${pay} ${part} of that` : `If the factory ${pays} ${c.factory}% of that and shoppers ${part} of the rest`;
 }
 
-/** Two sentences for the first screen. */
+const MOST = { store: "The store gets the most", brand: "The brand gets the most", tariff: "US customs gets the most", materials: "Materials cost the most", factory: "The factory gets the most" };
+/** The first screen in words: who gets the money. */
+export function holds(m: Money): Piece[] {
+  const of = (id: string) => m.layers.find((l) => l.id === id)!, most = (Object.keys(MOST) as (keyof typeof MOST)[]).reduce((a, b) => (of(b).cents > of(a).cents ? b : a));
+  return ["This shoe holds your ", { b: usd(m.choice.price * 100).replace(".00", "") }, `. ${MOST[most]}, `, amount(of(most).cents), ". The workers who made it get ", amount(of("workers").cents), "."];
+}
+/** And what the tariff does to it. Here both shares are one: what shoppers pay of all of the rise. */
 export function short(m: Money): Piece[] {
-  if (m.choice.day === "2024") return ["This is the price of 2024, before the new tariffs."];
-  if (m.rise === 0) return begins(m);
-  const goes = m.choice.day === "today" ? "goes" : m.choice.day === "2025-10" ? "went" : "would go";
-  return [...begins(m), `${assumed(m)}, the list price `, ...(m.list === m.was ? [`stays at `, { b: usd(m.was) }] : [`${goes} from `, { b: usd(m.was) }, " to ", { b: usd(m.list) }]), "."];
+  const { choice: c, rise, pays } = m;
+  if (c.day === "2024") return ["This is the price of 2024, before the new tariffs."];
+  if (rise === 0) return begins(m);
+  const now = c.day === "today", past = c.day === "2025-10", up = rise > 0, part = Math.round(((100 - c.factory) * c.shopper) / 100 + 1e-9);
+  const pay = up ? (now ? "pay" : "paid") : now ? "get" : "got", does = (is: string, was: string, would: string) => (now ? is : past ? was : would);
+  const goes: Piece[] = m.list === m.was ? [`the list price ${does("stays", "stayed", "would stay")} at `, { b: usd(m.was) }]
+    : m.was === c.price * 100 ? (up ? [amount(pays.shoppers), ` ${does("runs", "ran", "would run")} over the top`] : ["the shoe ", does("is", "was", "would be"), " ", amount(pays.shoppers), " short of full"])
+    : [`it ${up ? does("costs", "cost", "would cost") : does("saves", "saved", "would save")} them `, amount(pays.shoppers)]; // this pair didn't fill the shoe to the brim in 2024
+  return [...begins(m), `If shoppers ${pay} ${part === 0 ? "none" : part === 100 ? "all" : `${part}%`} of that, `, ...goes, "."];
 }
 
 /** What the tariff did to this pair since 2024, and who pays for that if the shares are as set. */
@@ -85,7 +96,7 @@ export const whoPays = (m: Money): Piece[] => [...in2024(m), ...since2024(m)];
 /** The other rate that the notice of the proposal names. */
 export function otherProposal(c: Choice): string {
   const { percent: rate, agreement } = duties.proposed.other[c.country];
-  return `The notice says “up to”. It also names ${rate}% for ${countryName(c.country)}${agreement ? ", if it signs an agreement" : " as an alternative"}.`;
+  return `It was proposed on December 3, 2026, and isn’t in force. The notice says “up to”. It also names ${rate}% for ${countryName(c.country)}${agreement ? ", if it signs an agreement" : " as an alternative"}.`;
 }
 
 /** "sports shoe with a textile upper", the way the tariff schedule sees the pair. */

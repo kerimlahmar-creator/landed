@@ -30,5 +30,7 @@ export const DYES: Dye[] = [
   dye("#7fdcbc", 82, "#9fe9cb", 0.0016, 0.009), // store, sea glass
   dye("#eef6fa", 120, "#ffffff", 0.0002, 0.004), // discount, clear water
 ];
+/** What shoppers pay of the rise. Red stays the color of the tariff itself. */
+export const INK = dye("#2b363d", 15, "#56646d", 0.05);
 /** The same liquids as lines and small marks. */
 export const LINES = ["#2a7d42", "#d89a00", "#6b30a4", "#8d999f", "#d3121d", "#0a5596", "#3f9f80", "#8fa1a9"];

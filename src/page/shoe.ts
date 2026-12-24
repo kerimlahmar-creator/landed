@@ -2,8 +2,8 @@
 import { makeBottle, type Bottle } from "../glass/bottle.js";
 import { LINES } from "../glass/dyes.ts";
 import { BOXES, usd } from "./boxes.ts";
-import { drag, keys } from "./hands.ts";
-import { first, round } from "./html.ts";
+import { drag, keys, sideways } from "./hands.ts";
+import { first, MISSING, rate, round, SPILLED } from "./html.ts";
 import { money } from "./money.ts";
 import { patch } from "./patch.ts";
 import { fitPicks, nearest } from "./pick.ts";
@@ -16,51 +16,52 @@ const px = (v: number) => v.toFixed(1);
 const soft = (v: number, most: number) => most * Math.tanh(v / most);
 const RED = BOXES.findIndex((b) => b.id === "tariff"), TONGUE = 37; // mm from the middle of the shoe to the tip of its tongue
 const SAMPLES = 72; // pictures that are laid over each other once nothing moves
+const AROUND = 2 * Math.PI;
 
 export async function startShoe(store: Store): Promise<void> {
-  const main = $("#bottle"), canvas = $<HTMLCanvasElement>("#bottle canvas"), svg = $<SVGSVGElement>("#lines"), title = $("h1"), second = title.children[1] as HTMLElement, turn = $("#turn"), pull = $("#pull"), list = $("#list"), slide = $<HTMLInputElement>("#slide"), above = $("#short"), hint = $("#hint");
+  const main = $("#bottle"), canvas = $<HTMLCanvasElement>("#bottle canvas"), svg = $<SVGSVGElement>("#lines"), title = $("h1"), second = title.children[1] as HTMLElement, turn = $("#turn"), pull = $("#pull"), list = $("#list"), slide = $<HTMLInputElement>("#slide"), above = $("#short"), hint = $("#hint"), base = $("#base");
   const calm = matchMedia("(prefers-reduced-motion: reduce)"), upright = matchMedia("(max-width: 1000px), (max-aspect-ratio: 1/1)");
-  const rows = BOXES.map((b) => $(`#list .${b.id}`)), amounts = rows.map((r) => r.querySelector("b")!), total = $("#list .total"), over = $("#list .over"), knob = $("#knob");
+  const rows = BOXES.map((b) => $(`#list .${b.id}`)), amounts = rows.map((r) => r.querySelector("b")!), total = $("#list .total"), over = $("#list .over");
   const goal = () => money(store.now).layers.map((l) => l.cents), brim = () => store.now.price * 100;
-  const m: Motion = resting(goal(), (store.now.turn * Math.PI) / 180);
+  const m: Motion = resting(goal());
   let bottle: Bottle | null = null;
-
-  /** Beside the shoe the list stands like the layers, the first to be paid at the bottom. Under the shoe it reads like a receipt. */
-  const order = () => list.replaceChildren(...(upright.matches || main.matches(".plain") ? [...rows.slice(0, RED + 1), knob, ...rows.slice(RED + 1), total, over] : [total, ...rows.toReversed(), over]));
 
   // ---------- amounts and lines ----------
   const line = (color: string) => { const g = document.createElementNS(svg.namespaceURI, "g"); g.innerHTML = `<path stroke="${color}"/><circle r="2.6" fill="${color}"/>`; svg.append(g); return g.children as unknown as [SVGPathElement, SVGCircleElement]; };
-  const lines = LINES.map(line), water = line("#6f7d85"), tether = line(LINES[RED]!)[0]; tether.setAttribute("stroke-width", "3"); tether.nextElementSibling!.remove();
+  const lines = LINES.map(line), water = line("#6f7d85"), [track, pulled, tether] = ["#a9b3b8", LINES[RED]!, LINES[RED]!].map((color) => { const [path, dot] = line(color); dot.remove(); return path; }) as [SVGPathElement, SVGPathElement, SVGPathElement]; pulled.setAttribute("stroke-width", "3");
   const mark = ([path, dot]: [SVGPathElement, SVGCircleElement], x: number, y: number, d: string) => { path.setAttribute("d", `M${px(x)} ${px(y)}${d}`); dot.setAttribute("cx", px(x)); dot.setAttribute("cy", px(y)); };
-  let box = { w: 0, h: 0 }, at = { left: 0, right: 0, title: 0, over: 0, rows: rows.map(() => 0), ends: rows.map(() => 0) };
+  const rail = { x: 0, low: 0, long: 190 }; // where the red knob goes up and down
+  let box = { w: 0, h: 0 }, at = { near: 0, room: 0, knob: 0, left: 0, right: 0, title: 0, over: 0, rows: rows.map(() => 0), ends: rows.map(() => 0) };
 
   /** The amounts are right at once. The liquid takes a moment to follow. */
   function tellAmounts(): void {
     const cents = m.goal, sum = cents.reduce((a, b) => a + b, 0), more = sum - brim();
     amounts.forEach((e, i) => say(e, usd(cents[i]!)));
-    say(total.lastElementChild!, usd(sum)); say(over.firstElementChild!, `${more < 0 ? "Short of" : "Over"} ${round(brim())}`); say(over.lastElementChild!, usd(Math.abs(more)));
+    say(total.lastElementChild!, usd(sum)); say(over.firstElementChild!, more < 0 ? MISSING : SPILLED); say(over.lastElementChild!, usd(Math.abs(more)));
   }
   function measure(): void {
+    const em = parseFloat(getComputedStyle(list).fontSize);
     const from = main.getBoundingClientRect(), of = (e: Element) => e.getBoundingClientRect(), middle = (e: Element) => { const r = of(e); return (r.top + r.bottom) / 2 - from.top; };
     box = { w: main.clientWidth, h: main.clientHeight };
-    at = { left: of(list).left - from.left, right: of(list).right - from.left, title: of(title).bottom - from.top, over: middle(over), rows: rows.map(middle), ends: amounts.map((e) => of(e).right - from.left) };
+    at = { near: of(hint).left - from.left, room: of(list).top - of(above).top - em * 13, knob: em * 4.9, left: of(list).left - from.left, right: of(list).right - from.left, title: of(title).bottom - from.top, over: middle(over), rows: amounts.map(middle), ends: amounts.map((e) => of(e).right - from.left) };
     svg.setAttribute("viewBox", `0 0 ${box.w} ${box.h}`);
   }
-  /** From the edge of each layer to its row, from the puddle to what ran over, and from the red layer to its knob. */
+  const show = ([path]: [SVGPathElement, SVGCircleElement], yes: boolean) => { (path.parentElement as Element as SVGGElement).style.opacity = yes ? "1" : "0"; return yes; };
+  /** From each layer to its row, from the puddle to what ran over, and from the red knob to its layer. A layer that ran over as a whole has no line of its own: it lies in the puddle. */
   function route(b: Bottle): void {
     const { edges } = b.now, tall = upright.matches, middle = (k: number) => (edges[k]! + edges[k + 1]!) / 2;
     const ends = rows.map((_, k) => { const y = middle(k), [X, Z] = b.edge("liquid", y, 1, 0.5), [G] = b.edge("glass", y); return { at: b.spot(X, y + b.lift(X, y, Z), Z), out: b.spot(G, y, Z)[0] }; });
-    const out = Math.max(...ends.map((e) => e.out)) + 12;
+    const out = Math.max(...ends.map((e) => e.out)) + 12, pool = b.pool(), full = Math.max(...edges), last = at.left - 26;
     ends.forEach(({ at: [x, y] }, k) => {
-      const row = at.rows[k]!, r = 7;
+      const row = at.rows[k]!, r = 7; if (!show(lines[k]!, !pool || edges[k]! < full - 0.01)) return;
       if (tall) { const gap = Math.min(5.5, (box.w - 10 - at.right) / 2), lane = box.w - 8 - (7 - k) * Math.max(3.4, gap * 0.8); mark(lines[k]!, x, y, `H${px(lane - r)}Q${px(lane)} ${px(y)} ${px(lane)} ${px(y + r)}V${px(row - r)}Q${px(lane)} ${px(row)} ${px(lane - r)} ${px(row)}H${px(at.ends[k]! + 7)}`); }
-      else mark(lines[k]!, x, y, `H${px(out)}L${px(at.left - 26)} ${px(row)}H${px(at.left - 9)}`);
+      else mark(lines[k]!, x, y, `H${px(out)}L${px(last)} ${px(row)}H${px(at.left - 9)}`);
     });
-    const pool = tall ? null : b.pool(); (water[0].parentElement as Element as SVGGElement).style.opacity = pool ? "1" : "0";
-    if (pool) { const [right, y] = b.spot(pool[0], 0, pool[1]); mark(water, Math.min(right - 12, at.left - 74), y, `L${px(at.left - 26)} ${px(at.over)}H${px(at.left - 9)}`); }
-    const y = middle(RED), [X, Z] = b.edge("glass", y, -1), [tip, ky] = b.spot(X, y + b.lift(X, y, Z), Z); // where the red layer reaches farthest to the left
-    const kx = Math.min(tip, ...[6, 16, 28].map((low) => { const [a, c] = b.edge("glass", low, -1); return b.spot(a, low, c)[0] + 8; })) - 30; // the words under the knob stay clear of the sole
-    pull.style.transform = `translate(${px(kx)}px, ${px(ky)}px)`; tether.setAttribute("d", tall ? "" : `M${px(kx)} ${px(ky)}H${px(tip + 5)}`);
+    if (show(water, !!pool && !tall)) { const [right, deep] = b.spot(pool![0], 0, pool![1]); mark(water, Math.min(right - 12, at.left - 74), Math.min(deep, at.over - 12), `L${px(last)} ${px(at.over)}H${px(at.left - 9)}`); }
+    if (tall) return;
+    const y = middle(RED), [X, Z] = b.edge("glass", y, -1), [tip, level] = b.spot(X, y + b.lift(X, y, Z), Z), up = rail.low - (nearest(store.now) / LIMITS.own[1]) * rail.long; // where the red layer reaches farthest to the left
+    pull.style.transform = `translate(${px(rail.x)}px, ${px(up)}px)`; tether.setAttribute("d", `M${px(rail.x)} ${px(up)}L${px(tip + 5)} ${px(level)}`);
+    track.setAttribute("d", `M${px(rail.x - 6)} ${px(rail.low)}h12m-6 0v${px(-rail.long)}`); pulled.setAttribute("d", `M${px(rail.x)} ${px(rail.low)}V${px(up)}`);
   }
 
   // ---------- the picture ----------
@@ -95,25 +96,35 @@ export async function startShoe(store: Store): Promise<void> {
     for (const part of title.children) { const r = part.getBoundingClientRect(), t = g.measureText(part.textContent); g.fillText(part.textContent, r.left - from.left, r.top - from.top + (r.height - t.fontBoundingBoxAscent - t.fontBoundingBoxDescent) / 2 + t.fontBoundingBoxAscent); }
     b.type(page);
   }
-  function lay(): void {
-    const b = bottle; if (!b) return;
-    say(second, `your ${round(brim())}?`); order(); fitPicks(); tellAmounts();
+  /** Where the headline and the shoe go. It doesn't need the shoe yet, so the headline stands where it belongs from the start. */
+  const seat = { scale: 1, x: 0, y: 0 };
+  function place(): void {
+    say(second, `your ${round(brim())}?`); fitPicks(); tellAmounts();
     second.style.marginLeft = title.style.marginTop = title.style.fontSize = above.style.marginTop = ""; measure();
-    const { w, h } = box, tall = upright.matches, v = b.view;
-    b.size(w, h, Math.min(devicePixelRatio || 1, 2, Math.sqrt(3.4e6 / (w * h))));
+    const { w, h } = box, tall = upright.matches, v = seat;
     // the tongue of the shoe stands in the gap between "your" and the price
     const gap = () => { const space = document.createRange(), left = main.getBoundingClientRect().left; space.setStart(second.firstChild!, 4); space.setEnd(second.firstChild!, 5); const r = space.getBoundingClientRect(); return (r.left + r.right) / 2 - left; };
     if (tall) { v.scale = (w * (w < 600 ? 1.02 : 0.9)) / 300; v.x = gap() - TONGUE * v.scale; v.y = at.title - w * 0.1 + 89 * v.scale; }
     else {
-      const left = w * 0.088, right = at.left - w * 0.078, end = at.left - w * 0.018; v.scale = Math.min((right - left) / 304, (h * 0.47) / 141); v.x = right - 152 * v.scale; v.y = h * 0.792 - 52 * v.scale;
+      const left = Math.max(w * 0.088, at.near + at.knob), right = at.left - w * 0.078, end = at.left - w * 0.018; v.scale = Math.min((right - left) / 304, (h * 0.47) / 141); v.x = right - 152 * v.scale; v.y = h * 0.792 - 52 * v.scale;
       // the headline ends before the list, and on the other side the knob keeps its place on the page
-      const price = second.getBoundingClientRect().right - main.getBoundingClientRect().left - gap(), room = end - 76 - (152 + TONGUE) * v.scale;
+      const price = second.getBoundingClientRect().right - main.getBoundingClientRect().left - gap(), room = end - at.near - at.knob - (152 + TONGUE) * v.scale;
       if (price > room) { title.style.fontSize = `${(parseFloat(getComputedStyle(title).fontSize) * room) / price}px`; measure(); }
       v.x = Math.min(v.x, end - Math.min(price, room) - TONGUE * v.scale);
       // it reaches a third of a letter into the line. If it doesn't, the shoe and the headline meet halfway
-      const low = v.y - 86 * v.scale - (at.title - parseFloat(getComputedStyle(title).fontSize) * 0.44); if (low > 0) { v.y -= low * 0.45; title.style.marginTop = above.style.marginTop = `${low * 0.55}px`; }
+      const low = v.y - 86 * v.scale - (at.title - parseFloat(getComputedStyle(title).fontSize) * 0.44); if (low > 0) { v.y -= low * 0.45; title.style.marginTop = `${low * 0.55}px`; above.style.marginTop = `${Math.max(0, Math.min(low * 0.55, at.room))}px`; }
       second.style.marginLeft = `${Math.max(0, v.x + TONGUE * v.scale - gap())}px`;
     }
+    main.classList.add("placed");
+  }
+  function lay(): void {
+    place(); const b = bottle; if (!b) return;
+    const { w, h } = box, v = Object.assign(b.view, seat);
+    b.size(w, h, Math.min(devicePixelRatio || 1, 2, Math.sqrt(3.4e6 / (w * h))));
+    b.now.yaw = 0; // the red knob stands clear of the toe, as the shoe stands when nobody holds it
+    rail.x = Math.max(at.near + 6, Math.min(...[6, 16, 24].map((low) => { const [X, Z] = b.edge("glass", low, -1); return b.spot(X, low, Z)[0]; })) - at.knob);
+    rail.low = b.spot(b.edge("glass", 24, -1)[0], 24, 0)[1]; rail.long = Math.min(190, h * 0.25);
+    base.style.transform = `translate(${px(rail.x)}px, ${px(rail.low + 24)}px)`;
     Object.assign(turn.style, { left: `${v.x - 158 * v.scale}px`, top: `${v.y - 96 * v.scale}px`, width: `${316 * v.scale}px`, height: `${168 * v.scale}px` });
     print(b); pose(b); route(b); b.move(budget); wake();
   }
@@ -121,11 +132,10 @@ export async function startShoe(store: Store): Promise<void> {
   // ---------- choices ----------
   const own = (v: number) => store.set({ day: "own", own: Math.round(Math.min(LIMITS.own[1], Math.max(LIMITS.own[0], v))) });
   function tell(): void {
-    const m = money(store.now), { percent } = m, extra = nearest(store.now), words = `${percent}% of the factory’s price. The list price is ${usd(m.list)}`;
-    patch(above, first(m)); say($("#rate"), `${percent}%`); say($("#share"), `${percent}% of the factory’s price`);
+    const m = money(store.now), extra = nearest(store.now), all = rate(m, extra), words = `${m.percent}% of what the factory is paid. The list price is ${usd(m.list)}`;
+    patch(above, first(m)); say($("#rate"), `${m.percent}%`); patch($("#share"), all); base.innerHTML = all.replace(/^<b>.*?<\/b> /, "");
     slide.value = String(extra); slide.style.setProperty("--at", `${extra / 2}%`); slide.ariaValueText = words; pull.ariaValueNow = String(extra); pull.ariaValueText = words;
   }
-  const face = () => { const deg = Math.round(((((m.want * 180) / Math.PI + 180) % 360) + 360) % 360) - 180; turn.ariaValueNow = String(deg); turn.ariaValueText = `Turned by ${deg} degrees`; return deg; };
   store.listen((now, old) => {
     m.goal = goal(); tell(); tellAmounts();
     if (!bottle) { m.cents = [...m.goal]; say(second, `your ${round(brim())}?`); return; }
@@ -134,33 +144,42 @@ export async function startShoe(store: Store): Promise<void> {
     wake();
   });
   slide.addEventListener("input", () => own(+slide.value));
-  drag(pull, (down) => { const from = nearest(store.now); return (e) => e && own(from + down.clientY - e.clientY); }); // one point for each pixel
+  const along = () => { const r = slide.getBoundingClientRect(); return { from: r.left + 13, long: r.width - 26 }; }; // the way of the knob's middle
+  sideways(slide.parentElement!, () => along().from + (nearest(store.now) / LIMITS.own[1]) * along().long, (x) => own(((x - along().from) / along().long) * LIMITS.own[1]));
+  drag(pull, (down) => { const from = nearest(store.now); return (e) => e && own(from + ((down.clientY - e.clientY) / rail.long) * LIMITS.own[1]); });
   keys(pull, LIMITS.own, () => nearest(store.now), own);
+  /** The shoe swings back when nobody holds it, the nearest way around. So its lines never stay in a knot. */
+  const home = () => Math.round(m.yaw / AROUND) * AROUND;
+  let back: ReturnType<typeof setTimeout>, held = false, shaken = () => {};
   drag(turn, (down) => {
-    const from = m.want, per = 2.6 / (300 * (bottle?.view.scale ?? 1));
-    return (e) => { m.want = e ? from + (e.clientX - down.clientX) * per : m.want + soft(m.spin * 0.12, 0.5) * +!calm.matches; const deg = face(); if (!e) store.set({ turn: deg }); wake(); };
+    const from = m.want, per = 2.6 / (300 * seat.scale); clearTimeout(back); held = false;
+    return (e) => { if (e) { m.want = from + (e.clientX - down.clientX) * per; held ||= Math.abs(e.clientX - down.clientX) > 5; } else m.want = home(); if (held) shaken(); wake(); };
   });
-  turn.addEventListener("keydown", (e) => { const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!by) return; e.preventDefault(); m.want += by * 0.35; store.set({ turn: face() }); wake(); });
+  turn.addEventListener("click", () => {
+    if (held) { held = false; return; } // it was turned by hand
+    clearTimeout(back); m.want = home() + 1.1; wake(); shaken(); back = setTimeout(() => { m.want = home(); wake(); }, 260);
+  });
 
   // ---------- start ----------
-  tell(); tellAmounts(); face(); order();
+  tell(); tellAmounts();
   /** A browser that can't draw the shoe still has the list, and the slider of the phone in place of the knob. */
   const plain = () => {
-    bottle = null; main.classList.remove("drawn"); main.classList.add("plain"); order(); fitPicks();
+    bottle = null; main.classList.remove("drawn"); main.classList.add("plain", "placed"); second.style.marginLeft = title.style.marginTop = title.style.fontSize = above.style.marginTop = ""; fitPicks();
     title.insertAdjacentHTML("afterend", $("#bottle noscript").textContent); say(hint, "This browser can’t draw the glass shoe, so this is a picture of how it starts. The amounts are right.");
   };
   canvas.addEventListener("webglcontextlost", plain);
   await document.fonts.load('700 100px "Funnel Display Variable"', title.textContent);
+  place();
   try { bottle = await makeBottle(canvas, { small: matchMedia("(max-width: 700px)").matches }); }
   catch (why) { plain(); console.warn(why); return; }
   // each hint goes once it has been followed. By then the puddle may need the room
   const [shake, raise] = ["Turn the shoe to shake it up. ", "Move the red knob to raise the tariff."].map((textContent) => Object.assign(document.createElement("span"), { textContent })) as [HTMLElement, HTMLElement];
   hint.replaceChildren(shake, raise);
   const done = (e: HTMLElement) => { e.className = "done"; setTimeout(() => e.remove(), 400); };
-  store.listen((now, old) => { if (now.turn !== old.turn) done(shake); if (now.day === "own") done(raise); });
+  shaken = () => done(shake); store.listen((now) => { if (now.day === "own") done(raise); });
   main.classList.add("drawn"); lay();
   let later: ReturnType<typeof setTimeout>;
-  new ResizeObserver(() => { if (main.clientWidth !== box.w || main.clientHeight !== box.h) { clearTimeout(later); later = setTimeout(lay, 60); } }).observe(main);
+  new ResizeObserver(() => { if (main.clientWidth && (main.clientWidth !== box.w || main.clientHeight !== box.h)) { clearTimeout(later); later = setTimeout(lay, 60); } }).observe(main);
   upright.addEventListener("change", lay);
   new IntersectionObserver(([e]) => { inView = e!.isIntersecting; before = 0; ask(); }).observe(main); // nothing is drawn that nobody sees
 }

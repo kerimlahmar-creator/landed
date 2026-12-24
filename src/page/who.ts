@@ -12,14 +12,14 @@ const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector
 export function startWho(store: Store): void {
   const tube = $("#tube"), knobs = { factory: $("#factory-part"), shopper: $("#shopper-part") }, lost = $("#loss");
   const show = () => {
-    const m = money(store.now), [a, b] = cuts(store.now);
-    patch($("#parts"), parts(m)); patch($("#glow"), parts(m)); patch($("#payers"), payers(m)); patch($("#reach"), reach(m)); patch($("#etched"), etched(m)); patch($("#who-says"), who(m));
+    const m = money(store.now), [a, b] = cuts(store.now), long = tube.clientWidth, name = Math.min(0.25, 124 / long);
+    patch($("#parts"), parts(m)); patch($("#glow"), parts(m)); patch($("#payers"), payers(m, name)); patch($("#reach"), reach(m, name)); patch($("#etched"), etched(m)); patch($("#who-says"), who(m));
     patch(lost, loss(m)); lost.hidden = !lost.textContent;
     tube.classList.toggle("dry", m.rise === 0);
     for (const [id, at] of [["factory", a], ["shopper", b]] as const) {
       const knob = knobs[id], share = store.now[id];
-      knob.style.left = `${at * 100}%`; knob.classList.toggle("flip", at > 0.6);
-      knob.ariaValueNow = String(share); knob.ariaValueText = id === "factory" ? `The factory takes ${share}%, ${usd(Math.abs(m.pays.factory))}` : `Shoppers pay ${share}% of the rest, ${usd(Math.abs(m.pays.shoppers))}`;
+      knob.style.left = `${at * 100}%`; knob.classList.toggle("flip", (1 - at) * long < knob.querySelector("span")!.offsetWidth + 40);
+      knob.ariaValueNow = String(share); knob.ariaValueText = id === "factory" ? `The factory pays ${share}%, ${usd(Math.abs(m.pays.factory))}` : `Shoppers pay ${share}% of the rest, ${usd(Math.abs(m.pays.shoppers))}`;
       knob.querySelector("b")!.textContent = `${share}%`;
     }
     for (const e of document.querySelectorAll<HTMLButtonElement>("[data-set]")) e.ariaPressed = String(+e.value === store.now[e.dataset.set as "factory" | "shopper"]);
@@ -38,5 +38,6 @@ export function startWho(store: Store): void {
   }
   for (const e of document.querySelectorAll<HTMLButtonElement>("[data-set]")) e.addEventListener("click", () => set(e.dataset.set as "factory" | "shopper", +e.value));
   store.listen(lazily(tube, show));
+  new ResizeObserver(show).observe(tube);
   show();
 }
