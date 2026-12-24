@@ -1,0 +1,30 @@
+{
+ "outsider": {
+  "ruling": "N340597",
+  "shoes": 3,
+  "brands": [
+   "Adidas"
+  ],
+  "lowest": 0.525
+ },
+ "without_outsider": {
+  "verdict": "missed",
+  "shoes": 27,
+  "middle": 0.19445635090727248,
+  "lowest": 0.12133333333333333,
+  "quarter": 0.17924358974358973,
+  "three_quarters": 0.2445715676728335,
+  "highest": 0.3872727272727273,
+  "inside": 7,
+  "closer": "model"
+ },
+ "one_brand_left_out": {
+  "brands": 16,
+  "lowest": 0.19216488431439574,
+  "highest": 0.23367530609940368,
+  "missed_without": [
+   "Adidas",
+   "HMH"
+  ]
+ }
+}

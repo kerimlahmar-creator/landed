@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { MARKS as BILL, type score as scoreCompanies } from "./companies.ts";
 import type { After } from "./customs-after.ts";
 import { MARKS, type score } from "./customs.ts";
+import type { PricesAfter } from "./prices-after.ts";
 import { MARKS as SHARE, MODEL, RIVAL, type score as scorePrices, type Shoe } from "./prices.ts";
 
 type Customs = ReturnType<typeof score>;
@@ -96,18 +97,28 @@ const usd = (x: number) => `$${x.toFixed(2)}`;
 const VERDICT = { passed: "Passed.", missed: "Missed.", "can't tell": "Can't tell." } as const;
 const verdict = (v: string) => `**${VERDICT[v as keyof typeof VERDICT]}**`;
 
-function prices(r: Prices): { wrong: string[]; text: string } {
+/** The first point of the rules at which a shoe fell out, in words. */
+const POINTS: Record<string, string> = {
+  1: "Two prices for one style", 2: "On a tariff line that isn't one for sneakers",
+  3: "Not for adults, no laces, or open at the toe or heel, or the ruling doesn't say", 4: "A boot, slipper, sandal, safety shoe, or a shoe with cleats",
+};
+const inWords = (why: string) => (/^\d: /.test(why) ? POINTS[why[0]!]! : /^(replaced|modified) by/.test(why) ? "A newer ruling takes its place" : why[0]!.toUpperCase() + why.slice(1));
+
+function prices(r: Prices, after: PricesAfter | null): { wrong: string[]; text: string } {
   const { all } = r, wrong: string[] = [], range = `${pct(SHARE.low, 0)} to ${pct(SHARE.high)}`;
   if (r.verdict === "missed") wrong.push(`**Test 2 missed.** The factory gets ${pct(all.middle)} of the list price in the middle of ${all.shoes} real shoes. The rules allow ${range}.`);
   if (r.verdict === "can't tell") wrong.push(`**Test 2 can't tell.** Only ${all.shoes} shoes count, and ${SHARE.fewest} were needed.`);
+  if (after && after.without_outsider.verdict !== r.verdict) wrong.push(`**Test 2 passed only just.** ${after.outsider.shoes} of its ${all.shoes} shoes, all ${after.outsider.brands.join(" and ")}, were to come [from Dubai](https://rulings.cbp.gov/ruling/${after.outsider.ruling}), for a company that isn't ${after.outsider.brands.join(" or ")}. It paid more than half the list price, which looks like a wholesale price and not what a factory gets. The rules didn't foresee that, so they count. Without them the factory gets ${pct(after.without_outsider.middle)} in the middle, and the test would have missed.`);
+  if (after) wrong.push(`**A lot hangs on single brands in test 2.** With any one of the ${after.one_brand_left_out.brands} brands left out, the middle lies between ${pct(after.one_brand_left_out.lowest)} and ${pct(after.one_brand_left_out.highest)}. Without ${after.one_brand_left_out.missed_without.join(", or without ")}, the test would have missed. Without any one of the other ${after.one_brand_left_out.brands - after.one_brand_left_out.missed_without.length}, it still passes.`);
+  if (r.verdict === "passed" && all.middle < MODEL) wrong.push(`**The factory's part in the model is probably a little too high.** The model says ${pct(MODEL)}, and the middle of the real shoes is ${pct(all.middle)}. If each brand counts once, it is ${pct(r.each_brand_once.middle)}. The model stays as it is, because its numbers were fixed before the test.`);
   if (all.shoes) wrong.push(`**Single shoes are far from the middle.** Only ${all.inside} of ${all.shoes} lie in the range that the model shows. The factory's part goes from ${pct(all.lowest)} to ${pct(all.highest)}.`);
   if (all.shoes && r.closer === "rival") wrong.push(`**The rival is closer.** A well-known breakdown says ${pct(RIVAL, 0)}, the model says ${pct(MODEL)}, and the middle of the real shoes is ${pct(all.middle)}.`);
   const rows = (list: Shoe[]) => table(["Shoe", "Ruling", "Year", "Factory price", "List price", "Factory's part"], list.map((s) => [`${s.brand} ${s.style}`, `[${s.ruling}](https://rulings.cbp.gov/ruling/${s.ruling})`, s.year, usd(s.fob), s.url ? `[${usd(s.price)}](${s.url})` : usd(s.price), pct(s.share)]));
   const why = new Map<string, number>();
-  for (const l of r.left_out) why.set(l.why, (why.get(l.why) ?? 0) + 1);
+  for (const l of r.left_out) why.set(inWords(l.why), (why.get(inWords(l.why)) ?? 0) + 1);
   const text = [
     "## Test 2: factory prices that customs made public",
-    "Does the factory get 20% to 27% of the list price? Some customs rulings print a shoe's factory price. One AI agent took those out of the rulings, and others looked for the list prices without knowing them.",
+    "Does the factory get 20% to 27% of the list price? Some customs rulings print a shoe's factory price. One AI agent took those out of the rulings. Others looked for the list prices without knowing them, and one more opened every page and threw out what it couldn't see there.",
     all.shoes ? `${verdict(r.verdict)} In the middle of ${all.shoes} shoes, the factory gets ${pct(all.middle)} of the list price. The rules allow ${range}, from at least ${SHARE.fewest} shoes.` : `${verdict(r.verdict)} No shoe counts, and ${SHARE.fewest} were needed.`,
   ];
   if (all.shoes) text.push(
@@ -119,7 +130,7 @@ function prices(r: Prices): { wrong: string[]; text: string } {
     `Shoes that only the brand itself or one store chain sells. There is one margin instead of two, so the factory should get a bigger part. In the middle it gets ${pct(r.one_seller_chain.middle)}.`,
     rows(r.one_seller),
   );
-  text.push("### Left out", table(["Why", "Shoes"], [...why].sort((a, b) => b[1] - a[1]).map(([w, n]) => [w, n])));
+  text.push("### Left out", "Each shoe is counted at the first point where it fell out.", table(["Why", "Shoes"], [...why].sort((a, b) => b[1] - a[1]).map(([w, n]) => [w, n])));
   return { wrong, text: text.join("\n\n") };
 }
 
@@ -155,7 +166,7 @@ function companies(r: Companies): { wrong: string[]; text: string } {
 
 const one = load<Customs>("customs"), two = load<Prices>("prices"), three = load<Companies>("companies");
 const first = one ? customs(one, load<After>("customs-after")) : { wrong: [], text: "## Test 1: what US customs really charged\n\nNot run yet." };
-const second = two ? prices(two) : { wrong: [], text: "## Test 2: factory prices that customs made public\n\nNot run yet." };
+const second = two ? prices(two, load<PricesAfter>("prices-after")) : { wrong: [], text: "## Test 2: factory prices that customs made public\n\nNot run yet." };
 const third = three ? companies(three) : { wrong: [], text: "## Test 3: what shoe companies say tariffs cost them\n\nNot run yet." };
 // A test that missed or can't tell comes before the weak spots of one that passed.
 const wrong = [first, second, third].flatMap((t) => t.wrong).sort((a, b) => Number(/^\*\*Test \d/.test(b)) - Number(/^\*\*Test \d/.test(a)));

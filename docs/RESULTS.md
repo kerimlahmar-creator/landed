@@ -4,10 +4,14 @@ Written by `check/results.ts` from the numbers in `tests/results`. Nobody edits 
 
 ## What it got wrong
 
+- **Test 2 passed only just.** 3 of its 30 shoes, all Adidas, were to come [from Dubai](https://rulings.cbp.gov/ruling/N340597), for a company that isn't Adidas. It paid more than half the list price, which looks like a wholesale price and not what a factory gets. The rules didn't foresee that, so they count. Without them the factory gets 19.4% in the middle, and the test would have missed.
 - **The tariff table is worst in the years that matter most.** In 2025, only 76.3% of the quiet cases are within half a point. In 2026, only 63.9% of the quiet cases are within half a point. The 93.1% for all years together comes from the calm ones.
 - **When it is off, it is nearly always too high:** in 925 of 982 quiet cases. In 2026 customs charged 2.7% less than the table expects.
 - **In 982 of 14,166 quiet cases** the table is off by more than half a point. The biggest by value: 6404.11.90 from Vietnam in 2026 (customs charged 31.1%, the table says 32.2%); 6404.11.90 from Vietnam in 2025 (customs charged 36.0%, the table says 36.9%); 6404.11.90 from China in 2018 (customs charged 19.4%, the table says 20.0%).
 - **The worst month is 2025-05,** with a middle miss of 2.36 points.
+- **A lot hangs on single brands in test 2.** With any one of the 16 brands left out, the middle lies between 19.2% and 23.4%. Without Adidas, or without HMH, the test would have missed. Without any one of the other 14, it still passes.
+- **The factory's part in the model is probably a little too high.** The model says 23.3%, and the middle of the real shoes is 21.2%. If each brand counts once, it is 20.0%. The model stays as it is, because its numbers were fixed before the test.
+- **Single shoes are far from the middle.** Only 7 of 30 lie in the range that the model shows. The factory's part goes from 12.1% to 60.0%.
 
 ## Test 1: what US customs really charged
 
@@ -114,7 +118,73 @@ Most of these misses are small. Within 1 point are 83.7% of the quiet cases in 2
 
 ## Test 2: factory prices that customs made public
 
-Not run yet.
+Does the factory get 20% to 27% of the list price? Some customs rulings print a shoe's factory price. One AI agent took those out of the rulings. Others looked for the list prices without knowing them, and one more opened every page and threw out what it couldn't see there.
+
+**Passed.** In the middle of 30 shoes, the factory gets 21.2% of the list price. The rules allow 20% to 26.7%, from at least 12 shoes.
+
+Half of the shoes lie between 18.0% and 27.7%. The model says 23.3%, the best-known breakdown 25%, and the model is closer. If each of the 16 brands counts once, the middle is 20.0%.
+
+| Shoe | Ruling | Year | Factory price | List price | Factory's part |
+|---|---:|---:|---:|---:|---:|
+| Diesel S-Racer LC Y02873 P4438 H8960 | [N326863](https://rulings.cbp.gov/ruling/N326863) | 2022 | $27.30 | [$225.00](https://web.archive.org/web/20250118195526/https://shop.diesel.com/en/sneakers/s-racer-lc-blue/Y02873P4438H8960.html) | 12.1% |
+| Veja AW21 Condor 2 CL 012658 A | [N318926](https://rulings.cbp.gov/ruling/N318926) | 2021 | $20.16 | [$160.00](http://web.archive.org/web/20211028102508/https://www.veja-store.com/en_us/condor-2-alveomesh-natural-parme-jaune-fluo-cl0102658.html) | 12.6% |
+| Veja AW21 Marlin/LT 102614B | [N318926](https://rulings.cbp.gov/ruling/N318926) | 2021 | $25.69 | [$180.00](http://web.archive.org/web/20220120174554/https://www.veja-store.com/en_us/marlin-lt-v-knit-nil-oxford-grey-lt1002614.html) | 14.3% |
+| Melissa 32548 Melissa Kick Off | [N309765](https://rulings.cbp.gov/ruling/N309765) | 2020 | $23.00 | [$139.00](https://web.archive.org/web/20200926142103/https://www.shopmelissa.com/p/melissa-kick-off-sneaker/32548) | 16.5% |
+| Salomon C1570 XA PRO 3D CSWP | [N275798](https://rulings.cbp.gov/ruling/N275798) | 2016 | $24.00 | [$145.00](https://thetrek.co/gear-review-salomon-xa-pro-3d-cs-wp-trail-runners/) | 16.6% |
+| Melissa 32615 Melissa Be + Hello Kitty | [N309877](https://rulings.cbp.gov/ruling/N309877) | 2020 | $23.00 | [$135.00](https://web.archive.org/web/20200615204858/https://shopmelissa.com/32615-melissa-be-hello-kitty) | 17.0% |
+| Eastland Beacon | [N341987](https://rulings.cbp.gov/ruling/N341987) | 2024 | $14.32 | [$80.00](https://web.archive.org/web/20250315051256/https://eastlandshoe.com/products/mens-beacon-sneaker) | 17.9% |
+| Diesel S-Serendipity Sport Y02868 P5179 H9440 | [N326863](https://rulings.cbp.gov/ruling/N326863) | 2022 | $35.00 | [$195.00](https://web.archive.org/web/20220313015613/https://shop.diesel.com/en/sneakers/s-serendipity-sport/Y02868P4431.html) | 17.9% |
+| People Footwear NC-01H Phillips High | [N266300](https://rulings.cbp.gov/ruling/N266300) | 2015 | $15.98 | [$89.00](https://web.archive.org/web/20160502093630/http://footwearnews.com/2015/focus/athletic-outdoor/people-footwear-phillips-high-sneakers-release-172628/) | 18.0% |
+| Sam Edelman Nash/556824 | [N341161](https://rulings.cbp.gov/ruling/N341161) | 2024 | $14.50 | [$79.95](https://web.archive.org/web/20260214181406/https://www.zappos.com/p/womens-circus-ny-by-sam-edelman-nash/product/9993867) | 18.1% |
+| Melissa 32354 VWA + Brighton Sneaker | [N309879](https://rulings.cbp.gov/ruling/N309879) | 2020 | $28.50 | [$155.00](https://web.archive.org/web/20200614194326/https://shopmelissa.com/32354-vivienne-westwood-anglomania-melissa-brighton-sneaker) | 18.4% |
+| Rockport SCI7729 | [N319182](https://rulings.cbp.gov/ruling/N319182) | 2021 | $22.27 | [$120.00](https://web.archive.org/web/20220816111828/https://www.rockport.com/products/cobb-hill-women-s-skylar-bungee-sneaker-black) | 18.6% |
+| Melissa 32568 Melissa Glow Ad | [N309881](https://rulings.cbp.gov/ruling/N309881) | 2020 | $15.00 | [$79.00](https://web.archive.org/web/20200626052200/https://shopmelissa.com/32568-melissa-glow) | 19.0% |
+| Crocs On the Clock Sneaker W 209476-0WC | [N333130](https://rulings.cbp.gov/ruling/N333130) | 2023 | $13.61 | [$69.99](https://web.archive.org/web/20240917222529/https://www.crocs.com/p/on-the-clock-work-sneaker/209476.html) | 19.4% |
+| Nfinity Nfinity Flyte | [N304834](https://rulings.cbp.gov/ruling/N304834) | 2019 | $22.98 | [$109.99](https://web.archive.org/web/20200810152423/https://www.nfinity.com/products/flyte) | 20.9% |
+| Nfinity Nfinity Beast Mid Top | [N304834](https://rulings.cbp.gov/ruling/N304834) | 2019 | $25.75 | [$119.99](https://web.archive.org/web/20200804054840/https://www.nfinity.com/products/beast-mid-top) | 21.5% |
+| People Footwear NC-01 The Phillips | [N274418](https://rulings.cbp.gov/ruling/N274418) | 2016 | $13.96 | [$59.99](https://www.tillys.com/product/people-footwear-the-phillips-really-black-shoes/353702178.html) | 23.3% |
+| HOKA Anacapa Low GTX 1122017 | [N327208](https://rulings.cbp.gov/ruling/N327208) | 2022 | $36.37 | [$155.00](https://ir.deckers.com/news-events/press-releases/detail/584/hoka-one-one-launches-the-all-new-anacapa-mid-low-gtx) | 23.5% |
+| HMH Mousai | [N330553](https://rulings.cbp.gov/ruling/N330553) | 2023 | $30.10 | [$124.95](https://web.archive.org/web/20230601214240/https://butorausa.com/products/mousai) | 24.1% |
+| Skechers 64943 | [N281154](https://rulings.cbp.gov/ruling/N281154) | 2017 | $15.75 | [$65.00](http://web.archive.org/web/20170727145717/http://www.shoezoo.com/skechers-men-s-porter-zevelo-64943-blu.html) | 24.2% |
+| HMH Advance | [N322579](https://rulings.cbp.gov/ruling/N322579) | 2021 | $19.50 | [$79.00](http://web.archive.org/web/20210515181338/https://butorausa.com/products/advance) | 24.7% |
+| L.L.Bean 5663484 Eco Bay Knit Sneaker Lace Up Women's | [N320252](https://rulings.cbp.gov/ruling/N320252) | 2021 | $24.60 | [$89.00](https://web.archive.org/web/20220520111425/https://www.llbean.com/llb/shop/126638?page=womens-eco-bay-knit-sneaker-lace-up-womens&bc=474-630&feat=630-GN1&csp=f&pos=20) | 27.6% |
+| HMH Mantra | [N322578](https://rulings.cbp.gov/ruling/N322578) | 2021 | $41.65 | [$149.90](http://web.archive.org/web/20210422130923/https://butorausa.com/products/mantra) | 27.8% |
+| HMH Altura | [N322579](https://rulings.cbp.gov/ruling/N322579) | 2021 | $45.00 | [$159.90](http://web.archive.org/web/20210515173049/https://butorausa.com/products/altura) | 28.1% |
+| Salewa 63447 Men's Firetail 3 | [N283764](https://rulings.cbp.gov/ruling/N283764) | 2017 | $39.73 | [$139.00](https://gearinstitute.com/gear-review/salewa-men-s-firetail-3/) | 28.6% |
+| Salewa 64408 Men's Ultra Train | [N283764](https://rulings.cbp.gov/ruling/N283764) | 2017 | $43.17 | [$140.00](https://andrewskurka.com/salewa-ultra-train-review-hiking-running-shoe/) | 30.8% |
+| L.L.Bean 5745445 Everywhere Explorer Shoe | [N333210](https://rulings.cbp.gov/ruling/N333210) | 2023 | $38.34 | [$99.00](https://web.archive.org/web/20250117235742/https://www.llbean.com/llb/shop/129193) | 38.7% |
+| Adidas IG1636 Gazelle Indoor Glow Orange Shadow Violet | [N340597](https://rulings.cbp.gov/ruling/N340597) | 2024 | $63.00 | [$120.00](https://web.archive.org/web/20240508204903/https://www.adidas.com/us/gazelle-indoor-shoes/IG1636.html) | 52.5% |
+| Adidas IE0419 Gazelle Bold WMNS Purple | [N340597](https://rulings.cbp.gov/ruling/N340597) | 2024 | $63.00 | [$120.00](https://web.archive.org/web/20240323232905/https://www.adidas.com/us/gazelle-bold-shoes/IE0419.html) | 52.5% |
+| Adidas ID0493 Samba OG | [N340597](https://rulings.cbp.gov/ruling/N340597) | 2024 | $60.00 | [$100.00](https://web.archive.org/web/20240703221107/https://www.adidas.com/us/samba-og-shoes/ID0493.html) | 60.0% |
+
+### Shown apart: only one company earns on these
+
+Shoes that only the brand itself or one store chain sells. There is one margin instead of two, so the factory should get a bigger part. In the middle it gets 23.7%.
+
+| Shoe | Ruling | Year | Factory price | List price | Factory's part |
+|---|---:|---:|---:|---:|---:|
+| Macy's INC-LORENZO100134275 | [N319288](https://rulings.cbp.gov/ruling/N319288) | 2021 | $14.90 | [$79.99](https://www.dealdoodle.com/shop/inc-international-concepts-mens-shoes) | 18.6% |
+| Macy's Al-Elston | [N318672](https://rulings.cbp.gov/ruling/N318672) | 2021 | $11.75 | [$59.99](https://www.dealdoodle.com/shop/alfani-mens-sneakers) | 19.6% |
+| Macy's SS-Kiva | [N319553](https://rulings.cbp.gov/ruling/N319553) | 2021 | $10.75 | [$49.99](https://www.dealdoodle.com/shop/sun-stone-mens-lace-up-shoes) | 21.5% |
+| REI 22945 Traverse | [N314396](https://rulings.cbp.gov/ruling/N314396) | 2020 | $33.29 | [$150.00](https://web.archive.org/web/20210922141820/https://gearjunkie.com/footwear/rei-footwear-traverse-hiking-boots-review) | 22.2% |
+| Bala Twelves | [N314823](https://rulings.cbp.gov/ruling/N314823) | 2020 | $32.75 | [$130.00](https://www.formula4media.com/articles/bala-stands-for-the-impossible-balance-nurses-face-every-day) | 25.2% |
+| REI 22494 Beyonder | [N314396](https://rulings.cbp.gov/ruling/N314396) | 2020 | $29.23 | [$110.00](https://web.archive.org/web/20220804031901/https://www.rei.com/product/188951/rei-co-op-beyonder-shoes-womens) | 26.6% |
+| Magellan Outdoors 175535 JW Signature Boat Performance | [N327492](https://rulings.cbp.gov/ruling/N327492) | 2022 | $13.65 | [$49.99](https://web.archive.org/web/20230321214250/https://www.academy.com/p/magellan-outdoors-mens-pro-fish-jw-signature-performance-boat-shoes) | 27.3% |
+| REI 22947 Flash | [N314396](https://rulings.cbp.gov/ruling/N314396) | 2020 | $40.45 | [$130.00](https://web.archive.org/web/20211230140506/https://www.rei.com/product/188950/rei-co-op-flash-hiking-boots-mens) | 31.1% |
+
+### Left out
+
+Each shoe is counted at the first point where it fell out.
+
+| Why | Shoes |
+|---|---:|
+| Not for adults, no laces, or open at the toe or heel, or the ruling doesn't say | 493 |
+| On a tariff line that isn't one for sneakers | 92 |
+| No list price found | 76 |
+| A boot, slipper, sandal, safety shoe, or a shoe with cleats | 43 |
+| A newer ruling takes its place | 35 |
+| List price under $40 or over $250 | 2 |
+| Two prices for one style | 2 |
 
 ## Test 3: what shoe companies say tariffs cost them
 
