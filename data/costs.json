@@ -1,0 +1,176 @@
+{
+ "about": "The cost numbers. Made by scripts/make-data.mjs. Sources: docs/research/costs.md, by section.",
+ "year": 2024,
+ "numbers": [
+  {
+   "id": "fob",
+   "about": "Factory price of the Vietnam pair, share of the list price",
+   "low": 0.2,
+   "mid": 0.23333333333333334,
+   "high": 0.26666666666666666,
+   "source": "costs 4"
+  },
+  {
+   "id": "materials",
+   "about": "Materials, share of the factory price",
+   "low": 0.36,
+   "mid": 0.45,
+   "high": 0.55,
+   "source": "costs 1"
+  },
+  {
+   "id": "workers",
+   "about": "Pay of the people who make the shoe, share of the factory price",
+   "low": 0.1,
+   "mid": 0.19,
+   "high": 0.25,
+   "source": "costs 2"
+  },
+  {
+   "id": "running",
+   "about": "Workshop costs, office and development, share of the factory price",
+   "low": 0.11,
+   "mid": 0.25,
+   "high": 0.32,
+   "source": "costs 3"
+  },
+  {
+   "id": "factory_profit",
+   "about": "Factory profit before tax, share of the factory price",
+   "low": 0.02,
+   "mid": 0.11,
+   "high": 0.21,
+   "source": "costs 3"
+  },
+  {
+   "id": "effort",
+   "about": "Work per pair in another country, against Vietnam",
+   "low": 0.7,
+   "mid": 1,
+   "high": 1.3,
+   "source": "choice"
+  },
+  {
+   "id": "freight",
+   "about": "Freight and insurance, multiple of the country's figure for 2024",
+   "low": 0.7,
+   "mid": 1,
+   "high": 1.5,
+   "source": "costs 5"
+  },
+  {
+   "id": "wholesale",
+   "about": "What the store pays the brand, share of the list price",
+   "low": 0.45,
+   "mid": 0.5,
+   "high": 0.55,
+   "source": "costs 7"
+  },
+  {
+   "id": "brand_costs",
+   "about": "What the brand spends on running itself, share of the wholesale price",
+   "low": 0.25,
+   "mid": 0.3,
+   "high": 0.4,
+   "source": "costs 6"
+  },
+  {
+   "id": "brand_tax",
+   "about": "Income tax, share of the brand's profit",
+   "low": 0.13,
+   "mid": 0.2,
+   "high": 0.27,
+   "source": "costs 6"
+  },
+  {
+   "id": "discount",
+   "about": "Average discount, share of the list price",
+   "low": 0.02,
+   "mid": 0.1,
+   "high": 0.19,
+   "source": "costs 9"
+  },
+  {
+   "id": "store_costs",
+   "about": "What the store spends on running itself, share of the price paid",
+   "low": 0.32,
+   "mid": 0.37,
+   "high": 0.42,
+   "source": "costs 8"
+  }
+ ],
+ "countries": {
+  "VNM": {
+   "name": "Vietnam",
+   "hour": 2.18,
+   "freight": 0.73
+  },
+  "CHN": {
+   "name": "China",
+   "hour": 5.22,
+   "freight": 0.48
+  },
+  "IDN": {
+   "name": "Indonesia",
+   "hour": 2.78,
+   "freight": 0.62
+  },
+  "KHM": {
+   "name": "Cambodia",
+   "hour": 1.56,
+   "freight": 0.32
+  },
+  "IND": {
+   "name": "India",
+   "hour": 2.17,
+   "freight": 0.76
+  }
+ },
+ "detail": {
+  "materials": {
+   "upper": 0.42,
+   "midsole": 0.17,
+   "outsole": 0.12,
+   "laces": 0.11,
+   "box": 0.09,
+   "glue": 0.05,
+   "insole": 0.04
+  },
+  "running": {
+   "workshop": 0.48,
+   "office": 0.52
+  },
+  "brand_costs": {
+   "marketing": 0.3,
+   "warehouses": 0.2,
+   "design": 0.04,
+   "other": 0.46
+  },
+  "store_costs": {
+   "staff": 0.4,
+   "rent": 0.25,
+   "other": 0.35
+  }
+ },
+ "sliders": {
+  "price": [
+   40,
+   120,
+   200
+  ],
+  "shopper_share": [
+   0.45,
+   0.7,
+   1
+  ],
+  "factory_share": [
+   0,
+   0.05,
+   0.5
+  ],
+  "own_tariff": [
+   0,
+   200
+  ]
+ }
+}

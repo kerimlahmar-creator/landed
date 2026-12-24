@@ -1,0 +1,1378 @@
+{
+ "about": "US tariffs on sneakers. Made by scripts/make-data.mjs from docs/research/duties.md. Percent of customs value.",
+ "as_of": "2026-12-23",
+ "lines": [
+  {
+   "line": "6404.11.20",
+   "percent": 10.5,
+   "cents": 0,
+   "worth": "any",
+   "about": "Athletic, textile upper, rubber/plastic sole: over 50% of upper surface is leather incl. accessories"
+  },
+  {
+   "line": "6404.11.41",
+   "percent": 7.5,
+   "cents": 0,
+   "worth": "value <= 3.00",
+   "about": "Athletic, textile upper, rubber/plastic sole: sole only glued on, no foxing band, sole overlaps upper only at toe or heel, plant-fiber upper (e.g. cotton) and a felt-type (textile) layer covering most of the ground contact (additional U.S. note 5)"
+  },
+  {
+   "line": "6404.11.49",
+   "percent": 37.5,
+   "cents": 0,
+   "worth": "value <= 3.00",
+   "about": "Athletic, textile upper, rubber/plastic sole: sole only glued on, no foxing band, sole overlaps upper only at toe or heel, other"
+  },
+  {
+   "line": "6404.11.51",
+   "percent": 7.5,
+   "cents": 0,
+   "worth": "value <= 3.00",
+   "about": "Athletic, textile upper, rubber/plastic sole: plant-fiber upper (e.g. cotton) and a felt-type (textile) layer covering most of the ground contact (additional U.S. note 5)"
+  },
+  {
+   "line": "6404.11.59",
+   "percent": 48,
+   "cents": 0,
+   "worth": "value <= 3.00",
+   "about": "Athletic, textile upper, rubber/plastic sole: other"
+  },
+  {
+   "line": "6404.11.61",
+   "percent": 7.5,
+   "cents": 0,
+   "worth": "3.00 < value <= 6.50",
+   "about": "Athletic, textile upper, rubber/plastic sole: sole only glued on, no foxing band, sole overlaps upper only at toe or heel, plant-fiber upper (e.g. cotton) and a felt-type (textile) layer covering most of the ground contact (additional U.S. note 5)"
+  },
+  {
+   "line": "6404.11.69",
+   "percent": 37.5,
+   "cents": 0,
+   "worth": "3.00 < value <= 6.50",
+   "about": "Athletic, textile upper, rubber/plastic sole: sole only glued on, no foxing band, sole overlaps upper only at toe or heel, other"
+  },
+  {
+   "line": "6404.11.71",
+   "percent": 7.5,
+   "cents": 0,
+   "worth": "3.00 < value <= 6.50",
+   "about": "Athletic, textile upper, rubber/plastic sole: plant-fiber upper (e.g. cotton) and a felt-type (textile) layer covering most of the ground contact (additional U.S. note 5)"
+  },
+  {
+   "line": "6404.11.75",
+   "percent": 12.5,
+   "cents": 0,
+   "worth": "3.00 < value <= 6.50",
+   "about": "Athletic, textile upper, rubber/plastic sole: other textile upper and a felt-type (textile) layer covering most of the ground contact (additional U.S. note 5)"
+  },
+  {
+   "line": "6404.11.79",
+   "percent": 37.5,
+   "cents": 90,
+   "worth": "3.00 < value <= 6.50",
+   "about": "Athletic, textile upper, rubber/plastic sole: other"
+  },
+  {
+   "line": "6404.11.81",
+   "percent": 7.5,
+   "cents": 0,
+   "worth": "6.50 < value <= 12.00",
+   "about": "Athletic, textile upper, rubber/plastic sole: plant-fiber upper (e.g. cotton) and a felt-type (textile) layer covering most of the ground contact (additional U.S. note 5)"
+  },
+  {
+   "line": "6404.11.85",
+   "percent": 12.5,
+   "cents": 0,
+   "worth": "6.50 < value <= 12.00",
+   "about": "Athletic, textile upper, rubber/plastic sole: other textile upper and a felt-type (textile) layer covering most of the ground contact (additional U.S. note 5)"
+  },
+  {
+   "line": "6404.11.89",
+   "percent": 20,
+   "cents": 90,
+   "worth": "6.50 < value <= 12.00",
+   "about": "Athletic, textile upper, rubber/plastic sole: other"
+  },
+  {
+   "line": "6404.11.90",
+   "percent": 20,
+   "cents": 0,
+   "worth": "value > 12.00",
+   "about": "Athletic, textile upper, rubber/plastic sole: every other athletic shoe (men .20, women .50, other .80)"
+  },
+  {
+   "line": "6404.19.15",
+   "percent": 10.5,
+   "cents": 0,
+   "worth": "any",
+   "about": "Not athletic, textile upper, rubber/plastic sole: over 50% of upper surface is leather incl. accessories"
+  },
+  {
+   "line": "6404.19.25",
+   "percent": 7.5,
+   "cents": 0,
+   "worth": "any",
+   "about": "Not athletic, textile upper, rubber/plastic sole: slip-on or open, no rubber foxing band, under 10% rubber/plastic by weight, plant-fiber upper"
+  },
+  {
+   "line": "6404.19.30",
+   "percent": 12.5,
+   "cents": 0,
+   "worth": "any",
+   "about": "Not athletic, textile upper, rubber/plastic sole: slip-on or open, no rubber foxing band, under 10% rubber/plastic by weight, other textile upper"
+  },
+  {
+   "line": "6404.19.36",
+   "percent": 7.5,
+   "cents": 0,
+   "worth": "any",
+   "about": "Not athletic, textile upper, rubber/plastic sole: slip-on or open, no rubber foxing band, plant-fiber upper and a felt-type (textile) layer covering most of the ground contact (additional U.S. note 5)"
+  },
+  {
+   "line": "6404.19.37",
+   "percent": 12.5,
+   "cents": 0,
+   "worth": "any",
+   "about": "Not athletic, textile upper, rubber/plastic sole: slip-on or open, no rubber foxing band, other textile upper and a felt-type (textile) layer covering most of the ground contact (additional U.S. note 5)"
+  },
+  {
+   "line": "6404.19.39",
+   "percent": 37.5,
+   "cents": 0,
+   "worth": "any",
+   "about": "Not athletic, textile upper, rubber/plastic sole: slip-on or open, no rubber foxing band, other"
+  },
+  {
+   "line": "6404.19.42",
+   "percent": 7.5,
+   "cents": 0,
+   "worth": "value <= 3.00",
+   "about": "Not athletic, textile upper, rubber/plastic sole: sole only glued on, no foxing band, sole overlaps upper only at toe or heel, plant-fiber upper and a felt-type (textile) layer covering most of the ground contact (additional U.S. note 5)"
+  },
+  {
+   "line": "6404.19.47",
+   "percent": 12.5,
+   "cents": 0,
+   "worth": "value <= 3.00",
+   "about": "Not athletic, textile upper, rubber/plastic sole: sole only glued on, no foxing band, sole overlaps upper only at toe or heel, other textile upper and a felt-type (textile) layer covering most of the ground contact (additional U.S. note 5)"
+  },
+  {
+   "line": "6404.19.49",
+   "percent": 37.5,
+   "cents": 0,
+   "worth": "value <= 3.00",
+   "about": "Not athletic, textile upper, rubber/plastic sole: sole only glued on, no foxing band, sole overlaps upper only at toe or heel, other"
+  },
+  {
+   "line": "6404.19.52",
+   "percent": 7.5,
+   "cents": 0,
+   "worth": "value <= 3.00",
+   "about": "Not athletic, textile upper, rubber/plastic sole: plant-fiber upper and a felt-type (textile) layer covering most of the ground contact (additional U.S. note 5)"
+  },
+  {
+   "line": "6404.19.57",
+   "percent": 12.5,
+   "cents": 0,
+   "worth": "value <= 3.00",
+   "about": "Not athletic, textile upper, rubber/plastic sole: other textile upper and a felt-type (textile) layer covering most of the ground contact (additional U.S. note 5)"
+  },
+  {
+   "line": "6404.19.59",
+   "percent": 48,
+   "cents": 0,
+   "worth": "value <= 3.00",
+   "about": "Not athletic, textile upper, rubber/plastic sole: other"
+  },
+  {
+   "line": "6404.19.61",
+   "percent": 12.5,
+   "cents": 0,
+   "worth": "3.00 < value <= 6.50",
+   "about": "Not athletic, textile upper, rubber/plastic sole: sole only glued on, no foxing band, sole overlaps upper only at toe or heel, other textile upper and a felt-type (textile) layer covering most of the ground contact (additional U.S. note 5)"
+  },
+  {
+   "line": "6404.19.69",
+   "percent": 37.5,
+   "cents": 0,
+   "worth": "3.00 < value <= 6.50",
+   "about": "Not athletic, textile upper, rubber/plastic sole: sole only glued on, no foxing band, sole overlaps upper only at toe or heel, other"
+  },
+  {
+   "line": "6404.19.72",
+   "percent": 7.5,
+   "cents": 0,
+   "worth": "3.00 < value <= 6.50",
+   "about": "Not athletic, textile upper, rubber/plastic sole: plant-fiber upper and a felt-type (textile) layer covering most of the ground contact (additional U.S. note 5)"
+  },
+  {
+   "line": "6404.19.77",
+   "percent": 12.5,
+   "cents": 0,
+   "worth": "3.00 < value <= 6.50",
+   "about": "Not athletic, textile upper, rubber/plastic sole: other textile upper and a felt-type (textile) layer covering most of the ground contact (additional U.S. note 5)"
+  },
+  {
+   "line": "6404.19.79",
+   "percent": 37.5,
+   "cents": 90,
+   "worth": "3.00 < value <= 6.50",
+   "about": "Not athletic, textile upper, rubber/plastic sole: other"
+  },
+  {
+   "line": "6404.19.82",
+   "percent": 7.5,
+   "cents": 0,
+   "worth": "6.50 < value <= 12.00",
+   "about": "Not athletic, textile upper, rubber/plastic sole: plant-fiber upper and a felt-type (textile) layer covering most of the ground contact (additional U.S. note 5)"
+  },
+  {
+   "line": "6404.19.87",
+   "percent": 12.5,
+   "cents": 0,
+   "worth": "6.50 < value <= 12.00",
+   "about": "Not athletic, textile upper, rubber/plastic sole: other textile upper and a felt-type (textile) layer covering most of the ground contact (additional U.S. note 5)"
+  },
+  {
+   "line": "6404.19.89",
+   "percent": 20,
+   "cents": 90,
+   "worth": "6.50 < value <= 12.00",
+   "about": "Not athletic, textile upper, rubber/plastic sole: other"
+  },
+  {
+   "line": "6404.19.90",
+   "percent": 9,
+   "cents": 0,
+   "worth": "value > 12.00",
+   "about": "Not athletic, textile upper, rubber/plastic sole: every other laced or fastened shoe (men .30, women .60, other .90)"
+  },
+  {
+   "line": "6402.91.40",
+   "percent": 6,
+   "cents": 0,
+   "worth": "any",
+   "about": "Rubber/plastic upper and sole, covers the ankle: over 90% of upper surface rubber/plastic incl. accessories, no foxing or foxing-like band, not protective"
+  },
+  {
+   "line": "6402.91.60",
+   "percent": 48,
+   "cents": 0,
+   "worth": "value <= 3.00",
+   "about": "Rubber/plastic upper and sole, covers the ankle: other"
+  },
+  {
+   "line": "6402.91.70",
+   "percent": 37.5,
+   "cents": 90,
+   "worth": "3.00 < value <= 6.50",
+   "about": "Rubber/plastic upper and sole, covers the ankle: other"
+  },
+  {
+   "line": "6402.91.80",
+   "percent": 20,
+   "cents": 90,
+   "worth": "6.50 < value <= 12.00",
+   "about": "Rubber/plastic upper and sole, covers the ankle: other"
+  },
+  {
+   "line": "6402.91.90",
+   "percent": 20,
+   "cents": 0,
+   "worth": "value > 12.00",
+   "about": "Rubber/plastic upper and sole, covers the ankle: other (tennis, basketball, gym, training .05)"
+  },
+  {
+   "line": "6402.99.31",
+   "percent": 6,
+   "cents": 0,
+   "worth": "any",
+   "about": "Rubber/plastic upper and sole, below the ankle: over 90% of upper surface rubber/plastic incl. accessories, no foxing or foxing-like band, not protective (tennis, basketball, gym, training .15)"
+  },
+  {
+   "line": "6402.99.41",
+   "percent": 12.5,
+   "cents": 0,
+   "worth": "any",
+   "about": "Rubber/plastic upper and sole, below the ankle: slip-on or open, no rubber foxing band and a felt-type (textile) layer covering most of the ground contact (additional U.S. note 5)"
+  },
+  {
+   "line": "6402.99.49",
+   "percent": 37.5,
+   "cents": 0,
+   "worth": "any",
+   "about": "Rubber/plastic upper and sole, below the ankle: slip-on or open, no rubber foxing band, other"
+  },
+  {
+   "line": "6402.99.61",
+   "percent": 12.5,
+   "cents": 0,
+   "worth": "value <= 3.00",
+   "about": "Rubber/plastic upper and sole, below the ankle: other and a felt-type (textile) layer covering most of the ground contact (additional U.S. note 5)"
+  },
+  {
+   "line": "6402.99.69",
+   "percent": 48,
+   "cents": 0,
+   "worth": "value <= 3.00",
+   "about": "Rubber/plastic upper and sole, below the ankle: other"
+  },
+  {
+   "line": "6402.99.71",
+   "percent": 12.5,
+   "cents": 0,
+   "worth": "3.00 < value <= 6.50",
+   "about": "Rubber/plastic upper and sole, below the ankle: other and a felt-type (textile) layer covering most of the ground contact (additional U.S. note 5)"
+  },
+  {
+   "line": "6402.99.79",
+   "percent": 37.5,
+   "cents": 90,
+   "worth": "3.00 < value <= 6.50",
+   "about": "Rubber/plastic upper and sole, below the ankle: other"
+  },
+  {
+   "line": "6402.99.80",
+   "percent": 20,
+   "cents": 90,
+   "worth": "6.50 < value <= 12.00",
+   "about": "Rubber/plastic upper and sole, below the ankle: other (tennis, basketball, gym, training .05)"
+  },
+  {
+   "line": "6402.99.90",
+   "percent": 20,
+   "cents": 0,
+   "worth": "value > 12.00",
+   "about": "Rubber/plastic upper and sole, below the ankle: other (tennis, basketball, gym, training .05)"
+  },
+  {
+   "line": "6403.91.60",
+   "percent": 8.5,
+   "cents": 0,
+   "worth": "any",
+   "about": "Leather upper, rubber/plastic/composition-leather sole, covers the ankle, not welt: men, youths and boys (tennis, basketball, gym, training men .30/.40)"
+  },
+  {
+   "line": "6403.91.90",
+   "percent": 10,
+   "cents": 0,
+   "worth": "any",
+   "about": "Leather upper, rubber/plastic/composition-leather sole, covers the ankle, not welt: other persons"
+  },
+  {
+   "line": "6403.99.60",
+   "percent": 8.5,
+   "cents": 0,
+   "worth": "any",
+   "about": "Leather upper, rubber/plastic/composition-leather sole, below the ankle, not welt: men, youths and boys (tennis, basketball, gym, training men .30/.40)"
+  },
+  {
+   "line": "6403.99.75",
+   "percent": 7,
+   "cents": 0,
+   "worth": "value <= 2.50",
+   "about": "Leather upper, rubber/plastic/composition-leather sole, below the ankle, not welt: other persons"
+  },
+  {
+   "line": "6403.99.90",
+   "percent": 10,
+   "cents": 0,
+   "worth": "value > 2.50",
+   "about": "Leather upper, rubber/plastic/composition-leather sole, below the ankle, not welt: other persons (tennis, basketball women .21/.31)"
+  }
+ ],
+ "extras": [
+  {
+   "country": "CHN",
+   "name": "China technology case (Section 301)",
+   "law": "Section 301 China List 4A (Trade Act of 1974; HTS 9903.88.15)",
+   "lines": [
+    "6404.11.20",
+    "6404.11.71",
+    "6404.11.79",
+    "6404.11.81",
+    "6404.11.89",
+    "6404.11.90",
+    "6404.19.15",
+    "6404.19.25",
+    "6404.19.39",
+    "6404.19.79",
+    "6404.19.82",
+    "6404.19.89",
+    "6404.19.90",
+    "6402.91.60",
+    "6402.91.80",
+    "6402.91.90",
+    "6402.99.49",
+    "6402.99.80",
+    "6402.99.90",
+    "6403.91.60",
+    "6403.91.90",
+    "6403.99.60",
+    "6403.99.90"
+   ],
+   "percent": 15,
+   "how": "add",
+   "first": "2019-09-01",
+   "last": "2020-02-13",
+   "at_sea": []
+  },
+  {
+   "country": "CHN",
+   "name": "China technology case (Section 301)",
+   "law": "Section 301 China List 4A (Trade Act of 1974; HTS 9903.88.15)",
+   "lines": [
+    "6404.11.20",
+    "6404.11.71",
+    "6404.11.79",
+    "6404.11.81",
+    "6404.11.89",
+    "6404.11.90",
+    "6404.19.15",
+    "6404.19.25",
+    "6404.19.39",
+    "6404.19.79",
+    "6404.19.82",
+    "6404.19.89",
+    "6404.19.90",
+    "6402.91.60",
+    "6402.91.80",
+    "6402.91.90",
+    "6402.99.49",
+    "6402.99.80",
+    "6402.99.90",
+    "6403.91.60",
+    "6403.91.90",
+    "6403.99.60",
+    "6403.99.90"
+   ],
+   "percent": 7.5,
+   "how": "add",
+   "first": "2020-02-14",
+   "last": null,
+   "at_sea": []
+  },
+  {
+   "country": "CHN",
+   "name": "Fentanyl duty (IEEPA)",
+   "law": "IEEPA fentanyl (EO 14195 and later; HTS 9903.01.20, then 9903.01.24)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2025-02-04",
+   "last": "2025-03-03",
+   "at_sea": [
+    {
+     "loaded_before": "2025-02-01",
+     "entered_before": "2025-03-07",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "CHN",
+   "name": "Fentanyl duty (IEEPA)",
+   "law": "IEEPA fentanyl (EO 14195 and later; HTS 9903.01.20, then 9903.01.24)",
+   "lines": "all",
+   "percent": 20,
+   "how": "add",
+   "first": "2025-03-04",
+   "last": "2025-11-09",
+   "at_sea": [
+    {
+     "loaded_before": "2025-02-01",
+     "entered_before": "2025-03-07",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "CHN",
+   "name": "Fentanyl duty (IEEPA)",
+   "law": "IEEPA fentanyl (EO 14195 and later; HTS 9903.01.20, then 9903.01.24)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2025-11-10",
+   "last": "2026-02-23",
+   "at_sea": []
+  },
+  {
+   "country": "CHN",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14257 as amended; HTS 9903.01.25)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2025-04-05",
+   "last": "2025-04-08",
+   "at_sea": [
+    {
+     "loaded_before": "2025-04-05",
+     "entered_before": "2025-06-16",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "CHN",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14257 as amended; HTS 9903.01.63)",
+   "lines": "all",
+   "percent": 84,
+   "how": "add",
+   "first": "2025-04-09",
+   "last": "2025-04-09",
+   "at_sea": [
+    {
+     "loaded_before": "2025-04-05",
+     "entered_before": "2025-06-16",
+     "percent": 0
+    },
+    {
+     "loaded_before": "2025-04-09",
+     "entered_before": "2025-06-16",
+     "percent": 10
+    }
+   ]
+  },
+  {
+   "country": "CHN",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14257 as amended; HTS 9903.01.63)",
+   "lines": "all",
+   "percent": 125,
+   "how": "add",
+   "first": "2025-04-10",
+   "last": "2025-05-13",
+   "at_sea": [
+    {
+     "loaded_before": "2025-04-05",
+     "entered_before": "2025-06-16",
+     "percent": 0
+    },
+    {
+     "loaded_before": "2025-04-10",
+     "entered_before": "2025-06-16",
+     "percent": 10
+    }
+   ]
+  },
+  {
+   "country": "CHN",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14257 as amended; HTS 9903.01.25)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2025-05-14",
+   "last": "2026-02-23",
+   "at_sea": [
+    {
+     "loaded_before": "2025-04-05",
+     "entered_before": "2025-06-16",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "VNM",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14257 as amended; HTS 9903.01.25)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2025-04-05",
+   "last": "2025-04-08",
+   "at_sea": [
+    {
+     "loaded_before": "2025-04-05",
+     "entered_before": "2025-06-16",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "VNM",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14257 as amended; HTS 9903.01.72)",
+   "lines": "all",
+   "percent": 46,
+   "how": "add",
+   "first": "2025-04-09",
+   "last": "2025-04-09",
+   "at_sea": [
+    {
+     "loaded_before": "2025-04-05",
+     "entered_before": "2025-06-16",
+     "percent": 0
+    },
+    {
+     "loaded_before": "2025-04-09",
+     "entered_before": "2025-06-16",
+     "percent": 10
+    }
+   ]
+  },
+  {
+   "country": "VNM",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14257 as amended; HTS 9903.01.25)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2025-04-10",
+   "last": "2025-08-06",
+   "at_sea": [
+    {
+     "loaded_before": "2025-04-05",
+     "entered_before": "2025-06-16",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "VNM",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14326; HTS 9903.02.69)",
+   "lines": "all",
+   "percent": 20,
+   "how": "add",
+   "first": "2025-08-07",
+   "last": "2026-02-23",
+   "at_sea": [
+    {
+     "loaded_before": "2025-08-07",
+     "entered_before": "2025-10-05",
+     "percent": 10,
+     "how": "add"
+    }
+   ]
+  },
+  {
+   "country": "IDN",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14257 as amended; HTS 9903.01.25)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2025-04-05",
+   "last": "2025-04-08",
+   "at_sea": [
+    {
+     "loaded_before": "2025-04-05",
+     "entered_before": "2025-06-16",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "IDN",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14257 as amended; HTS 9903.01.61)",
+   "lines": "all",
+   "percent": 32,
+   "how": "add",
+   "first": "2025-04-09",
+   "last": "2025-04-09",
+   "at_sea": [
+    {
+     "loaded_before": "2025-04-05",
+     "entered_before": "2025-06-16",
+     "percent": 0
+    },
+    {
+     "loaded_before": "2025-04-09",
+     "entered_before": "2025-06-16",
+     "percent": 10
+    }
+   ]
+  },
+  {
+   "country": "IDN",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14257 as amended; HTS 9903.01.25)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2025-04-10",
+   "last": "2025-08-06",
+   "at_sea": [
+    {
+     "loaded_before": "2025-04-05",
+     "entered_before": "2025-06-16",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "IDN",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14326; HTS 9903.02.27)",
+   "lines": "all",
+   "percent": 19,
+   "how": "add",
+   "first": "2025-08-07",
+   "last": "2026-02-23",
+   "at_sea": [
+    {
+     "loaded_before": "2025-08-07",
+     "entered_before": "2025-10-05",
+     "percent": 10,
+     "how": "add"
+    }
+   ]
+  },
+  {
+   "country": "KHM",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14257 as amended; HTS 9903.01.25)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2025-04-05",
+   "last": "2025-04-08",
+   "at_sea": [
+    {
+     "loaded_before": "2025-04-05",
+     "entered_before": "2025-06-16",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "KHM",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14257 as amended; HTS 9903.01.75)",
+   "lines": "all",
+   "percent": 49,
+   "how": "add",
+   "first": "2025-04-09",
+   "last": "2025-04-09",
+   "at_sea": [
+    {
+     "loaded_before": "2025-04-05",
+     "entered_before": "2025-06-16",
+     "percent": 0
+    },
+    {
+     "loaded_before": "2025-04-09",
+     "entered_before": "2025-06-16",
+     "percent": 10
+    }
+   ]
+  },
+  {
+   "country": "KHM",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14257 as amended; HTS 9903.01.25)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2025-04-10",
+   "last": "2025-08-06",
+   "at_sea": [
+    {
+     "loaded_before": "2025-04-05",
+     "entered_before": "2025-06-16",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "KHM",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14326; HTS 9903.02.11)",
+   "lines": "all",
+   "percent": 19,
+   "how": "add",
+   "first": "2025-08-07",
+   "last": "2026-02-23",
+   "at_sea": [
+    {
+     "loaded_before": "2025-08-07",
+     "entered_before": "2025-10-05",
+     "percent": 10,
+     "how": "add"
+    }
+   ]
+  },
+  {
+   "country": "IND",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14257 as amended; HTS 9903.01.25)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2025-04-05",
+   "last": "2025-04-08",
+   "at_sea": [
+    {
+     "loaded_before": "2025-04-05",
+     "entered_before": "2025-06-16",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "IND",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14257 as amended; HTS 9903.01.55)",
+   "lines": "all",
+   "percent": 26,
+   "how": "add",
+   "first": "2025-04-09",
+   "last": "2025-04-09",
+   "at_sea": [
+    {
+     "loaded_before": "2025-04-05",
+     "entered_before": "2025-06-16",
+     "percent": 0
+    },
+    {
+     "loaded_before": "2025-04-09",
+     "entered_before": "2025-06-16",
+     "percent": 10
+    }
+   ]
+  },
+  {
+   "country": "IND",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14257 as amended; HTS 9903.01.25)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2025-04-10",
+   "last": "2025-08-06",
+   "at_sea": [
+    {
+     "loaded_before": "2025-04-05",
+     "entered_before": "2025-06-16",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "IND",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14326; HTS 9903.02.26)",
+   "lines": "all",
+   "percent": 25,
+   "how": "add",
+   "first": "2025-08-07",
+   "last": "2026-02-23",
+   "at_sea": [
+    {
+     "loaded_before": "2025-08-07",
+     "entered_before": "2025-10-05",
+     "percent": 10,
+     "how": "add"
+    }
+   ]
+  },
+  {
+   "country": "IND",
+   "name": "Russian oil duty (IEEPA)",
+   "law": "IEEPA Russian oil (EO 14329; HTS 9903.01.84)",
+   "lines": "all",
+   "percent": 25,
+   "how": "add",
+   "first": "2025-08-27",
+   "last": "2026-02-06",
+   "at_sea": [
+    {
+     "loaded_before": "2025-08-27",
+     "entered_before": "2025-09-17",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "BGD",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14257 as amended; HTS 9903.01.25)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2025-04-05",
+   "last": "2025-04-08",
+   "at_sea": [
+    {
+     "loaded_before": "2025-04-05",
+     "entered_before": "2025-06-16",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "BGD",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14257 as amended; HTS 9903.01.66)",
+   "lines": "all",
+   "percent": 37,
+   "how": "add",
+   "first": "2025-04-09",
+   "last": "2025-04-09",
+   "at_sea": [
+    {
+     "loaded_before": "2025-04-05",
+     "entered_before": "2025-06-16",
+     "percent": 0
+    },
+    {
+     "loaded_before": "2025-04-09",
+     "entered_before": "2025-06-16",
+     "percent": 10
+    }
+   ]
+  },
+  {
+   "country": "BGD",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14257 as amended; HTS 9903.01.25)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2025-04-10",
+   "last": "2025-08-06",
+   "at_sea": [
+    {
+     "loaded_before": "2025-04-05",
+     "entered_before": "2025-06-16",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "BGD",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14326; HTS 9903.02.05)",
+   "lines": "all",
+   "percent": 20,
+   "how": "add",
+   "first": "2025-08-07",
+   "last": "2026-02-23",
+   "at_sea": [
+    {
+     "loaded_before": "2025-08-07",
+     "entered_before": "2025-10-05",
+     "percent": 10,
+     "how": "add"
+    }
+   ]
+  },
+  {
+   "country": "ITA",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14257 as amended; HTS 9903.01.25)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2025-04-05",
+   "last": "2025-04-08",
+   "at_sea": [
+    {
+     "loaded_before": "2025-04-05",
+     "entered_before": "2025-06-16",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "ITA",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14257 as amended; HTS 9903.01.50)",
+   "lines": "all",
+   "percent": 20,
+   "how": "add",
+   "first": "2025-04-09",
+   "last": "2025-04-09",
+   "at_sea": [
+    {
+     "loaded_before": "2025-04-05",
+     "entered_before": "2025-06-16",
+     "percent": 0
+    },
+    {
+     "loaded_before": "2025-04-09",
+     "entered_before": "2025-06-16",
+     "percent": 10
+    }
+   ]
+  },
+  {
+   "country": "ITA",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14257 as amended; HTS 9903.01.25)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2025-04-10",
+   "last": "2025-08-06",
+   "at_sea": [
+    {
+     "loaded_before": "2025-04-05",
+     "entered_before": "2025-06-16",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "ITA",
+   "name": "Reciprocal duty (IEEPA)",
+   "law": "IEEPA reciprocal (EO 14326, EU total of 15%; HTS 9903.02.19 and 9903.02.20)",
+   "lines": "all",
+   "percent": 15,
+   "how": "raise_to",
+   "first": "2025-08-07",
+   "last": "2026-02-23",
+   "at_sea": [
+    {
+     "loaded_before": "2025-08-07",
+     "entered_before": "2025-10-05",
+     "percent": 10,
+     "how": "add"
+    }
+   ]
+  },
+  {
+   "country": "MEX",
+   "name": "Border duty (IEEPA)",
+   "law": "IEEPA southern border (EO 14194; HTS 9903.01.01)",
+   "lines": "all",
+   "percent": 25,
+   "how": "add",
+   "first": "2025-03-04",
+   "last": "2025-03-06",
+   "at_sea": []
+  },
+  {
+   "country": "MEX",
+   "name": "Border duty (IEEPA)",
+   "law": "IEEPA southern border (EO 14194; HTS 9903.01.01)",
+   "lines": "all",
+   "percent": 25,
+   "how": "add",
+   "first": "2025-03-07",
+   "last": "2026-02-23",
+   "at_sea": []
+  },
+  {
+   "country": "CHN",
+   "name": "10% surcharge (Section 122)",
+   "law": "Section 122 surcharge (Proclamation 11012; HTS 9903.03.01)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2026-02-24",
+   "last": "2026-07-23",
+   "at_sea": [
+    {
+     "loaded_before": "2026-02-24",
+     "entered_before": "2026-02-28",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "VNM",
+   "name": "10% surcharge (Section 122)",
+   "law": "Section 122 surcharge (Proclamation 11012; HTS 9903.03.01)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2026-02-24",
+   "last": "2026-07-23",
+   "at_sea": [
+    {
+     "loaded_before": "2026-02-24",
+     "entered_before": "2026-02-28",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "IDN",
+   "name": "10% surcharge (Section 122)",
+   "law": "Section 122 surcharge (Proclamation 11012; HTS 9903.03.01)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2026-02-24",
+   "last": "2026-07-23",
+   "at_sea": [
+    {
+     "loaded_before": "2026-02-24",
+     "entered_before": "2026-02-28",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "KHM",
+   "name": "10% surcharge (Section 122)",
+   "law": "Section 122 surcharge (Proclamation 11012; HTS 9903.03.01)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2026-02-24",
+   "last": "2026-07-23",
+   "at_sea": [
+    {
+     "loaded_before": "2026-02-24",
+     "entered_before": "2026-02-28",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "IND",
+   "name": "10% surcharge (Section 122)",
+   "law": "Section 122 surcharge (Proclamation 11012; HTS 9903.03.01)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2026-02-24",
+   "last": "2026-07-23",
+   "at_sea": [
+    {
+     "loaded_before": "2026-02-24",
+     "entered_before": "2026-02-28",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "BGD",
+   "name": "10% surcharge (Section 122)",
+   "law": "Section 122 surcharge (Proclamation 11012; HTS 9903.03.01)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2026-02-24",
+   "last": "2026-07-23",
+   "at_sea": [
+    {
+     "loaded_before": "2026-02-24",
+     "entered_before": "2026-02-28",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "ITA",
+   "name": "10% surcharge (Section 122)",
+   "law": "Section 122 surcharge (Proclamation 11012; HTS 9903.03.01)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2026-02-24",
+   "last": "2026-07-23",
+   "at_sea": [
+    {
+     "loaded_before": "2026-02-24",
+     "entered_before": "2026-02-28",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "MEX",
+   "name": "10% surcharge (Section 122)",
+   "law": "Section 122 surcharge (Proclamation 11012; HTS 9903.03.01)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2026-02-24",
+   "last": "2026-07-23",
+   "at_sea": [
+    {
+     "loaded_before": "2026-02-24",
+     "entered_before": "2026-02-28",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "CHN",
+   "name": "Forced labor duty (Section 301)",
+   "law": "Section 301 forced labor (91 FR 47318; HTS 9903.05.31)",
+   "lines": "all",
+   "percent": 12.5,
+   "how": "add",
+   "first": "2026-07-24",
+   "last": null,
+   "at_sea": [
+    {
+     "loaded_before": "2026-07-24",
+     "entered_before": "2026-07-28",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "VNM",
+   "name": "Forced labor duty (Section 301)",
+   "law": "Section 301 forced labor (91 FR 47318; HTS 9903.05.84)",
+   "lines": "all",
+   "percent": 12.5,
+   "how": "add",
+   "first": "2026-07-24",
+   "last": null,
+   "at_sea": [
+    {
+     "loaded_before": "2026-07-24",
+     "entered_before": "2026-07-28",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "IDN",
+   "name": "Forced labor duty (Section 301)",
+   "law": "Section 301 forced labor (91 FR 47318; HTS 9903.05.45)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2026-07-24",
+   "last": null,
+   "at_sea": [
+    {
+     "loaded_before": "2026-07-24",
+     "entered_before": "2026-07-28",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "KHM",
+   "name": "Forced labor duty (Section 301)",
+   "law": "Section 301 forced labor (91 FR 47318; HTS 9903.05.28)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2026-07-24",
+   "last": null,
+   "at_sea": [
+    {
+     "loaded_before": "2026-07-24",
+     "entered_before": "2026-07-28",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "IND",
+   "name": "Forced labor duty (Section 301)",
+   "law": "Section 301 forced labor (91 FR 47318; HTS 9903.05.44)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2026-07-24",
+   "last": null,
+   "at_sea": [
+    {
+     "loaded_before": "2026-07-24",
+     "entered_before": "2026-07-28",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "BGD",
+   "name": "Forced labor duty (Section 301)",
+   "law": "Section 301 forced labor (91 FR 47318; HTS 9903.05.26)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2026-07-24",
+   "last": null,
+   "at_sea": [
+    {
+     "loaded_before": "2026-07-24",
+     "entered_before": "2026-07-28",
+     "percent": 0
+    }
+   ]
+  },
+  {
+   "country": "ITA",
+   "name": "Forced labor duty (Section 301)",
+   "law": "Section 301 forced labor (91 FR 47318, EU total of 10%; HTS 9903.05.38 and 9903.05.39)",
+   "lines": "all",
+   "percent": 10,
+   "how": "raise_to",
+   "first": "2026-07-24",
+   "last": null,
+   "at_sea": []
+  },
+  {
+   "country": "MEX",
+   "name": "Forced labor duty (Section 301)",
+   "law": "Section 301 forced labor (91 FR 47318; HTS 9903.05.55)",
+   "lines": "all",
+   "percent": 10,
+   "how": "add",
+   "first": "2026-07-24",
+   "last": null,
+   "at_sea": [
+    {
+     "loaded_before": "2026-07-24",
+     "entered_before": "2026-07-28",
+     "percent": 0
+    }
+   ]
+  }
+ ],
+ "proposed": {
+  "about": "Proposed on December 3, 2026, not in force. Takes the place of the forced labor duty.",
+  "replaces": "Forced labor duty (Section 301)",
+  "percent": {
+   "VNM": 35,
+   "CHN": 20,
+   "IDN": 18,
+   "KHM": 18,
+   "IND": 25
+  }
+ },
+ "settings": {
+  "2024": "2024-07-01",
+  "2025-10": "2025-10-15",
+  "today": "2026-12-23"
+ },
+ "port_fees_percent": {
+  "processing": 0.3464,
+  "harbor": 0.125
+ },
+ "sea_days": {
+  "CHN": [
+   15,
+   45
+  ],
+  "VNM": [
+   20,
+   45
+  ],
+  "IDN": [
+   20,
+   45
+  ],
+  "KHM": [
+   20,
+   45
+  ],
+  "IND": [
+   25,
+   45
+  ],
+  "BGD": [
+   25,
+   45
+  ],
+  "ITA": [
+   14,
+   25
+  ]
+ }
+}
