@@ -15,8 +15,7 @@ export interface Choice {
   /** Percent of the rise that the shopper pays, and of the tariff that the factory absorbs. */
   shopper: number;
   factory: number;
-  apart: boolean;
-  /** Degrees. */
+  /** How far the shoe is turned, in degrees. */
   turn: number;
 }
 
@@ -25,12 +24,12 @@ export const COUNTRIES: { id: Country; name: string }[] = [
 ];
 export const UPPERS: { id: Upper; name: string }[] = [{ id: "textile", name: "Knit" }, { id: "plastic", name: "Plastic" }, { id: "leather", name: "Leather" }];
 export const USES: { id: Use; name: string }[] = [{ id: "sport", name: "Sport" }, { id: "casual", name: "Everyday" }];
-export const BANDS = [{ id: false, name: "At the sole" }, { id: true, name: "Up the side" }];
+export const BANDS = [{ id: false, name: "only at the sole" }, { id: true, name: "up the side" }];
 export const DAYS: { id: Day; name: string }[] = [{ id: "2024", name: "2024" }, { id: "2025-10", name: "Oct 2025" }, { id: "today", name: "Today" }, { id: "proposed", name: "Proposed" }, { id: "own", name: "Your own" }];
 
 export const OPENS: Choice = {
   price: START.price, country: START.after.country, upper: START.after.upper, use: START.after.use, band: START.after.band,
-  day: "today", own: 50, shopper: START.shopper_share * 100, factory: START.factory_share * 100, apart: false, turn: 0,
+  day: "today", own: 50, shopper: START.shopper_share * 100, factory: START.factory_share * 100, turn: 0,
 };
 export const LIMITS = { price: [40, 200], own: [0, 200], shopper: [0, 100], factory: [0, 50] } as const;
 
@@ -40,7 +39,7 @@ const flag = (v: string) => (v === "1" ? true : v === "0" ? false : undefined);
 const READ: { [K in keyof Choice]: [string, (v: string) => Choice[K] | undefined] } = {
   price: ["price", number(LIMITS.price)], country: ["country", oneOf(COUNTRIES)], upper: ["upper", oneOf(UPPERS)], use: ["use", oneOf(USES)], band: ["band", flag],
   day: ["tariff", oneOf(DAYS)], own: ["own", number(LIMITS.own)], shopper: ["shopper", number(LIMITS.shopper)], factory: ["factory", number(LIMITS.factory)],
-  apart: ["apart", flag], turn: ["turn", number([-180, 180])],
+  turn: ["turn", number([-180, 180])],
 };
 const keys = Object.keys(READ) as (keyof Choice)[];
 
@@ -71,3 +70,24 @@ export const toSettings = (c: Choice): Settings => ({
 
 /** True if only the tariff differs from the pair before. The law asks about use only for textile, and about rubber only for plastic. */
 export const samePair = (c: Choice) => c.country === START.before.country && c.upper === START.before.upper && c.use === START.before.use;
+
+/** One place for the choice. Whoever draws something listens to it. */
+export interface Store {
+  readonly now: Choice;
+  set(part: Partial<Choice>): void;
+  listen(hear: (now: Choice, before: Choice) => void): void;
+}
+export function makeStore(first: Choice): Store {
+  let now = first;
+  const all: ((now: Choice, before: Choice) => void)[] = [];
+  return {
+    get now() { return now; },
+    set(part) {
+      const before = now, next = { ...now, ...part };
+      if (keys.every((k) => next[k] === before[k])) return;
+      now = next;
+      for (const hear of all) hear(now, before);
+    },
+    listen: (hear) => void all.push(hear),
+  };
+}

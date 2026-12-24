@@ -4,13 +4,133 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Landed: who gets your $120?</title>
-    <meta name="description" content="A pair of sneakers, and its price as a stack of shipping containers. See who gets the money, and who pays when the tariff changes." />
-    <meta name="theme-color" content="#f6bcc8" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2393cbea' d='M2 2h28v12H2z'/%3E%3Cpath fill='%231e4fa8' d='M2 14h28v7H2z'/%3E%3Cpath fill='%23e0261b' d='M2 21h28v3H2z'/%3E%3Cpath fill='%232f5f58' d='M2 24h28v6H2z'/%3E%3C/svg%3E" />
+    <meta name="description" content="A $120 pair of sneakers as a glass shoe, filled with the money and who gets it. Raise the tariff, and it runs over." />
+    <meta name="theme-color" content="#eff0f0" />
+    <meta name="color-scheme" content="light" />
+    <script>document.documentElement.className = "js";</script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3CclipPath id='a'%3E%3Crect x='8' y='2' width='16' height='28' rx='4'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23a)'%3E%3Cpath fill='%23dfe8ec' d='M0 0h32v32H0z'/%3E%3Cpath fill='%2393d8bf' d='M0 7h32v9H0z'/%3E%3Cpath fill='%230a5596' d='M0 16h32v5H0z'/%3E%3Cpath fill='%23d3121d' d='M0 21h32v3H0z'/%3E%3Cpath fill='%236b30a4' d='M0 24h32v2H0z'/%3E%3Cpath fill='%232a7d42' d='M0 26h32v6H0z'/%3E%3C/g%3E%3Crect x='8' y='2' width='16' height='28' rx='4' fill='none' stroke='%2310171b' stroke-width='1.5'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./src/page/page.css" />
+    <!--liquids-->
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>This page needs JavaScript to work out the price.</noscript>
-    <script type="module" src="./src/main.tsx"></script>
+    <main>
+      <section id="bottle" aria-labelledby="title">
+        <canvas aria-hidden="true"></canvas>
+        <svg id="lines" aria-hidden="true"></svg>
+        <h1 id="title"><span>Who gets</span> <span>your $120?</span></h1>
+        <noscript><img class="still" src="./src/page/still.webp" width="1500" height="860" alt="A sneaker made of clear glass, filled with eight layers of colored liquid. A little has run over onto the table." /></noscript>
+        <div id="turn" role="slider" tabindex="0" aria-label="Turn the glass shoe" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0"></div>
+        <div id="pull" role="slider" tabindex="0" aria-label="Pull the tariff up or down" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="200" aria-valuenow="0"><i></i><span><b id="rate"></b> of the factory’s price</span></div>
+        <ul id="list" role="list"><!--list--></ul>
+        <div hidden><li id="knob"><input id="slide" type="range" min="0" max="200" step="1" aria-label="Your own tariff" /><p id="share"></p></li></div>
+        <p id="short"><!--first--></p>
+        <p id="hint"></p>
+      </section>
+
+      <section id="who" aria-labelledby="who-title">
+        <h2 id="who-title">Who pays for the rise?</h2>
+        <div class="says">
+          <p class="ask">US tariff <!--day--></p>
+          <p id="who-says"><!--who--></p>
+          <p id="loss" hidden></p>
+        </div>
+        <div class="bench">
+          <ul id="payers" role="list"><!--payers--></ul>
+          <svg id="reach" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><!--reach--></svg>
+          <div id="tube">
+            <div id="glow" aria-hidden="true"><!--parts--></div>
+            <div id="parts" aria-hidden="true"><!--parts--></div>
+            <div id="etched" aria-hidden="true"><!--etched--></div>
+            <div id="factory-part" class="knob" role="slider" tabindex="0" aria-label="What the factory takes" aria-valuemin="0" aria-valuemax="50" aria-valuenow="5"><i></i><span>The factory takes <b>5%</b></span></div>
+            <div id="shopper-part" class="knob" role="slider" tabindex="0" aria-label="What shoppers pay of the rest" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><i></i><span>Shoppers pay <b>70%</b> <small>of the rest</small></span></div>
+          </div>
+        </div>
+        <div class="studies">
+          <p>No study turned up that measured this for shoes. These did for other goods, and they disagree. Try what each of them found.</p>
+          <div>
+            <h3>What the factory takes</h3>
+            <ul role="list"><!--factory--></ul>
+          </div>
+          <div>
+            <h3>What shoppers pay of the rest</h3>
+            <ul role="list"><!--shopper--></ul>
+            <p>The white marks in the tube are these. The second number is for shoes that go up by the same percent as the goods in the study.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="straight" aria-labelledby="straight-title">
+        <h2 id="straight-title">The same money in a straight glass</h2>
+        <p class="lead">In the shoe, a layer’s volume is its amount, and that is hard to judge by eye. Here, height is money.</p>
+        <dl id="choices"><!--choices--></dl>
+        <div id="open">
+          <ul data-side="right" role="list"><!--right--></ul>
+          <div id="glass"><!--glass--></div>
+          <ul data-side="left" role="list"><!--left--></ul>
+          <svg id="threads" aria-hidden="true"></svg>
+        </div>
+      </section>
+
+      <section id="how" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <p class="lead">One pair on its way from the factory to you, and what it has cost by then.</p>
+        <ol class="way">
+          <li><div class="cup" data-cup="factory_price"></div><h3>What the factory asks <b data-sum="factory_price"></b></h3><p>For materials, workers, running the factory and a small profit. No big brand publishes it. The sources say 20% to 27% of the list price, and the model takes the middle.</p></li>
+          <li><div class="cup" data-cup="landed"></div><h3>After US customs <b data-sum="landed"></b></h3><p>Sea freight, the tariff and two small port fees come on top. The tariff is a percentage of the factory’s price, not of the price in the store.</p></li>
+          <li><div class="cup" data-cup="wholesale"></div><h3>What the store pays <b data-sum="wholesale"></b></h3><p>The brand’s part pays for marketing, design, warehouses, offices and tax. What is left is its profit.</p></li>
+          <li><div class="cup" data-cup="paid"></div><h3>What you pay <b data-sum="paid"></b></h3><p>The store’s part pays for staff and rent. What is left is its profit.</p></li>
+          <li><div class="cup" data-cup="list"></div><h3>What the tag says <b data-sum="list"></b></h3><p>The average pair sells below its list price. Nobody gets the difference.</p></li>
+        </ol>
+        <div class="notes">
+          <p><strong>When the tariff goes up,</strong> the factory cuts its price a little and shoppers pay a part. The brand and the store split the rest in half.</p>
+          <p><strong>The tariff table</strong> has every extra US duty on these shoes since 2017, for eight countries. “Today” is December 23, 2026.</p>
+          <p><strong>“Likely”</strong> comes from 2,000 runs, each with another mix of the low and high costs in the sources. One run in twenty was lower than the range, and one in twenty was higher.</p>
+        </div>
+      </section>
+
+      <section id="tests" aria-labelledby="tests-title">
+        <h2 id="tests-title">How it was tested</h2>
+        <div class="text">
+          <p><strong>Written twice.</strong> Two programs in two languages, by two AI agents who shared only the rules. For 100 made-up pairs they give the same 16,304 numbers.</p>
+          <p><strong>Three tests against the real world.</strong> What counts as a pass was fixed before anyone opened a result.</p>
+          <ol>
+            <li><h3>What customs really charged</h3><p>Every month of US import records since 2017, against the tariff table.</p></li>
+            <li><h3>Factory prices that customs made public</h3><p>When a company asks how a shoe will be taxed, the answer sometimes prints what the factory was paid.</p></li>
+            <li><h3>What shoe companies say tariffs cost them</h3><p>The model’s bill for a whole company, against the company’s own figure.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="limits" aria-labelledby="limits-title">
+        <h2 id="limits-title">What it can’t tell you</h2>
+        <ul class="text" role="list">
+          <li><strong>What any real shoe costs to make.</strong> Brands keep that secret, and one model can be far from the middle.</li>
+          <li><strong>Who pays for shoes in particular.</strong> That is why the two parts are yours to set.</li>
+          <li><strong>Cheap and very expensive shoes.</strong> The shares are the same at every price, so it gets rougher the further you go from $120.</li>
+          <li><strong>What moving a factory really costs.</strong> Only pay and freight change with the country.</li>
+          <li><strong>When prices move.</strong> There is a before and an after, and no clock.</li>
+          <li><strong>How many pairs are sold.</strong> Dearer shoes sell less.</li>
+          <li><strong>Whether a tariff is a good idea.</strong> Jobs, trade talks and what other countries do are not in here.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer aria-labelledby="sources-title">
+      <h2 id="sources-title">Sources</h2>
+      <div class="text">
+        <dl>
+          <div><dt>Factory and materials</dt><dd>The 2024 accounts of three companies that make shoes for the big brands: <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0422/2025042201167.pdf">Yue Yuen</a>, <a href="https://static.cninfo.com.cn/finalpage/2025-04-11/1223057126.PDF">Huali</a> and <a href="https://www.fengtay.com/uploads/images/ir/financial-report/2024Q4.pdf">Feng Tay</a>. Seven published breakdowns of single shoes, such as <a href="https://weartesters.com/cost-breakdown-100-nike-sneaker/">Nike’s own from 2014</a>.</dd></div>
+          <div><dt>Workers</dt><dd>What an hour costs the factory: a <a href="https://www.jetro.go.jp/ext_images/en/reports/survey/pdf/2024/EN_Asia_and_Oceania_2024_r4.pdf">2024 survey</a> by Japan’s trade office. Their share of a pair: <a href="https://pdf.dfcfw.com/pdf/H2_AN202104181486194045_1.pdf">Huali’s prospectus</a>.</dd></div>
+          <div><dt>Shipping</dt><dd>US import records for 2024, from <a href="https://comtradeplus.un.org/">UN Comtrade</a>.</dd></div>
+          <div><dt>US tariff</dt><dd>The <a href="https://hts.usitc.gov/">US tariff schedule</a>, and the notice behind each extra duty. The one in force now is <a href="https://www.federalregister.gov/documents/2026/07/28/2026-15181/notice-of-actions-in-section-301-investigations-of-acts-policies-and-practices-of-various-economies">91 FR 47318</a>.</dd></div>
+          <div><dt>Brand</dt><dd>Annual reports for 2024: <a href="https://www.sec.gov/Archives/edgar/data/320187/000032018724000044/nke-20240531.htm">Nike</a>, <a href="https://www.sec.gov/Archives/edgar/data/1065837/000095017025030016/skx-20241231.htm">Skechers</a>, <a href="https://www.sec.gov/Archives/edgar/data/910521/000091052124000017/deck-20240331.htm">Deckers</a>, <a href="https://report.adidas-group.com/2024/en/group-management-report-financial-review/business-performance/income-statement.html">adidas</a>, <a href="https://annual-report.puma.com/2024/en/combined-management-report/economic-report/results-of-operations/index.html">Puma</a> and <a href="https://investors.on-running.com/files/doc_financials/2024/ar/Ex-99-3_Annual-Report_FY2024-Website.pdf">On</a>.</dd></div>
+          <div><dt>Store</dt><dd>All US shoe stores in the <a href="https://www2.census.gov/programs-surveys/arts/tables/2022benchmarked/gmper.xlsx">Census retail survey</a>, and the accounts of <a href="https://www.sec.gov/Archives/edgar/data/850209/000143774924009866/floc20240203_10k.htm">Foot Locker</a>, <a href="https://www.sec.gov/Archives/edgar/data/14707/000001470724000012/cal-20240203x10k.htm">Famous Footwear</a> and <a href="https://www.sec.gov/Archives/edgar/data/895447/000095017024035337/scvl-20240203.htm">Shoe Carnival</a>.</dd></div>
+          <div><dt>Discount</dt><dd>Nobody publishes it. The 10% is a judgment between methods that give 4% to 19%, and the weakest number on this page.</dd></div>
+        </dl>
+        <p>Landed is Kerim Lahmar’s project. Claude, an AI model, wrote the code, the model and this page. Its reviewers were AI too, so no human economist has checked it yet.</p>
+        <p>The shoe began as <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe">Materials Variants Shoe</a> by Shopify, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. It lost every logo and was cast in glass.</p>
+      </div>
+    </footer>
+    <script type="module" src="./src/page/main.ts"></script>
   </body>
 </html>

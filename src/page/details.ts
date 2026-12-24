@@ -1,14 +1,14 @@
-// What is in each box, in dollars. docs/SPEC.md, 2.2, "Fixed splits".
+// What is in each layer, in dollars. docs/SPEC.md, 2.2, "Fixed splits".
 import data from "../../data/costs.json" with { type: "json" };
 import { PORT_FEES } from "../model/tariff.ts";
-import type { Answer, Settings } from "../model/types.ts";
-import { money, type BoxId } from "./boxes.ts";
+import { usd, type BoxId } from "./boxes.ts";
+import type { Money } from "./money.ts";
 import { countryName, percent } from "./words.ts";
 
 export type Row = [name: string, dollars: number];
 
-/** The parts of a box in dollars. They add up to the box. */
-export function inside(id: BoxId, { after, rate }: Answer, settings: Settings): { rows: Row[]; note?: string } {
+/** The parts of a layer in dollars. They add up to the layer. */
+export function inside(id: BoxId, { answer: { after, rate }, settings }: Money): { rows: Row[]; note?: string } {
   const { materials, running, brand_costs, store_costs } = data.detail;
   const split = (names: Record<string, string>, shares: Record<string, number>, dollars: number): Row[] => Object.entries(names).map(([k, name]) => [name, shares[k]! * dollars]);
   const { country } = settings.after;
@@ -29,7 +29,7 @@ export function inside(id: BoxId, { after, rate }: Answer, settings: Settings): 
       const base = `Base rate, ${percent(base_percent)}${base_cents ? ` and ${base_cents}¢ a pair` : ""}`;
       return {
         rows: [[base, part(base_percent) + base_cents / 100], ...extras.filter((x) => x.percent > 0).map((x): Row => [`${x.name[0]!.toUpperCase()}${x.name.slice(1)}, ${percent(x.percent)}`, part(x.percent)]), ["Port fees", after.factory_price * PORT_FEES]],
-        note: `Taken on the factory’s price, ${money(Math.round(after.factory_price * 100))}, and not on the price in the store.`,
+        note: `Taken on the factory’s price, ${usd(Math.round(after.factory_price * 100))}, and not on the price in the store.`,
       };
     }
     case "brand":

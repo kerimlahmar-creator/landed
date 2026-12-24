@@ -2,9 +2,9 @@
 # requires-python = ">=3.12"
 # dependencies = ["numpy==2.5.5", "scipy==1.18.1", "pillow==13.0.0", "embreex==4.4.0.post1", "meshoptimizer==0.2.30a0"]
 # ///
-"""Makes shoe.glb, the sneaker that comes apart.
+"""Makes shoe.glb, the sneaker that cast.py casts in glass. It is built from parts that come apart.
 
-    uv run src/shoe/make/build_shoe.py
+    uv run src/glass/make/build_shoe.py
 
 It starts from "Materials Variants Shoe" (Khronos glTF Sample Assets, © 2021 Shopify, CC BY 4.0), which is one hollow
 mesh with a brand's marks in its pictures. This script keeps only the shape and makes seven solid parts out of it:
@@ -212,7 +212,7 @@ def main():
         out.picture(f"floor {s}", b.getvalue())
     extras = dict(lift=LIFT, cloth=size, panels=dict(lo=LO.tolist(), hi=HI.tolist()), floor=dict(x=[float(Floor.X[0]) - 2, float(Floor.X[-1]) + 2], z=[float(Floor.Z[0]) - 2, float(Floor.Z[-1]) + 2]))
     credit = 'Based on "Materials Variants Shoe" (c) 2021 Shopify, CC BY 4.0, changed'
-    path = HERE.parent / "shoe.glb"
+    path = HERE / "shoe.glb"
     out.save(path, parts, extras, credit)
     say(f"{path.name}: {path.stat().st_size / 1e6:.2f} MB, {total} triangles")
 

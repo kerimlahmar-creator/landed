@@ -1,0 +1,166 @@
+// The first screen: the glass shoe behind its lines, the list beside it, and the hands that turn it and pull the tariff.
+import { makeBottle, type Bottle } from "../glass/bottle.js";
+import { LINES } from "../glass/dyes.ts";
+import { BOXES, usd } from "./boxes.ts";
+import { drag, keys } from "./hands.ts";
+import { first, round } from "./html.ts";
+import { money } from "./money.ts";
+import { patch } from "./patch.ts";
+import { fitPicks, nearest } from "./pick.ts";
+import { LIMITS, type Store } from "./state.ts";
+import { resting, restless, settle, speed, step, type Motion } from "./swing.ts";
+
+const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!;
+const say = (e: Element, text: string) => { if (e.textContent !== text) e.textContent = text; };
+const px = (v: number) => v.toFixed(1);
+const soft = (v: number, most: number) => most * Math.tanh(v / most);
+const RED = BOXES.findIndex((b) => b.id === "tariff"), TONGUE = 37; // mm from the middle of the shoe to the tip of its tongue
+const SAMPLES = 72; // pictures that are laid over each other once nothing moves
+
+export async function startShoe(store: Store): Promise<void> {
+  const main = $("#bottle"), canvas = $<HTMLCanvasElement>("#bottle canvas"), svg = $<SVGSVGElement>("#lines"), title = $("h1"), second = title.children[1] as HTMLElement, turn = $("#turn"), pull = $("#pull"), list = $("#list"), slide = $<HTMLInputElement>("#slide"), above = $("#short"), hint = $("#hint");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)"), upright = matchMedia("(max-width: 1000px), (max-aspect-ratio: 1/1)");
+  const rows = BOXES.map((b) => $(`#list .${b.id}`)), amounts = rows.map((r) => r.querySelector("b")!), total = $("#list .total"), over = $("#list .over"), knob = $("#knob");
+  const goal = () => money(store.now).layers.map((l) => l.cents), brim = () => store.now.price * 100;
+  const m: Motion = resting(goal(), (store.now.turn * Math.PI) / 180);
+  let bottle: Bottle | null = null;
+
+  /** Beside the shoe the list stands like the layers, the first to be paid at the bottom. Under the shoe it reads like a receipt. */
+  const order = () => list.replaceChildren(...(upright.matches || main.matches(".plain") ? [...rows.slice(0, RED + 1), knob, ...rows.slice(RED + 1), total, over] : [total, ...rows.toReversed(), over]));
+
+  // ---------- amounts and lines ----------
+  const line = (color: string) => { const g = document.createElementNS(svg.namespaceURI, "g"); g.innerHTML = `<path stroke="${color}"/><circle r="2.6" fill="${color}"/>`; svg.append(g); return g.children as unknown as [SVGPathElement, SVGCircleElement]; };
+  const lines = LINES.map(line), water = line("#6f7d85"), tether = line(LINES[RED]!)[0]; tether.setAttribute("stroke-width", "3"); tether.nextElementSibling!.remove();
+  const mark = ([path, dot]: [SVGPathElement, SVGCircleElement], x: number, y: number, d: string) => { path.setAttribute("d", `M${px(x)} ${px(y)}${d}`); dot.setAttribute("cx", px(x)); dot.setAttribute("cy", px(y)); };
+  let box = { w: 0, h: 0 }, at = { left: 0, right: 0, title: 0, over: 0, rows: rows.map(() => 0), ends: rows.map(() => 0) };
+
+  /** The amounts are right at once. The liquid takes a moment to follow. */
+  function tellAmounts(): void {
+    const cents = m.goal, sum = cents.reduce((a, b) => a + b, 0), more = sum - brim();
+    amounts.forEach((e, i) => say(e, usd(cents[i]!)));
+    say(total.lastElementChild!, usd(sum)); say(over.firstElementChild!, `${more < 0 ? "Short of" : "Over"} ${round(brim())}`); say(over.lastElementChild!, usd(Math.abs(more)));
+  }
+  function measure(): void {
+    const from = main.getBoundingClientRect(), of = (e: Element) => e.getBoundingClientRect(), middle = (e: Element) => { const r = of(e); return (r.top + r.bottom) / 2 - from.top; };
+    box = { w: main.clientWidth, h: main.clientHeight };
+    at = { left: of(list).left - from.left, right: of(list).right - from.left, title: of(title).bottom - from.top, over: middle(over), rows: rows.map(middle), ends: amounts.map((e) => of(e).right - from.left) };
+    svg.setAttribute("viewBox", `0 0 ${box.w} ${box.h}`);
+  }
+  /** From the edge of each layer to its row, from the puddle to what ran over, and from the red layer to its knob. */
+  function route(b: Bottle): void {
+    const { edges } = b.now, tall = upright.matches, middle = (k: number) => (edges[k]! + edges[k + 1]!) / 2;
+    const ends = rows.map((_, k) => { const y = middle(k), [X, Z] = b.edge("liquid", y, 1, 0.5), [G] = b.edge("glass", y); return { at: b.spot(X, y + b.lift(X, y, Z), Z), out: b.spot(G, y, Z)[0] }; });
+    const out = Math.max(...ends.map((e) => e.out)) + 12;
+    ends.forEach(({ at: [x, y] }, k) => {
+      const row = at.rows[k]!, r = 7;
+      if (tall) { const gap = Math.min(5.5, (box.w - 10 - at.right) / 2), lane = box.w - 8 - (7 - k) * Math.max(3.4, gap * 0.8); mark(lines[k]!, x, y, `H${px(lane - r)}Q${px(lane)} ${px(y)} ${px(lane)} ${px(y + r)}V${px(row - r)}Q${px(lane)} ${px(row)} ${px(lane - r)} ${px(row)}H${px(at.ends[k]! + 7)}`); }
+      else mark(lines[k]!, x, y, `H${px(out)}L${px(at.left - 26)} ${px(row)}H${px(at.left - 9)}`);
+    });
+    const pool = tall ? null : b.pool(); (water[0].parentElement as Element as SVGGElement).style.opacity = pool ? "1" : "0";
+    if (pool) { const [right, y] = b.spot(pool[0], 0, pool[1]); mark(water, Math.min(right - 12, at.left - 74), y, `L${px(at.left - 26)} ${px(at.over)}H${px(at.left - 9)}`); }
+    const y = middle(RED), [X, Z] = b.edge("glass", y, -1), [tip, ky] = b.spot(X, y + b.lift(X, y, Z), Z); // where the red layer reaches farthest to the left
+    const kx = Math.min(tip, ...[6, 16, 28].map((low) => { const [a, c] = b.edge("glass", low, -1); return b.spot(a, low, c)[0] + 8; })) - 30; // the words under the knob stay clear of the sole
+    pull.style.transform = `translate(${px(kx)}px, ${px(ky)}px)`; tether.setAttribute("d", tall ? "" : `M${px(kx)} ${px(ky)}H${px(tip + 5)}`);
+  }
+
+  // ---------- the picture ----------
+  function pose(b: Bottle): void {
+    const c = Math.cos(m.yaw), s = Math.sin(m.yaw), lean = (x: number, z: number): [number, number] => [-x * c + z * s, x * s + z * c];
+    b.now.yaw = m.yaw; b.now.tilt = lean(soft(m.surface[0], 0.055), soft(m.surface[1], 0.05)); b.now.sway = lean(soft(m.borders[0], 0.19), soft(m.borders[1], 0.14));
+    b.now.ripple = [Math.min(1.1, m.chop), m.clock * 9]; b.now.wave = [Math.min(2.8, m.chop * 1.6), m.clock * 4.4];
+    b.fill(m.cents.map((v) => Math.max(0, v) / brim()));
+  }
+  let count = 0, before = 0, budget = 8e5, slow = 30, since = 0, asked = 0, inView = true;
+  const ask = () => { if (!asked && bottle && inView) asked = requestAnimationFrame(frame); };
+  const wake = () => { count = 0; ask(); };
+  function frame(t: number): void {
+    asked = 0;
+    const b = bottle!, gap = t - before, dt = Math.min(0.1, before && gap < 250 ? gap / 1000 : 0.016); before = t;
+    if (restless(m)) {
+      for (let i = 0, n = Math.ceil(dt / 0.004); i < n; i++) step(m, dt / n, calm.matches);
+      if (!restless(m)) settle(m);
+      pose(b); route(b); b.move(budget, speed(m)); count = 0;
+      // The picture gets coarser when the computer can't keep up, and finer when it can. In steps, because a new size starts without the last picture.
+      slow = gap > 200 ? slow : slow * 0.9 + gap * 0.1;
+      if (++since > 14 && (slow > 40 || (slow < 21 && budget < 2e6))) { budget = Math.min(2.4e6, Math.max(2e5, budget * (slow > 40 ? 0.7 : 1.3))); since = 0; }
+      ask();
+    } else if (count < SAMPLES) { count = b.rest(); ask(); }
+  }
+
+  /** The headline as a mask for the picture, letter for letter where the page has it. The glass bends it. */
+  function print(b: Bottle): void {
+    const page = Object.assign(document.createElement("canvas"), { width: canvas.width, height: canvas.height }), g = page.getContext("2d", { alpha: false })!, look = getComputedStyle(title), from = main.getBoundingClientRect();
+    g.fillStyle = "#000"; g.fillRect(0, 0, page.width, page.height); g.fillStyle = "#fff"; g.scale(canvas.width / box.w, canvas.height / box.h);
+    g.font = `${look.fontWeight} ${look.fontSize} ${look.fontFamily}`; g.letterSpacing = look.letterSpacing; g.textBaseline = "alphabetic";
+    for (const part of title.children) { const r = part.getBoundingClientRect(), t = g.measureText(part.textContent); g.fillText(part.textContent, r.left - from.left, r.top - from.top + (r.height - t.fontBoundingBoxAscent - t.fontBoundingBoxDescent) / 2 + t.fontBoundingBoxAscent); }
+    b.type(page);
+  }
+  function lay(): void {
+    const b = bottle; if (!b) return;
+    say(second, `your ${round(brim())}?`); order(); fitPicks(); tellAmounts();
+    second.style.marginLeft = title.style.marginTop = title.style.fontSize = above.style.marginTop = ""; measure();
+    const { w, h } = box, tall = upright.matches, v = b.view;
+    b.size(w, h, Math.min(devicePixelRatio || 1, 2, Math.sqrt(3.4e6 / (w * h))));
+    // the tongue of the shoe stands in the gap between "your" and the price
+    const gap = () => { const space = document.createRange(), left = main.getBoundingClientRect().left; space.setStart(second.firstChild!, 4); space.setEnd(second.firstChild!, 5); const r = space.getBoundingClientRect(); return (r.left + r.right) / 2 - left; };
+    if (tall) { v.scale = (w * (w < 600 ? 1.02 : 0.9)) / 300; v.x = gap() - TONGUE * v.scale; v.y = at.title - w * 0.1 + 89 * v.scale; }
+    else {
+      const left = w * 0.088, right = at.left - w * 0.078, end = at.left - w * 0.018; v.scale = Math.min((right - left) / 304, (h * 0.47) / 141); v.x = right - 152 * v.scale; v.y = h * 0.792 - 52 * v.scale;
+      // the headline ends before the list, and on the other side the knob keeps its place on the page
+      const price = second.getBoundingClientRect().right - main.getBoundingClientRect().left - gap(), room = end - 76 - (152 + TONGUE) * v.scale;
+      if (price > room) { title.style.fontSize = `${(parseFloat(getComputedStyle(title).fontSize) * room) / price}px`; measure(); }
+      v.x = Math.min(v.x, end - Math.min(price, room) - TONGUE * v.scale);
+      // it reaches a third of a letter into the line. If it doesn't, the shoe and the headline meet halfway
+      const low = v.y - 86 * v.scale - (at.title - parseFloat(getComputedStyle(title).fontSize) * 0.44); if (low > 0) { v.y -= low * 0.45; title.style.marginTop = above.style.marginTop = `${low * 0.55}px`; }
+      second.style.marginLeft = `${Math.max(0, v.x + TONGUE * v.scale - gap())}px`;
+    }
+    Object.assign(turn.style, { left: `${v.x - 158 * v.scale}px`, top: `${v.y - 96 * v.scale}px`, width: `${316 * v.scale}px`, height: `${168 * v.scale}px` });
+    print(b); pose(b); route(b); b.move(budget); wake();
+  }
+
+  // ---------- choices ----------
+  const own = (v: number) => store.set({ day: "own", own: Math.round(Math.min(LIMITS.own[1], Math.max(LIMITS.own[0], v))) });
+  function tell(): void {
+    const m = money(store.now), { percent } = m, extra = nearest(store.now), words = `${percent}% of the factory’s price. The list price is ${usd(m.list)}`;
+    patch(above, first(m)); say($("#rate"), `${percent}%`); say($("#share"), `${percent}% of the factory’s price`);
+    slide.value = String(extra); slide.style.setProperty("--at", `${extra / 2}%`); slide.ariaValueText = words; pull.ariaValueNow = String(extra); pull.ariaValueText = words;
+  }
+  const face = () => { const deg = Math.round(((((m.want * 180) / Math.PI + 180) % 360) + 360) % 360) - 180; turn.ariaValueNow = String(deg); turn.ariaValueText = `Turned by ${deg} degrees`; return deg; };
+  store.listen((now, old) => {
+    m.goal = goal(); tell(); tellAmounts();
+    if (!bottle) { m.cents = [...m.goal]; say(second, `your ${round(brim())}?`); return; }
+    if (calm.matches || now.price !== old.price) m.cents = [...m.goal];
+    if (now.price !== old.price) lay(); else if (calm.matches) { pose(bottle); route(bottle); }
+    wake();
+  });
+  slide.addEventListener("input", () => own(+slide.value));
+  drag(pull, (down) => { const from = nearest(store.now); return (e) => e && own(from + down.clientY - e.clientY); }); // one point for each pixel
+  keys(pull, LIMITS.own, () => nearest(store.now), own);
+  drag(turn, (down) => {
+    const from = m.want, per = 2.6 / (300 * (bottle?.view.scale ?? 1));
+    return (e) => { m.want = e ? from + (e.clientX - down.clientX) * per : m.want + soft(m.spin * 0.12, 0.5) * +!calm.matches; const deg = face(); if (!e) store.set({ turn: deg }); wake(); };
+  });
+  turn.addEventListener("keydown", (e) => { const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!by) return; e.preventDefault(); m.want += by * 0.35; store.set({ turn: face() }); wake(); });
+
+  // ---------- start ----------
+  tell(); tellAmounts(); face(); order();
+  /** A browser that can't draw the shoe still has the list, and the slider of the phone in place of the knob. */
+  const plain = () => {
+    bottle = null; main.classList.remove("drawn"); main.classList.add("plain"); order(); fitPicks();
+    title.insertAdjacentHTML("afterend", $("#bottle noscript").textContent); say(hint, "This browser can’t draw the glass shoe, so this is a picture of how it starts. The amounts are right.");
+  };
+  canvas.addEventListener("webglcontextlost", plain);
+  await document.fonts.load('700 100px "Funnel Display Variable"', title.textContent);
+  try { bottle = await makeBottle(canvas, { small: matchMedia("(max-width: 700px)").matches }); }
+  catch (why) { plain(); console.warn(why); return; }
+  // each hint goes once it has been followed. By then the puddle may need the room
+  const [shake, raise] = ["Turn the shoe to shake it up. ", "Move the red knob to raise the tariff."].map((textContent) => Object.assign(document.createElement("span"), { textContent })) as [HTMLElement, HTMLElement];
+  hint.replaceChildren(shake, raise);
+  const done = (e: HTMLElement) => { e.className = "done"; setTimeout(() => e.remove(), 400); };
+  store.listen((now, old) => { if (now.turn !== old.turn) done(shake); if (now.day === "own") done(raise); });
+  main.classList.add("drawn"); lay();
+  let later: ReturnType<typeof setTimeout>;
+  new ResizeObserver(() => { if (main.clientWidth !== box.w || main.clientHeight !== box.h) { clearTimeout(later); later = setTimeout(lay, 60); } }).observe(main);
+  upright.addEventListener("change", lay);
+  new IntersectionObserver(([e]) => { inView = e!.isIntersecting; before = 0; ask(); }).observe(main); // nothing is drawn that nobody sees
+}
