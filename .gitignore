@@ -2,7 +2,7 @@
 /PLAN.md
 /CLAUDE.md
 /private/
-/.claude/settings.local.json
+/.claude/
 
 # Secrets
 .env
