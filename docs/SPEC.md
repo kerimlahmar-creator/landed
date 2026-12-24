@@ -25,13 +25,14 @@ The pair here is an ordinary low sneaker with laces, men's size 9. A contract fa
 | `band` | true if rubber climbs the side by a quarter inch or more, around at least 60% of the shoe | false |
 | `tariff` | `2024`, `2025-10`, `today`, `proposed`, or a number from 0 to 200 | before: `2024`. After: `today` |
 | `shopper_share` | how much of the rise in cost the shopper pays, 0 to 1 | 0.70 |
-| `factory_share` | how much of the tariff the factory absorbs by cutting its price, 0 to 0.5 | 0.05 |
+| `factory_share` | how much of what customs collects more than in 2024 the factory absorbs by cutting its price, 0 to 0.5 | 0.05 |
 
 `country`, `upper`, `use`, `band` and `tariff` are set separately for before and after. The rest are shared.
 
-- 70% and 5% are what the Congressional Budget Office assumes for all goods [duties 4]. I found no study that measured either for shoes.
+- 70% and 5% are what the Congressional Budget Office assumes for all goods in the near term [duties 4]. In the end it expects consumer prices to rise by the full 95%, because American makers of rival goods raise their prices too. I found no study that measured either for shoes.
 - The shopper's slider runs from nothing to everything. Studies of other goods put this share anywhere from about 7% (two big stores, 2018 to 2020) over 45% (five big stores, the first months of 2025) to nearly all of it (official prices, 2025).
-- The factory's slider runs from 0 to a half, the lowest and highest results found.
+- The 7% and the 45% take for granted that half of a shelf price is import cost. Of this pair it is less: its customs value is 26% of the price paid. If shoe prices rose by the same percent as the goods in those two studies, shoppers would pay about 14% and 76% of the dollars. `studies` holds both readings.
+- The factory's slider runs from 0 to a half, the lowest and highest results found. Some of those studies measure how far the price fell for each percent of tariff. That gives a slightly higher number than a share of the dollars, and I don't convert it.
 - `data/costs.json` lists these studies under `studies`, so that the page can mark them on the sliders.
 
 ### 2.2 The cost numbers
@@ -74,7 +75,7 @@ Fixed splits, only for showing detail. They have no range, because the sources a
 It lives in `data/duties.json`, and nowhere else. It holds:
 - **`lines`:** the base rate of every tariff line, in percent of customs value plus cents per pair.
 - **`extras`:** every extra duty since January 1, 2017. Each has a country, the lines it covers, the percent, a way of adding (`add` or `raise_to`), the first and last day, and the rules for goods already at sea.
-- **`proposed`:** the rates proposed on December 3, 2026.
+- **`proposed`:** the rates proposed on December 3, 2026. They are ceilings ("up to"). `other` holds the second rate that each notice names: a lower one for Vietnam and India if they sign an agreement, a higher one for the other three. The model uses the first rate only.
 - **`cut_by_congress`:** 24 lines where Congress lowered the duty for some of the shoes from October 13, 2018 to December 31, 2020 ([Public Law 115-239](https://www.govinfo.gov/content/pkg/PLAW-115publ239/html/PLAW-115publ239.htm)). Only test 1 uses this.
 - **`sea_days`:** the shortest and longest trip by ship, in days. China 15 to 45. Vietnam, Indonesia and Cambodia 20 to 45. India and Bangladesh 25 to 45. Italy 14 to 25. From a freight company's table for the West and East Coast ([Dimerco](https://dimerco.com/blog-post/a-guide-to-international-freight-transit-times-from-asia-to-usa/), opened December 23, 2026). It has no row for Cambodia (I use its Southeast Asia row) or Bangladesh (India's). Italy: 14 days is the quickest ship from Genoa to New York on [Fluent Cargo](https://fluentcargo.com/routes/genoa-it/new-york-us) (opened the same day), 25 is a choice. Only test 1 uses this.
 
@@ -106,7 +107,7 @@ For line `l`, country `c`, day of entry `d`, day of loading `m`, and customs val
 2. An extra duty counts if it is for `c`, covers `l`, and `first <= d <= last`. No last day means it still runs.
 3. Its percent is the listed one, unless one of its rules for goods at sea fits. A rule has `loaded_before`, `entered_before` and `percent`. It fits if `m < loaded_before` and `d < entered_before`. If several fit, the one with the earliest `loaded_before` counts. A rule may also change `raise_to` into `add`.
 4. `add`: the percent is added. All percents are taken on `V`, so they add up and never multiply.
-5. `raise_to`: only what is missing is added. That is `max(0, percent - b)`, where `b` is the base duty in percent of `V`.
+5. `raise_to`: only what is missing is added. That is `max(0, percent - b)`, where `b` is the base duty in percent of `V`. In 3.3 and 3.4 this `V` is `cost`, as for picking the line. So an extra duty is the same percent on `cost` and on `F`.
 6. `duty(V) = V x (base percent + extras) / 100 + base cents / 100`.
 
 **The settings of `tariff`:** `2024` is July 1, 2024. `2025-10` is October 15, 2025. `today` is December 23, 2026. In all three, `m = d`. `proposed` is `today` with the "forced labor" duty replaced by the proposed rate for that country: VNM 35, CHN 20, IDN 18, KHM 18, IND 25. China's 7.5% stays on its lines. A number means: that many points on top of the base rate, instead of every extra duty.
@@ -128,11 +129,14 @@ For the pair before and the pair after alike, with `P = price`:
     work     = work_V                                   if country is VNM
              = work_V x wage(country) / wage(VNM) x effort     otherwise
     cost     = mat + work + run + prof
-    F        = cost x ((1 + t_2024) / (1 + t)) ^ factory_share
+    p        = (base percent + extras) / 100 + 0.004714      on the chosen day
+    p_2024   = the same in July 2024
+    F        = cost x (1 + factory_share x p_2024) / (1 + factory_share x p)
     cut      = cost - F
 
 - With the middle values `total` is 1. In the ranges it isn't, so the four shares are scaled to add up.
-- `t_2024` is the whole rate for the same line and country in July 2024. The costs are those of 2024, so the factory only gives something up for tariffs added since then. If the tariff is lower than in 2024, `cut` is negative and the factory gains.
+- `p_2024` is for the same line and country. The costs are those of 2024, so the factory only gives something up for tariffs added since then. If the tariff is lower than in 2024, `cut` is negative and the factory gains.
+- This makes `cut` exactly `factory_share` times what customs collects more: `cut = factory_share x ((duty + fees) - (duty + fees in 2024))`, with 2024's worked out on `cost`. Duties in cents are the same on both sides and drop out.
 - `cut` comes out of the factory's profit, which may turn into a loss.
 - The line is picked with `cost`, not with `F`.
 - Only pay changes with the country. Materials, running costs and profit stay the same in dollars. That is a choice, and a rough one.
@@ -178,9 +182,13 @@ Brand costs, store costs and the discount keep their dollars from before. The re
     pays.store    = the same as pays.brand
     pays.factory  = cut_after - cut_before
 
-`bill.total` always equals the four `pays` together. If only the tariff changes, `bill.total` is what the US Treasury gains per pair.
+`bill.total` always equals the four `pays` together. If only the tariff changes, `bill.total` is what customs collects more per pair.
 
-**Across studies:** `pays` is worked out again with `shopper_share` at 0.07 and at 1, everything else as set. These are the lowest and highest results found. The page shows both beside the main answer.
+**Since 2024.** If the shoe or the country changes along with the tariff, "who pays" is two questions in one. So `bill` and `pays` are worked out a second time, from the *pair in the middle* to the pair after. The pair in the middle is the pair after with the tariff `2024`, and `price` stays as set. This is `since_2024`. The page uses it for who pays. The way from the pair before to the pair in the middle is told as a comparison of two shoes, which nobody pays for. Both ways together are exactly the `bill` and `pays` above.
+
+**Across studies:** both kinds of `pays` are worked out again with `shopper_share` at 0.07 and at 1, everything else as set. These are the lowest and highest results found. The page shows both beside the main answer.
+
+**The shares are assumptions.** So a sentence on the page that uses them starts with "if".
 
 ### 3.8 Ranges, and what is shown
 
@@ -192,7 +200,7 @@ Brand costs, store costs and the discount keep their dollars from before. The re
     value = low + sqrt(u x (high - low) x (mid - low))            if u < k
           = high - sqrt((1 - u) x (high - low) x (high - mid))    otherwise
 
-The model runs on each mix. For every output, sort the 2,000 results and take the 100th and the 1,900th. What the visitor sets is never varied. The range isn't a probability that anyone measured, since low and high are my reading of the sources. The page calls it "likely between".
+The model runs on each mix. For every output, sort the 2,000 results and take the 100th and the 1,900th. If the main number lies outside, the range is stretched to it. That happens near a value step (3.1), when most mixes land on the other side of it. What the visitor sets is never varied. So the page never shows the ranges of `pays`: they leave out the shares, which matter most, and would look far too sure. The range isn't a probability that anyone measured, since low and high are my reading of the sources. The page calls it "likely between".
 
 **Rounding.** Dollars are shown to the cent. The list price is rounded to the nearest cent, and half a cent goes up. The rows of a split must add up to the list price that is shown: cut every row down to whole cents (towards minus infinity), then give the missing cents, one each, to the rows that lost the most. If two lost the same, the higher row on the list comes first.
 
@@ -203,17 +211,17 @@ The model runs on each mix. For every output, sort the 2,000 results and take th
 | | Before | After |
 |---|---|---|
 | Rate | 20% | 32.5% |
-| Materials, workers, running, factory profit | 12.60, 5.32, 7.00, 3.08 | 12.60, 5.32, 7.00, 2.94 |
-| Factory price | 28.00 | 27.8616 |
+| Materials, workers, running, factory profit | 12.60, 5.32, 7.00, 3.08 | 12.60, 5.32, 7.00, 2.91 |
+| Factory price | 28.00 | 27.8278 |
 | Freight | 0.73 | 0.73 |
-| Duty and port fees | 5.7320 | 9.1864 |
-| Landed | 34.4620 | 37.7780 |
-| Brand gets | 25.5380 | 25.0406 |
-| Store gets | 48.00 | 47.5026 |
+| Duty and port fees | 5.7320 | 9.1752 |
+| Landed | 34.4620 | 37.7331 |
+| Brand gets | 25.5380 | 25.0473 |
+| Store gets | 48.00 | 47.5093 |
 | Discount | 12.00 | 12.00 |
-| List price | 120.00 | 122.3212 |
+| List price | 120.00 | 122.2898 |
 
-The bill is $3.4544: the shopper pays 2.3212, the brand and the store 0.4974 each, the factory 0.1384.
+The bill is $3.4432: the shopper pays 2.2898, the brand and the store 0.4907 each, the factory 0.1722, which is 5%.
 
 ## 4. What comes out
 
@@ -221,6 +229,7 @@ In dollars per pair. Each number has `mid`, `low` and `high`.
 
 - **`before` and `after`:** `materials`, `workers`, `running`, `factory_profit`, `freight`, `duty`, `fees`, `brand_costs`, `brand_tax`, `brand_profit`, `store_costs`, `store_profit`, `discount`. These add up to `list`. Also `cost`, `factory_price`, `landed`, `wholesale`, `paid`, `list`.
 - **`change`:** `bill` and `pays` as in 3.7, and `pays_low_share` and `pays_high_share` for the shopper's share at 0.07 and 1 (middle only).
+- **`since_2024`:** `bill`, `pays`, `pays_low_share` and `pays_high_share` again, from the pair in the middle to the pair after (middle only).
 - **`rate`,** for before and after: the line, base percent, base cents, each extra duty with its name and percent, and the whole rate `t` (middle only).
 
 A setting outside its limits is an error, never a guess.
@@ -304,15 +313,28 @@ When a company asks US customs how a shoe will be taxed, the answer is published
 - **What any real shoe costs to make.** Brands keep that secret. The middle numbers are for an ordinary $120 pair, and one model can be far off.
 - **Cheap and very expensive shoes.** The shares are assumed to be the same at every price. The further from $120, the rougher.
 - **What the materials do to the cost.** Knit, plastic and leather cost the same here. Only the tariff changes.
-- **What moving to another country really costs.** Only pay and freight change. New suppliers, skills, delays and local materials are left out.
+- **What moving to another country really costs.** Only pay and freight change. New suppliers, skills, delays and local materials are left out. The work takes the same minutes everywhere here. If Chinese workers need fewer, the $7.42 that a pair costs more to make there is too much.
+- **When a brand would move.** Here it never does. If only one country's tariff goes up, brands order elsewhere, so a big bill from one country's tariff is the most it could be.
+- **What a tariff on one country does to prices.** The shares are for tariffs on nearly every country. If one country alone pays more, shops can't raise prices as much. So read "your own tariff" as a tariff on every country.
+- **What happens if markups stay the same percent.** Here a dollar of tariff costs the shopper at most a dollar. If the brand and the store both kept their markups of 2024 as a percent of what they pay, today's tariff would add $10.25 to the price paid instead of $2.29.
+- **Prices right at a step.** Cheaper lines begin at a customs value of $12. The model picks the line before the factory cuts its price. Real companies keep away from such steps.
 - **Made in the United States.** Labor alone could be anything from about $10 to $60 or more a pair with the numbers I found [costs 2]. That is too wide to draw.
 - **When prices move.** The model has a before and an after, and no clock. Prices in shops follow slowly, and they fall more slowly than they rise.
 - **How many pairs are sold.** Dearer shoes sell less. Everything here is per pair sold.
 - **Shoes that the brand sells itself.** The brand then keeps the store's part and also pays for the shop. The split between the two is not drawn.
-- **Refunds.** The Supreme Court struck down the 2025 tariffs. Importers who ask get the money back, and shoppers don't. The setting `2025-10` shows what was paid at the time.
+- **Refunds.** The Supreme Court struck down most of the 2025 tariffs. Importers who ask get the money back, and shoppers don't. The setting `2025-10` shows what was paid at the time, and the page says how much of it can be claimed back.
 - **Who pays for shoes in particular.** I found no study that measured it. The two sliders are there for that reason.
 - **Whether a tariff is a good idea.** Jobs, trade talks and other countries' answers are not in here.
 
 ## 7. Changes
+
+No test had been run and no result opened when these were made. A reader who had no part in the rules, in the role of a trade economist, was asked to break them. The author of the second version also reported what was unclear.
+
 | Date | Section | What changed | Why |
 |---|---|---|---|
+| Dec 23, 2026 | 3.3 | The factory absorbs an exact share of the extra duty | A power formula gave 4.0% when the slider said 5%, and 44% when it said 50% |
+| Dec 23, 2026 | 3.7, 4 | `since_2024` is new | With another shoe or country, the factory's part counted from that shoe's own tariff of 2024, and everyone else's from the knit pair |
+| Dec 23, 2026 | 3.7, 3.8 | Sentences with the shares start with "if", and the ranges of `pays` aren't shown | An assumption read like a finding, with a range that was far too narrow |
+| Dec 23, 2026 | 3.8 | A range always holds the main number | In 3 of 1,070 settings it missed by up to half a cent |
+| Dec 23, 2026 | 3.2 | Which value `raise_to` is measured on | It didn't say |
+| Dec 23, 2026 | 2.1, 2.3, 6 | Near term, the two readings of 7% and 45%, "up to", and five more limits | They were left out |

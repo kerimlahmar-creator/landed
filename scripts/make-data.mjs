@@ -48,7 +48,9 @@ const duties = {
   about: "US tariffs on sneakers. Made by scripts/make-data.mjs from docs/research/duties.md. Percent of customs value.",
   as_of: "2026-12-23",
   lines, extras,
-  proposed: { about: "Proposed on December 3, 2026, not in force. Takes the place of the forced labor duty.", replaces: "Forced labor duty (Section 301)", percent: { VNM: 35, CHN: 20, IDN: 18, KHM: 18, IND: 25 } },
+  proposed: { about: "Proposed on December 3, 2026, not in force. Takes the place of the forced labor duty. Each rate is a ceiling (up to).", replaces: "Forced labor duty (Section 301)", percent: { VNM: 35, CHN: 20, IDN: 18, KHM: 18, IND: 25 },
+    // the second rate that each notice names. The model doesn't use it, the page mentions it
+    other: { VNM: { percent: 20, agreement: true }, CHN: { percent: 40, agreement: false }, IDN: { percent: 25, agreement: false }, KHM: { percent: 25, agreement: false }, IND: { percent: 17, agreement: true } } },
   settings: { "2024": "2024-07-01", "2025-10": "2025-10-15", today: "2026-12-23" },
   port_fees_percent: { processing: 0.3464, harbor: 0.125 },
   // Congress lowered the duty for some shoes on these lines. The import records don't say for which (Public Law 115-239, sections 1264 to 1328).
@@ -90,10 +92,12 @@ const costs = {
   },
   sliders: { price: [40, 120, 200], shopper_share: [0, 0.7, 1], factory_share: [0, 0.05, 0.5], own_tariff: [0, 200] },
   // What studies of all goods found, for marks on the two sliders. None is about shoes alone. Details: duties 4.
+  // same_percent: the share of the dollars if shoe prices rose by the same percent as in the study. For the pair at the start,
+  // with $108 paid and $28 of customs value: 0.7% x 108 / (20% x 28), and 25% x 108 x ln(1.3297 / 1.2047) / (12.5% x 28).
   studies: {
     shopper_share: [
-      { share: 0.07, who: "Cavallo, Gopinath, Neiman, Tang", published: 2021, about: "2018 to 2020, two big stores. Worked out from their 0.7% rise, if import cost is half of the shelf price", url: "https://www.hbs.edu/ris/Publication%20Files/aeri.20190536_7e3e09a3-dc15-4bae-b042-c6519f7e1ef5.pdf" },
-      { share: 0.45, who: "Cavallo, Llamas, Vazquez", published: 2026, about: "First seven months of 2025, five big stores", url: "https://www.pricinglab.org/files/TrackingTariffs_Cavallo_Llamas_Vazquez-2026.pdf" },
+      { share: 0.07, same_percent: 0.14, who: "Cavallo, Gopinath, Neiman, Tang", published: 2021, about: "2018 to 2020, two big stores. Worked out from their 0.7% rise, if import cost is half of the shelf price", url: "https://www.hbs.edu/ris/Publication%20Files/aeri.20190536_7e3e09a3-dc15-4bae-b042-c6519f7e1ef5.pdf" },
+      { share: 0.45, same_percent: 0.76, who: "Cavallo, Llamas, Vazquez", published: 2026, about: "First seven months of 2025, five big stores", url: "https://www.pricinglab.org/files/TrackingTariffs_Cavallo_Llamas_Vazquez-2026.pdf" },
       { share: 0.7, who: "Congressional Budget Office", published: 2026, about: "What it assumes for a budget forecast, not a measurement", url: "https://web.archive.org/web/20260211194322id_/https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf" },
       { share: 1, who: "Minton, Ray, Somale (Federal Reserve)", published: 2026, about: "2025, official prices after seven months. The authors call it tentative", url: "https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-20260408.html" },
     ],

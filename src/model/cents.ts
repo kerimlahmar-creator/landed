@@ -5,7 +5,7 @@ import { SLICES, type Pair, type Slice } from "./types.ts";
 export function shareCents(dollars: readonly number[], total: number): { parts: number[]; total: number } {
   const goal = Math.floor(total * 100 + 0.5);
   const parts = dollars.map((x) => Math.floor(x * 100));
-  const lost = dollars.map((x, i) => x * 100 - parts[i]!);
+  const lost = dollars.map((x, i) => Math.round((x * 100 - parts[i]!) * 1e6)); // or two equal amounts could differ in the last digit
   const order = dollars.map((_, i) => i).sort((a, b) => lost[b]! - lost[a]! || a - b); // the higher one wins a tie
   const missing = goal - parts.reduce((a, b) => a + b, 0);
   for (let k = 0; k < missing; k++) parts[order[k % order.length]!]!++;

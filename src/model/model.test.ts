@@ -26,19 +26,19 @@ test("the example in the spec, to a hundredth of a cent", () => {
   near(rate.after.whole, 0.325);
   const want: [Pair, Partial<Pair>][] = [
     [before, { materials: 12.6, workers: 5.32, running: 7, factory_profit: 3.08, factory_price: 28, freight: 0.73, landed: 34.462, discount: 12, list: 120 }],
-    [after, { materials: 12.6, workers: 5.32, running: 7, factory_profit: 2.9416, factory_price: 27.8616, freight: 0.73, landed: 37.778, discount: 12, list: 122.3212 }],
+    [after, { materials: 12.6, workers: 5.32, running: 7, factory_profit: 2.9078, factory_price: 27.8278, freight: 0.73, landed: 37.7331, discount: 12, list: 122.2898 }],
   ];
   for (const [pair, numbers] of want) for (const [k, v] of Object.entries(numbers)) near(pair[k as keyof Pair], v);
   near(before.duty + before.fees, 5.732);
-  near(after.duty + after.fees, 9.1864);
+  near(after.duty + after.fees, 9.1752);
   near(before.wholesale - before.landed, 25.538);
-  near(after.wholesale - after.landed, 25.0406);
-  near(after.paid - after.wholesale, 47.5026);
-  near(bill.total, 3.4544);
-  near(pays.shopper, 2.3212);
-  near(pays.brand, 0.4974);
-  near(pays.store, 0.4974);
-  near(pays.factory, 0.1384);
+  near(after.wholesale - after.landed, 25.0473);
+  near(after.paid - after.wholesale, 47.5093);
+  near(bill.total, 3.4432);
+  near(pays.shopper, 2.2898);
+  near(pays.brand, 0.4907);
+  near(pays.store, 0.4907);
+  near(pays.factory, 0.1722);
 });
 
 test("the slices add up to the list price, and the bill to what everyone pays", () => {
@@ -47,6 +47,20 @@ test("the slices add up to the list price, and the bill to what everyone pays", 
     near(slices(before), before.list, 1e-9);
     near(slices(after), after.list, 1e-9);
     for (const p of [pays, pays_low_share, pays_high_share]) near(p.shopper + p.brand + p.store + p.factory, bill.total, 1e-9);
+  }
+});
+
+test("the factory absorbs exactly the share that was set, and both steps make the whole", () => {
+  for (const s of everything()) {
+    const { bill, pays, since_2024: since } = answer(s);
+    near(since.pays.factory, s.factory_share * since.bill.total, 1e-9);
+    near(since.pays.shopper, s.shopper_share * (since.bill.total - since.pays.factory), 1e-9);
+    near(since.bill.making, 0, 1e-12);
+    near(since.bill.freight, 0, 1e-12);
+    // from the pair before to this shoe in 2024, and from there to the pair after
+    const first = answer({ ...s, after: { ...s.after, tariff: "2024" } });
+    near(first.bill.total + since.bill.total, bill.total, 1e-9);
+    for (const k of ["shopper", "brand", "store", "factory"] as const) near(first.pays[k] + since.pays[k], pays[k], 1e-9);
   }
 });
 
@@ -101,6 +115,14 @@ test("settings outside their limits are refused", () => {
   for (const s of bad) assert.throws(() => answer(s as Settings), RangeError);
 });
 
+test("a main number is never outside its range, also next to a value step", () => {
+  for (const country of ["VNM", "KHM"] as const) {
+    const s = change({ country, upper: "plastic", band: true }, { price: 54, before: { ...START.before, upper: "plastic", band: true } });
+    const a = answer(s), r = ranges(s);
+    for (const pair of ["before", "after"] as const) for (const k of SLICES) assert.ok(r[pair][k].low <= a[pair][k] && a[pair][k] <= r[pair][k].high, `${country} ${pair} ${k}`);
+  }
+});
+
 test("the ranges hold the middle answer, and never change from run to run", () => {
   const { before, after, pays } = answer(START), r = ranges(START);
   for (const k of SLICES) assert.ok(r.before[k].low <= before[k] && before[k] <= r.before[k].high, k);
@@ -117,5 +139,5 @@ test("cents add up to the price shown, also when a slice is a loss", () => {
       for (const k of SLICES) assert.ok(Math.abs(cents[k] - pair[k] * 100) <= 1, k);
     }
   }
-  assert.equal(inCents(answer(START).after).list, 12232);
+  assert.equal(inCents(answer(START).after).list, 12229);
 });

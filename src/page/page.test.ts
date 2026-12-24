@@ -7,7 +7,7 @@ import { BOXES, cents, dollars, money } from "./boxes.ts";
 import { inside } from "./details.ts";
 import { setWord } from "./letters.ts";
 import { BANDS, COUNTRIES, DAYS, OPENS, toSettings, UPPERS, USES, type Choice } from "./state.ts";
-import { whoPays } from "./words.ts";
+import { losses, whoPays } from "./words.ts";
 
 const choices: Choice[] = [];
 for (const { id: country } of COUNTRIES) for (const { id: upper } of UPPERS) for (const { id: use } of USES) for (const { id: band } of BANDS) for (const { id: day } of DAYS)
@@ -33,15 +33,48 @@ test("what is in a box adds up to the box", () => {
   }
 });
 
-test("the sentence about who pays adds up and never breaks", () => {
+const read = (c: Choice) => whoPays(answer(toSettings(c)), c).map((x) => (typeof x === "string" ? x : x.b)).join("");
+const START_PAGE = "Today’s tariff takes $3.44 more than in 2024. If the factory takes 5% of that and shoppers pay 70% of the rest, it comes to $0.17 for the factory, $2.29 for shoppers, and $0.98 for the brand and the store. Studies of other goods put the shoppers’ part anywhere from $0.23 to $3.27.";
+
+test("the sentences about who pays never break, and never state an assumption as a finding", () => {
+  assert.equal(read(OPENS), START_PAGE);
   for (const c of choices) {
-    const text = whoPays(answer(toSettings(c)), c).map((x) => (typeof x === "string" ? x : x.b)).join("");
-    assert.doesNotMatch(text, /NaN|undefined|Infinity|  /);
+    const text = read(c);
+    assert.doesNotMatch(text, /NaN|undefined|Infinity|  |−/, text);
     assert.match(text, /\.$/);
+    if (text.includes("for shoppers") || text.includes("for them")) assert.match(text, /\. If (the factory|shoppers) /, text);
+    if (c.day === "2025-10") assert.match(text, /Importers can claim \$\d+\.\d\d a pair back/, text);
+    if (c.day === "proposed") assert.match(text, /would take up to \$/, text);
   }
-  const { pays, bill } = answer(toSettings(OPENS));
-  assert.equal(whoPays(answer(toSettings(OPENS)), OPENS).map((x) => (typeof x === "string" ? x : x.b)).join(""), "Today’s tariff takes $3.45 more than in 2024. The shopper pays $2.32 of it, the brand and the store $0.99, and the factory $0.14.");
-  assert.ok(Math.abs(pays.shopper + pays.brand + pays.store + pays.factory - bill.total) < 1e-9);
+});
+
+test("the amounts in a sentence add up to the amount it starts with", () => {
+  const dollarsIn = (s: string) => [...s.matchAll(/nothing|\$([\d,]+\.\d\d)/g)].map((m) => (m[1] ? Math.round(+m[1].replace(",", "") * 100) : 0));
+  for (const c of choices) {
+    const text = read(c), split = text.match(/ (?:takes|took|would take) (?:up to )?(\S+) (?:more|less) than in 2024\. If ([^.]|\.\d)*\./)?.[0];
+    if (split) {
+      const [whole, ...parts] = dollarsIn(split);
+      assert.equal(parts.reduce((x, y) => x + y, 0), whole, text);
+    }
+    const compared = text.match(/^In 2024, this pair from .*? cost (\S+) (more|less) .*?: (.*?)\. /);
+    if (compared) {
+      const parts = [...compared[3]!.matchAll(/\$([\d.]+) (more|less)/g)].reduce((sum, m) => sum + Math.round(+m[1]! * 100) * (m[2] === "more" ? 1 : -1), 0);
+      assert.equal(parts, Math.round(+compared[1]!.slice(1) * 100) * (compared[2] === "more" ? 1 : -1), text);
+    }
+  }
+});
+
+test("a loss is said, with the right amount, and only when there is one", () => {
+  let some = 0;
+  for (const c of choices) {
+    const a = answer(toSettings(c)), text = losses(a);
+    for (const [who, profit] of [["factory", a.after.factory_profit], ["brand", a.after.brand_profit], ["store", a.after.store_profit]] as const) {
+      const cents = Math.round(profit * 100);
+      if (cents < 0) some++;
+      assert.equal(text?.includes(`the ${who} loses ${money(-cents)}`) ?? false, cents < 0, `${who} ${profit}: ${text}`);
+    }
+  }
+  assert.ok(some > 100);
 });
 
 test("the range of one slice is the range the model gives, and a sum is narrower than its parts", () => {

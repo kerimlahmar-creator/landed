@@ -53,15 +53,21 @@ export interface Rate {
   whole: number;
 }
 
-/** The main answer: everything worked out with the middle value of each cost number. */
-export interface Answer {
-  before: Pair;
-  after: Pair;
+/** What changed in dollars, and who pays for it. */
+export interface Change {
   bill: Bill;
   pays: Pays;
   /** Who pays if the shopper's share is the lowest and the highest that studies found. */
   pays_low_share: Pays;
   pays_high_share: Pays;
+}
+
+/** The main answer: everything worked out with the middle value of each cost number. */
+export interface Answer extends Change {
+  before: Pair;
+  after: Pair;
+  /** The same for the tariff alone: from this shoe and country in 2024 to the pair after. */
+  since_2024: Change;
   rate: { before: Rate; after: Rate };
 }
 

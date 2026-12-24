@@ -1,7 +1,10 @@
 // Who gets the money from a pair of sneakers, and who pays when something changes. docs/SPEC.md, section 3.
 import { countries, middle, mixes, studies, type Numbers } from "./numbers.ts";
 import { dutyOn, pickLine, PORT_FEES, rateFor } from "./tariff.ts";
-import type { Answer, Bill, Pair, Pays, Range, Ranges, Rate, Settings, Shoe } from "./types.ts";
+import type { Answer, Bill, Change, Pair, Pays, Range, Ranges, Rate, Settings, Shoe } from "./types.ts";
+
+/** Duty and port fees on one more dollar of customs value. */
+const perDollar = (r: Rate) => (r.base_percent + r.extras.reduce((sum, x) => sum + x.percent, 0)) / 100 + PORT_FEES;
 
 /** 3.3 and 3.4: what the pair costs to make, and what it has cost once it is through customs. */
 function toTheStore(shoe: Shoe, price: number, factoryShare: number, n: Numbers) {
@@ -17,7 +20,8 @@ function toTheStore(shoe: Shoe, price: number, factoryShare: number, n: Numbers)
   const line = pickLine(shoe, cost);
   const rate = rateFor(shoe.tariff, line, shoe.country, cost);
   const in2024 = rateFor("2024", line, shoe.country, cost);
-  const factory_price = cost * ((1 + in2024.whole) / (1 + rate.whole)) ** factoryShare;
+  // so that the cut is exactly the factory's share of what customs collects more than in 2024
+  const factory_price = (cost * (1 + factoryShare * perDollar(in2024))) / (1 + factoryShare * perDollar(rate));
   const cut = cost - factory_price;
 
   const freight = countries[shoe.country].freight * n.freight;
@@ -95,33 +99,47 @@ const found = studies.shopper_share.map((x) => x.share);
 /** The lowest and highest share that studies found shoppers pay, for goods of all kinds. */
 export const LOWEST_FOUND = Math.min(...found), HIGHEST_FOUND = Math.max(...found);
 
+const acrossStudies = ({ bill, pays, rise }: Pick<Once, "bill" | "pays" | "rise">): Change => ({
+  bill, pays,
+  pays_low_share: whoPays(rise, LOWEST_FOUND, pays.factory),
+  pays_high_share: whoPays(rise, HIGHEST_FOUND, pays.factory),
+});
+
 /** The main answer. Fast enough to run while a slider moves. */
 export function answer(s: Settings): Answer {
   check(s);
-  const { before, after, bill, pays, rise, rate } = once(s, middle);
-  return { before, after, bill, pays, rate, pays_low_share: whoPays(rise, LOWEST_FOUND, pays.factory), pays_high_share: whoPays(rise, HIGHEST_FOUND, pays.factory) };
+  const { before, after, rate, ...whole } = once(s, middle);
+  // the same shoe from the same country with its tariff of 2024, so that only the tariff differs
+  const tariffOnly = once({ ...s, before: { ...s.after, tariff: "2024" } }, middle);
+  return { before, after, rate, ...acrossStudies(whole), since_2024: acrossStudies(tariffOnly) };
+}
+
+/** The 100th and the 1,900th of 2,000 values, stretched so that the main number is never outside. */
+function likely(values: Float64Array, main: number): Range {
+  values.sort();
+  return { low: Math.min(values[99]!, main), high: Math.max(values[1899]!, main) };
 }
 
 /** 3.8: runs the model on 2,000 mixes of the cost numbers, and keeps the 100th and the 1,900th value of everything. */
 export function ranges(s: Settings): Ranges {
   check(s);
-  const all = mixes().map((n) => once(s, n));
+  const all = mixes().map((n) => once(s, n)), main = once(s, middle);
   const range = <T extends object>(part: (o: Once) => T) =>
-    Object.fromEntries(Object.keys(part(all[0]!)).map((key) => {
-      const sorted = Float64Array.from(all, (o) => part(o)[key as keyof T] as number).sort();
-      return [key, { low: sorted[99]!, high: sorted[1899]! }];
-    })) as { [K in keyof T]: { low: number; high: number } };
+    Object.fromEntries(Object.keys(part(main)).map((key) => {
+      const value = (o: Once) => part(o)[key as keyof T] as number;
+      return [key, likely(Float64Array.from(all, value), value(main))];
+    })) as { [K in keyof T]: Range };
   return { before: range((o) => o.before), after: range((o) => o.after), bill: range((o) => o.bill), pays: range((o) => o.pays) };
 }
 
 /** The likely range of any sum, such as everything the store gets. Adding up the ranges of its parts would be too wide. */
 export function rangeOf(s: Settings, value: (after: Pair, before: Pair) => number): Range {
   check(s);
-  const sorted = Float64Array.from(mixes(), (n) => {
+  const run = (n: Numbers) => {
     const { before, after } = once(s, n);
     return value(after, before);
-  }).sort();
-  return { low: sorted[99]!, high: sorted[1899]! };
+  };
+  return likely(Float64Array.from(mixes(), run), run(middle));
 }
 
 /** Where the page starts: a knit running shoe from Vietnam, in 2024 and today. */

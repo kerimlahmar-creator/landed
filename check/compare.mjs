@@ -27,6 +27,7 @@ const cases = [
   ["a tariff taken away", settings({ before: shoe({ country: "CHN", tariff: "2025-10" }), after: shoe({ country: "CHN", tariff: 0 }), factory_share: 0.5 })],
   ["everything changes", settings({ price: 65, before: shoe({ country: "IND", upper: "leather", use: "casual", tariff: "2025-10" }), after: shoe({ country: "KHM", upper: "plastic", band: true, tariff: "proposed" }), shopper_share: 0.33, factory_share: 0.21 })],
   ...COUNTRIES.flatMap((country) => SETTINGS.map((tariff) => [`${country} ${tariff}`, settings({ after: shoe({ country, tariff }) })])),
+  ["the main number at the end of its range", settings({ price: 54, after: shoe({ country: "KHM", upper: "plastic", band: true, tariff: "today" }) })],
   // Prices where the factory price sits near $12, where the tariff line changes
   ...[50, 51.4, 51.43, 52, 60].map((price) => [`near $12, ${price}`, settings({ price, after: shoe({ upper: "plastic", band: true, country: "CHN", tariff: "today" }) })]),
   ...Array.from({ length: 60 }, (_, i) => {

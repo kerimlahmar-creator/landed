@@ -177,6 +177,7 @@
   "shopper_share": [
    {
     "share": 0.07,
+    "same_percent": 0.14,
     "who": "Cavallo, Gopinath, Neiman, Tang",
     "published": 2021,
     "about": "2018 to 2020, two big stores. Worked out from their 0.7% rise, if import cost is half of the shelf price",
@@ -184,6 +185,7 @@
    },
    {
     "share": 0.45,
+    "same_percent": 0.76,
     "who": "Cavallo, Llamas, Vazquez",
     "published": 2026,
     "about": "First seven months of 2025, five big stores",

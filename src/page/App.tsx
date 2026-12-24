@@ -10,7 +10,7 @@ import { ShoeView } from "./ShoeView.tsx";
 import { BANDS, COUNTRIES, DAYS, LIMITS, readAddress, samePair, toSettings, UPPERS, USES, writeAddress, type Choice } from "./state.ts";
 import { Tower } from "./Tower.tsx";
 import { swing, useGlide } from "./useGlide.ts";
-import { inLaw, losses, percent, whoPays } from "./words.ts";
+import { inLaw, losses, otherProposal, percent, whoPays } from "./words.ts";
 
 const TARIFF = BOXES.findIndex((b) => b.id === "tariff");
 const sum = (list: number[]) => list.reduce((a, b) => a + Math.max(0, b), 0);
@@ -77,7 +77,7 @@ export function App() {
   const base = 100 * rate.after.whole - extra;
   const step = (by: number) => set({ day: "own", own: Math.min(200, Math.max(0, Math.round(extra) + by)) });
   const list = now.reduce((a, b) => a + b, 0), was = before.reduce((a, b) => a + b, 0);
-  const lost = losses(BOXES.map((b) => b.name), now);
+  const lost = losses(result);
 
   return (
     <main className="page">
@@ -128,7 +128,7 @@ export function App() {
               </p>
               <p className="code">
                 {rate.after.line}, {inLaw(c)}: {percent(base)}
-                {extra > 0 && ` + ${percent(extra)} = ${percent(base + extra)}`} of the factory’s price
+                {extra > 0 && ` + ${percent(extra)} = ${percent(base + extra)}`} of the factory’s price{c.day === "proposed" && `. ${otherProposal(c)}`}
               </p>
             </div>
           }

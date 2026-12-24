@@ -73,16 +73,21 @@ def extras_on(country, line, tariff):
 
 # SPEC 3.2, steps 4 and 5
 def added_extras(country, line, tariff, value):
-    """(name, percent really added) on a pair of this customs value."""
+    """(name, percent really added). value decides only what a raise_to adds."""
     base = LINES[line]["percent"] + LINES[line]["cents"] / value
     return [(name, max(0, percent - base) if how == "raise_to" else percent)
             for name, percent, how in extras_on(country, line, tariff)]
 
 
+def percent_on(country, line, tariff, cost):
+    """Base percent plus extras. Fixed by cost (3.2), so it holds for F too."""
+    extra = sum(percent for _, percent in added_extras(country, line, tariff, cost))
+    return LINES[line]["percent"] + extra
+
+
 # SPEC 3.2, step 6
-def duty_on(country, line, tariff, value):
-    extra = sum(percent for _, percent in added_extras(country, line, tariff, value))
-    return value * (LINES[line]["percent"] + extra) / 100 + LINES[line]["cents"] / 100
+def duty_on(line, percent, value):
+    return value * percent / 100 + LINES[line]["cents"] / 100
 
 
 # SPEC 3.3 and 3.4
@@ -99,12 +104,13 @@ def make_and_ship(side, price, factory_share, n):
     cost = materials + workers + running + profit
 
     line = line_for(side["upper"], side["use"], side["band"], cost)
-    t = duty_on(country, line, tariff, cost) / cost
-    t_2024 = duty_on(country, line, "2024", cost) / cost
-    factory_price = cost * ((1 + t_2024) / (1 + t)) ** factory_share
+    percent = percent_on(country, line, tariff, cost)
+    p = percent / 100 + FEE_SHARE
+    p_2024 = percent_on(country, line, "2024", cost) / 100 + FEE_SHARE
+    factory_price = cost * (1 + factory_share * p_2024) / (1 + factory_share * p)
 
     freight = COUNTRIES[country]["freight"] * n["freight"]
-    duty = duty_on(country, line, tariff, factory_price)
+    duty = duty_on(line, percent, factory_price)
     fees = factory_price * FEE_SHARE
     return {
         "materials": materials, "workers": workers, "running": running,
@@ -168,6 +174,21 @@ def the_bill(before, after):
     return bill
 
 
+# SPEC 3.7: before may be any pair, so this serves since_2024 too.
+def shares_of_studies(before, after):
+    return {"pays_low_share": who_pays(before, after, min(STUDY_SHARES)),
+            "pays_high_share": who_pays(before, after, max(STUDY_SHARES))}
+
+
+def since_2024(setting, after, n):
+    """From the pair in the middle (the pair after, at 2024's tariff) to the pair after."""
+    middle = make_and_ship(dict(setting["after"], tariff="2024"),
+                           setting["price"], setting["factory_share"], n)
+    return {"bill": the_bill(middle, after),
+            "pays": who_pays(middle, after, setting["shopper_share"]),
+            **shares_of_studies(middle, after)}
+
+
 def model(setting, n):
     price = setting["price"]
     share = setting["shopper_share"]
@@ -200,14 +221,16 @@ MIXES = [{n["id"]: triangular(halton(i, prime), n["low"], n["mid"], n["high"])
          for i in range(FIRST_MIX, LAST_MIX + 1)]
 
 
-def ranges(setting):
+def ranges(setting, main):
     runs = [model(setting, mix) for mix in MIXES]
     result = {}
     for group, numbers in runs[0].items():
         result[group] = {}
         for name in numbers:
             values = sorted(run[group][name] for run in runs)
-            result[group][name] = {"low": values[LOW_RANK - 1], "high": values[HIGH_RANK - 1]}
+            # Stretched to the main number: near a value step most mixes can miss it.
+            result[group][name] = {"low": min(values[LOW_RANK - 1], main[group][name]),
+                                   "high": max(values[HIGH_RANK - 1], main[group][name])}
     return result
 
 
@@ -246,13 +269,14 @@ def rate(side, pair):
     """pair carries the middle cost, which picks the line."""
     country, tariff, cost = side["country"], side["tariff"], pair["cost"]
     line = line_for(side["upper"], side["use"], side["band"], cost)
+    percent = percent_on(country, line, tariff, cost)
     return {
         "line": line,
         "base_percent": LINES[line]["percent"],
         "base_cents": LINES[line]["cents"],
         "extras": [{"name": name, "percent": percent}
                    for name, percent in added_extras(country, line, tariff, cost)],
-        "whole": duty_on(country, line, tariff, cost) / cost,
+        "whole": duty_on(line, percent, cost) / cost,
     }
 
 
@@ -267,11 +291,11 @@ def answer(setting):
         "after": {name: after[name] for name in shown},
         "bill": main["bill"],
         "pays": main["pays"],
-        "pays_low_share": who_pays(before, after, min(STUDY_SHARES)),
-        "pays_high_share": who_pays(before, after, max(STUDY_SHARES)),
+        **shares_of_studies(before, after),
+        "since_2024": since_2024(setting, after, MID),
         "rate": {"before": rate(setting["before"], before),
                  "after": rate(setting["after"], after)},
-        "ranges": ranges(setting),
+        "ranges": ranges(setting, main),
     }
 
 
