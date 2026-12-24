@@ -4,7 +4,7 @@ Written by `check/results.ts` from the numbers in `tests/results`. Nobody edits 
 
 ## What it got wrong
 
-- **The table is worst in the years that matter most.** In 2025, only 76.3% of the quiet cases are within half a point. In 2026, only 63.9% of the quiet cases are within half a point. The 93.1% for all years together comes from the calm ones.
+- **The tariff table is worst in the years that matter most.** In 2025, only 76.3% of the quiet cases are within half a point. In 2026, only 63.9% of the quiet cases are within half a point. The 93.1% for all years together comes from the calm ones.
 - **When it is off, it is nearly always too high:** in 925 of 982 quiet cases. In 2026 customs charged 2.7% less than the table expects.
 - **In 982 of 14,166 quiet cases** the table is off by more than half a point. The biggest by value: 6404.11.90 from Vietnam in 2026 (customs charged 31.1%, the table says 32.2%); 6404.11.90 from Vietnam in 2025 (customs charged 36.0%, the table says 36.9%); 6404.11.90 from China in 2018 (customs charged 19.4%, the table says 20.0%).
 - **The worst month is 2025-05,** with a middle miss of 2.36 points.

@@ -3,10 +3,14 @@
 //   node check/results.ts --check   fails if the file doesn't match the numbers
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { MARKS as BILL, type score as scoreCompanies } from "./companies.ts";
 import type { After } from "./customs-after.ts";
 import { MARKS, type score } from "./customs.ts";
+import { MARKS as SHARE, MODEL, RIVAL, type score as scorePrices, type Shoe } from "./prices.ts";
 
 type Customs = ReturnType<typeof score>;
+type Prices = ReturnType<typeof scorePrices>;
+type Companies = ReturnType<typeof scoreCompanies>;
 const root = process.env.LANDED_ROOT ?? join(import.meta.dirname, "..");
 const OUT = join(root, "docs/RESULTS.md");
 function load<T>(name: string): T | null {
@@ -36,7 +40,7 @@ function customs(r: Customs, after: After | null): { wrong: string[]; text: stri
   if (!marks.moving) wrong.push(`**Test 1 missed.** When rates were moving, the middle miss is ${points(got.middle)} points. At most 2 were allowed.`);
   if (!marks.rival) wrong.push(`**Test 1 missed.** When rates were moving, counting the days at sea ${gain > 0 ? `took only ${pct(gain, 0)} off` : "didn't shrink"} the miss of the simple rival. A quarter was needed.`);
   const weak = r.by_year.filter((y) => y.quiet.cases && y.quiet.close < MARKS.quiet_share);
-  if (weak.length) wrong.push(`**The table is worst in the years that matter most.** ${weak.map((y) => `In ${y.year}, only ${pct(y.quiet.close)} of the quiet cases are within half a point.`).join(" ")} The ${pct(got.quiet_share)} for all years together comes from the calm ones.`);
+  if (weak.length) wrong.push(`**The tariff table is worst in the years that matter most.** ${weak.map((y) => `In ${y.year}, only ${pct(y.quiet.close)} of the quiet cases are within half a point.`).join(" ")} The ${pct(got.quiet_share)} for all years together comes from the calm ones.`);
   if (after) wrong.push(`**When it is off, it is nearly always too high:** in ${count(after.all.table_too_high)} of ${count(after.all.off)} quiet cases. In 2026 customs charged ${pct(1 - year("2026").charged / year("2026").table)} less than the table expects.`);
   const top = r.misses.slice(0, 3).map((m) => `${m.line} from ${COUNTRY[m.country!]} in ${m.year} (customs charged ${m.real.toFixed(1)}%, the table says ${m.table.toFixed(1)}%)`);
   if (off) wrong.push(`**In ${count(off)} of ${count(cases.quiet)} quiet cases** the table is off by more than half a point. The biggest by value: ${top.join("; ")}.`);
@@ -87,16 +91,72 @@ function customs(r: Customs, after: After | null): { wrong: string[]; text: stri
   return { wrong, text: text.join("\n\n") };
 }
 
-const one = load<Customs>("customs");
+const usd = (x: number) => `$${x.toFixed(2)}`;
+const VERDICT = { passed: "Passed.", missed: "Missed.", "can't tell": "Can't tell." } as const;
+const verdict = (v: string) => `**${VERDICT[v as keyof typeof VERDICT]}**`;
+
+function prices(r: Prices): { wrong: string[]; text: string } {
+  const { all } = r, wrong: string[] = [], range = `${pct(SHARE.low, 0)} to ${pct(SHARE.high)}`;
+  if (r.verdict === "missed") wrong.push(`**Test 2 missed.** The factory gets ${pct(all.middle)} of the list price in the middle of ${all.shoes} real shoes. The rules allow ${range}.`);
+  if (r.verdict === "can't tell") wrong.push(`**Test 2 can't tell.** Only ${all.shoes} shoes count, and ${SHARE.fewest} were needed.`);
+  if (all.shoes) wrong.push(`**Single shoes are far from the middle.** Only ${all.inside} of ${all.shoes} lie in the range that the model shows. The factory's part goes from ${pct(all.lowest)} to ${pct(all.highest)}.`);
+  if (all.shoes && r.closer === "rival") wrong.push(`**The rival is closer.** A well-known breakdown says ${pct(RIVAL, 0)}, the model says ${pct(MODEL)}, and the middle of the real shoes is ${pct(all.middle)}.`);
+  const rows = (list: Shoe[]) => table(["Shoe", "Ruling", "Year", "Factory price", "List price", "Factory's part"], list.map((s) => [`${s.brand} ${s.style}`, `[${s.ruling}](https://rulings.cbp.gov/ruling/${s.ruling})`, s.year, usd(s.fob), s.url ? `[${usd(s.price)}](${s.url})` : usd(s.price), pct(s.share)]));
+  const why = new Map<string, number>();
+  for (const l of r.left_out) why.set(l.why, (why.get(l.why) ?? 0) + 1);
+  const text = [
+    "## Test 2: factory prices that customs made public",
+    "Does the factory get 20% to 27% of the list price? Some customs rulings print a shoe's factory price. One AI agent took those out of the rulings, and others looked for the list prices without knowing them.",
+    all.shoes ? `${verdict(r.verdict)} In the middle of ${all.shoes} shoes, the factory gets ${pct(all.middle)} of the list price. The rules allow ${range}, from at least ${SHARE.fewest} shoes.` : `${verdict(r.verdict)} No shoe counts, and ${SHARE.fewest} were needed.`,
+  ];
+  if (all.shoes) text.push(
+    `Half of the shoes lie between ${pct(all.quarter)} and ${pct(all.three_quarters)}. The model says ${pct(MODEL)}, the best-known breakdown ${pct(RIVAL, 0)}, and the ${r.closer === "model" ? "model" : "breakdown"} is closer. If each of the ${r.each_brand_once.brands} brands counts once, the middle is ${pct(r.each_brand_once.middle)}.`,
+    rows(r.shoes),
+  );
+  if (r.one_seller.length) text.push(
+    "### Shown apart: only one company earns on these",
+    `Shoes that only the brand itself or one store chain sells. There is one margin instead of two, so the factory should get a bigger part. In the middle it gets ${pct(r.one_seller_chain.middle)}.`,
+    rows(r.one_seller),
+  );
+  text.push("### Left out", table(["Why", "Shoes"], [...why].sort((a, b) => b[1] - a[1]).map(([w, n]) => [w, n])));
+  return { wrong, text: text.join("\n\n") };
+}
+
+function companies(r: Companies): { wrong: string[]; text: string } {
+  const wrong: string[] = [], counted = r.companies.filter((c) => c.counted), ratio = (x: number) => x.toFixed(2);
+  if (r.verdict === "missed") wrong.push(`**Test 3 missed.** ${r.hits} of ${r.counted} bills are within a third or so of the company's own figure, and the middle one is ${ratio(r.middle)} times it.`);
+  if (r.verdict === "can't tell") wrong.push(`**Test 3 can't tell.** Only ${r.counted} companies count, and ${BILL.fewest} were needed.`);
+  const far = [...counted].sort((a, b) => Math.abs(Math.log(b.ratio)) - Math.abs(Math.log(a.ratio)))[0];
+  if (far) wrong.push(`**The bill that is furthest off:** ${far.company}. The model says ${money(far.bill)}, the company ${money(far.said)}.`);
+  const text = [
+    "## Test 3: what shoe companies say tariffs cost them",
+    "Do the split and the tariff table together give the right size of the bill for a whole company? The model's bills were worked out from yearly reports and the tariff table, and committed, before anyone on the model's side opened the companies' own figures.",
+    counted.length ? `${verdict(r.verdict)} ${r.hits} of ${r.counted} bills lie between two thirds and one and a half times the company's own figure (two thirds of them were needed). The middle one is ${ratio(r.middle)} times it (${BILL.middle[0]} to ${BILL.middle[1]} was needed).` : `${verdict(r.verdict)} No company counts, and ${BILL.fewest} were needed.`,
+    "This test counts for less than the other two. The AI that wrote the rules may have seen some of these figures in training. Nike's was partly known, so it is shown and doesn't count.",
+  ];
+  if (r.companies.length) text.push(
+    table(["Company", "Period", "New duties", "The model's bill", "The company says", "Model / company", "Hit"], r.companies.map((c) => [c.counted ? c.company : `${c.company} (doesn't count)`, c.period, `${c.extra.toFixed(1)}%`, money(c.bill), c.unit === "points" ? `[${money(c.said)}](${c.url}), ${c.figure} points of margin` : `[${money(c.said)}](${c.url})`, ratio(c.ratio), c.hit ? "yes" : "**no**"])),
+    `The rival is a common mistake: the extra duty times the US sales. It hits ${r.rival.hits} of ${r.counted}, and its middle bill is ${ratio(r.rival.middle)} times the company's figure.`,
+    `Sales are those in ${[...new Set(r.companies.map((c) => c.covers))].map((w) => `${w === "US" ? "the US" : w} (${r.companies.filter((c) => c.covers === w).map((c) => c.company).join(", ")})`).join("; ")}. ${r.companies.some((c) => !c.own_countries) ? `No shares by country in the yearly report, so US shoe imports of 2024 stand in: ${r.companies.filter((c) => !c.own_countries).map((c) => c.company).join(", ")}.` : ""}`.trim(),
+  );
+  if (r.left_out.length) text.push("### Left out", table(["Company", "Why"], r.left_out.map((l) => [l.company, l.why])));
+  return { wrong, text: text.join("\n\n") };
+}
+
+const one = load<Customs>("customs"), two = load<Prices>("prices"), three = load<Companies>("companies");
 const first = one ? customs(one, load<After>("customs-after")) : { wrong: [], text: "## Test 1: what US customs really charged\n\nNot run yet." };
+const second = two ? prices(two) : { wrong: [], text: "## Test 2: factory prices that customs made public\n\nNot run yet." };
+const third = three ? companies(three) : { wrong: [], text: "## Test 3: what shoe companies say tariffs cost them\n\nNot run yet." };
+// A test that missed or can't tell comes before the weak spots of one that passed.
+const wrong = [first, second, third].flatMap((t) => t.wrong).sort((a, b) => Number(/^\*\*Test \d/.test(b)) - Number(/^\*\*Test \d/.test(a)));
 const page = [
   "# How it did",
   "Written by `check/results.ts` from the numbers in `tests/results`. Nobody edits this file by hand. What counts as a pass was fixed in [the rules](SPEC.md#5-how-it-is-judged) before anyone opened a result.",
   "## What it got wrong",
-  first.wrong.length ? first.wrong.map((w) => `- ${w}`).join("\n") : "Nothing yet, because no test has been run.",
+  wrong.length ? wrong.map((w) => `- ${w}`).join("\n") : "Nothing yet, because no test has been run.",
   first.text,
-  "## Test 2: factory prices that customs made public\n\nNot run yet.",
-  "## Test 3: what shoe companies say tariffs cost them\n\nNot run yet.",
+  second.text,
+  third.text,
   "## Looked at before the rules were written, so not a test",
   [
     "- **The chain against US national accounts of 2017:** landed 35.5%, wholesale 19.7%, retail 43.3% of what people paid, sales tax included. The model has 31.9%, 23.6% and 44.4% of what is paid before tax.",
