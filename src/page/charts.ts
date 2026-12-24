@@ -23,7 +23,7 @@ export function drops(): string {
     let n = 0; while (stack[n]?.some((x) => s.share - x < near)) n++;
     (stack[n] ??= []).push(s.share);
     const odd = s.ruling === after.outsider.ruling;
-    return `<li class="drop${odd ? " odd" : ""}${s.share < 0.27 ? " left" : s.share > 0.45 ? " right" : ""}" style="left:${at(s.share)};--n:${n}" data-tip="${safe(`${s.brand} ${s.style.split(/[/,]/)[0]!.slice(0, 34).trim()}: $${s.fob.toFixed(2)} of $${s.price}`)}"></li>`;
+    return `<li class="drop${odd ? " odd" : ""}" style="--x:${at(s.share)};left:var(--x);--n:${n}" data-tip="${safe(`${s.brand} ${s.style.split(/[/,]/)[0]!.slice(0, 34).trim()}: $${s.fob.toFixed(2)} of $${s.price}`)}"></li>`;
   });
   const marks = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6].map((x) => `<li style="left:${at(x)}">${Math.round(x * 100)}%</li>`).join("");
   return `<figure class="chart swarm"><figcaption>What the factory got, as a share of the list price. Each drop is one shoe</figcaption>`

@@ -44,7 +44,7 @@
   },
   {
    "id": "effort",
-   "about": "Work per pair in another country, against Vietnam",
+   "about": "What the work on a pair costs in another country, against Vietnam",
    "low": 0.7,
    "mid": 1,
    "high": 1.3,
@@ -180,14 +180,14 @@
     "same_percent": 0.14,
     "who": "Cavallo, Gopinath, Neiman, Tang",
     "published": 2021,
-    "about": "Two big stores, 2018 to 2020. Worked out from their 0.7% rise, if import cost is half of the shelf price",
+    "about": "Two big stores, 2018 to 2020. Worked out from their 0.7% rise, if import cost is half of the shelf price. A newer study of the same tariffs disagrees, and says almost all",
     "url": "https://www.hbs.edu/ris/Publication%20Files/aeri.20190536_7e3e09a3-dc15-4bae-b042-c6519f7e1ef5.pdf"
    },
    {
     "share": 0.12,
     "who": "Minton, Ray, Somale (Federal Reserve)",
     "published": 2026,
-    "about": "Shoes alone, January 2025 to February 2026. A hint at most: it is one row of 58, and single rows run from −33% to 365%",
+    "about": "Shoes alone, January 2025 to February 2026. A hint at most: it is one row of 58, and some rows are below −1,000% or above 1,000%",
     "url": "https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-accessible-20260408.htm"
    },
    {
@@ -195,14 +195,14 @@
     "same_percent": 0.76,
     "who": "Cavallo, Llamas, Vazquez",
     "published": 2026,
-    "about": "Five big stores, the first seven months of 2025",
+    "about": "Five big stores, to October 2025, seven months after the first big tariffs. The authors call it a lower bound. Hardly any of the goods are clothes or shoes",
     "url": "https://www.pricinglab.org/files/TrackingTariffs_Cavallo_Llamas_Vazquez-2026.pdf"
    },
    {
     "share": 0.7,
     "who": "Congressional Budget Office",
     "published": 2026,
-    "about": "All goods in the near term. An assumption for a budget forecast, not a measurement. In the end it expects 95%, because US rivals raise their prices too",
+    "about": "All goods in the near term. An assumption for a budget forecast, not a measurement",
     "url": "https://web.archive.org/web/20260211194322id_/https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf"
    },
    {
@@ -211,6 +211,20 @@
     "published": 2026,
     "about": "All goods, official prices of 2025 after seven months. The authors call it tentative",
     "url": "https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-20260408.html"
+   },
+   {
+    "share": 1,
+    "who": "Bai, Jaccard, Stumpner",
+    "published": 2026,
+    "about": "Packaged goods at checkouts, 2018 to 2019. Almost all",
+    "url": "https://conference.nber.org/conf_papers/f243685.pdf"
+   },
+   {
+    "share": 1,
+    "who": "Amiti, Heise, Weinstein (New York Fed)",
+    "published": 2026,
+    "about": "Consumer goods, official prices of 2025. 26% in percent, which is about all in dollars",
+    "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1201.pdf"
    }
   ],
   "factory_share": [

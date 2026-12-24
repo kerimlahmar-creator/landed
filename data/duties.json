@@ -1373,6 +1373,9 @@
   "processing": 0.3464,
   "harbor": 0.125
  },
+ "no_processing_fee": [
+  "KHM"
+ ],
  "cut_by_congress": {
   "first": "2018-10-13",
   "last": "2020-12-31",

@@ -10,7 +10,7 @@ You pay $120 for a pair of sneakers. Who gets the money? And when the tariff, th
 
 The pair here is an ordinary low sneaker with laces, men's size 9. A contract factory abroad makes it, it comes to the United States by ship, and a store that the brand doesn't own sells it. Costs are those of 2024, in US dollars, per pair, before sales tax. It is no real model of any brand.
 
-**Two situations.** The model always works on a pair *before* and a pair *after*. The list price belongs to the pair before.
+**Two situations.** The model always works on a pair *before* and a pair *after*. The list price belongs to the pair before. The page compares a pair with itself: before is the chosen shoe from the chosen country in 2024, and after is the same shoe under the chosen tariff. So whoever types a price types the price of their own pair, and only the tariff can change it.
 
 ## 2. What goes in
 
@@ -22,20 +22,21 @@ The pair here is an ordinary low sneaker with laces, men's size 9. A contract fa
 | `country` | VNM, CHN, IDN, KHM, IND | VNM |
 | `upper` | textile, plastic, leather | textile |
 | `use` | sport, casual | sport |
-| `band` | true if rubber climbs the side by a quarter inch or more, around at least 60% of the shoe | false |
+| `band` | true if rubber climbs the side by a quarter inch or more, around at least 60% of the shoe | false. On the page true, because it counts only for plastic (3.1) |
 | `tariff` | `2024`, `2025-10`, `today`, `proposed`, or a number from 0 to 200 | before: `2024`. After: `today` |
 | `shopper_share` | how much of the rise in cost the shopper pays, 0 to 1 | 0.70 |
 | `factory_share` | how much of what customs collects more than in 2024 the factory absorbs by cutting its price, 0 to 0.5 | 0.05 |
 
 `country`, `upper`, `use`, `band` and `tariff` are set separately for before and after. The rest are shared.
 
-- 70% and 5% are what the Congressional Budget Office assumes for all goods in the near term [duties 4]. In the end it expects consumer prices to rise by the full 95%, because American makers of rival goods raise their prices too. No study settles either for shoes.
-- The shopper's slider runs from nothing to everything. Studies of other goods put this share anywhere from about 7% (two big stores, 2018 to 2020) over 45% (five big stores, the first months of 2025) to nearly all of it (official prices, 2025).
+- 70% and 5% are what the Congressional Budget Office assumes for all goods in the near term [duties 4]. In the end it expects consumer prices as a whole to rise by the full 95%, because American makers of rival goods raise their prices too. Hardly any shoes are made in America, so that reason says little about them. No study settles either number for shoes.
+- The shopper's slider runs from nothing to everything. Eight studies of prices in shops give very different answers, and none looks at shoes alone [duties 4]. Two say less than a half: about 7% (two big stores, 2018 to 2020) and 45% (five big stores, to October 2025, which its authors call a lower bound). One says between a half and all. Five say about all or more, so most of them found more than the 70% that the page starts with.
+- One of those five looks at the same tariffs as the study with the 7%. It says that the older one followed single products, and missed those that were replaced by dearer ones. Another of the five gives 26%, but in percent. Its authors show that this is about all of it in dollars, because the goods themselves cost less than half of what shoppers pay.
 - The 7% and the 45% take for granted that half of a shelf price is import cost. Of this pair it is less: its customs value is 26% of the price paid. If shoe prices rose by the same percent as the goods in those two studies, shoppers would pay about 14% and 76% of the dollars. `studies` holds both readings.
 - The factory's slider runs from 0 to a half, the lowest and highest results found. Some of those studies measure how far the price fell for each percent of tariff. That gives a slightly higher number than a share of the dollars, and I don't convert it.
-- For shoes alone there is one number, and it is only a hint. A [table of the Federal Reserve](https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-accessible-20260408.htm) (Figure A3) has a row for shoes. Prices rose 0.74 points more than usual from January 2025 to February 2026, and tariffs passed on in full would have made it 5.94. That is 12%. It is one row of 58, single rows run from -33% to 365%, and the authors draw no conclusion about shoes.
+- For shoes alone there is one number, and it is only a hint. A [table of the Federal Reserve](https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-accessible-20260408.htm) (Figure A3) has a row for shoes. Prices rose 0.74 points more than usual from January 2025 to February 2026, and tariffs passed on in full would have made it 5.94. That is 12%. It is one row of 58, the rows run from -4,916% to 8,488%, and the authors draw no conclusion about shoes.
 - Two studies found that shoppers paid more than the whole tariff: 134% for wine (2019) and 108% to 225% for washing machines (2018). The slider stops at 100%, because the split in 3.6 has no place for more. The last lines of 3.7 say what more would mean.
-- `data/costs.json` lists these studies under `studies`, so that the page can mark them on the sliders. It leaves out most of the ten that find 0% to 20% for the factory [duties 4], so the page has to say how many there are.
+- `data/costs.json` lists the results that a slider can show under `studies`, so that the page can offer them as buttons. The page also names all twelve studies of the factory's part and all eight of the shoppers'.
 
 ### 2.2 The cost numbers
 
@@ -48,7 +49,7 @@ They live in `data/costs.json`, and nowhere else. `mid` is used for every main n
 | `workers` | Pay of the people who make the shoe, share of the factory price | 0.10 | 0.19 | 0.25 | [costs 2] |
 | `running` | Everything else the factory spends: workshop costs 0.12, office and development 0.13 | 0.11 | 0.25 | 0.32 | [costs 3] |
 | `factory_profit` | Factory profit before tax, share of the factory price | 0.02 | 0.11 | 0.21 | [costs 3] |
-| `effort` | Work per pair in another country, against Vietnam. Also covers doubt about the pay figures | 0.7 | 1 | 1.3 | Choice |
+| `effort` | What the work on a pair costs in another country, against Vietnam | 0.7 | 1 | 1.3 | Choice |
 | `freight` | Sea freight and insurance, as a multiple of the 2024 figure for the country | 0.7 | 1 | 1.5 | [costs 5] |
 | `wholesale` | What the store pays the brand, share of the list price | 0.45 | 0.50 | 0.55 | [costs 7] |
 | `brand_costs` | What the brand spends on running itself, share of the wholesale price | 0.25 | 0.30 | 0.40 | [costs 6] |
@@ -64,7 +65,7 @@ They live in `data/costs.json`, and nowhere else. `mid` is used for every main n
 | KHM | $1.56 | $0.32 |
 | IND | $2.17 | $0.76 |
 
-Hours are from [costs 2], freight from [costs 5].
+Hours are from [costs 2], freight from [costs 5]. An hour enters no sum. The page uses it to say how many minutes the pay for a pair would cover.
 
 Fixed splits, only for showing detail. They have no range, because the sources are too thin for one:
 - **Materials by part:** upper 0.39, midsole 0.17, laces and trim 0.16, outsole 0.11, box and labels 0.08, glue 0.05, insole 0.04 [costs 1]. This is the average of three makers, if Yue Yuen's "other" holds its boxes and glue. No maker's figures match it exactly.
@@ -99,7 +100,7 @@ Everything is worked out in full precision. Rounding happens only on the screen 
 | textile | use is sport | 6404.11.90 | 6404.11.89 | 6404.11.79 | 6404.11.59 |
 | textile | use is casual | 6404.19.90 | 6404.19.89 | 6404.19.79 | 6404.19.59 |
 
-From [duties 1]. `band` changes nothing for textile and leather, and `use` changes nothing for plastic and leather. The leather line is the men's one. A women's or unisex leather shoe pays 10% instead of 8.5%.
+From [duties 1]. `band` changes nothing for textile and leather, and `use` changes nothing for plastic and leather. The 6% of 6402.99.31 also needs an outside that is more than 90% rubber or plastic, trims included. Most plastic sneakers at this price pay the 20% of 6402.99.90, so the page starts a plastic shoe with `band` true. The leather line is the men's one. A women's or unisex leather shoe pays 10% instead of 8.5%.
 
 ### 3.2 The tariff on one day
 
@@ -116,7 +117,7 @@ For line `l`, country `c`, day of entry `d`, day of loading `m`, and customs val
 
 **`t`, the whole rate** as a share of value: `t = duty(cost) / cost`.
 
-**Port fees** are 0.3464% plus 0.125% of customs value, so 0.4714% [duties 3]. The first has a cap per shipment, which I leave out. That is worth a few cents on a dear pair and nothing on most.
+**Port fees** are 0.3464% for processing plus 0.125% for the harbor, so `fee = 0.004714` of customs value [duties 3]. The first has a cap per shipment, which I leave out. That is worth a few cents on a dear pair and nothing on most. Goods of the least-developed countries don't owe the first ([19 CFR 24.23(c)(1)(iv)](https://www.law.cornell.edu/cfr/text/19/24.23)), and Cambodia is one of them. So `fee = 0.00125` for KHM. `data/duties.json` lists such countries under `no_processing_fee`.
 
 ### 3.3 The factory price
 
@@ -129,9 +130,9 @@ For the pair before and the pair after alike, with `P = price`:
     run      = base x running / total
     prof     = base x factory_profit / total
     work     = work_V                                   if country is VNM
-             = work_V x wage(country) / wage(VNM) x effort     otherwise
+             = work_V x effort                         otherwise
     cost     = mat + work + run + prof
-    p        = (base percent + extras) / 100 + 0.004714      on the chosen day
+    p        = (base percent + extras) / 100 + fee           on the chosen day
     p_2024   = the same in July 2024
     F        = cost x (1 + factory_share x p_2024) / (1 + factory_share x p)
     cut      = cost - F
@@ -141,13 +142,13 @@ For the pair before and the pair after alike, with `P = price`:
 - This makes `cut` exactly `factory_share` times what customs collects more: `cut = factory_share x ((duty + fees) - (duty + fees in 2024))`, with 2024's worked out on `cost`. Duties in cents are the same on both sides and drop out.
 - `cut` comes out of the factory's profit, which may turn into a loss.
 - The line is picked with `cost`, not with `F`.
-- Only pay changes with the country. Materials, running costs and profit stay the same in dollars. That is a choice, and a rough one.
+- With the middle values, a pair costs the same to make in every country. That is a choice. An hour of work costs 2.4 times as much in China as in Vietnam, but people who buy in both say that the prices are about equal. The head of Steve Madden put those of Vietnam and Cambodia a little above China's before the tariffs ([May 7, 2025](https://www.investing.com/news/transcripts/earnings-call-transcript-steve-madden-q1-2025-beats-eps-forecasts-stock-surges-93CH-4028871)), and the head of the trade group FDRA hears of "really competitive pricing options in China" ([December 11, 2025](https://finance.yahoo.com/news/shoe-production-china-southeast-asia-222421653.html)). The import records can't settle it: the average knit sports pair over $12 was worth $27.81 from China and $22.25 from Vietnam in 2024, but those are different shoes. So where pay is higher, the work must take less time or something else must be cheaper. Nobody publishes which. `effort` leaves room for doubt in the ranges.
 
 ### 3.4 To the store
 
     freight  = freight_2024(country) x freight
     duty     = F x (base percent + extras) / 100 + base cents / 100
-    fees     = F x 0.004714
+    fees     = F x fee
     landed   = F + freight + duty + fees
 
 ### 3.5 The split of the pair before
@@ -186,7 +187,7 @@ Brand costs, store costs and the discount keep their dollars from before. The re
 
 `bill.total` always equals the four `pays` together. If only the tariff changes, `bill.total` is what customs collects more per pair.
 
-**Since 2024.** If the shoe or the country changes along with the tariff, "who pays" is two questions in one. So `bill` and `pays` are worked out a second time, from the *pair in the middle* to the pair after. The pair in the middle is the pair after with the tariff `2024`, and `price` stays as set. This is `since_2024`. The page uses it for who pays. The way from the pair before to the pair in the middle is told as a comparison of two shoes, which nobody pays for. Both ways together are exactly the `bill` and `pays` above.
+**Since 2024.** If the shoe or the country changes along with the tariff, "who pays" is two questions in one. So `bill` and `pays` are worked out a second time, from the *pair in the middle* to the pair after. The pair in the middle is the pair after with the tariff `2024`, and `price` stays as set. This is `since_2024`. The way from the pair before to the pair in the middle compares two shoes, and nobody pays for it. Both ways together are exactly the `bill` and `pays` above. On the page the pair before is always the pair in the middle, so there both are the same.
 
 **Across studies:** both kinds of `pays` are worked out again with `shopper_share` at 0.07 and at 1, everything else as set. The first is the lowest result found, the second the most this model allows. The page shows both beside the main answer, as what shoppers would pay at 7% and at 100%. They depend on what the visitor set for the factory, so the page doesn't call them the result of a study.
 
@@ -262,7 +263,7 @@ Three tests, all locked before anyone opened a result. `docs/RESULTS.md` is writ
 2. In moving cases since February 2025, the middle miss (median) is at most 2 points.
 3. That middle miss is at least a quarter smaller than the rival's.
 
-**What a perfect version would score.** Nearly all quiet cases, since the law is exact and only odd entries differ. In moving cases nobody knows on which days the ships came in. With invented ships, a perfect table missed by 1.1 points in the middle case, and the rival by 3.7.
+**What a perfect version would score.** Nearly all quiet cases, since the law is exact and only odd entries differ. In moving cases nobody knows on which days the ships came in. With invented ships, a perfect table misses by about 0.8 points in the middle case, and the rival by about 3.3. `check/customs.test.ts` works this out again each time.
 
 ### Test 2: factory prices that customs made public
 
@@ -309,7 +310,7 @@ When a company asks US customs how a shoe will be taxed, the answer is published
 
 `RESULTS.md` shows these too, under this name:
 - **The chain against US national accounts of 2017:** landed 35.5%, wholesale 19.7%, retail 43.3% of what people paid, sales tax included [costs, "The whole chain"]. The model has 31.9%, 23.6% and 44.4% of what is paid before tax.
-- **Shoe prices in shops.** The official index moved -0.1% from November 2024 to November 2025, and +3.6% in the year after [duties 4]. The model has no clock, but it expects dearer shoes after a tariff like that of 2025. In the first year that didn't happen.
+- **Shoe prices in shops.** The official index moved -0.1% from November 2024 to November 2025, and +3.6% in the year after [duties 4]. November 2025 is an odd month, because no prices were collected from October 1 to November 12. From July to December 2025, without October, shoes cost 0.9% more on average than a year before, and from July to November 2026, 3.5% more than in 2025. The model has no clock. For the tariff of October 2025 it expects a list price that is 3.0% higher. So in the first months, prices in shops rose by less than that.
 - **Import prices of shoes** dipped 1.4% in spring 2025, were back by July, and rose 1.7% over the first of those years [duties 4]. That fits a small `factory_share`.
 
 ## 6. What it can't tell you
@@ -317,7 +318,7 @@ When a company asks US customs how a shoe will be taxed, the answer is published
 - **What any real shoe costs to make.** Brands keep that secret. The middle numbers are for an ordinary $120 pair, and one model can be far off.
 - **Cheap and very expensive shoes.** The shares are assumed to be the same at every price. The further from $120, the rougher.
 - **What the materials do to the cost.** Knit, plastic and leather cost the same here. Only the tariff changes.
-- **What moving to another country really costs.** Only pay and freight change. New suppliers, skills, delays and local materials are left out. The work takes the same minutes everywhere here. If Chinese workers need fewer, the $7.42 that a pair costs more to make there is too much.
+- **What another country does to the cost.** Here it changes only the tariff and the freight, and the factory price is the same everywhere (3.3). Real offers differ from factory to factory. A move also costs money, for new suppliers, skills and delays. Freight is from one customs code in one year, so the gaps between countries are rough.
 - **When a brand would move.** Here it never does. If only one country's tariff goes up, brands order elsewhere, so a big bill from one country's tariff is the most it could be.
 - **What a tariff on one country does to prices.** The shares are for tariffs on nearly every country. If one country alone pays more, shops can't raise prices as much. So read "your own tariff" as a tariff on every country.
 - **What happens if markups stay the same percent.** Here a dollar of tariff costs the shopper at most a dollar. If the brand and the store both kept their markups of 2024 as a percent of what they pay, today's tariff would add $10.25 to the price paid instead of $2.29. More than a dollar has been found, for wine and for washing machines (2.1).
@@ -328,7 +329,9 @@ When a company asks US customs how a shoe will be taxed, the answer is published
 - **Shoes that the brand sells itself.** The brand then keeps the store's part and also pays for the shop. The split between the two is not drawn.
 - **Refunds.** The Supreme Court struck down most of the 2025 tariffs. Importers who ask get the money back, and shoppers don't. The setting `2025-10` shows what was paid at the time, and the page says how much of it can be claimed back.
 - **Who pays for shoes in particular.** There is one hint, the 12% in 2.1, and no study that settles it. The two sliders are there for that reason. None of the three tests looks at it either.
-- **What a pair costs today.** Only the tariff is of today. Every other cost is that of 2024. The import price index for shoes rose 5.7% from July 2024 to November 2026, which is about $1.60 on this pair.
+- **What a pair costs today.** Only the tariff is of today. Pay, freight and the accounts of companies are of 2024. The shares behind the factory, the workers, the wholesale price and the store come from sources of 1993 to 2022, because nobody publishes newer ones. The import price index for shoes rose 5.7% from July 2024 to November 2026, which is about $1.60 on this pair.
+- **What the dollar does.** When it gets stronger, imports get cheaper, and that can hide a part of a tariff. The model leaves exchange rates out.
+- **What a price tag really does.** Tags move by $5 or $10, or not at all. The amounts here are averages.
 - **Whether a tariff is a good idea.** Jobs, trade talks and other countries' answers are not in here.
 
 ## 7. Changes
@@ -353,3 +356,15 @@ After the three tests had run, four readers who had never seen the project looke
 | Dec 24, 2026 | 3.7 | The $10.25 of section 6 is worked out for every setting | It stood only here, and the page has to say it |
 | Dec 24, 2026 | 2.3 | The proposal is from November 25, 2026 | December 3 is the day when the notices were published |
 | Dec 24, 2026 | 6 | Only the tariff is of today | It wasn't said |
+
+A second round of five new readers, among them someone who buys shoes from factories, found the rest. The two changes to 3.2 and 3.3 do change numbers, but only for pairs that aren't from Vietnam. None of the three tests uses these numbers, and all three give the same results as before.
+
+| Date | Section | What changed | Why |
+|---|---|---|---|
+| Dec 24, 2026 | 3.3, 2.2, 6 | A pair costs the same to make in every country. Before, its pay grew with the hourly wage, and a pair from China cost $7.42 more | That took for granted that the work lasts as long everywhere. People who buy in both countries say that prices are about equal |
+| Dec 24, 2026 | 3.2, 3.3, 3.4 | Shoes from Cambodia owe only the harbor fee, about 9 cents less | The law frees goods of the least-developed countries from the other one |
+| Dec 24, 2026 | 1, 3.7 | The page compares a pair with itself in 2024. Before, it always started from the knit pair from Vietnam | Nobody could enter the price of any other pair, and the shoe ran over although only the country had changed |
+| Dec 24, 2026 | 2.1 | The range of the Federal Reserve's rows, the dates behind the 45%, and what the 95% is about | Wrong, wrong, and unclear |
+| Dec 24, 2026 | 2.1 | All eight studies of prices in shops are counted, and two more are in the data | Three that found about all of it were left out, so shoppers seemed to pay less than most studies say |
+| Dec 24, 2026 | 5 | What a perfect table would score: 0.8 and 3.3 points, not 1.1 and 3.7 | The old numbers came from other invented ships that nobody can run again |
+| Dec 24, 2026 | 5, 6 | Shop prices over whole half years, how old the sources are, the dollar, and price tags | One odd month had stood for a year, and the rest wasn't said |

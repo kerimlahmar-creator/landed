@@ -1,10 +1,10 @@
 // Who gets the money from a pair of sneakers, and who pays when something changes. docs/SPEC.md, section 3.
 import { countries, middle, mixes, studies, type Numbers } from "./numbers.ts";
-import { dutyOn, pickLine, PORT_FEES, rateFor } from "./tariff.ts";
+import { dutyOn, pickLine, portFees, rateFor } from "./tariff.ts";
 import type { Answer, Bill, Change, Pair, Pays, Range, Ranges, Rate, Settings, Shoe } from "./types.ts";
 
 /** Duty and port fees on one more dollar of customs value. */
-const perDollar = (r: Rate) => (r.base_percent + r.extras.reduce((sum, x) => sum + x.percent, 0)) / 100 + PORT_FEES;
+const perDollar = (r: Rate, fee: number) => (r.base_percent + r.extras.reduce((sum, x) => sum + x.percent, 0)) / 100 + fee;
 
 /** 3.3 and 3.4: what the pair costs to make, and what it has cost once it is through customs. */
 function toTheStore(shoe: Shoe, price: number, factoryShare: number, n: Numbers) {
@@ -14,19 +14,19 @@ function toTheStore(shoe: Shoe, price: number, factoryShare: number, n: Numbers)
   const running = (base * n.running) / total;
   const profit = (base * n.factory_profit) / total;
   let workers = (base * n.workers) / total;
-  if (shoe.country !== "VNM") workers *= (countries[shoe.country].hour / countries.VNM.hour) * n.effort;
+  if (shoe.country !== "VNM") workers *= n.effort; // a pair costs about the same everywhere, although an hour of work doesn't
   const cost = materials + workers + running + profit;
 
-  const line = pickLine(shoe, cost);
+  const line = pickLine(shoe, cost), fee = portFees(shoe.country);
   const rate = rateFor(shoe.tariff, line, shoe.country, cost);
   const in2024 = rateFor("2024", line, shoe.country, cost);
   // so that the cut is exactly the factory's share of what customs collects more than in 2024
-  const factory_price = (cost * (1 + factoryShare * perDollar(in2024))) / (1 + factoryShare * perDollar(rate));
+  const factory_price = (cost * (1 + factoryShare * perDollar(in2024, fee))) / (1 + factoryShare * perDollar(rate, fee));
   const cut = cost - factory_price;
 
   const freight = countries[shoe.country].freight * n.freight;
   const duty = dutyOn(factory_price, rate);
-  const fees = factory_price * PORT_FEES;
+  const fees = factory_price * fee;
   return { materials, workers, running, factory_profit: profit - cut, cost, cut, factory_price, freight, duty, fees, landed: factory_price + freight + duty + fees, rate };
 }
 type Landed = ReturnType<typeof toTheStore>;

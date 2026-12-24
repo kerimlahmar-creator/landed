@@ -7,12 +7,17 @@ const MIDDLE = 149, SUM = 1024, SUM_LOW = 8, SUM_HIGH = 94;
 
 /** shoe.bin: a line of facts, then two grids of distances and a picture of how much sky the table sees. */
 async function readShape() {
-  let raw;
-  try { // the download has a time limit, because a page that waits for ever looks broken
-    const packed = await fetch(new URL("./shoe.bin", import.meta.url), { signal: AbortSignal.timeout(20000) });
+  let raw, quiet;
+  // A slow line may take its time. The page only gives up when nothing at all has come for a while, because one that waits for ever looks broken.
+  const stop = new AbortController(), alive = () => { clearTimeout(quiet); quiet = setTimeout(() => stop.abort(new Error("Nothing came for 15 seconds.")), 15000); };
+  try {
+    alive();
+    const packed = await fetch(new URL("./shoe.bin", import.meta.url), { signal: stop.signal });
     if (!packed.ok) throw new Error(`The server says ${packed.status}.`);
-    raw = await new Response(packed.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
-  } catch (why) { throw Object.assign(new Error("The glass shoe didn’t load.", { cause: why }), { lost: true }); }
+    const heard = packed.body.pipeThrough(new TransformStream({ transform(bytes, out) { alive(); out.enqueue(bytes); } }));
+    raw = await new Response(heard.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  } catch (why) { throw Object.assign(new Error("The glass shoe didn’t load.", { cause: why }), { why: "lost" }); }
+  finally { clearTimeout(quiet); }
   const long = new DataView(raw).getUint32(0, true), facts = JSON.parse(new TextDecoder().decode(new Uint8Array(raw, 4, long)));
   const [nx, ny, nz] = facts.n, count = nx * ny * nz, grid = new Float32Array(count * 2);
   let at = 4 + long;

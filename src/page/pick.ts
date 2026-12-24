@@ -1,6 +1,6 @@
 // The menus and the numbers to type in. Each stands in the sentence or the row that it changes, and is as wide as its word.
-import { FIELDS, MENUS, options, type FieldId, type MenuId } from "./html.ts";
-import { money } from "./money.ts";
+import { FIELDS, MENUS, options, typed, type FieldId, type MenuId } from "./html.ts";
+import { money, pointsFor } from "./money.ts";
 import { fit, LIMITS, outside, type Choice, type Store } from "./state.ts";
 
 /** Where the red knob stands: the extra points of the tariff that is set. */
@@ -18,12 +18,11 @@ export function fitPicks(): void {
   }
 }
 
-/** tell: says what a number was cut to when it doesn't fit. */
-export function startPicks(store: Store, tell: (note: string | null) => void): void {
+export function startPicks(store: Store): void {
   document.body.append(ruler);
   for (const box of document.querySelectorAll<HTMLElement>("[data-pick]")) {
     const id = box.dataset.pick as MenuId | FieldId;
-    if (id in MENUS) menu(box, id as MenuId, store); else field(box, id as FieldId, store, tell);
+    if (id in MENUS) menu(box, id as MenuId, store); else field(box, id as FieldId, store);
   }
   store.listen(fitPicks);
   void document.fonts.ready.then(fitPicks);
@@ -52,22 +51,43 @@ function invite(menu: HTMLElement): void {
   const page = document.querySelector("#bottle")!.classList; page.remove("asks"); void document.body.offsetWidth; page.add("asks");
 }
 
-function field(box: HTMLElement, id: FieldId, store: Store, tell: (note: string | null) => void): void {
-  const [before, after, label] = FIELDS[id], [low, high] = LIMITS[id], input = document.createElement("input");
-  Object.assign(input, { type: "number", inputMode: "numeric", min: String(low), max: String(high), step: "1", ariaLabel: label });
+/** Nothing is written into a field while somebody types in it, or "89.99" turns into "909" on the way. A number that fits counts at once, any other when they are done. */
+function field(box: HTMLElement, id: FieldId, store: Store): void {
+  const [before, after, label] = FIELDS[id], [low, high] = LIMITS[id], input = document.createElement("input"), note = document.createElement("small");
+  Object.assign(input, { type: "number", inputMode: "decimal", step: "1", ariaLabel: label });
+  Object.assign(note, { className: "note", role: "status" });
+  // a tariff is typed as the whole rate. What is kept are the points on top of the base rate
+  const base = () => (id === "own" ? money(store.now).base : 0);
+  const take = (v: number) => store.set(id === "own" ? { own: pointsFor(store.now, v) } : { price: fit("price", v) });
+  let typing = false;
   const show = () => {
     if (id === "own") box.hidden = store.now.day !== "own";
-    if (document.activeElement !== input || +input.value !== store.now[id]) input.value = String(store.now[id]);
+    if (!typing) { input.value = String(typed(id, money(store.now))); note.textContent = ""; }
   };
-  // a number that fits counts while it is typed. Any other waits until the visitor is done, or "80" would be an 8 first
-  input.addEventListener("input", () => { const v = input.valueAsNumber; if (v >= low && v <= high) { tell(null); store.set({ [id]: fit(id, v) }); } else fitPicks(); });
-  input.addEventListener("change", () => {
-    const v = input.valueAsNumber;
-    if (Number.isFinite(v)) { tell(outside(id, v)); store.set({ [id]: fit(id, v) }); }
-    input.value = String(store.now[id]); fitPicks();
+  // Whoever comes to the field gets the old number marked, so that what they type takes its place and "90" doesn't become "12090".
+  let fresh = false;
+  input.addEventListener("pointerdown", () => { fresh = document.activeElement !== input; });
+  input.addEventListener("focus", () => input.select());
+  input.addEventListener("click", () => { if (fresh) input.select(); fresh = false; });
+  input.addEventListener("input", () => {
+    typing = true; note.textContent = "";
+    const v = input.valueAsNumber, over = v - base();
+    if (over >= low && over <= high) take(v);
+    fitPicks();
   });
+  const done = () => {
+    if (!typing) return;
+    typing = false;
+    const v = input.valueAsNumber, under = base();
+    if (Number.isFinite(v)) take(v);
+    show();
+    if (Number.isFinite(v)) note.textContent = outside(id, v - under, under) ?? ""; // right where it was typed
+    fitPicks();
+  };
+  input.addEventListener("change", done);
+  input.addEventListener("blur", done);
   input.addEventListener("keydown", (e) => { if (e.key === "Enter") input.blur(); });
-  box.replaceChildren(before, input, after);
+  box.replaceChildren(before, input, after, note);
   show();
   store.listen(show);
 }

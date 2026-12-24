@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: If you use Landed, please cite it.
+title: "Landed: who gets the money from a $120 pair of sneakers, and who pays for the tariff"
+type: software
+authors:
+  - family-names: Lahmar
+    given-names: Kerim
+version: 1.0.0
+license: MIT

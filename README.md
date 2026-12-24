@@ -19,17 +19,17 @@ A shoe's landed cost is what it has cost once it is through customs. That's wher
 | Average discount, which nobody gets | $12.00 | $12.00 |
 | **List price** | **$120.00** | **$122.29** |
 
-This is a knit running shoe from Vietnam that a store buys and sells on, before sales tax. **Only the tariff is that of December 23, 2026.** Every other cost is that of 2024, so the second column isn't what a pair costs today. All amounts are estimates, and the site shows a likely range for each.
+This is a knit running shoe from Vietnam that a store buys and sells on, before sales tax. **Only the tariff is that of December 23, 2026.** Pay, freight and the accounts of companies are of 2024, and some of the shares behind them are older. So the second column isn't what a pair costs today. All amounts are estimates, and the site shows a likely range for each.
 
-**Who pays for the rise is an assumption.** In the second column the factory pays 5% of the rise and shoppers pay 70% of the rest. The US [Congressional Budget Office](https://web.archive.org/web/20260211194322id_/https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf) assumes that for all goods in its budget forecast. For shoes alone there is only [a hint](https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-accessible-20260408.htm), and it is much lower, 12%. So you can change both.
+**Who pays for the rise is an assumption.** In the second column the factory pays 5% of the rise and shoppers pay 70% of the rest. The US [Congressional Budget Office](https://web.archive.org/web/20260211194322id_/https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf) assumes that for all goods in its budget forecast. Studies of prices in shops go from 7% to more than all of it. For shoes alone there is only [a hint](https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-accessible-20260408.htm), and it is much lower, 12%. So you can change both.
 
 ## How good is it?
 
 What counts as a pass was fixed before anyone opened a result.
 
-- **What shoe companies say tariffs cost them: missed.** The model worked out the tariff bill of ten shoe companies before anyone working on it saw what they say themselves. Only 2 of the 10 bills came within about a third of the company's own figure, and 7 had to. So don't use it for a whole company.
-- **Factory prices that customs made public: passed, but only just.** In the middle of 30 real shoes, the factory got 21.2% of the list price. The model says 23.3%, and 20% to 26.7% was a pass. It hangs on a few shoes. Three from Adidas look like wholesale prices, and three others are for rock climbing. Without either three, the middle is 19.4%, a miss.
-- **What customs records show: passed.** In months with one steady rate, 93% of the tariff table's rates are within half a point of the records, on $168 billion worth of shoes in all. In 2026, only 64% are. By value it would be 90%, and 48% in 2026. The shoe that the site opens with is one of the misses: in all 11 steady months since October 2025, the table was 0.5 to 2.4 points too high for it.
+- **What shoe companies say tariffs cost them: missed.** The model worked out the tariff bill of ten shoe companies before anyone working on it saw what they say themselves. Only 2 of the 10 bills came within about a third of the company's own figure, and 7 had to. So don't use it for a whole company. The AI that wrote the rules may have seen some of these figures in training, so this test counts for less than the other two.
+- **Factory prices that customs made public: passed, but only just.** In the middle of 30 real shoes, the factory got 21.2% of the list price. The model says 23.3%, and 20% to 26.7% was a pass. It hangs on a few shoes. Three from Adidas look like wholesale prices, and three others are for rock climbing. Without either three, the middle is 19.4%, a miss. And some of the list prices are best guesses.
+- **What customs records show: passed, for all years together.** In months with one steady rate, 93% of the tariff table's rates are within half a point of the records, on $168 billion worth of shoes in all. In 2026, only 64% are. By value it would be 90%, and 48% in 2026. The shoe that the site opens with is one of the misses: in all 11 steady months since October 2025, the table was 0.5 to 2.4 points too high for it.
 
 All three lean the same way, so the tariff here is probably a little too high. Going by the last two alone, it would be about 12% smaller, or 19% without the three odd prices from Adidas. The numbers stay as they are, because they were fixed before the tests.
 
@@ -39,7 +39,7 @@ None of the three tests can say who pays for the rise.
 
 ## How it works
 
-The model follows one pair from the factory to you. The factory asks for a part of the list price. Freight, the tariff and two small port fees come on top, and the tariff is a percentage of the factory's price. Then the brand and the store add their parts. When the tariff goes up, the factory cuts its price a little, shoppers pay a part of the rest, and the brand and the store split what is left in half.
+The model follows one pair from the factory to you. The factory asks for a part of the list price. Freight, the tariff and small port fees come on top, and the tariff is a percentage of the factory's price. Then the brand and the store add their parts. When the tariff goes up, the factory cuts its price a little, shoppers pay a part of the rest, and the brand and the store split what is left in half.
 
 - **It was written twice**, in TypeScript for the site and in Python, by two AI agents who shared only [the rules](docs/SPEC.md) and [the data](data/). For 100 made-up pairs and 7,956 made-up shipments, the two give the same 47,308 numbers.
 - **The likely ranges** come from 2,000 runs, each with another mix of the low and high costs in the sources.

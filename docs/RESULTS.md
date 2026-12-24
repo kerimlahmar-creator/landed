@@ -6,7 +6,7 @@ Written by `check/results.ts` from the numbers in `tests/results`. Nobody edits 
 
 - **Test 3 missed.** Only 2 of 10 bills lie between two thirds and one and a half times what the company says itself, and two thirds of them had to. The middle one is 1.38 times the company's figure. So this model is no good for the bill of a whole company.
 - **Test 3 doesn't miss because of one choice.** The rules left some points open. Read 5 other ways, it still misses, with 1 to 3 hits.
-- **The model gets the timing wrong.** The bills of Birkenstock, Weyco and Rocky Brands are too low, and these are the companies whose stock lasts longest, 170 days or more. The rules take it that every shoe was brought in that long before it was sold. The other 7 bills are too high, and this test can't say why.
+- **The model may get the timing wrong.** The bills of Birkenstock, Weyco and Rocky Brands are too low, and these are the companies whose stock lasts longest, 170 days or more. The rules take it that every shoe was brought in that long before it was sold. But that is a guess made after the test, and bills that are too high begin at 168 days. Why the other 7 are too high, this test can't say.
 - **Test 2 passed only just.** 3 of its 30 shoes, all Adidas, were to come [from Dubai](https://rulings.cbp.gov/ruling/N340597), for a company that isn't Adidas. It paid more than half the list price, which looks like a wholesale price and not what a factory gets. The rules didn't foresee that, so they count. Without them the factory gets 19.4% in the middle, and the test would have missed.
 - **Test 2 also hangs on climbing shoes.** 3 of its shoes, the Advance, Altura and Mantra by HMH, are made for rock climbing, and aren't what most people would call a sneaker. The rules let them in. Without them the middle is 19.4%, and without them and the Adidas shoes 18.8%. Both would have been a miss.
 - **All three tests lean the same way.** In 2026 customs charged 2.7% less than the table expects. Real factories get 21.2% of the list price, not 23.3%. And the middle bill of a company is 1.38 times its own figure. So the tariff in dollars on the site is probably a little too high. Going by tests 1 and 2 alone, it would be about 12% smaller, or 19% without the 3 Adidas shoes that look like wholesale prices.
@@ -17,6 +17,7 @@ Written by `check/results.ts` from the numbers in `tests/results`. Nobody edits 
 - **Counted in dollars, the table does worse.** The test counts each case once, however many shoes came in. By value, 89.8% are within half a point and not 93.1%, and in 2026 it is 47.6% and not 63.9%.
 - **In 982 of 14,166 quiet cases** the table is off by more than half a point. The biggest by value: 6404.11.90 from Vietnam in 2026 (customs charged 31.1%, the table says 32.2%); 6404.11.90 from Vietnam in 2025 (customs charged 36.0%, the table says 36.9%); 6404.11.90 from China in 2018 (customs charged 19.4%, the table says 20.0%).
 - **The worst month is 2025-05,** with a middle miss of 2.36 points.
+- **Some list prices in test 2 are best guesses.** For 5 of the 30 shoes, the note beside the price says that it may be for another version or another year. Without them the middle is 23.5%. For one of them, The Phillips by People Footwear, a price of $85.00 was reported too, on a page that nobody could open. With that, the middle is 20.2%. And 2 shoes by L.L.Bean count only because a second look found that other shops sell them too. Without them it is 20.2%, and with both changes 19.2%, a miss.
 - **A lot hangs on single brands in test 2.** With any one of the 16 brands left out, the middle lies between 19.2% and 23.4%. Without Adidas, or without HMH, the test would have missed. Without any one of the other 14, it still passes.
 - **The factory's part in the model is probably a little too high.** The model says 23.3%, and the middle of the real shoes is 21.2%. If each brand counts once, it is 20.0%. The model stays as it is, because its numbers were fixed before the test.
 - **Single shoes are far from the middle.** Only 7 of 30 lie in the range that the model shows. The factory's part goes from 12.1% to 60.0%.
@@ -26,7 +27,7 @@ Written by `check/results.ts` from the numbers in `tests/results`. Nobody edits 
 
 Does the tariff table give the rate in the import records? One line in one country in one month is a case. In a quiet case, every day of the month has the same rate. In a moving one, it depends on the day a ship came in and the day it was loaded. The records hold the duty as it was worked out from the import papers. What was paid in the end, after corrections and refunds, isn't in them.
 
-**Passed.** 15,095 cases from 2017-01 to 2026-10, with shoes worth $167.87 billion. From October 2018 to December 2020, 24 of the 54 lines are left out, the one that the site opens with among them, because Congress had cut the duty on some of the shoes in them.
+**Passed, for all years together.** 15,095 cases from 2017-01 to 2026-10, with shoes worth $167.87 billion. From October 2018 to December 2020, 24 of the 54 lines are left out, the one that the site opens with among them, because Congress had cut the duty on some of the shoes in them.
 
 | Mark | Needed | Got | Reached |
 |---|---:|---:|---:|
@@ -34,7 +35,7 @@ Does the tariff table give the rate in the import records? One line in one count
 | Middle miss in moving cases since February 2025 | at most 2 points | 1.09 points | yes |
 | The same, against the rival | at most 3.02 points | 1.09 points | yes |
 
-The rival is the rate printed in the law on the 15th of the month. Its middle miss is 4.02 points. With invented ships, a perfect table missed by 1.1 points and the rival by 3.7.
+The rival is the rate printed in the law on the 15th of the month. Its middle miss is 4.02 points. Nobody can hit the moving cases exactly, because the records don't say on which day a ship came in. With invented ships, a perfect table misses by 0.82 points and the rival by 3.27.
 
 ### Country by country
 
@@ -127,7 +128,7 @@ Most of these misses are small. Within 1 point are 83.7% of the quiet cases in 2
 
 ## Test 2: factory prices that customs made public
 
-Does the factory get 20% to 27% of the list price? Some customs rulings print a shoe's factory price. One AI agent took those out of the rulings. Others looked for the list prices without knowing them, and one more opened every page and threw out what it couldn't see there.
+Does the factory get 20% to 27% of the list price? Some customs rulings print a shoe's factory price. One AI agent took those out of the rulings. Others looked for the list prices without knowing them. One more went through all the links, put some prices right, and dropped those that it couldn't confirm anywhere. A few that stayed are best guesses. The notes in `tests/list-prices.csv` say which.
 
 **Passed.** In the middle of 30 shoes, the factory gets 21.2% of the list price. The rules allow 20% to 26.7%, from at least 12 shoes.
 
@@ -271,5 +272,5 @@ Worked out after the test, so it doesn't count. Each row changes one of the choi
 ## Looked at before the rules were written, so not a test
 
 - **The chain against US national accounts of 2017:** landed 35.5%, wholesale 19.7%, retail 43.3% of what people paid, sales tax included. The model has 31.9%, 23.6% and 44.4% of what is paid before tax.
-- **Shoe prices in shops.** The official index moved -0.1% from November 2024 to November 2025, and +3.6% in the year after. The model has no clock, but it expects dearer shoes after a tariff like that of 2025. In the first year that didn't happen.
+- **Shoe prices in shops,** by [the official index](https://fred.stlouisfed.org/series/CUUR0000SEAE). From July to December 2025, shoes cost 0.9% more on average than a year before. October is missing, because no prices were collected from October 1 to November 12. From July to November 2026 they cost 3.5% more than in 2025. The model has no clock. For the tariff of October 2025 it expects a list price that is 3.0% higher. So in the first months, prices in shops rose by less than that.
 - **Import prices of shoes** dipped 1.4% in spring 2025, were back by July, and rose 1.7% over the first of those years. That fits a factory that takes on little of the tariff.

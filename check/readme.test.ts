@@ -31,6 +31,8 @@ test("the split in the README is the one the site opens with", () => {
 
 test("the README says what the tests found", () => {
   const customs = result("customs"), records = result("customs-after"), last = customs.by_year.at(-1), prices = result("prices"), after = result("prices-after"), bills = result("companies"), whole = (x: number) => `${Math.round(100 * x)}%`;
+  const store = costs.studies.shopper_share.map((s) => s.share); assert.ok(readme.includes(`Studies of prices in shops go from ${Math.round(100 * Math.min(...store))}% to more than all of it`)); // the lowest one, and wine and washing machines
+  assert.ok(after.doubts.ids.length > 0 && after.doubts.with_both.verdict === "missed" && readme.includes("some of the list prices are best guesses"));
   assert.deepEqual([customs.pass, prices.verdict, after.without_outsider.verdict, after.without_climbing.verdict, bills.verdict], [true, "passed", "missed", "missed", "missed"]);
   assert.deepEqual([after.outsider.shoes, after.climbing.shoes, after.outsider.brands], [3, 3, ["Adidas"]]); assert.equal(pct(after.without_outsider.middle), pct(after.without_climbing.middle));
   const { this_shoe: ours, by_value } = records, smaller = (middle: number) => whole(1 - (last.charged / last.table) * (middle / MODEL)); assert.equal(ours.missed, ours.months); assert.equal(last.year, "2026");

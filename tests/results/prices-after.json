@@ -60,6 +60,43 @@
   "further": 3,
   "unknown": 1
  },
+ "doubts": {
+  "ids": [
+   "N326863a",
+   "N275798a",
+   "N319182b",
+   "N341161a",
+   "N274418a"
+  ],
+  "reported": {
+   "id": "N274418a",
+   "price": 85
+  },
+  "moved": [
+   "N320252a",
+   "N333210a"
+  ],
+  "without_doubtful": {
+   "shoes": 25,
+   "middle": 0.23464516129032256,
+   "verdict": "passed"
+  },
+  "with_reported": {
+   "shoes": 30,
+   "middle": 0.2016922176392895,
+   "verdict": "passed"
+  },
+  "without_moved": {
+   "shoes": 28,
+   "middle": 0.2016922176392895,
+   "verdict": "passed"
+  },
+  "with_both": {
+   "shoes": 28,
+   "middle": 0.19216488431439574,
+   "verdict": "missed"
+  }
+ },
  "one_brand_left_out": {
   "brands": 16,
   "lowest": 0.19216488431439574,

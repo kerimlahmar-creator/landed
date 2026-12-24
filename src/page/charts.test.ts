@@ -22,7 +22,7 @@ test("every shoe is a drop in its place, none lies on another, and the marks are
   const axis = [...html.matchAll(/<li style="left:([\d.]+)%">(\d+)%<\/li>/g)];
   assert.ok(axis.length >= 5);
   for (const [, left, percent] of axis) near(share(+left!), +percent! / 100, 1e-4, `axis at ${percent}%`);
-  const shown = [...html.matchAll(/<li class="drop([^"]*)" style="left:([\d.]+)%;--n:(\d+)" data-tip="([^"]+)"><\/li>/g)].map(([, kind, left, n, tip]) => ({ odd: /odd/.test(kind!), share: share(+left!), n: +n!, tip: tip! }));
+  const shown = [...html.matchAll(/<li class="drop([^"]*)" style="--x:([\d.]+)%;left:var\(--x\);--n:(\d+)" data-tip="([^"]+)"><\/li>/g)].map(([, kind, left, n, tip]) => ({ odd: /odd/.test(kind!), share: share(+left!), n: +n!, tip: tip! }));
   assert.equal(shown.length, shoes.length);
   shown.forEach((d, i) => {
     near(d.share, shoes[i]!.share, 1e-4, d.tip);

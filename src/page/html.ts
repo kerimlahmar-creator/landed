@@ -4,11 +4,11 @@ import { DYES, INK, LINES, toLight } from "../glass/dyes.ts";
 import { across } from "../glass/tube.ts";
 import { shareCents } from "../model/cents.ts";
 import { rangeOf } from "../model/model.ts";
-import { studies as found } from "../model/numbers.ts";
+import { studies } from "../model/numbers.ts";
 import { BOXES, usd } from "./boxes.ts";
-import { inside } from "./details.ts";
+import { feeName, inside } from "./details.ts";
 import { money, type Money } from "./money.ts";
-import { BANDS, changes, COUNTRIES, DAYS, LIMITS, samePair, UPPERS, USES, type Choice } from "./state.ts";
+import { BANDS, changes, COUNTRIES, DAYS, LIMITS, UPPERS, USES, type Choice } from "./state.ts";
 import { holds, losses, otherProposal, percentMarkups, short, whoPays, type Piece } from "./words.ts";
 
 const safe = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;").replace(/'/g, "’");
@@ -16,9 +16,9 @@ const say = (pieces: Piece[]) => pieces.map((p) => (typeof p === "string" ? safe
 export const round = (cents: number) => usd(cents).replace(".00", "");
 
 // ---------- choices ----------
-export const MENUS = { upper: "Made of", use: "Made for", band: "Rubber edge", country: "Made in", day: "US tariff" } as const;
+export const MENUS = { upper: "Made of", use: "Customs calls it", band: "Customs calls it", country: "Made in", day: "US tariff" } as const;
 /** Two numbers to type in, with what stands before and after them. */
-export const FIELDS = { price: ["$", "", "List price in 2024, in dollars"], own: ["+", "%", "Your own tariff, in percent on top of the base rate"] } as const;
+export const FIELDS = { price: ["$", "", "List price in 2024, in dollars"], own: ["", "%", "Your own tariff, in percent"] } as const;
 export type MenuId = keyof typeof MENUS;
 export type FieldId = keyof typeof FIELDS;
 export const options = (id: MenuId): { id: string; name: string }[] => {
@@ -27,41 +27,44 @@ export const options = (id: MenuId): { id: string; name: string }[] => {
 };
 /** A choice. Without JavaScript it is just the word. */
 const menu = (id: MenuId, { choice }: Money) => `<span class="pick" data-pick="${id}">${options(id).find((o) => o.id === String(choice[id]))!.name}</span>`;
-const field = (id: FieldId, { choice }: Money) => `<span class="field" data-pick="${id}"${id === "own" && choice.day !== "own" ? " hidden" : ""}>${FIELDS[id][0]}${choice[id]}${FIELDS[id][1]}</span>`;
+/** What such a field shows. A tariff is always the whole rate, as beside the red knob. */
+export const typed = (id: FieldId, m: Money) => (id === "own" ? m.percent : m.choice.price);
+const field = (id: FieldId, m: Money) => `<span class="field" data-pick="${id}"${id === "own" && m.choice.day !== "own" ? " hidden" : ""}>${FIELDS[id][0]}${typed(id, m)}${FIELDS[id][1]}</span>`;
 /** The tariff, with room to type your own. The knob beside the shoe is for that, so there the number isn't needed. */
 export const tariff = (m: Money) => `${menu("day", m)} ${field("own", m)}`;
-const KNIT = "Knit pair from Vietnam, 2024"; // whose price it is, as soon as this pair is another one
 
 export const choices = (m: Money) =>
-  `<div><dt>${samePair(m.choice) ? "List price in 2024" : KNIT}</dt><dd>${field("price", m)}</dd></div>`
+  `<div><dt>List price in 2024</dt><dd>${field("price", m)}</dd></div>`
   + (["country", "upper", "use", "band", "day"] as const)
-    // the law asks about use only for textile, and about rubber only for plastic
+    // customs tells two kinds of knit shoes apart, and two kinds of plastic ones
     .map((id) => `<div${(id === "use" && m.choice.upper !== "textile") || (id === "band" && m.choice.upper !== "plastic") ? " hidden" : ""}><dt>${MENUS[id]}</dt><dd>${id === "day" ? tariff(m) : menu(id, m)}</dd></div>`)
     .join("")
-  + (m.choice.upper === "leather" ? '<div class="off"><dt>Made for</dt><dd>any use</dd></div>' : ""); // so that the list keeps its places
+  + (m.choice.upper === "leather" ? '<div class="off"><dt>Customs calls it</dt><dd>a men’s shoe</dd></div>' : ""); // so that the list keeps its places
 
 // ---------- the shoe ----------
 /** What the rate is taken on. With the port fees it makes the amount in the row. */
-export const rate = (m: Money) => `<b>${m.percent}%</b> of the ${usd(Math.round(m.answer.after.factory_price * 100))} the factory is paid, plus ${usd(m.fees)} port fees`;
+export const rate = (m: Money) => `<b>${m.percent}%</b> of the ${usd(Math.round(m.answer.after.factory_price * 100))} for materials, workers and factory, plus ${usd(m.fees)} ${feeName(m.choice.country)}`;
 /** Where a tariff stands on the rail of the red knob, from 0 to 1, and back. The scale is a square root, because the real tariffs are all near its low end. */
 export const along = (points: number) => Math.sqrt(points / LIMITS.own[1]);
 export const points = (at: number) => at * at * LIMITS.own[1];
 /** What stands on that rail: the rates at both ends, and the tariffs of the menu. */
 export const rail = (m: Money) => {
   const end = (own: number) => `${money({ ...m.choice, day: "own", own }).percent}%`;
-  return { low: end(LIMITS.own[0]), high: end(LIMITS.own[1]), marks: DAYS.filter((d) => d.id !== "own").map((d) => ({ name: d.name, at: along(money({ ...m.choice, day: d.id }).extra) })) };
+  return { low: end(LIMITS.own[0]), high: end(LIMITS.own[1]), marks: DAYS.filter((d) => d.id !== "own").map((d) => { const { extra, percent } = money({ ...m.choice, day: d.id }); return { name: d.name, extra, percent, at: along(extra) }; }) };
 };
-/** Whose price the visitor sets: that of the knit sports pair from Vietnam, in 2024. */
-export const was = (m: Money) => `${samePair(m.choice) ? "It was" : "Knit from Vietnam was"} ${field("price", m)} in 2024`;
+/** The rate at the red knob, and whose it is: a tariff of the menu, or the visitor's own. */
+export const pulled = (m: Money) => { const here = rail(m).marks.find((k) => k.name === DAYS.find((d) => d.id === m.choice.day)!.name || Math.abs(k.extra - m.extra) < 0.05); return `${m.percent}% <small>${here?.name ?? "Your own"}</small>`; };
+/** The price that the visitor sets: what this pair listed for in 2024. */
+export const was = (m: Money) => `It was ${field("price", m)} in 2024`;
 /** What lies on the table. It is part of the list price, and not one more cost. */
 export const over = (m: Money) => { const more = m.list - m.choice.price * 100; return more === 0 ? "" : more > 0 ? `<b>${usd(more)}</b> of the list price runs over the top` : `The shoe is <b>${usd(-more)}</b> short of full`; };
 /** The rows beside the shoe, the first to be paid first. What the buyer pays is the sum of the seven who get something. */
 export function list(m: Money): string {
   const more: Partial<Record<string, string>> = { materials: ` ${menu("upper", m)}<small>Changes only the tariff</small>`, factory: ` in ${menu("country", m)}`, tariff: ` ${menu("day", m)}` };
   const row = (name: string, text: string, cents: number, i?: number) => `<li class="row ${name}"${i === undefined ? "" : ` style="--i:${i}"`}><span class="name">${text}</span><b>${usd(cents)}</b></li>`;
-  const { low, high, marks } = rail(m);
-  const knob = `<li id="knob"><div class="rail"><span>${low}</span><div class="way"><input id="slide" type="range" min="${LIMITS.own[0]}" max="${LIMITS.own[1]}" step="1" aria-label="${FIELDS.own[2]}">${marks.map((k) => `<u style="left:${+(k.at * 100).toFixed(1)}%"></u>`).join("")}<i></i></div><span>${high}</span></div><p id="share">${rate(m)}</p><p id="tag">List price <b>${usd(m.list)}</b></p></li>`;
-  return m.layers.map((l, i) => row(l.id, l.name + (more[l.id] ?? ""), l.cents, i) + (l.id === "tariff" ? knob : "") + (l.id === "store" ? row("pay", "You pay", m.paid) : "")).join("")
+  const { low, high } = rail(m);
+  const knob = `<li id="knob"><div class="rail"><span>${low}</span><div class="way"><input id="slide" type="range" min="${LIMITS.own[0]}" max="${LIMITS.own[1]}" step="1" aria-label="${FIELDS.own[2]}"><i></i></div><span>${high}</span></div><p id="share">${rate(m)}</p><p id="tag">List price <b>${usd(m.list)}</b></p></li>`;
+  return m.layers.map((l, i) => row(l.id, `<a href="#in-${l.id}">${l.name}</a>${more[l.id] ?? ""}`, l.cents, i) + (l.id === "tariff" ? knob : "") + (l.id === "store" ? row("pay", "You pay, on average", m.paid) : "")).join("")
     + row("total", "List price", m.list) + `<li class="was">${was(m)}</li><li class="over">${over(m)}</li>`;
 }
 /** That something isn't as the page opened, and the way back. notes: what the page couldn't show, which matters more. */
@@ -69,7 +72,7 @@ export const changed = (m: Money, notes: string[] = []) => {
   const list = changes(m.choice), words = notes.length ? notes.join(" ") : list.length ? `You changed ${list.length === 1 ? list[0] : `${list.slice(0, -1).join(", ")} and ${list.at(-1)}`}.` : "";
   return words && `${safe(words)} <button type="button" data-reset>Start over</button>`;
 };
-export const first = (m: Money) => `<span>${say(holds(m))}</span> <span>${say(short(m))}</span>`;
+export const first = (m: Money) => `<span>${say(holds(m))}</span> <span>${say(short(m))}${m.rise ? ' <a href="#who">Change the split</a>' : ""}</span>`;
 
 // ---------- who pays ----------
 export const PAYERS = [{ id: "factory", name: "Factory", dye: 2 }, { id: "shoppers", name: "Shoppers", dye: -1 }, { id: "brand", name: "Brand", dye: 5 }, { id: "store", name: "Store", dye: 6 }] as const;
@@ -93,11 +96,9 @@ export const reach = (m: Money, wide = 0.25) => {
   const { middle, at } = seats(m, wide);
   return PAYERS.map((p, i) => `<path class="${p.id}" d="M${+(at[i]! * 100).toFixed(2)} 0V71L${+(middle[i]! * 100).toFixed(2)} 89V100"/>`).join("");
 };
-/** What studies found shoppers pay, etched into the tube like the marks of a measuring glass. The second mark of a study is its other reading. */
-export const etched = ({ choice }: Money) => {
-  const [a] = cuts(choice);
-  return found.shopper_share.flatMap((s) => ("same_percent" in s && s.same_percent ? [s.share, s.same_percent] : [s.share])).map((s) => `<i style="left:${pc(a + (1 - a) * s)}"></i>`).join("");
-};
+/** The question over the tube, and what the two knobs say. A tariff can also fall, and then there is something to save. */
+export const asks = (m: Money) => (m.rise < 0 ? "Who saves when it falls?" : "Who pays for the rise?");
+export const knob = (of: Of, m: Money) => { const pay = m.rise < 0 ? "save" : "pay"; return of === "factory" ? `The factory <small>${pay}s <b>${m.choice.factory}%</b></small>` : `Shoppers ${pay} <b>${m.choice.shopper}%</b> <small>of the rest</small>`; };
 /** The rise in large letters, beside the menu that sets it. */
 export const rise = (m: Money) => (m.choice.day === "2024" ? "No rise yet: this is the tariff of 2024" : m.rise === 0 ? "The same as in 2024" : `<b>${m.choice.day === "proposed" && m.rise > 0 ? "Up to " : ""}${usd(Math.abs(m.rise))}</b> ${m.rise > 0 ? "more" : "less"} than in 2024`);
 export const who = (m: Money) => say(whoPays(m)) + (m.choice.day === "proposed" ? ` ${say(otherProposal(m.choice))} <a href="${PROPOSED}">The announcement</a>` : "");
@@ -106,14 +107,25 @@ export const more = (m: Money) => say(percentMarkups(m));
 const PROPOSED = "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural";
 /** The data file names the text that was read. A person is better off with the page about the paper. */
 const PAGE: Record<string, string> = { "https://www.imf.org/-/media/files/publications/wp/2026/english/wpiea2026149-source-pdf.pdf.md": "https://www.imf.org/en/publications/wp/issues/2026/07/17/tariff-pass-through-and-import-reallocation-577819" };
-/** What each study found, in plain words, with what it would mean for this pair in dollars. The names come last. */
-export const studies = (of: "factory" | "shopper", m: Money) => {
-  const list: { share: number; same_percent?: number; who: string; published: number; about: string; url: string }[] = of === "factory" ? found.factory_share : found.shopper_share;
-  const set = (share: number) => {
-    const v = Math.round(share * 100), cents = Math.abs(money({ ...m.choice, [of]: v }).pays[of === "factory" ? "factory" : "shoppers"]);
-    return `<button type="button" data-set="${of}" value="${v}" aria-pressed="${v === m.choice[of]}" aria-label="${of === "factory" ? "Let the factory pay" : "Let shoppers pay"} ${v}%${of === "factory" ? "" : " of the rest"}, ${usd(cents)}"><b>${v}%</b> ${usd(cents)}</button>`;
-  };
-  return list.map((s) => `<li><span class="set">${set(s.share)}${s.same_percent ? set(s.same_percent) : ""}</span><span>${safe(s.about)}. <a href="${safe(PAGE[s.url] ?? s.url)}">${safe(s.who)}, ${s.published}${/cbo\.gov/.test(s.url) ? ", PDF page 38" : ""}</a></span></li>`).join("");
+type Of = "factory" | "shopper";
+interface Study { share: number; same_percent?: number; who: string; published: number; about: string; url: string }
+/** What studies found, the smallest first, and who found it. Some have two results: the second assumes that shoes go up by the same percent as the goods in the study. */
+const found = (of: Of) => {
+  const by = new Map<number, { study: Study; again: boolean }[]>();
+  for (const study of (of === "factory" ? studies.factory_share : studies.shopper_share) as Study[])
+    for (const [again, share] of [[false, study.share], [true, study.same_percent]] as const) if (share !== undefined) { const v = Math.round(share * 100); by.set(v, [...(by.get(v) ?? []), { study, again }]); }
+  return [...by].sort(([a], [b]) => a - b);
+};
+/** A button for each result. */
+export const chips = (of: Of, m: Money) => found(of).map(([v]) =>
+  `<button type="button" data-set="${of}" value="${v}" aria-pressed="${v === m.choice[of]}" aria-label="${of === "factory" ? `The factory: ${v}%` : `Shoppers: ${v}% of the rest`}">${v}%</button>`).join("");
+/** Right under the buttons: what the number that is set means for this pair, and who found it. */
+export const source = (of: Of, m: Money) => {
+  const v = m.choice[of], cents = Math.abs(m.pays[of === "factory" ? "factory" : "shoppers"]), hits = found(of).find(([w]) => w === v)?.[1];
+  const means = `<b>${v}%${of === "factory" ? "" : " of the rest"}${m.rise ? ` is ${usd(cents)}` : ""}.</b> `;
+  if (!hits) return `${means}No study found just that.`;
+  return means + hits.map(({ study: s, again }) =>
+    `${again ? `As at ${Math.round(s.share * 100)}%, but with shoes going up by the same percent as the goods in that study` : safe(s.about)}. <a href="${safe(PAGE[s.url] ?? s.url)}">${safe(s.who)}, ${s.published}${/cbo\.gov/.test(s.url) ? ", PDF page 38" : ""}</a>`).join(". ");
 };
 
 // ---------- the straight glass ----------
@@ -136,7 +148,7 @@ export const blocks = (m: Money, likely: string[]) =>
   split(m).map((l, i) => {
     const rows = l.rows.map((name, k) => `<div><dt>${safe(name)}</dt><dd>${usd(l.cut[k]!)}</dd></div>`).join("");
     const tested = l.id === "tariff" ? '<p>The real amount is probably a little lower. <a href="#lean">What the tests say</a></p>' : "";
-    return `<details class="block ${l.id}" name="layer"${l.id === "store" ? " open" : ""}><summary><i></i><span class="name">${l.name}</span> <b>${usd(l.cents)}</b> <small class="likely">${likely[i]}</small></summary><div class="inside">${rows ? `<dl>${rows}</dl>` : ""}${l.note ? `<p>${safe(l.note)}</p>` : ""}${tested}</div></details>`;
+    return `<details class="block ${l.id}" id="in-${l.id}" name="layer"${l.id === "store" ? " open" : ""}><summary><i></i><span class="name">${l.name}</span> <b>${usd(l.cents)}</b> <small class="likely">${likely[i]}</small></summary><div class="inside">${rows ? `<dl>${rows}</dl>` : ""}${l.note ? `<p>${safe(l.note)}</p>` : ""}${tested}</div></details>`;
   }).reverse().join("");
 export const likely = (m: Money): string[] =>
   BOXES.map((box) => {

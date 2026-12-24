@@ -37,6 +37,18 @@ export function startStraight(store: Store): void {
   });
   store.listen(lazily($(".way-of"), cups));
   show(); cups();
+  // Only one row is open. When the one above it closes, the row that was tapped stays under the finger, and not the rest of the page.
+  list.addEventListener("click", (e) => {
+    const row = (e.target as Element).closest("summary"); if (!row) return;
+    const from = row.getBoundingClientRect().top;
+    requestAnimationFrame(() => scrollBy({ top: row.getBoundingClientRect().top - from, behavior: "instant" }));
+  });
+  const open = (id: string) => { const row = list.querySelector<HTMLDetailsElement>(`details.${id}`); if (row) row.open = true; return row; };
+  $("#glass").addEventListener("click", (e) => {
+    const layer = (e.target as Element).closest(".stand"); if (!layer) return;
+    open(BOXES.find((b) => layer.classList.contains(b.id))!.id)?.scrollIntoView({ block: "nearest", behavior: "instant" });
+  });
+  $("#list").addEventListener("click", (e) => { const to = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#in-"]'); if (to) open(to.hash.slice(4)); }); // the browser goes there by itself
   const sizes = new ResizeObserver(route);
   for (const e of [stage, ...list.children]) sizes.observe(e);
   $("#glass").addEventListener("transitionend", route);

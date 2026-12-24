@@ -21,7 +21,6 @@ TARIFF_COUNTRIES = {extra["country"] for extra in DUTIES["extras"]}
 DAYS = DUTIES["settings"]
 LIMITS = {name: (values[0], values[-1]) for name, values in COSTS["sliders"].items()}
 STUDY_SHARES = [study["share"] for study in COSTS["studies"]["shopper_share"]]
-FEE_SHARE = sum(DUTIES["port_fees_percent"].values()) / 100
 MID = {n["id"]: n["mid"] for n in COSTS["numbers"]}
 
 SLICES = ("materials", "workers", "running", "factory_profit", "freight", "duty", "fees",
@@ -109,6 +108,14 @@ def duty_on(line, percent, value):
     return value * percent / 100 + LINES[line]["cents"] / 100
 
 
+# SPEC 3.2, port fees: the share of customs value
+def fee_share(country):
+    fees = DUTIES["port_fees_percent"]
+    if country in DUTIES["no_processing_fee"]:
+        return fees["harbor"] / 100
+    return sum(fees.values()) / 100
+
+
 # SPEC 3.3 and 3.4
 def make_and_ship(side, price, factory_share, n):
     country, tariff = side["country"], side["tariff"]
@@ -119,18 +126,19 @@ def make_and_ship(side, price, factory_share, n):
     running = base * n["running"] / total
     profit = base * n["factory_profit"] / total
     if country != "VNM":
-        workers = workers * COUNTRIES[country]["hour"] / COUNTRIES["VNM"]["hour"] * n["effort"]
+        workers = workers * n["effort"]
     cost = materials + workers + running + profit
 
     line = line_for(side["upper"], side["use"], side["band"], cost)
     percent = percent_on(country, line, tariff, cost)
-    p = percent / 100 + FEE_SHARE
-    p_2024 = percent_on(country, line, "2024", cost) / 100 + FEE_SHARE
+    fee = fee_share(country)
+    p = percent / 100 + fee
+    p_2024 = percent_on(country, line, "2024", cost) / 100 + fee
     factory_price = cost * (1 + factory_share * p_2024) / (1 + factory_share * p)
 
     freight = COUNTRIES[country]["freight"] * n["freight"]
     duty = duty_on(line, percent, factory_price)
-    fees = factory_price * FEE_SHARE
+    fees = factory_price * fee
     return {
         "materials": materials, "workers": workers, "running": running,
         # The cut comes out of the factory's profit (3.3).

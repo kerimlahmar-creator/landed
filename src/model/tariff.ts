@@ -20,8 +20,8 @@ const extras = table.extras as Extra[];
 const settings: Record<string, string> = table.settings;
 const proposed = table.proposed as { replaces: string; percent: Record<string, number> };
 
-/** Port fees, as a share of customs value. */
-export const PORT_FEES = (table.port_fees_percent.processing + table.port_fees_percent.harbor) / 100;
+/** The two port fees, as a share of customs value. Goods of the least-developed countries owe only the one for the harbor. */
+export const portFees = (country: Country) => ((table.no_processing_fee.includes(country) ? 0 : table.port_fees_percent.processing) + table.port_fees_percent.harbor) / 100;
 
 export function baseRate(line: string): Line {
   const found = lines.get(line);

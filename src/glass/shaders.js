@@ -284,7 +284,8 @@ float letters(vec3 P, vec3 D) {
 vec3 world(vec3 p, vec3 d) {
   vec3 P = toWorld(p), D = dirWorld(d), c;
   if (D.y < -0.004) {
-    float t = P.y / -D.y; vec3 q = P + D * t; c = mix(table(vec3(q.x, 0.0, q.z), D), vec3(0.80, 0.82, 0.84), smoothstep(1500.0, 7000.0, t));
+    float t = P.y / -D.y; vec3 q = P + D * t; // light that passes the shoe has come all the way from the eye, also if it crossed the box around it
+    c = mix(table(vec3(q.x, 0.0, q.z), D), vec3(0.80, 0.82, 0.84), smoothstep(1500.0, 7000.0, touched ? t : distance(q, uEye)));
     if (touched && D.z > 0.0) c = mix(c, studio(normalize(vec3(D.x, 0.004, D.z))), smoothstep(60.0, 900.0, t) * smoothstep(0.0, 0.5, D.z));
   }
   else c = touched ? studio(D) : vec3(0.80, 0.82, 0.84);       // no horizon: the paper runs up behind the shoe

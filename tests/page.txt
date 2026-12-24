@@ -1,0 +1,582 @@
+=== as the page opens
+
+Changed
+
+First words
+  This shoe holds your $120. If you buy it in a store, the store gets the most, $47.51. The work of making it costs $5.32. The tariff of December 2026 takes $3.44 more than in 2024. If it splits the way the US budget office assumes, you pay $2.29 of that, and it runs over the top. The factory, the brand and the store pay the rest. Change the split
+
+The red knob
+  32.5% Dec 2026
+  32.5% of the $27.83 for materials, workers and factory, plus $0.13 port fees
+  2024 20%, Oct 2025 40%, Dec 2026 32.5%, Proposed 55%
+  20% to 220%
+
+Beside the shoe
+  Materials Knit Changes only the tariff $12.60
+  Workers $5.32
+  Factory in Vietnam $9.91
+  Shipping $0.73
+  US tariff Dec 2026 $9.17
+  20% 220% 32.5% of the $27.83 for materials, workers and factory, plus $0.13 port fees List price $122.29
+  Brand $25.05
+  Store $47.51
+  You pay, on average $110.29
+  Average discount $12.00
+  List price $122.29
+  It was $120 in 2024
+  $2.29 of the list price runs over the top
+
+Choices
+  List price in 2024 $120
+  Made in Vietnam
+  Made of Knit
+  Customs calls it a sneaker
+  US tariff Dec 2026 32.5%
+
+In the straight glass
+  Average discount $12.00 Likely $5.46 to $19.45
+      The average pair sells for this much less than its tag, so nobody gets this money. If you pay the full price, the store keeps it.
+  Store $47.51 Likely $39.04 to $55.14
+      Staff $15.98
+      Rent $9.99
+      The rest $13.99
+      Profit before tax $7.55
+      If the brand sells you the pair itself, it keeps this part too, and pays for its own shop.
+  Brand $25.05 Likely $19.70 to $30.18
+      Marketing $5.40
+      Warehouses $3.60
+      Design $0.72
+      Staff, offices, the rest $8.28
+      Income tax $1.41
+      Profit $5.64
+  US tariff $9.17 Likely $8.28 to $10.07
+      Base rate 20% $5.56
+      Forced labor duty 12.5% $3.48
+      Port fees $0.13
+      Taken on the factory’s $27.83, not on the store’s price. Customs calls any light shoe with a flexible sole a sneaker. The forced labor duty is on nearly all goods from 60 economies that don’t ban imports made with forced labor, or don’t enforce the ban. It says nothing about who made this shoe.
+      The real amount is probably a little lower. What the tests say
+  Shipping $0.73 Likely $0.59 to $0.99
+      Sea freight and insurance for one pair from Vietnam in 2024, from US import records for knit sports shoes. Other shoes and years differ, so the gaps between countries are rough.
+  Factory $9.91 Likely $7.32 to $11.76
+      Machines, power, building $3.36
+      Office and development $3.64
+      Profit before tax $2.91
+  Workers $5.32 Likely $3.73 to $6.63
+      What their work costs the factory, with social insurance and bonuses. So they get less than this. An hour costs $2.18 in Vietnam, so this would pay for about 146 minutes.
+  Materials $12.60 Likely $10.99 to $15.40
+      Upper, lining and tongue $4.91
+      Foam midsole $2.14
+      Laces, eyelets, trim, other $2.02
+      Rubber sole $1.39
+      Box and labels $1.01
+      Glue $0.63
+      Insole $0.50
+
+Who pays
+  Who pays for the rise?
+  $3.44 more than in 2024
+  Factory $0.17, Shoppers $2.29, Brand $0.49, Store $0.49
+  The factory pays 5%
+  Shoppers pay 70% of the rest
+  The tariff of December 2026 takes $3.44 more than in 2024. If the factory pays 5% of that and shoppers 70% of the rest, it comes to $0.17 for the factory, $2.29 for shoppers, and $0.98 for the brand and the store. At 7%, the lowest result below, shoppers would pay $0.23, and at 100% $3.27.
+  If the brand and the store kept their markups in percent instead, the $3.44 would cost shoppers $10.25.
+
+Studies
+  0% 5% 8% 10% 36% 47%
+  5% is $0.17. All goods. An assumption for a budget forecast, not a measurement. Congressional Budget Office, 2026, PDF page 38
+  7% 12% 14% 45% 70% 76% 100%
+  70% of the rest is $2.29. All goods in the near term. An assumption for a budget forecast, not a measurement. Congressional Budget Office, 2026, PDF page 38
+
+On its way
+  factory_price $27.83
+  landed $37.73
+  wholesale $62.78
+  paid $110.29
+  list $122.29
+
+
+=== ?price=88&country=CHN&upper=leather&tariff=proposed&factory=47
+
+Changed
+  You changed the price, the country, the shoe, the tariff and who pays. Start over
+
+First words
+  This shoe holds your $88. If you buy it in a store, the store gets the most, $34.92. The work of making it costs $3.90. The proposed tariff would take up to $3.51 more than in 2024. If it splits the way you set it below, you would pay $1.30 of that, and it would run over the top. The factory, the brand and the store would pay the rest. Change the split
+
+The red knob
+  36% Proposed
+  36% of the $18.89 for materials, workers and factory, plus $0.09 port fees
+  2024 16%, Oct 2025 46%, Dec 2026 28.5%, Proposed 36%
+  8.5% to 208.5%
+
+Beside the shoe
+  Materials Leather Changes only the tariff $9.24
+  Workers $3.90
+  Factory in China $5.74
+  Shipping $0.48
+  US tariff Proposed $6.89
+  8.5% 208.5% 36% of the $18.89 for materials, workers and factory, plus $0.09 port fees List price $89.30
+  Brand $19.33
+  Store $34.92
+  You pay, on average $80.50
+  Average discount $8.80
+  List price $89.30
+  It was $88 in 2024
+  $1.30 of the list price runs over the top
+
+Choices
+  List price in 2024 $88
+  Made in China
+  Made of Leather
+  US tariff Proposed 36%
+  Customs calls it a men’s shoe
+
+In the straight glass
+  Average discount $8.80 Likely $4.01 to $14.26
+      The average pair sells for this much less than its tag, so nobody gets this money. If you pay the full price, the store keeps it.
+  Store $34.92 Likely $28.72 to $40.51
+      Staff $11.72
+      Rent $7.32
+      The rest $10.26
+      Profit before tax $5.62
+      If the brand sells you the pair itself, it keeps this part too, and pays for its own shop.
+  Brand $19.33 Likely $15.40 to $23.14
+      Marketing $3.96
+      Warehouses $2.64
+      Design $0.53
+      Staff, offices, the rest $6.07
+      Income tax $1.23
+      Profit $4.90
+  US tariff $6.89 Likely $6.18 to $7.60
+      Base rate 8.5% $1.60
+      China technology case 7.5% $1.42
+      Proposed duty 20% $3.78
+      Port fees $0.09
+      Taken on the factory’s $18.89, not on the store’s price. This base rate is for men’s leather shoes. Women’s and unisex ones pay 10%.
+      The real amount is probably a little lower. What the tests say
+  Shipping $0.48 Likely $0.39 to $0.65
+      Sea freight and insurance for one pair from China in 2024, from US import records for knit sports shoes. Other shoes and years differ, so the gaps between countries are rough.
+  Factory $5.74 Likely $3.91 to $7.04
+      Machines, power, building $2.46
+      Office and development $2.67
+      Profit before tax $0.61
+  Workers $3.90 Likely $2.58 to $5.20
+      What their work costs the factory, with social insurance and bonuses. So they get less than this. An hour costs $5.22 in China, so this would pay for about 45 minutes. A pair costs the same to make in every country here, because people who buy in several say that prices are about equal. So where an hour costs more, the work must go faster, or something else must be cheaper.
+  Materials $9.24 Likely $8.06 to $11.29
+      Upper, lining and tongue $3.60
+      Foam midsole $1.57
+      Laces, eyelets, trim, other $1.48
+      Rubber sole $1.02
+      Box and labels $0.74
+      Glue $0.46
+      Insole $0.37
+
+Who pays
+  Who pays for the rise?
+  Up to $3.51 more than in 2024
+  Factory $1.65, Shoppers $1.30, Brand $0.28, Store $0.28
+  The factory pays 47%
+  Shoppers pay 70% of the rest
+  The proposed tariff would take up to $3.51 more than in 2024. If the factory paid 47% of that and shoppers 70% of the rest, it would come to $1.65 for the factory, $1.30 for shoppers, and $0.56 for the brand and the store. At 7%, the lowest result below, shoppers would pay $0.13, and at 100% $1.86. The US Trade Representative proposed it on November 25, 2026, and it isn’t in force. The notice says “up to”. It also names 40% for China as an alternative. The announcement
+  If the brand and the store kept their markups in percent instead, the $3.51 would cost shoppers $6.03.
+
+Studies
+  0% 5% 8% 10% 36% 47%
+  47% is $1.65. All goods, 2025, from 50 countries. The figure is from the Tax Foundation’s review. Freund, 2026
+  7% 12% 14% 45% 70% 76% 100%
+  70% of the rest is $1.30. All goods in the near term. An assumption for a budget forecast, not a measurement. Congressional Budget Office, 2026, PDF page 38
+
+On its way
+  factory_price $18.89
+  landed $26.25
+  wholesale $45.58
+  paid $80.50
+  list $89.30
+
+
+=== ?country=CHN&tariff=own&own=2&shopper=100&factory=25
+
+Changed
+  You changed the country, the tariff and who pays. Start over
+
+First words
+  This shoe holds your $120. If you buy it in a store, the store gets the most, $48.00. The work of making it costs $5.32. Your tariff would take $1.45 less than in 2024. If it splits the way you set it below, you would save $1.09 of that, and the shoe wouldn’t be full. The factory would save the rest. Change the split
+
+The red knob
+  22% Your own
+  22% of the $28.36 for materials, workers and factory, plus $0.13 port fees
+  2024 27.5%, Oct 2025 57.5%, Dec 2026 40%, Proposed 47.5%
+  20% to 220%
+
+Beside the shoe
+  Materials Knit Changes only the tariff $12.60
+  Workers $5.32
+  Factory in China $10.45
+  Shipping $0.48
+  US tariff Your own $6.37
+  20% 220% 22% of the $28.36 for materials, workers and factory, plus $0.13 port fees List price $118.91
+  Brand $23.69
+  Store $48.00
+  You pay, on average $106.91
+  Average discount $12.00
+  List price $118.91
+  It was $120 in 2024
+  The shoe is $1.09 short of full
+
+Choices
+  List price in 2024 $120
+  Made in China
+  Made of Knit
+  Customs calls it a sneaker
+  US tariff Your own 22%
+
+In the straight glass
+  Average discount $12.00 Likely $5.46 to $19.45
+      The average pair sells for this much less than its tag, so nobody gets this money. If you pay the full price, the store keeps it.
+  Store $48.00 Likely $39.55 to $55.61
+      Staff $15.98
+      Rent $9.99
+      The rest $13.99
+      Profit before tax $8.04
+      If the brand sells you the pair itself, it keeps this part too, and pays for its own shop.
+  Brand $23.69 Likely $18.09 to $29.06
+      Marketing $5.40
+      Warehouses $3.60
+      Design $0.72
+      Staff, offices, the rest $8.28
+      Income tax $1.14
+      Profit $4.55
+  US tariff $6.37 Likely $5.72 to $7.03
+      Base rate 20% $5.67
+      Your own number 2% $0.57
+      Port fees $0.13
+      Taken on the factory’s $28.36, not on the store’s price. Customs calls any light shoe with a flexible sole a sneaker.
+      The real amount is probably a little lower. What the tests say
+  Shipping $0.48 Likely $0.39 to $0.65
+      Sea freight and insurance for one pair from China in 2024, from US import records for knit sports shoes. Other shoes and years differ, so the gaps between countries are rough.
+  Factory $10.45 Likely $7.83 to $12.32
+      Machines, power, building $3.36
+      Office and development $3.64
+      Profit before tax $3.45
+  Workers $5.32 Likely $3.51 to $7.09
+      What their work costs the factory, with social insurance and bonuses. So they get less than this. An hour costs $5.22 in China, so this would pay for about 61 minutes. A pair costs the same to make in every country here, because people who buy in several say that prices are about equal. So where an hour costs more, the work must go faster, or something else must be cheaper.
+  Materials $12.60 Likely $10.99 to $15.40
+      Upper, lining and tongue $4.91
+      Foam midsole $2.14
+      Laces, eyelets, trim, other $2.02
+      Rubber sole $1.39
+      Box and labels $1.01
+      Glue $0.63
+      Insole $0.50
+
+Who pays
+  Who saves when it falls?
+  $1.45 less than in 2024
+  Factory $0.36, Shoppers $1.09, Brand $0.00, Store $0.00
+  The factory saves 25%
+  Shoppers save 100% of the rest
+  Your tariff would take $1.45 less than in 2024. If the factory got 25% of that and shoppers all of the rest, it would come to $0.36 for the factory, $1.09 for shoppers, and nothing for the brand and the store. Read this as a tariff on every country. If only China paid it, brands would order elsewhere, and shops couldn’t raise prices as much.
+
+Studies
+  0% 5% 8% 10% 36% 47%
+  25% is $0.36. No study found just that.
+  7% 12% 14% 45% 70% 76% 100%
+  100% of the rest is $1.09. All goods, official prices of 2025 after seven months. The authors call it tentative. Minton, Ray, Somale (Federal Reserve), 2026. Packaged goods at checkouts, 2018 to 2019. Almost all. Bai, Jaccard, Stumpner, 2026. Consumer goods, official prices of 2025. 26% in percent, which is about all in dollars. Amiti, Heise, Weinstein (New York Fed), 2026
+
+On its way
+  factory_price $28.36
+  landed $35.22
+  wholesale $58.91
+  paid $106.91
+  list $118.91
+
+
+=== ?price=150&country=KHM&upper=plastic&band=0&tariff=2025-10&shopper=12
+
+Changed
+  You changed the price, the country, the shoe, the tariff and who pays. Start over
+
+First words
+  This shoe holds your $150. If you buy it in a store, the store gets the most, $57.26. The work of making it costs $6.65. The tariff of October 2025 took $6.57 more than in 2024. If it splits the way you set it below, you paid $0.75 of that, and it ran over the top. The factory, the brand and the store paid the rest. Change the split
+
+The red knob
+  25% Oct 2025
+  25% of the $34.67 for materials, workers and factory, plus $0.04 harbor fee
+  2024 6%, Oct 2025 25%, Dec 2026 16%, Proposed 24%
+  6% to 206%
+
+Beside the shoe
+  Materials Plastic Changes only the tariff $15.75
+  Workers $6.65
+  Factory in Cambodia $12.27
+  Shipping $0.32
+  US tariff Oct 2025 $8.71
+  6% 206% 25% of the $34.67 for materials, workers and factory, plus $0.04 harbor fee List price $150.75
+  Brand $34.79
+  Store $57.26
+  You pay, on average $135.75
+  Average discount $15.00
+  List price $150.75
+  It was $150 in 2024
+  $0.75 of the list price runs over the top
+
+Choices
+  List price in 2024 $150
+  Made in Cambodia
+  Made of Plastic
+  Customs calls it nearly all plastic
+  US tariff Oct 2025 25%
+
+In the straight glass
+  Average discount $15.00 Likely $6.83 to $24.31
+      The average pair sells for this much less than its tag, so nobody gets this money. If you pay the full price, the store keeps it.
+  Store $57.26 Likely $46.74 to $66.82
+      Staff $19.98
+      Rent $12.49
+      The rest $17.48
+      Profit before tax $7.31
+      If the brand sells you the pair itself, it keeps this part too, and pays for its own shop.
+  Brand $34.79 Likely $28.18 to $41.21
+      Marketing $6.75
+      Warehouses $4.50
+      Design $0.90
+      Staff, offices, the rest $10.35
+      Income tax $2.46
+      Profit $9.83
+  US tariff $8.71 Likely $7.82 to $9.61
+      Base rate 6% $2.08
+      Reciprocal duty 19% $6.59
+      Harbor fee $0.04
+      Taken on the factory’s $34.67, not on the store’s price. Most plastic sneakers at this price pay 20%. Only 6% is due if the shoe is more than 90% rubber or plastic on the outside and has no rubber edge up the side.
+      The real amount is probably a little lower. What the tests say
+  Shipping $0.32 Likely $0.26 to $0.43
+      Sea freight and insurance for one pair from Cambodia in 2024, from US import records for knit sports shoes. Other shoes and years differ, so the gaps between countries are rough.
+  Factory $12.27 Likely $9.04 to $14.57
+      Machines, power, building $4.20
+      Office and development $4.55
+      Profit before tax $3.52
+  Workers $6.65 Likely $4.39 to $8.86
+      What their work costs the factory, with social insurance and bonuses. So they get less than this. An hour costs $1.56 in Cambodia, so this would pay for about 256 minutes. A pair costs the same to make in every country here, because people who buy in several say that prices are about equal. So where an hour costs more, the work must go faster, or something else must be cheaper.
+  Materials $15.75 Likely $13.74 to $19.25
+      Upper, lining and tongue $6.14
+      Foam midsole $2.68
+      Laces, eyelets, trim, other $2.52
+      Rubber sole $1.73
+      Box and labels $1.26
+      Glue $0.79
+      Insole $0.63
+
+Who pays
+  Who pays for the rise?
+  $6.57 more than in 2024
+  Factory $0.33, Shoppers $0.75, Brand $2.75, Store $2.74
+  The factory pays 5%
+  Shoppers pay 12% of the rest
+  The tariff of October 2025 took $6.57 more than in 2024. If the factory paid 5% of that and shoppers 12% of the rest, it came to $0.33 for the factory, $0.75 for shoppers, and $5.49 for the brand and the store. At 7%, the lowest result below, shoppers would have paid $0.44, and at 100% $6.24. The Supreme Court has since struck down what was new in it. Importers can claim $6.59 a pair back. Shoppers can’t.
+  If the brand and the store kept their markups in percent instead, the $6.57 would cost shoppers $22.48.
+
+Studies
+  0% 5% 8% 10% 36% 47%
+  5% is $0.33. All goods. An assumption for a budget forecast, not a measurement. Congressional Budget Office, 2026, PDF page 38
+  7% 12% 14% 45% 70% 76% 100%
+  12% of the rest is $0.75. Shoes alone, January 2025 to February 2026. A hint at most: it is one row of 58, and some rows are below −1,000% or above 1,000%. Minton, Ray, Somale (Federal Reserve), 2026
+
+On its way
+  factory_price $34.67
+  landed $43.70
+  wholesale $78.49
+  paid $135.75
+  list $150.75
+
+
+=== ?price=40&country=IND&use=casual&tariff=own&own=200&shopper=0&factory=0
+
+Changed
+  You changed the price, the country, the shoe, the tariff and who pays. Start over
+
+First words
+  This shoe holds your $40. US customs gets the most, $21.48. The work of making it costs $1.77. Your tariff would take $18.67 more than in 2024. If it splits the way you set it below, the price would stay the same. The brand and the store would pay it. Change the split
+
+The red knob
+  229.6% Your own
+  229.6% of the $9.33 for materials, workers and factory, plus $0.04 port fees
+  2024 29.6%, Oct 2025 79.6%, Dec 2026 39.6%, Proposed 54.6%
+  29.6% to 229.6%
+
+Beside the shoe
+  Materials Knit Changes only the tariff $4.20
+  Workers $1.77
+  Factory in India $3.36
+  Shipping $0.76
+  US tariff Your own $21.48
+  29.6% 229.6% 229.6% of the $9.33 for materials, workers and factory, plus $0.04 port fees List price $40.00
+  Brand −$2.24
+  Store $6.67
+  You pay, on average $36.00
+  Average discount $4.00
+  List price $40.00
+  It was $40 in 2024
+
+Choices
+  List price in 2024 $40
+  Made in India
+  Made of Knit
+  Customs calls it another shoe
+  US tariff Your own 229.6%
+
+In the straight glass
+  Average discount $4.00 Likely $1.82 to $6.48
+      The average pair sells for this much less than its tag, so nobody gets this money. If you pay the full price, the store keeps it.
+  Store $6.67 Likely $3.71 to $9.34
+      Staff $5.33
+      Rent $3.33
+      The rest $4.66
+      Profit before tax −$6.65
+      If the brand sells you the pair itself, it keeps this part too, and pays for its own shop.
+  Brand −$2.24 Likely −$4.85 to $0.20
+      Marketing $1.80
+      Warehouses $1.20
+      Design $0.24
+      Staff, offices, the rest $2.76
+      Income tax $0.00
+      Profit −$8.24
+  US tariff $21.48 Likely $19.36 to $23.60
+      Base rate 20% and 90¢ a pair $2.77
+      Your own number 200% $18.67
+      Port fees $0.04
+      Taken on the factory’s $9.33, not on the store’s price. Customs calls any light shoe with a flexible sole a sneaker.
+      The real amount is probably a little lower. What the tests say
+  Shipping $0.76 Likely $0.61 to $1.03
+      Sea freight and insurance for one pair from India in 2024, from US import records for knit sports shoes. Other shoes and years differ, so the gaps between countries are rough.
+  Factory $3.36 Likely $2.50 to $3.98
+      Machines, power, building $1.12
+      Office and development $1.21
+      Profit before tax $1.03
+  Workers $1.77 Likely $1.17 to $2.36
+      What their work costs the factory, with social insurance and bonuses. So they get less than this. An hour costs $2.17 in India, so this would pay for about 49 minutes. A pair costs the same to make in every country here, because people who buy in several say that prices are about equal. So where an hour costs more, the work must go faster, or something else must be cheaper.
+  Materials $4.20 Likely $3.66 to $5.13
+      Upper, lining and tongue $1.64
+      Foam midsole $0.71
+      Laces, eyelets, trim, other $0.67
+      Rubber sole $0.46
+      Box and labels $0.34
+      Glue $0.21
+      Insole $0.17
+
+Who pays
+  Who pays for the rise?
+  $18.67 more than in 2024
+  Factory $0.00, Shoppers $0.00, Brand $9.34, Store $9.33
+  The factory pays 0%
+  Shoppers pay 0% of the rest
+  Your tariff would take $18.67 more than in 2024. If shoppers paid none of that, it would come to nothing for them and $18.67 for the brand and the store. At 7%, the lowest result below, shoppers would pay $1.31, and at 100% $18.67. Read this as a tariff on every country. If only India paid it, brands would order elsewhere, and shops couldn’t raise prices as much.
+  With these settings the brand loses $8.24 and the store loses $6.65 on every pair.
+  If the brand and the store kept their markups in percent instead, the $18.67 would cost shoppers $52.08.
+
+Studies
+  0% 5% 8% 10% 36% 47%
+  0% is $0.00. All goods, 2025, for the same variety. Ahn, Rotunno, Ruta (IMF), 2026
+  7% 12% 14% 45% 70% 76% 100%
+  0% of the rest is $0.00. No study found just that.
+
+On its way
+  factory_price $9.33
+  landed $31.57
+  wholesale $29.33
+  paid $36.00
+  list $40.00
+
+
+=== ?country=XYZ&price=1000&tariff=2024
+
+Changed
+  You asked for a list price of $1,000. This page goes from $40 to $200, so it shows $200. The address asks for “XYZ” as a country, and this page doesn’t have that. Start over
+
+First words
+  This shoe holds your $200. If you buy it in a store, the store gets the most, $80.00. The work of making it costs $8.87. This is the price of 2024, before the new tariffs.
+
+The red knob
+  20% 2024
+  20% of the $46.67 for materials, workers and factory, plus $0.22 port fees
+  2024 20%, Oct 2025 40%, Dec 2026 32.5%, Proposed 55%
+  20% to 220%
+
+Beside the shoe
+  Materials Knit Changes only the tariff $21.00
+  Workers $8.87
+  Factory in Vietnam $16.80
+  Shipping $0.73
+  US tariff 2024 $9.55
+  20% 220% 20% of the $46.67 for materials, workers and factory, plus $0.22 port fees List price $200.00
+  Brand $43.05
+  Store $80.00
+  You pay, on average $180.00
+  Average discount $20.00
+  List price $200.00
+  It was $200 in 2024
+
+Choices
+  List price in 2024 $200
+  Made in Vietnam
+  Made of Knit
+  Customs calls it a sneaker
+  US tariff 2024 20%
+
+In the straight glass
+  Average discount $20.00 Likely $9.10 to $32.41
+      The average pair sells for this much less than its tag, so nobody gets this money. If you pay the full price, the store keeps it.
+  Store $80.00 Likely $65.92 to $92.68
+      Staff $26.64
+      Rent $16.65
+      The rest $23.31
+      Profit before tax $13.40
+      If the brand sells you the pair itself, it keeps this part too, and pays for its own shop.
+  Brand $43.05 Likely $34.23 to $51.59
+      Marketing $9.00
+      Warehouses $6.00
+      Design $1.20
+      Staff, offices, the rest $13.80
+      Income tax $2.61
+      Profit $10.44
+  US tariff $9.55 Likely $8.62 to $10.49
+      Base rate 20% $9.33
+      Port fees $0.22
+      Taken on the factory’s $46.67, not on the store’s price. Customs calls any light shoe with a flexible sole a sneaker.
+      The real amount is probably a little lower. What the tests say
+  Shipping $0.73 Likely $0.59 to $0.99
+      Sea freight and insurance for one pair from Vietnam in 2024, from US import records for knit sports shoes. Other shoes and years differ, so the gaps between countries are rough.
+  Factory $16.80 Likely $12.48 to $19.91
+      Machines, power, building $5.60
+      Office and development $6.07
+      Profit before tax $5.13
+  Workers $8.87 Likely $6.22 to $11.04
+      What their work costs the factory, with social insurance and bonuses. So they get less than this. An hour costs $2.18 in Vietnam, so this would pay for about 244 minutes.
+  Materials $21.00 Likely $18.32 to $25.66
+      Upper, lining and tongue $8.19
+      Foam midsole $3.57
+      Laces, eyelets, trim, other $3.36
+      Rubber sole $2.31
+      Box and labels $1.68
+      Glue $1.05
+      Insole $0.84
+
+Who pays
+  Who pays for the rise?
+  No rise yet: this is the tariff of 2024
+  Factory $0.00, Shoppers $0.00, Brand $0.00, Store $0.00
+  The factory pays 5%
+  Shoppers pay 70% of the rest
+  This is the pair of 2024, before the new tariffs. Pick another tariff to see who pays for it.
+
+Studies
+  0% 5% 8% 10% 36% 47%
+  5%. All goods. An assumption for a budget forecast, not a measurement. Congressional Budget Office, 2026, PDF page 38
+  7% 12% 14% 45% 70% 76% 100%
+  70% of the rest. All goods in the near term. An assumption for a budget forecast, not a measurement. Congressional Budget Office, 2026, PDF page 38
+
+On its way
+  factory_price $46.67
+  landed $56.95
+  wholesale $100.00
+  paid $180.00
+  list $200.00

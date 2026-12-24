@@ -129,6 +129,7 @@ Do not present $5.30 as what workers take home. It is the employer's cost, and i
 - **Checked, corrected: about 140 direct minutes for this shoe (range 85 to 160).** Huali's average pair, at about $12, takes about 83. With all staff counted, an average pair at Yue Yuen or Feng Tay, at about $20 to $22, takes about 135 (range 106 to 163).
 - Why it changed: this note used 85 minutes for the $28 shoe. At Vietnam's $2.18 an hour that is $3.09, but the chain says $5.30, which takes 146 minutes. Both cannot be right. The dollars have the better evidence, the payroll shares above. The 85 belongs to a pair of about $12. Huali's dearest kind, outdoor boots at about $23, took 139 minutes. Huali itself says that dearer shoes are harder to make and lower the output per worker [S69 p.409].
 - So do not multiply 85 minutes by an hourly cost. To move this shoe to another country, multiply the $5.30 by the ratio of the two hourly costs.
+- Later, on December 24: the rules don't move the shoe that way any more. Multiplying by hourly pay takes for granted that the work lasts as long everywhere, and it made a pair from China $7.42 dearer than one from Vietnam. People who buy in both countries say that prices are about equal. `docs/SPEC.md` 3.3 has the reasons and the sources.
 
 **Hourly cost to the employer.**
 

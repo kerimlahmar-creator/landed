@@ -8,11 +8,19 @@ import { readFactory, readListed, score, type Factory, type Listed } from "./pri
 const OUTSIDER = "N340597";
 /** The maker sells the Mantra, the Altura and the Advance as climbing shoes. */
 const CLIMBING = ["N322578", "N322579"];
+/** The notes beside these prices say that they may be for another version of the shoe, or another year. */
+const DOUBTFUL = ["N326863a", "N275798a", "N319182b", "N341161a", "N274418a"];
+/** One of them was reported with another price too, on a page that nobody could open. */
+const REPORTED = { id: "N274418a", price: 85 };
+/** The first look put these two down as sold by the brand alone, and the second as sold by other shops too. Only then do they count. */
+const MOVED = ["N320252a", "N333210a"];
 
 export function after(factory: Factory[], listed: Listed[]) {
   const all = score(factory, listed), theirs = all.shoes.filter((s) => s.ruling === OUTSIDER);
   const leave = (...rulings: string[]) => { const r = score(factory.filter((f) => !rulings.includes(f.ruling)), listed); return { verdict: r.verdict, ...r.all, closer: r.closer }; };
   const climbing = all.shoes.filter((s) => CLIMBING.includes(s.ruling));
+  /** The test again without some of the shoes, or with that other price. */
+  const other = (without: string[], price = false) => { const r = score(factory.filter((f) => !without.includes(f.id)), listed.map((l) => (price && l.id === REPORTED.id ? { ...l, price: REPORTED.price } : l))); return { shoes: r.all.shoes, middle: r.all.middle, verdict: r.verdict }; };
   /** How much hangs on any one brand: the test again, each time without one of them. */
   const turns = [...new Set(all.shoes.map((s) => s.brand))].sort().map((brand) => {
     const r = score(factory.filter((f) => f.brand !== brand), listed);
@@ -28,6 +36,7 @@ export function after(factory: Factory[], listed: Listed[]) {
     without_climbing: leave(...CLIMBING),
     without_both: leave(OUTSIDER, ...CLIMBING),
     price_years: { within_one: gaps.filter((g) => g !== null && g <= 1).length, further: gaps.filter((g) => g !== null && g > 1).length, unknown: gaps.filter((g) => g === null).length },
+    doubts: { ids: DOUBTFUL, reported: REPORTED, moved: MOVED, without_doubtful: other(DOUBTFUL), with_reported: other([], true), without_moved: other(MOVED), with_both: other(MOVED, true) },
     one_brand_left_out: { brands: turns.length, lowest: Math.min(...turns.map((t) => t.middle)), highest: Math.max(...turns.map((t) => t.middle)), missed_without: turns.filter((t) => t.verdict !== "passed").map((t) => t.brand) },
   };
 }

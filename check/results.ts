@@ -9,11 +9,13 @@ import duties from "../data/duties.json" with { type: "json" };
 import { MARKS as BILL, type score as scoreCompanies } from "./companies.ts";
 import { RESULTS } from "./again.ts";
 import type { After } from "./customs-after.ts";
-import { MARKS, read, type score } from "./customs.ts";
+import { MARKS, read, score } from "./customs.ts";
+import { asTheTable, ships } from "./invented.ts";
 import type { CompaniesAfter } from "./companies-after.ts";
 import type { PricesAfter } from "./prices-after.ts";
 import { MARKS as SHARE, MODEL, RIVAL, type score as scorePrices, type Shoe } from "./prices.ts";
 import { problems } from "./records.ts";
+import { answer, START } from "../src/model/model.ts";
 
 type Customs = ReturnType<typeof score>;
 type Prices = ReturnType<typeof scorePrices>;
@@ -40,6 +42,9 @@ function table(head: string[], rows: (string | number)[][]): string {
 }
 const reached = (yes: boolean) => (yes ? "yes" : "**no**");
 
+/** What a right table would score. Worked out here each time, from the same invented ships that try the check itself. */
+const perfect = score(ships(asTheTable)).got;
+
 function customs(r: Customs, after: After | null): { wrong: string[]; text: string } {
   const { got, marks, cases, left_out } = r;
   const off = r.misses.reduce((n, m) => n + m.months, 0), gain = 1 - got.middle / got.rival;
@@ -63,13 +68,13 @@ function customs(r: Customs, after: After | null): { wrong: string[]; text: stri
   const text = [
     "## Test 1: what customs records show",
     "Does the tariff table give the rate in the import records? One line in one country in one month is a case. In a quiet case, every day of the month has the same rate. In a moving one, it depends on the day a ship came in and the day it was loaded. The records hold the duty as it was worked out from the import papers. What was paid in the end, after corrections and refunds, isn't in them.",
-    `**${r.pass ? "Passed." : "Missed."}** ${count(cases.quiet + cases.moving + cases.moving_before)} cases from ${r.months[0]} to ${r.months[1]}, with shoes worth ${money(r.value)}. From October 2018 to December 2020, ${duties.cut_by_congress.lines.length} of the ${duties.lines.length} lines are left out, the one that the site opens with among them, because Congress had cut the duty on some of the shoes in them.`,
+    `**${r.pass ? "Passed, for all years together." : "Missed."}** ${count(cases.quiet + cases.moving + cases.moving_before)} cases from ${r.months[0]} to ${r.months[1]}, with shoes worth ${money(r.value)}. From October 2018 to December 2020, ${duties.cut_by_congress.lines.length} of the ${duties.lines.length} lines are left out, the one that the site opens with among them, because Congress had cut the duty on some of the shoes in them.`,
     table(["Mark", "Needed", "Got", "Reached"], [
       ["Quiet cases within half a point", "at least 90%", pct(got.quiet_share), reached(marks.quiet)],
       ["Middle miss in moving cases since February 2025", "at most 2 points", `${points(got.middle)} points`, reached(marks.moving)],
       ["The same, against the rival", `at most ${points(MARKS.better * got.rival)} points`, `${points(got.middle)} points`, reached(marks.rival)],
     ]),
-    `The rival is the rate printed in the law on the 15th of the month. Its middle miss is ${points(got.rival)} points. With invented ships, a perfect table missed by 1.1 points and the rival by 3.7.`,
+    `The rival is the rate printed in the law on the 15th of the month. Its middle miss is ${points(got.rival)} points. Nobody can hit the moving cases exactly, because the records don't say on which day a ship came in. With invented ships, a perfect table misses by ${points(perfect.middle)} points and the rival by ${points(perfect.rival)}.`,
     "### Country by country",
     table(["Country", "Quiet cases", "Within half a point", "Moving cases", "Middle miss", "The rival's"], r.by_country.map((c) => [COUNTRY[c.country]!, count(c.quiet.cases), c.quiet.cases ? pct(c.quiet.close) : "", count(c.moving.cases), points(c.moving.middle), points(c.moving.rival)])),
     "### Year by year",
@@ -123,6 +128,10 @@ function prices(r: Prices, after: PricesAfter | null): { wrong: string[]; text: 
     wrong.push(`**Test 2 passed only just.** ${after.outsider.shoes} of its ${all.shoes} shoes, all ${after.outsider.brands.join(" and ")}, were to come [from Dubai](https://rulings.cbp.gov/ruling/${after.outsider.ruling}), for a company that isn't ${after.outsider.brands.join(" or ")}. It paid more than half the list price, which looks like a wholesale price and not what a factory gets. The rules didn't foresee that, so they count. Without them the factory gets ${pct(after.without_outsider.middle)} in the middle, and the test would have missed.`);
     if (after.without_climbing.verdict !== r.verdict) wrong.push(`**Test 2 also hangs on climbing shoes.** ${after.climbing.shoes} of its shoes, the ${new Intl.ListFormat("en-GB").format(after.climbing.styles)} by ${after.climbing.brands.join(" and ")}, are made for rock climbing, and aren't what most people would call a sneaker. The rules let them in. Without them the middle is ${pct(after.without_climbing.middle)}, and without them and the ${after.outsider.brands.join(" and ")} shoes ${pct(after.without_both.middle)}. Both would have been a miss.`);
   }
+  if (after) {
+    const { doubts: d } = after, named = (id: string) => r.shoes.find((s) => s.id === id)!, moved = [...new Set(d.moved.map((id) => named(id).brand))];
+    wrong.push(`**Some list prices in test 2 are best guesses.** For ${d.ids.length} of the ${all.shoes} shoes, the note beside the price says that it may be for another version or another year. Without them the middle is ${pct(d.without_doubtful.middle)}. For one of them, ${named(d.reported.id).style.replace(/^\S+ /, "")} by ${named(d.reported.id).brand}, a price of ${usd(d.reported.price)} was reported too, on a page that nobody could open. With that, the middle is ${pct(d.with_reported.middle)}. And ${d.moved.length} shoes by ${moved.join(" and ")} count only because a second look found that other shops sell them too. Without them it is ${pct(d.without_moved.middle)}, and with both changes ${pct(d.with_both.middle)}, ${d.with_both.verdict === "missed" ? "a miss" : "still enough"}.`);
+  }
   if (after) wrong.push(`**A lot hangs on single brands in test 2.** With any one of the ${after.one_brand_left_out.brands} brands left out, the middle lies between ${pct(after.one_brand_left_out.lowest)} and ${pct(after.one_brand_left_out.highest)}. Without ${after.one_brand_left_out.missed_without.join(", or without ")}, the test would have missed. Without any one of the other ${after.one_brand_left_out.brands - after.one_brand_left_out.missed_without.length}, it still passes.`);
   if (r.verdict === "passed" && all.middle < MODEL) wrong.push(`**The factory's part in the model is probably a little too high.** The model says ${pct(MODEL)}, and the middle of the real shoes is ${pct(all.middle)}. If each brand counts once, it is ${pct(r.each_brand_once.middle)}. The model stays as it is, because its numbers were fixed before the test.`);
   if (all.shoes) wrong.push(`**Single shoes are far from the middle.** Only ${all.inside} of ${all.shoes} lie in the range that the model shows. The factory's part goes from ${pct(all.lowest)} to ${pct(all.highest)}.`);
@@ -132,7 +141,7 @@ function prices(r: Prices, after: PricesAfter | null): { wrong: string[]; text: 
   for (const l of r.left_out) why.set(inWords(l.why), (why.get(inWords(l.why)) ?? 0) + 1);
   const text = [
     "## Test 2: factory prices that customs made public",
-    "Does the factory get 20% to 27% of the list price? Some customs rulings print a shoe's factory price. One AI agent took those out of the rulings. Others looked for the list prices without knowing them, and one more opened every page and threw out what it couldn't see there.",
+    "Does the factory get 20% to 27% of the list price? Some customs rulings print a shoe's factory price. One AI agent took those out of the rulings. Others looked for the list prices without knowing them. One more went through all the links, put some prices right, and dropped those that it couldn't confirm anywhere. A few that stayed are best guesses. The notes in `tests/list-prices.csv` say which.",
     all.shoes ? `${verdict(r.verdict)} In the middle of ${all.shoes} shoes, the factory gets ${pct(all.middle)} of the list price. The rules allow ${range}, from at least ${SHARE.fewest} shoes.` : `${verdict(r.verdict)} No shoe counts, and ${SHARE.fewest} were needed.`,
   ];
   if (all.shoes) text.push(
@@ -155,7 +164,7 @@ function companies(r: Companies, after: CompaniesAfter | null): { wrong: string[
   if (r.verdict === "missed" && after) {
     const { other_readings: others, days_of_stock: stock } = after, hits = others.map((o) => o.hits);
     if (others.every((o) => o.verdict === "missed")) wrong.push(`**Test 3 doesn't miss because of one choice.** The rules left some points open. Read ${others.length} other ways, it still misses, with ${Math.min(...hits)} to ${Math.max(...hits)} hits.`);
-    if (stock.least_of_the_too_low > stock.most_of_the_too_high) wrong.push(`**The model gets the timing wrong.** The bills of ${new Intl.ListFormat("en-GB").format(after.too_low)} are too low, and these are the companies whose stock lasts longest, ${stock.least_of_the_too_low} days or more. The rules take it that every shoe was brought in that long before it was sold. The other ${after.too_high.length} bills are too high, and this test can't say why.`);
+    if (stock.least_of_the_too_low > stock.most_of_the_too_high) wrong.push(`**The model may get the timing wrong.** The bills of ${new Intl.ListFormat("en-GB").format(after.too_low)} are too low, and these are the companies whose stock lasts longest, ${stock.least_of_the_too_low} days or more. The rules take it that every shoe was brought in that long before it was sold. But that is a guess made after the test, and bills that are too high begin at ${stock.most_of_the_too_high} days. Why the other ${after.too_high.length} are too high, this test can't say.`);
   }
   if (r.verdict === "can't tell") wrong.push(`**Test 3 can't tell.** Only ${r.counted} companies count, and ${BILL.fewest} were needed.`);
   const far = [...counted].sort((a, b) => Math.abs(Math.log(b.ratio)) - Math.abs(Math.log(a.ratio)))[0];
@@ -206,13 +215,15 @@ const first = one ? customs(one, load<After>("customs-after")) : { wrong: [], te
 const second = two ? prices(two, twoAfter) : { wrong: [], text: "## Test 2: factory prices that customs made public\n\nNot run yet." };
 const third = three ? companies(three, load<CompaniesAfter>("companies-after")) : { wrong: [], text: "## Test 3: what shoe companies say tariffs cost them\n\nNot run yet." };
 // A test that missed or can't tell comes first, then one that passed only just, then what all three have in common.
-const rank = (w: string) => [/^\*\*Test \d (missed|can't tell)/, /^\*\*(Test 3|The model gets the timing)/, /^\*\*Test \d/, /^\*\*(All three|None of the three)/].findIndex((r) => r.test(w)) >>> 0;
+const rank = (w: string) => [/^\*\*Test \d (missed|can't tell)/, /^\*\*(Test 3|The model may get the timing)/, /^\*\*Test \d/, /^\*\*(All three|None of the three)/].findIndex((r) => r.test(w)) >>> 0;
 const lean: string[] = [], last = one?.by_year.at(-1);
 const smaller = (factory: number) => Math.round(100 * (1 - (last!.charged / last!.table) * (factory / MODEL)));
 if (last && two && three && last.charged < last.table && two.all.middle < MODEL && three.middle > 1) lean.push(
   `**All three tests lean the same way.** In ${last.year} customs charged ${pct(1 - last.charged / last.table)} less than the table expects. Real factories get ${pct(two.all.middle)} of the list price, not ${pct(MODEL)}. And the middle bill of a company is ${three.middle.toFixed(2)} times its own figure. So the tariff in dollars on the site is probably a little too high. Going by tests 1 and 2 alone, it would be about ${smaller(two.all.middle)}% smaller${twoAfter ? `, or ${smaller(twoAfter.without_outsider.middle)}% without the ${twoAfter.outsider.shoes} ${twoAfter.outsider.brands.join(" and ")} shoes that look like wholesale prices` : ""}.`,
   "**None of the three looks at who pays.** That the factory pays 5% of the rise and shoppers 70% of the rest is an assumption. The nearest thing to a check is the official price index for shoes, at the end of this page.",
 );
+/** What the model expects of the price tag for the tariff of October 2025. */
+const autumn = answer({ ...START, after: { ...START.after, tariff: "2025-10" } }).after.list / START.price - 1;
 const wrong = [...lean, ...[first, second, third].flatMap((t) => t.wrong)].sort((a, b) => rank(a) - rank(b));
 const page = [
   "# How it did",
@@ -225,7 +236,7 @@ const page = [
   "## Looked at before the rules were written, so not a test",
   [
     "- **The chain against US national accounts of 2017:** landed 35.5%, wholesale 19.7%, retail 43.3% of what people paid, sales tax included. The model has 31.9%, 23.6% and 44.4% of what is paid before tax.",
-    "- **Shoe prices in shops.** The official index moved -0.1% from November 2024 to November 2025, and +3.6% in the year after. The model has no clock, but it expects dearer shoes after a tariff like that of 2025. In the first year that didn't happen.",
+    `- **Shoe prices in shops,** by [the official index](https://fred.stlouisfed.org/series/CUUR0000SEAE). From July to December 2025, shoes cost 0.9% more on average than a year before. October is missing, because no prices were collected from October 1 to November 12. From July to November 2026 they cost 3.5% more than in 2025. The model has no clock. For the tariff of October 2025 it expects a list price that is ${pct(autumn)} higher. So in the first months, prices in shops rose by less than that.`,
     "- **Import prices of shoes** dipped 1.4% in spring 2025, were back by July, and rose 1.7% over the first of those years. That fits a factory that takes on little of the tariff.",
   ].join("\n"),
 ].join("\n\n") + "\n";

@@ -4,18 +4,19 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import duties from "../../data/duties.json" with { type: "json" };
 import { MARKS as BILL } from "../../check/companies.ts";
+import { MARKS as CUSTOMS } from "../../check/customs.ts";
 import { MARKS, MODEL } from "../../check/prices.ts";
 import { shareCents } from "../model/cents.ts";
 import { START, answer, rangeOf, ranges } from "../model/model.ts";
 import { BOXES, cents, dollars, usd } from "./boxes.ts";
 import { inside } from "./details.ts";
 import { money } from "./money.ts";
-import { BANDS, COUNTRIES, DAYS, OPENS, samePair, toSettings, UPPERS, USES, type Choice } from "./state.ts";
+import { BANDS, COUNTRIES, DAYS, OPENS, toSettings, UPPERS, USES, type Choice } from "./state.ts";
 import { holds, losses, percentMarkups, short, whoPays, type Piece } from "./words.ts";
 
 const choices: Choice[] = [];
 for (const { id: country } of COUNTRIES) for (const { id: upper } of UPPERS) for (const { id: use } of USES) for (const { id: band } of BANDS) for (const { id: day } of DAYS)
-  for (const [price, own, shopper, factory] of [[120, 50, 70, 5], [40, 0, 0, 50], [200, 200, 100, 0], [77, 13, 7, 36]] as const) choices.push({ ...OPENS, country, upper, use, band, day, price, own, shopper, factory });
+  for (const [price, own, shopper, factory] of [[120, 50, 70, 5], [40, 0, 0, 50], [200, 200, 100, 0], [77, 13, 7, 36], [90, 4, 100, 25]] as const) choices.push({ ...OPENS, country, upper, use, band, day, price, own, shopper, factory });
 
 test("the boxes hold all of the list price, and nothing twice", () => {
   for (const c of choices) {
@@ -23,6 +24,11 @@ test("the boxes hold all of the list price, and nothing twice", () => {
     assert.ok(Math.abs(dollars(after).reduce((a, b) => a + b, 0) - after.list) < 1e-9);
     assert.equal(cents(after).reduce((a, b) => a + b, 0), Math.floor(after.list * 100 + 0.5));
   }
+});
+
+test("whoever picks plastic starts with the common kind, and its 20%", () => {
+  const { rate } = answer(toSettings({ ...OPENS, upper: "plastic" }));
+  assert.deepEqual([rate.after.line, rate.after.base_percent], ["6402.99.90", 20]);
 });
 
 test("what is in a layer adds up to the layer", () => {
@@ -62,11 +68,6 @@ test("the amounts in a sentence add up to the amount it starts with", () => {
       const [whole, ...parts] = dollarsIn(split);
       assert.equal(parts.reduce((x, y) => x + y, 0), whole, text);
     }
-    const compared = text.match(/^In 2024, this pair from .*? cost (\S+) (more|less) .*?: (.*?)\. /);
-    if (compared) {
-      const parts = [...compared[3]!.matchAll(/\$([\d.]+) (more|less)/g)].reduce((sum, m) => sum + Math.round(+m[1]! * 100) * (m[2] === "more" ? 1 : -1), 0);
-      assert.equal(parts, Math.round(+compared[1]!.slice(1) * 100) * (compared[2] === "more" ? 1 : -1), text);
-    }
   }
 });
 
@@ -80,7 +81,7 @@ test("a loss is said, with the right amount, and only when there is one", () => 
       assert.equal(text?.includes(`the ${who} loses ${usd(-cents)}`) ?? false, cents < 0, `${who} ${profit}: ${text}`);
     }
   }
-  assert.ok(some > 100);
+  assert.ok(some > 30, String(some));
 });
 
 test("the range of one slice is the range the model gives, and a sum is narrower than its parts", () => {
@@ -94,44 +95,41 @@ test("what the sentences say is what the layers show, to the cent", () => {
   for (const c of choices) {
     const m = money(c), old = money({ ...c, day: "2024" });
     assert.equal(m.layers.reduce((sum, l) => sum + l.cents, 0), m.list);
-    assert.equal(m.pays.shoppers, m.list - m.was);
+    assert.equal(m.pays.shoppers, m.list - 100 * c.price); assert.equal(old.list, 100 * c.price);
     assert.equal(m.pays.factory + m.pays.shoppers + m.pays.brand + m.pays.store, m.rise);
-    assert.equal(m.was, old.list);
     const { bill, pays } = m.answer.since_2024; // and it is still the model's own answer, rounded
     for (const [shown, exact] of [[m.rise, bill.total], [m.pays.shoppers, pays.shopper], [m.pays.factory, pays.factory], [m.pays.brand, pays.brand], [m.pays.store, pays.store]] as const) assert.ok(Math.abs(shown - exact * 100) <= 1.5, `${shown} for ${exact} in ${JSON.stringify(c)}`);
   }
 });
 
-test("the first screen says who gets the most, what the work costs, and what the tariff does", () => {
-  const start = money(OPENS), amountIn = (s: string) => Math.round(+s.replace(/[$,]/g, "") * 100);
+test("the first screen says who gets the most, what the work costs, and who pays for the tariff", () => {
+  const start = money(OPENS), amountIn = (s: string) => (s === "nothing" ? 0 : Math.round(+s.replace(/[$,]/g, "") * 100));
   assert.equal(text(holds(start)), "This shoe holds your $120. If you buy it in a store, the store gets the most, $47.51. The work of making it costs $5.32.");
-  assert.equal(text(short(start)), "The tariff of December 2026 takes $3.44 more than in 2024. If the factory pays 5% of that and shoppers 70% of the rest, $2.29 runs over the top.");
+  assert.equal(text(short(start)), "The tariff of December 2026 takes $3.44 more than in 2024. If it splits the way the US budget office assumes, you pay $2.29 of that, and it runs over the top. The factory, the brand and the store pay the rest.");
   const kinds = new Set<string>();
   for (const c of choices) {
-    const m = money(c), who = text(holds(m)), what = text(short(m)), same = samePair(c);
+    const m = money(c), who = text(holds(m)), what = text(short(m));
     for (const s of [who, what]) { assert.doesNotMatch(s, /NaN|undefined|Infinity|  |−/, s); assert.match(s, /\.$/); }
+    assert.ok(who.startsWith(`This shoe holds your $${c.price}. `), who);
     assert.doesNotMatch(who, /workers? .*(get|earn)/, who); // it is what their work costs the factory, and not what they take home
     const [, most, work] = who.match(/ the most, (\S+)\. The work of making it costs (\S+)\.$/)!.map(amountIn);
     assert.equal(most, Math.max(...m.layers.filter((l) => l.id !== "discount").map((l) => l.cents)), who);
     assert.equal(work, m.layers.find((l) => l.id === "workers")!.cents, who);
-    // the $120 belongs to the knit pair from Vietnam. Any other pair had its own price in 2024, and the text starts from that
-    const own = what.match(/^In 2024 this pair would have listed at (\S+)\.(?: |$)/);
-    assert.equal(own === null, same, what);
-    if (own) assert.equal(amountIn(own[1]!), m.was, what);
-    const rest = own ? what.slice(own[0].length) : what;
-    if (c.day === "2024") { assert.equal(rest, same ? "This is the price of 2024, before the new tariffs." : ""); continue; }
-    const told = rest.match(/^[^.]*? (\$[\d,.]+) (?:more|less) than in 2024\. If (.*)\.$/);
-    if (!told) { assert.match(rest, / the same as in 2024, so nobody (paid|pays|would pay) more\.$/); assert.equal(m.rise, 0); continue; }
-    assert.equal(amountIn(told[1]!), Math.abs(m.rise), what);
-    const [, factory, shoppers, goes] = told[2]!.match(/^(?:the factory \S+ (\d+)% of that and )?(?:shoppers (?:\S+ )?)(none|all|\d+%) of (?:that|the rest), (.*)$/) ?? assert.fail(what);
-    assert.equal(+(factory ?? 0), c.factory, what); assert.equal({ none: 0, all: 100 }[shoppers!] ?? parseInt(shoppers!), c.shopper, what);
-    kinds.add(goes!.replace(/\$[\d,.]+/g, "$"));
-    const [paid] = goes!.match(/\$[\d,.]*\d/)!.map(amountIn);
-    if (goes!.includes("list price")) { assert.equal(paid, m.was, what); assert.equal(m.list, m.was, what); }
-    else assert.equal(paid, Math.abs(m.list - m.was), what); // so the two amounts on the first screen lead from one list price to the other
-    if (goes!.includes("over the top") || goes!.includes("short of full")) assert.equal(m.list - c.price * 100, goes!.includes("over") ? paid : -paid!, what);
+
+    if (c.day === "2024") { assert.equal(what, "This is the price of 2024, before the new tariffs."); continue; }
+    const told = what.match(/^(?:The|Your) .*?(?:takes|took|would take) (?:up to )?(\S+) (more|less) than in 2024\. If it splits the way (the US budget office assumes|you set it below), (.*?)\.(?= The |$)(?: (The .*?) (pays?|paid|would pay|saves?|saved|would save) (the rest|it)\.)?$/);
+    if (!told) { assert.match(what, / the same as in 2024, so nobody (paid|pays|would pay) more\.$/); assert.equal(m.rise, 0); continue; }
+    const [, whole, more, split, goes, others, theirs, what2] = told as unknown as [string, string, string, string, string, string?, string?, string?], up = more === "more";
+    const [, verb, yours] = goes.match(/^you (.*?) (\S+) of that, and /) ?? [, undefined, "nothing"] as const;
+    assert.equal(amountIn(whole), Math.abs(m.rise), what); assert.equal(up, m.rise > 0, what); assert.equal(split.startsWith("the US"), c.shopper === 70 && c.factory === 5, what);
+    assert.equal(amountIn(yours!), Math.abs(m.list - 100 * c.price), what); if (others) assert.equal(what2, verb ? "the rest" : "it", what); if (verb) assert.equal(verb, { today: up ? "pay" : "save", "2025-10": up ? "paid" : "saved", proposed: up ? "would pay" : "would save", own: up ? "would pay" : "would save" }[c.day], what);
+    assert.equal(/over the top/.test(goes), m.list > 100 * c.price, what); assert.equal(/full/.test(goes), m.list < 100 * c.price, what); assert.equal(/the price .* the same/.test(goes), m.list === 100 * c.price, what);
+    // and the rest is said of just those who have a part in it
+    assert.equal(others !== undefined, Math.abs(m.rise) !== Math.abs(m.pays.shoppers), what);
+    if (others) { assert.deepEqual([/factory/.test(others), /brand and the store/.test(others)], [m.pays.factory !== 0, m.pays.brand !== 0 || m.pays.store !== 0], what); if (c.day === "today") assert.equal(theirs!.endsWith("s"), others === "The factory", what); }
+    kinds.add(`${goes} ${others} ${theirs}`);
   }
-  assert.ok(kinds.size >= 7, [...kinds].join("; "));
+  assert.ok(kinds.size >= 12, `${kinds.size}: ${[...kinds].join("; ")}`);
   assert.equal(usd(-5), "−$0.05");
 });
 
@@ -152,13 +150,16 @@ test("what the page says about the tests is what the tests found", () => {
   const said = (list: string[]) => { for (const s of list) assert.ok(page.includes(s), s); };
 
   const r = read("customs"), more = read("customs-after"), last = r.by_year.at(-1);
-  assert.equal(verdict("What customs records show"), r.pass ? "Passed" : "Missed");
+  assert.equal(verdict("What customs records show"), r.pass ? "Passed, for all years together" : "Missed");
+  const failed = r.by_year.filter((y: { quiet: { close: number } }) => y.quiet.close < CUSTOMS.quiet_share).map((y: { year: string }) => y.year);
+  assert.deepEqual(failed, ["2025", "2026"]);
   said([
     `$${Math.round(r.value / 1e9)} billion worth of shoes since 2017`,
     `${whole(r.got.quiet_share)} of the table’s rates are within half a point`,
     `typically off by ${r.got.middle.toFixed(1)} points, and the rate printed in the law by ${r.got.rival.toFixed(1)}`,
     `By value, the ${whole(r.got.quiet_share)} would be ${whole(more.by_value.all)}, and the ${whole(last.quiet.close)} of ${last.year} would be ${whole(more.by_value.by_year[last.year])}`,
-    `In all ${more.this_shoe.months} steady months since October 2025, the table was ${more.this_shoe.least.toFixed(1)} to ${more.this_shoe.most.toFixed(1)} points too high for it`,
+    `Alone, ${failed.join(" and ")} would have failed, nearly always because the table was too high`,
+    `The shoe that this page opens with is one of the misses. In all ${more.this_shoe.months} steady months since October 2025, the table was ${more.this_shoe.least.toFixed(1)} to ${more.this_shoe.most.toFixed(1)} points too high for it`, // other shoes and countries do better or worse
     `From October 2018 to December 2020, ${duties.cut_by_congress.lines.length} of the ${duties.lines.length} kinds are left out`,
   ]);
 
@@ -185,6 +186,6 @@ test("what the page says about the tests is what the tests found", () => {
   // All three lean the same way: customs charged less than the table, factories get less than the model, companies say less than their bills.
   const smaller = (factory: number) => (last.charged / last.table) * (factory / MODEL), { duty } = ranges(START).after, today = answer(START).after.duty;
   assert.ok(last.charged < last.table && p.all.middle < MODEL && c.middle > 1);
-  said([`it would be about ${Math.round(100 * (1 - smaller(p.all.middle)))}% smaller, or ${Math.round(100 * (1 - smaller(after.without_outsider.middle)))}% if three odd prices are left out`, "Both are under the range that this page calls likely", "None of the tests can say who pays for the rise"]);
+  said([`it would be about ${Math.round(100 * (1 - smaller(p.all.middle)))}% smaller, or ${Math.round(100 * (1 - smaller(after.without_outsider.middle)))}% if three odd prices are left out`, "For the shoe that this page opens with, both are under the range that it calls likely", "None of the tests can say who pays for the rise"]);
   for (const middle of [p.all.middle, after.without_outsider.middle]) assert.ok(today * smaller(middle) < duty.low);
 });

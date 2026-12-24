@@ -3,7 +3,7 @@ import { makeBottle, type Bottle } from "../glass/bottle.js";
 import { LINES } from "../glass/dyes.ts";
 import { BOXES, usd } from "./boxes.ts";
 import { drag, keys, sideways } from "./hands.ts";
-import { along, first, over, points, rail, rate, round, was } from "./html.ts";
+import { along, first, over, points, pulled as whose, rail, rate, round, was } from "./html.ts";
 import { money } from "./money.ts";
 import { patch } from "./patch.ts";
 import { fitPicks, standing } from "./pick.ts";
@@ -19,6 +19,14 @@ const RED = BOXES.findIndex((b) => b.id === "tariff"), TONGUE = 37; // mm from t
 const SAMPLES = 72; // pictures that are laid over each other once nothing moves
 const AROUND = 2 * Math.PI;
 
+/** Waits until somebody looks at the page. waited: whether it had to. left(): whether they have gone away since. */
+async function seen(): Promise<{ waited: boolean; left: () => boolean }> {
+  const waited = document.hidden;
+  while (document.hidden) await new Promise((r) => document.addEventListener("visibilitychange", r, { once: true }));
+  let gone = false; document.addEventListener("visibilitychange", () => { gone = true; }, { once: true });
+  return { waited, left: () => gone };
+}
+
 export async function startShoe(store: Store): Promise<void> {
   const main = $("#bottle"), canvas = $<HTMLCanvasElement>("#bottle canvas"), svg = $<SVGSVGElement>("#lines"), title = $("h1"), second = title.children[1] as HTMLElement, turn = $("#turn"), pull = $("#pull"), list = $("#list"), slide = $<HTMLInputElement>("#slide"), way = $("#list .way"), above = $("#short"), hint = $("#hint"), base = $("#base"), scale = $("#scale"), wait = $("#wait");
   const calm = matchMedia("(prefers-reduced-motion: reduce)"), upright = matchMedia(NARROW);
@@ -33,7 +41,7 @@ export async function startShoe(store: Store): Promise<void> {
   const mark = ([path, dot]: [SVGPathElement, SVGCircleElement], x: number, y: number, d: string) => { path.setAttribute("d", `M${px(x)} ${px(y)}${d}`); dot.setAttribute("cx", px(x)); dot.setAttribute("cy", px(y)); };
   const post = { x: 0, low: 0, long: 190 }; // where the red knob goes up and down
   let marks = rail(money(store.now)); // what stands on it: the tariffs of the menu, and the rates at its ends
-  const names = [...marks.marks, 0, 0].map(() => scale.appendChild(document.createElement("span"))), wide = names.map(() => 0);
+  const names = [...marks.marks, 0, 0].map(() => scale.appendChild(document.createElement("span"))), wide = names.map(() => 0), told = $("#rate"); let letters = 13;
   let box = { w: 0, h: 0 }, at = { near: 0, knob: 0, left: 0, right: 0, title: 0, line: 0, over: 0, foot: 0, rows: rows.map(() => 0), ends: rows.map(() => 0) };
 
   /** The amounts are right at once. The liquid takes a moment to follow. */
@@ -45,15 +53,18 @@ export async function startShoe(store: Store): Promise<void> {
   function measure(): void {
     const em = parseFloat(getComputedStyle(list).fontSize);
     const from = main.getBoundingClientRect(), of = (e: Element) => e.getBoundingClientRect(), middle = (e: Element) => { const r = of(e); return (r.top + r.bottom) / 2 - from.top; };
-    box = { w: main.clientWidth, h: main.clientHeight };
-    at = { near: of($("#by")).left - from.left, knob: em * 4.9, left: of(list).left - from.left, right: of(list).right - from.left, title: of(title).bottom - from.top, line: of(title.children[0]!).bottom - from.top, over: middle(spilled), foot: Math.min(of($("#foot")).top, of($("#by")).top - em * 1.42) - from.top, rows: amounts.map(middle), ends: amounts.map((e) => of(e).right - from.left) };
+    box = { w: main.clientWidth, h: main.clientHeight }; letters = parseFloat(getComputedStyle(scale).fontSize);
+    at = { near: of($("#by")).left - from.left, knob: em * 6.2, left: of(list).left - from.left, right: of(list).right - from.left, title: of(title).bottom - from.top, line: of(title.children[0]!).bottom - from.top, over: middle(spilled), foot: Math.min(of($("#foot")).top, of($("#by")).top - em * 1.42) - from.top, rows: amounts.map(middle), ends: amounts.map((e) => of(e).right - from.left) };
     svg.setAttribute("viewBox", `0 0 ${box.w} ${box.h}`);
   }
   const show = ([path]: [SVGPathElement, SVGCircleElement], yes: boolean) => { (path.parentElement as Element as SVGGElement).style.opacity = yes ? "1" : "0"; return yes; };
   /** From each layer to its row, from the puddle to what ran over, and from the red knob to its layer. A layer that ran over as a whole has no line of its own: it lies in the puddle. */
   function route(b: Bottle): void {
-    const { edges } = b.now, tall = upright.matches, middle = (k: number) => (edges[k]! + edges[k + 1]!) / 2;
-    const ends = rows.map((_, k) => { const y = middle(k), [X, Z] = b.edge("liquid", y, 1, 0.5), [G] = b.edge("glass", y); return { at: b.spot(X, y + b.lift(X, y, Z), Z), out: b.spot(G, y, Z)[0] }; });
+    // The layers run into each other a little, so the top one, which is clear, is only itself near the surface.
+    const { edges, top } = b.now, tall = upright.matches, middle = (k: number) => edges[k]! + (edges[k + 1]! - edges[k]!) * (k === rows.length - 1 ? 0.68 : 0.5);
+    // The wall at the heel has a step, and the glass bends what is near it. So a line goes in as far as the liquid does a little above and below.
+    const inner = (y: number) => [-3, 0, 3].filter((d) => y + d < top || d <= 0).map((d) => b.edge("liquid", y + d, 1, 0.5)).reduce((a, e) => (e[0] < a[0] ? e : a));
+    const ends = rows.map((_, k) => { const y = middle(k), [X, Z] = inner(y), [G] = b.edge("glass", y); return { at: b.spot(X, y + b.lift(X, y, Z), Z), out: b.spot(G, y, Z)[0] }; });
     const out = Math.max(...ends.map((e) => e.out)) + 12, pool = b.pool(), full = Math.max(...edges), last = at.left - 26;
     ends.forEach(({ at: [x, y] }, k) => {
       const row = at.rows[k]!, r = 7; if (!show(lines[k]!, !pool || edges[k]! < full - 0.01)) return;
@@ -67,11 +78,11 @@ export async function startShoe(store: Store): Promise<void> {
     track.setAttribute("d", `M${px(post.x)} ${px(post.low)}v${px(-post.long)}${[...marks.marks.map((k) => k.at), 1].map((k) => `M${px(post.x - 5)} ${px(post.low - k * post.long)}h10`).join("")}`); pulled.setAttribute("d", `M${px(post.x)} ${px(post.low)}V${px(up)}`);
     // the names beside the marks. One goes away while the knob, its number or its line is there
     const line = (x: number) => up + ((level - up) * x) / (tip + 5 - post.x);
-    names.forEach((e, i) => {
-      const k = marks.marks[i], y = post.low - (k ? k.at * post.long : i === marks.marks.length ? -18 : post.long + 15), [p, q] = [line(12), line(12 + wide[i]!)];
-      const taken = k ? (y > up - 36 && y < up + 16) || (y > Math.min(p, q) - 11 && y < Math.max(p, q) + 11) : Math.abs(y - up) < 34;
-      e.style.transform = `translate(${px(k ? post.x + 12 : post.x - wide[i]! / 2)}px, ${px(y)}px) translateY(-50%)`; e.classList.toggle("off", taken);
-    });
+    const taken = (i: number, y: number) => { const [p, q] = [line(12), line(12 + wide[i]!)]; return marks.marks[i] ? (y > up - 36 && y < up + 16) || (y > Math.min(p, q) - 11 && y < Math.max(p, q) + 11) : Math.abs(y - up) < 34 || (i === marks.marks.length && marks.marks[0]!.at === 0); }; // the tariff of 2024 already says what the low end is
+    const ys = names.map((_, i) => post.low - (marks.marks[i] ? marks.marks[i].at * post.long : i === marks.marks.length ? -18 : post.long + 15)), off = ys.map((y, i) => taken(i, y));
+    const left = marks.marks.map((_, i) => i).filter((i) => !off[i]).sort((a, b) => ys[a]! - ys[b]!), high = 1.3 * letters;
+    for (let n = 0; n < 4; n++) left.slice(1).forEach((i, k) => { const j = left[k]!, short = high - (ys[i]! - ys[j]!); if (short > 0) { ys[j]! -= short / 2; ys[i]! += short / 2; } }); // two rates that are nearly the same: their names make room for each other
+    names.forEach((e, i) => { e.style.transform = `translate(${px(marks.marks[i] ? post.x + 12 : post.x - wide[i]! / 2)}px, ${px(ys[i]!)}px) translateY(-50%)`; e.classList.toggle("off", off[i]! || taken(i, ys[i]!)); });
   }
 
   // ---------- the picture ----------
@@ -165,10 +176,10 @@ export async function startShoe(store: Store): Promise<void> {
   const own = (v: number) => store.set({ day: "own", own: fit("own", v) });
   function tell(): void {
     const m = money(store.now), extra = standing(store.now), words = `${m.percent}% of what the factory is paid. The list price is ${usd(m.list)}`;
-    patch(above, first(m)); patch($("#list .was"), was(m)); say($("#rate"), `${m.percent}%`); patch($("#share"), rate(m)); patch(base, rate(m));
+    patch(above, first(m)); patch($("#list .was"), was(m)); patch(told, whose(m)); patch($("#share"), rate(m)); patch(base, rate(m));
     slide.value = String(extra); way.style.setProperty("--at", `${(along(extra) * 100).toFixed(2)}%`); slide.ariaValueText = words; pull.ariaValueNow = String(extra); pull.ariaValueText = words;
-    marks = rail(m); names.forEach((e, i) => { say(e, marks.marks[i]?.name ?? (i === marks.marks.length ? marks.low : marks.high)); wide[i] = e.offsetWidth; });
-    way.querySelectorAll("u").forEach((e, i) => { e.style.left = `${(marks.marks[i]!.at * 100).toFixed(1)}%`; }); say(way.previousElementSibling!, marks.low); say(way.nextElementSibling!, marks.high);
+    marks = rail(m); names.forEach((e, i) => { const k = marks.marks[i]; say(e, k ? `${k.name} ${k.percent}%` : i === marks.marks.length ? marks.low : marks.high); wide[i] = e.offsetWidth; });
+    say(way.previousElementSibling!, marks.low); say(way.nextElementSibling!, marks.high);
   }
   store.listen((now, old) => {
     m.goal = goal(); tell(); tellAmounts(); squeeze();
@@ -196,27 +207,36 @@ export async function startShoe(store: Store): Promise<void> {
 
   // ---------- start ----------
   tell(); tellAmounts();
-  /** A browser that can't draw the shoe still has the list, and the slider of the phone in place of the knob. */
-  const plain = (why: "chip" | "lost" = "chip") => {
+  /** Without the shoe there is still the list, and the slider of the phone in place of the knob. The page says why, and never that the browser can't if it only didn't. */
+  const WHY = { cannot: "This browser can’t draw the glass shoe", lost: "The glass shoe didn’t load", slow: "The glass shoe is too much for this computer right now", gone: "The graphics chip let go of the glass shoe" };
+  const plain = (why: keyof typeof WHY) => {
     if (main.classList.contains("plain")) return;
-    bottle = null; main.classList.remove("drawn"); main.classList.add("plain", "placed"); second.style.marginLeft = title.style.marginTop = title.style.fontSize = ""; seat.drop = 0; fitPicks(); squeeze();
-    title.insertAdjacentHTML("afterend", $("#bottle noscript").textContent); say(hint, `${why === "lost" ? "The glass shoe didn’t load" : "This browser can’t draw the glass shoe"}, so this is a picture of how it starts. The amounts are right.`);
+    bottle = null; canvas.hidden = true; main.classList.remove("drawn"); main.classList.add("plain", "placed"); second.style.marginLeft = title.style.marginTop = title.style.fontSize = ""; seat.drop = 0; fitPicks(); squeeze();
+    title.insertAdjacentHTML("afterend", $("#bottle noscript").textContent); patch(hint, `${WHY[why]}, so this is a picture of how it starts. The amounts are right.${why === "cannot" ? "" : ' <a href="">Try again</a>'}`);
   };
-  canvas.addEventListener("webglcontextlost", () => plain());
+  canvas.addEventListener("webglcontextlost", () => plain("gone"));
   // The headline waits a moment for its letters, but nothing depends on them: a page without them has a shoe too.
   await Promise.race([document.fonts.load('700 100px "Funnel Display Variable"', title.textContent).catch(() => {}), soon(2500)]);
+  if (getComputedStyle(canvas).position !== "absolute") { plain("lost"); return; } // the style sheet didn't come, and without it the picture would push everything away
   place();
   try { bottle = await makeBottle(canvas, { small: matchMedia("(max-width: 700px)").matches });
     // Small pictures first, to see how fast this computer is. If they take ages, the big ones would hold up the whole page.
     // A busy moment isn't a slow computer, and the very first picture takes longer everywhere, so there are a few tries.
-    const { w, h } = box, few = 1e5, from = performance.now(); let took = 0; Object.assign(bottle.view, { scale: seat.scale, x: seat.x, y: seat.y }); pose(bottle);
+    // Browsers slow down a page that nobody looks at, so this waits until somebody does, and starts again if they leave.
+    const { w, h } = box, few = 1e5; let took = 0; Object.assign(bottle.view, { scale: seat.scale, x: seat.x, y: seat.y }); pose(bottle);
     for (const [pixels, longest] of [[1e4, 300], [few, 900]] as const) {
       bottle.size(w, h, Math.sqrt(pixels / (w * h)));
-      for (let tries = 1; (took = await bottle.time()) > longest; tries++) if (tries > 5 || performance.now() - from > 5000) { bottle.drop(); throw new Error(`Too slow for the glass shoe: ${Math.round(took)} ms for a small picture.`); }
+      for (let tries = 1, from = 0; ; tries++) {
+        const looks = await seen(); if (looks.waited || !from) { tries = 1; from = performance.now(); }
+        took = await bottle.time();
+        if (looks.left()) { from = 0; continue; }
+        if (took <= longest) break;
+        if (tries > 5 || performance.now() - from > 5000) { bottle.drop(); throw Object.assign(new Error(`Too slow for the glass shoe: ${Math.round(took)} ms for a small picture.`), { why: "slow" }); }
+      }
     }
     budget = Math.max(2e5, Math.min(8e5, (few * 30) / took)); bands = Math.max(1, Math.min(60, Math.round((took * w * h * Math.min(devicePixelRatio || 1, 2) ** 2) / few / 35)));
   }
-  catch (why) { plain((why as { lost?: boolean }).lost ? "lost" : "chip"); console.warn(why); return; }
+  catch (error) { plain((error as { why?: keyof typeof WHY }).why ?? "cannot"); console.warn(error); return; }
   // each hint goes once it has been followed. By then the puddle may need the room
   const [shake, raise] = ["Turn the shoe to shake it up. ", "Move the red knob to raise the tariff."].map((textContent) => Object.assign(document.createElement("span"), { textContent })) as [HTMLElement, HTMLElement];
   hint.replaceChildren(shake, raise);

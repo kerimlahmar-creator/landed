@@ -53,6 +53,8 @@ const duties = {
     other: { VNM: { percent: 20, agreement: true }, CHN: { percent: 40, agreement: false }, IDN: { percent: 25, agreement: false }, KHM: { percent: 25, agreement: false }, IND: { percent: 17, agreement: true } } },
   settings: { "2024": "2024-07-01", "2025-10": "2025-10-15", today: "2026-12-23" },
   port_fees_percent: { processing: 0.3464, harbor: 0.125 },
+  // 19 CFR 24.23(c)(1)(iv): goods of the least-developed countries don't owe the processing fee, whatever is claimed for them
+  no_processing_fee: ["KHM"],
   // Congress lowered the duty for some shoes on these lines. The import records don't say for which (Public Law 115-239, sections 1264 to 1328).
   cut_by_congress: { first: "2018-10-13", last: "2020-12-31", lines: ["6402.91.40", "6402.91.70", "6402.91.80", "6402.99.31", "6402.99.90", "6403.99.60", "6403.99.90", "6404.11.20", "6404.11.41", "6404.11.51", "6404.11.61", "6404.11.69", "6404.11.71", "6404.11.81", "6404.11.90", "6404.19.36", "6404.19.37", "6404.19.39", "6404.19.42", "6404.19.52", "6404.19.72", "6404.19.82", "6404.19.87", "6404.19.90"] },
   sea_days: { CHN: [15, 45], VNM: [20, 45], IDN: [20, 45], KHM: [20, 45], IND: [25, 45], BGD: [25, 45], ITA: [14, 25] },
@@ -69,7 +71,7 @@ const costs = {
     n("workers", "Pay of the people who make the shoe, share of the factory price", 0.1, 0.19, 0.25, "costs 2"),
     n("running", "Workshop costs, office and development, share of the factory price", 0.11, 0.25, 0.32, "costs 3"),
     n("factory_profit", "Factory profit before tax, share of the factory price", 0.02, 0.11, 0.21, "costs 3"),
-    n("effort", "Work per pair in another country, against Vietnam", 0.7, 1, 1.3, "choice"),
+    n("effort", "What the work on a pair costs in another country, against Vietnam", 0.7, 1, 1.3, "choice"),
     n("freight", "Freight and insurance, multiple of the country's figure for 2024", 0.7, 1, 1.5, "costs 5"),
     n("wholesale", "What the store pays the brand, share of the list price", 0.45, 0.5, 0.55, "costs 7"),
     n("brand_costs", "What the brand spends on running itself, share of the wholesale price", 0.25, 0.3, 0.4, "costs 6"),
@@ -91,16 +93,18 @@ const costs = {
     store_costs: { staff: 0.4, rent: 0.25, other: 0.35 },
   },
   sliders: { price: [40, 120, 200], shopper_share: [0, 0.7, 1], factory_share: [0, 0.05, 0.5], own_tariff: [0, 200] },
-  // What studies found, for marks on the two sliders. Only the 12% is about shoes. Details: duties 4.
+  // What studies found, for the buttons beside the two sliders. Only the 12% is about shoes. Details: duties 4.
   // same_percent: the share of the dollars if shoe prices rose by the same percent as in the study. For the pair at the start,
   // with $108 paid and $28 of customs value: 0.7% x 108 / (20% x 28), and 25% x 108 x ln(1.3297 / 1.2047) / (12.5% x 28).
   studies: {
     shopper_share: [
-      { share: 0.07, same_percent: 0.14, who: "Cavallo, Gopinath, Neiman, Tang", published: 2021, about: "Two big stores, 2018 to 2020. Worked out from their 0.7% rise, if import cost is half of the shelf price", url: "https://www.hbs.edu/ris/Publication%20Files/aeri.20190536_7e3e09a3-dc15-4bae-b042-c6519f7e1ef5.pdf" },
-      { share: 0.12, who: "Minton, Ray, Somale (Federal Reserve)", published: 2026, about: "Shoes alone, January 2025 to February 2026. A hint at most: it is one row of 58, and single rows run from −33% to 365%", url: "https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-accessible-20260408.htm" },
-      { share: 0.45, same_percent: 0.76, who: "Cavallo, Llamas, Vazquez", published: 2026, about: "Five big stores, the first seven months of 2025", url: "https://www.pricinglab.org/files/TrackingTariffs_Cavallo_Llamas_Vazquez-2026.pdf" },
-      { share: 0.7, who: "Congressional Budget Office", published: 2026, about: "All goods in the near term. An assumption for a budget forecast, not a measurement. In the end it expects 95%, because US rivals raise their prices too", url: "https://web.archive.org/web/20260211194322id_/https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf" },
+      { share: 0.07, same_percent: 0.14, who: "Cavallo, Gopinath, Neiman, Tang", published: 2021, about: "Two big stores, 2018 to 2020. Worked out from their 0.7% rise, if import cost is half of the shelf price. A newer study of the same tariffs disagrees, and says almost all", url: "https://www.hbs.edu/ris/Publication%20Files/aeri.20190536_7e3e09a3-dc15-4bae-b042-c6519f7e1ef5.pdf" },
+      { share: 0.12, who: "Minton, Ray, Somale (Federal Reserve)", published: 2026, about: "Shoes alone, January 2025 to February 2026. A hint at most: it is one row of 58, and some rows are below −1,000% or above 1,000%", url: "https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-accessible-20260408.htm" },
+      { share: 0.45, same_percent: 0.76, who: "Cavallo, Llamas, Vazquez", published: 2026, about: "Five big stores, to October 2025, seven months after the first big tariffs. The authors call it a lower bound. Hardly any of the goods are clothes or shoes", url: "https://www.pricinglab.org/files/TrackingTariffs_Cavallo_Llamas_Vazquez-2026.pdf" },
+      { share: 0.7, who: "Congressional Budget Office", published: 2026, about: "All goods in the near term. An assumption for a budget forecast, not a measurement", url: "https://web.archive.org/web/20260211194322id_/https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf" },
       { share: 1, who: "Minton, Ray, Somale (Federal Reserve)", published: 2026, about: "All goods, official prices of 2025 after seven months. The authors call it tentative", url: "https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-20260408.html" },
+      { share: 1, who: "Bai, Jaccard, Stumpner", published: 2026, about: "Packaged goods at checkouts, 2018 to 2019. Almost all", url: "https://conference.nber.org/conf_papers/f243685.pdf" },
+      { share: 1, who: "Amiti, Heise, Weinstein (New York Fed)", published: 2026, about: "Consumer goods, official prices of 2025. 26% in percent, which is about all in dollars", url: "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1201.pdf" },
     ],
     factory_share: [
       { share: 0, who: "Ahn, Rotunno, Ruta (IMF)", published: 2026, about: "All goods, 2025, for the same variety", url: "https://www.imf.org/-/media/files/publications/wp/2026/english/wpiea2026149-source-pdf.pdf.md" },
