@@ -2,9 +2,11 @@
 
 Reads a JSON list of settings on standard input, writes a JSON list of answers.
 Screen rounding (3.8) is not here: the answers are in full precision.
+With --rates it reads shipments instead and answers each with its rate (3.2).
 """
 import json
 import sys
+from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
@@ -14,6 +16,8 @@ DUTIES = json.loads((DATA / "duties.json").read_text(encoding="utf-8"))
 
 COUNTRIES = COSTS["countries"]
 LINES = {entry["line"]: entry for entry in DUTIES["lines"]}
+# Wider than COUNTRIES, which holds only the five that the page offers.
+TARIFF_COUNTRIES = {extra["country"] for extra in DUTIES["extras"]}
 DAYS = DUTIES["settings"]
 LIMITS = {name: (values[0], values[-1]) for name, values in COSTS["sliders"].items()}
 STUDY_SHARES = [study["share"] for study in COSTS["studies"]["shopper_share"]]
@@ -45,44 +49,59 @@ def line_for(upper, use, band, value):
 
 
 # SPEC 3.2, steps 2 and 3
-@lru_cache(maxsize=4096)
-def extras_on(country, line, tariff):
+def extras_at(country, line, entered, loaded):
     """(name, listed percent, way of adding) for every extra duty that counts."""
-    if not isinstance(tariff, str):
-        return (("own tariff", tariff, "add"),)
-    day = DAYS["today" if tariff == "proposed" else tariff]
     found = []
     for extra in DUTIES["extras"]:
         if (extra["country"] != country
                 or (extra["lines"] != "all" and line not in extra["lines"])
-                or day < extra["first"]
-                or (extra["last"] is not None and day > extra["last"])):
+                # ISO dates compare as text. Both the first and last day count.
+                or entered < extra["first"]
+                or (extra["last"] is not None and entered > extra["last"])):
             continue
         percent, how = extra["percent"], extra["how"]
-        # Loaded on the day it enters (m = d). ISO dates compare as text.
         fitting = [r for r in extra["at_sea"]
-                   if day < r["loaded_before"] and day < r["entered_before"]]
+                   if loaded < r["loaded_before"] and entered < r["entered_before"]]
         if fitting:
             rule = min(fitting, key=lambda r: r["loaded_before"])
             percent, how = rule["percent"], rule.get("how", how)
-        if tariff == "proposed" and extra["name"] == DUTIES["proposed"]["replaces"]:
-            percent, how = DUTIES["proposed"]["percent"][country], "add"
         found.append((extra["name"], percent, how))
+    return found
+
+
+# SPEC 3.2, the settings of tariff
+@lru_cache(maxsize=4096)
+def extras_on(country, line, tariff):
+    if not isinstance(tariff, str):
+        return (("own tariff", tariff, "add"),)
+    day = DAYS["today" if tariff == "proposed" else tariff]
+    found = extras_at(country, line, day, day)
+    if tariff == "proposed":
+        replaced = DUTIES["proposed"]["replaces"]
+        found = [(name, DUTIES["proposed"]["percent"][country], "add") if name == replaced
+                 else (name, percent, how) for name, percent, how in found]
     return tuple(found)
 
 
 # SPEC 3.2, steps 4 and 5
-def added_extras(country, line, tariff, value):
+def really_added(line, extras, value):
     """(name, percent really added). value decides only what a raise_to adds."""
     base = LINES[line]["percent"] + LINES[line]["cents"] / value
     return [(name, max(0, percent - base) if how == "raise_to" else percent)
-            for name, percent, how in extras_on(country, line, tariff)]
+            for name, percent, how in extras]
+
+
+def added_extras(country, line, tariff, value):
+    return really_added(line, extras_on(country, line, tariff), value)
+
+
+def total_percent(line, added):
+    return LINES[line]["percent"] + sum(percent for _, percent in added)
 
 
 def percent_on(country, line, tariff, cost):
     """Base percent plus extras. Fixed by cost (3.2), so it holds for F too."""
-    extra = sum(percent for _, percent in added_extras(country, line, tariff, cost))
-    return LINES[line]["percent"] + extra
+    return total_percent(line, added_extras(country, line, tariff, cost))
 
 
 # SPEC 3.2, step 6
@@ -180,13 +199,21 @@ def shares_of_studies(before, after):
             "pays_high_share": who_pays(before, after, max(STUDY_SHARES))}
 
 
-def since_2024(setting, after, n):
+def since_2024(setting, before, after, n):
     """From the pair in the middle (the pair after, at 2024's tariff) to the pair after."""
-    middle = make_and_ship(dict(setting["after"], tariff="2024"),
-                           setting["price"], setting["factory_share"], n)
+    made = make_and_ship(dict(setting["after"], tariff="2024"),
+                         setting["price"], setting["factory_share"], n)
+    # It is a pair after, so what is paid for it follows 3.6.
+    middle = split_after(made, before, setting["shopper_share"], n)
     return {"bill": the_bill(middle, after),
             "pays": who_pays(middle, after, setting["shopper_share"]),
-            **shares_of_studies(middle, after)}
+            **shares_of_studies(middle, after),
+            "percent_markups": percent_markups(middle, after)}
+
+
+# SPEC 3.7, "If markups stayed the same percent"
+def percent_markups(middle, after):
+    return middle["paid"] / middle["landed"] * (after["landed"] - middle["landed"])
 
 
 def model(setting, n):
@@ -265,19 +292,49 @@ def is_setting(setting):
 
 
 # SPEC 4
-def rate(side, pair):
-    """pair carries the middle cost, which picks the line."""
-    country, tariff, cost = side["country"], side["tariff"], pair["cost"]
-    line = line_for(side["upper"], side["use"], side["band"], cost)
-    percent = percent_on(country, line, tariff, cost)
+def rate_of(line, extras, value):
+    added = really_added(line, extras, value)
     return {
         "line": line,
         "base_percent": LINES[line]["percent"],
         "base_cents": LINES[line]["cents"],
-        "extras": [{"name": name, "percent": percent}
-                   for name, percent in added_extras(country, line, tariff, cost)],
-        "whole": duty_on(line, percent, cost) / cost,
+        "extras": [{"name": name, "percent": percent} for name, percent in added],
+        "whole": duty_on(line, total_percent(line, added), value) / value,
     }
+
+
+def rate(side, pair):
+    """pair carries the middle cost, which picks the line."""
+    line = line_for(side["upper"], side["use"], side["band"], pair["cost"])
+    return rate_of(line, extras_on(side["country"], line, side["tariff"]), pair["cost"])
+
+
+def is_day(text):
+    if not isinstance(text, str):
+        return False
+    try:
+        # Writing it back rejects the other spellings that newer Pythons accept.
+        return date.fromisoformat(text).isoformat() == text
+    except ValueError:
+        return False
+
+
+def is_shipment(row):
+    return (isinstance(row, dict)
+            and row.get("line") in tuple(LINES)
+            and row.get("country") in tuple(TARIFF_COUNTRIES)
+            # Far past any shoe, and it keeps every result a finite number.
+            and is_within(row.get("value"), (1e-6, 1e12))
+            and is_day(row.get("entered"))
+            and is_day(row.get("loaded")))
+
+
+# SPEC 3.2, with the day of entry and the day of loading apart
+def shipment_rate(row):
+    if not is_shipment(row):
+        return {"error": True}
+    extras = extras_at(row["country"], row["line"], row["entered"], row["loaded"])
+    return rate_of(row["line"], extras, row["value"])
 
 
 def answer(setting):
@@ -292,7 +349,7 @@ def answer(setting):
         "bill": main["bill"],
         "pays": main["pays"],
         **shares_of_studies(before, after),
-        "since_2024": since_2024(setting, after, MID),
+        "since_2024": since_2024(setting, before, after, MID),
         "rate": {"before": rate(setting["before"], before),
                  "after": rate(setting["after"], after)},
         "ranges": ranges(setting, main),
@@ -300,8 +357,9 @@ def answer(setting):
 
 
 def main():
-    settings = json.load(sys.stdin)
-    json.dump([answer(setting) for setting in settings], sys.stdout, allow_nan=False)
+    answer_one = shipment_rate if "--rates" in sys.argv[1:] else answer
+    asked = json.load(sys.stdin)
+    json.dump([answer_one(item) for item in asked], sys.stdout, allow_nan=False)
 
 
 if __name__ == "__main__":

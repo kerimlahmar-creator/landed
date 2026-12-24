@@ -41,7 +41,7 @@ None of the three tests can say who pays for the rise.
 
 The model follows one pair from the factory to you. The factory asks for a part of the list price. Freight, the tariff and two small port fees come on top, and the tariff is a percentage of the factory's price. Then the brand and the store add their parts. When the tariff goes up, the factory cuts its price a little, shoppers pay a part of the rest, and the brand and the store split what is left in half.
 
-- **It was written twice**, in TypeScript for the site and in Python, by two AI agents who shared only [the rules](docs/SPEC.md) and [the data](data/). For 100 made-up pairs the two give the same 16,304 numbers.
+- **It was written twice**, in TypeScript for the site and in Python, by two AI agents who shared only [the rules](docs/SPEC.md) and [the data](data/). For 100 made-up pairs and 7,956 made-up shipments, the two give the same 47,308 numbers.
 - **The likely ranges** come from 2,000 runs, each with another mix of the low and high costs in the sources.
 - **Every cost has its source** in [the note on costs](docs/research/costs.md), and every tariff in [the note on duties](docs/research/duties.md). The weakest one is the average discount: nobody publishes it.
 - **The page loads no library.** The glass, the liquid and their light are worked out by [its own shaders](src/glass/shaders.js).

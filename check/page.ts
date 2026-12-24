@@ -2,7 +2,7 @@
 // use only the keyboard, or have a computer without 3D, without scripts, without our letters, or with a slow line.
 //   npm run test:page                                builds the site into a temporary folder and looks at that
 //   LANDED_URL=https://... node check/page.ts        looks at a page that is already there, such as the public one
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium, type Browser, type BrowserContextOptions, type Page } from "playwright-core";
@@ -18,7 +18,7 @@ async function serve(): Promise<{ url: string; close: () => Promise<void> }> {
   const outDir = mkdtempSync(join(tmpdir(), "landed-page-"));
   await build({ root, logLevel: "warn", build: { outDir, emptyOutDir: true } });
   const server = await preview({ root, logLevel: "warn", build: { outDir }, preview: { port: 0, host: "127.0.0.1" } });
-  return { url: server.resolvedUrls!.local[0]!, close: () => server.close() };
+  return { url: server.resolvedUrls!.local[0]!, close: async () => { await server.close(); rmSync(outDir, { recursive: true, force: true }); } };
 }
 const site = await serve();
 const start = (...args: string[]) => chromium.launch({ channel: "chrome", args }).catch((why: Error) => { console.error(`This check needs Google Chrome. ${why.message.split("\n")[0]}`); process.exit(1); });

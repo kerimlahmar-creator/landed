@@ -75,5 +75,7 @@ console.log(`${cases.length} made-up pairs, ${count(compared)} numbers compared`
 const [here_, there] = ask(rates, "--rates"), before = compared;
 rates.forEach((r, i) => same(here_[i], there[i], Object.values(r).join(" ")));
 console.log(`${count(rates.length)} days of entry and loading, ${count(compared - before)} numbers compared. Biggest gap: ${worst.toExponential(1)}${worstAt && ` (${worstAt})`}`);
+// The page and the README say how much is compared.
+for (const file of ["index.html", "README.md"]) for (const words of [`${cases.length} made-up pairs and ${count(rates.length)} made-up shipments`, `the same ${count(compared)} numbers`]) if (!readFileSync(join(here, "..", file), "utf8").includes(words)) wrong.push(`${file} should say "${words}"`);
 console.log(wrong.length ? `${wrong.length} differences:\n  ${wrong.slice(0, 40).join("\n  ")}` : "Both versions agree on every number.");
 process.exitCode = wrong.length ? 1 : 0;
