@@ -1,5 +1,6 @@
 // The page may round and rephrase, but it may not say anything the model doesn't.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { shareCents } from "../model/cents.ts";
 import { answer, rangeOf, ranges } from "../model/model.ts";
@@ -121,4 +122,17 @@ test("the first screen says who gets the most, what the workers get, and what th
   }
   assert.ok(kinds.size >= 7, [...kinds].join("; "));
   assert.equal(usd(-5), "−$0.05");
+});
+
+test("what the page says about the tests is what the tests found", () => {
+  const read = (name: string) => JSON.parse(readFileSync(new URL(`../../tests/results/${name}.json`, import.meta.url), "utf8"));
+  const page = readFileSync(new URL("../../index.html", import.meta.url), "utf8"), r = read("customs"), last = r.by_year.at(-1);
+  assert.ok(page.includes(`<h3>What customs really charged</h3><p><strong>${r.pass ? "Passed" : "Missed"}.</strong>`));
+  for (const said of [
+    `$${Math.round(r.value / 1e9)} billion worth of shoes`,
+    `${Math.round(100 * r.got.quiet_share)}% of the table’s rates are within half a point`,
+    `off by ${r.got.middle.toFixed(1)} points, and the rate printed in the law by ${r.got.rival.toFixed(1)}`,
+    `in ${last.year} only ${Math.round(100 * last.quiet.close)}% are within half a point`,
+    `customs charged ${(100 * (1 - last.charged / last.table)).toFixed(1)}% less than it expects`,
+  ]) assert.ok(page.includes(said), said);
 });

@@ -184,7 +184,7 @@ main > section:not(#bottle), footer { position: relative; padding: clamp(20px, 3
 #tests, #limits, footer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1.6em 5vw; align-items: start; }
 .text { max-width: 37em; }
 .text > * + * { margin-top: 0.85em; }
-.text ol { margin-top: 1.4em; } .text li + li h3 { margin-top: 0.9em; }
+.text ol { margin-top: 1.4em; } .text li + li h3 { margin-top: 0.9em; } .text li p + p { margin-top: 0.5em; }
 .text h3 { font-size: 1.45em; line-height: 1.2; letter-spacing: -0.012em; margin-bottom: 0.2em; }
 .text dl div { display: grid; grid-template-columns: 11em 1fr; gap: 1em; padding: 0.4em 0; }
 .text dt { font-weight: 600; } .text dd { margin: 0; }
