@@ -1,0 +1,4908 @@
+{
+ "verdict": "passed",
+ "all": {
+  "shoes": 30,
+  "middle": 0.21176465056968524,
+  "lowest": 0.12133333333333333,
+  "quarter": 0.17950302506482282,
+  "three_quarters": 0.2774900495461393,
+  "highest": 0.6,
+  "inside": 7
+ },
+ "closer": "model",
+ "each_brand_once": {
+  "brands": 16,
+  "middle": 0.20029217863019563
+ },
+ "one_seller_chain": {
+  "shoes": 8,
+  "middle": 0.23692820512820512,
+  "lowest": 0.18627328416052008,
+  "quarter": 0.2102487508670262,
+  "three_quarters": 0.2675591072760007,
+  "highest": 0.31115384615384617,
+  "inside": 4
+ },
+ "shoes": [
+  {
+   "id": "N326863b",
+   "ruling": "N326863",
+   "year": "Jul ",
+   "brand": "Diesel",
+   "style": "S-Racer LC Y02873 P4438 H8960",
+   "fob": 27.3,
+   "price": 225,
+   "share": 0.12133333333333333,
+   "url": "https://web.archive.org/web/20250118195526/https://shop.diesel.com/en/sneakers/s-racer-lc-blue/Y02873P4438H8960.html"
+  },
+  {
+   "id": "N318926e",
+   "ruling": "N318926",
+   "year": "May ",
+   "brand": "Veja",
+   "style": "AW21 Condor 2 CL 012658 A",
+   "fob": 20.16,
+   "price": 160,
+   "share": 0.126,
+   "url": "http://web.archive.org/web/20211028102508/https://www.veja-store.com/en_us/condor-2-alveomesh-natural-parme-jaune-fluo-cl0102658.html"
+  },
+  {
+   "id": "N318926d",
+   "ruling": "N318926",
+   "year": "May ",
+   "brand": "Veja",
+   "style": "AW21 Marlin/LT 102614B",
+   "fob": 25.69,
+   "price": 180,
+   "share": 0.14272222222222222,
+   "url": "http://web.archive.org/web/20220120174554/https://www.veja-store.com/en_us/marlin-lt-v-knit-nil-oxford-grey-lt1002614.html"
+  },
+  {
+   "id": "N309765b",
+   "ruling": "N309765",
+   "year": "Mar ",
+   "brand": "Melissa",
+   "style": "32548 Melissa Kick Off",
+   "fob": 23,
+   "price": 139,
+   "share": 0.16546762589928057,
+   "url": "https://web.archive.org/web/20200926142103/https://www.shopmelissa.com/p/melissa-kick-off-sneaker/32548"
+  },
+  {
+   "id": "N275798a",
+   "ruling": "N275798",
+   "year": "Jun ",
+   "brand": "Salomon",
+   "style": "C1570 XA PRO 3D CSWP",
+   "fob": 24,
+   "price": 145,
+   "share": 0.16551724137931034,
+   "url": "https://thetrek.co/gear-review-salomon-xa-pro-3d-cs-wp-trail-runners/"
+  },
+  {
+   "id": "N309877c",
+   "ruling": "N309877",
+   "year": "Mar ",
+   "brand": "Melissa",
+   "style": "32615 Melissa Be + Hello Kitty",
+   "fob": 23,
+   "price": 135,
+   "share": 0.17037037037037037,
+   "url": "https://web.archive.org/web/20200615204858/https://shopmelissa.com/32615-melissa-be-hello-kitty"
+  },
+  {
+   "id": "N341987a",
+   "ruling": "N341987",
+   "year": "Sep ",
+   "brand": "Eastland",
+   "style": "Beacon",
+   "fob": 14.32,
+   "price": 80,
+   "share": 0.179,
+   "url": "https://web.archive.org/web/20250315051256/https://eastlandshoe.com/products/mens-beacon-sneaker"
+  },
+  {
+   "id": "N326863a",
+   "ruling": "N326863",
+   "year": "Jul ",
+   "brand": "Diesel",
+   "style": "S-Serendipity Sport Y02868 P5179 H9440",
+   "fob": 35,
+   "price": 195,
+   "share": 0.1794871794871795,
+   "url": "https://web.archive.org/web/20220313015613/https://shop.diesel.com/en/sneakers/s-serendipity-sport/Y02868P4431.html"
+  },
+  {
+   "id": "N266300c",
+   "ruling": "N266300",
+   "year": "Jul ",
+   "brand": "People Footwear",
+   "style": "NC-01H Phillips High",
+   "fob": 15.98,
+   "price": 89,
+   "share": 0.1795505617977528,
+   "url": "https://web.archive.org/web/20160502093630/http://footwearnews.com/2015/focus/athletic-outdoor/people-footwear-phillips-high-sneakers-release-172628/"
+  },
+  {
+   "id": "N341161a",
+   "ruling": "N341161",
+   "year": "Aug ",
+   "brand": "Sam Edelman",
+   "style": "Nash/556824",
+   "fob": 14.5,
+   "price": 79.95,
+   "share": 0.1813633520950594,
+   "url": "https://web.archive.org/web/20260214181406/https://www.zappos.com/p/womens-circus-ny-by-sam-edelman-nash/product/9993867"
+  },
+  {
+   "id": "N309879b",
+   "ruling": "N309879",
+   "year": "Mar ",
+   "brand": "Melissa",
+   "style": "32354 VWA + Brighton Sneaker",
+   "fob": 28.5,
+   "price": 155,
+   "share": 0.18387096774193548,
+   "url": "https://web.archive.org/web/20200614194326/https://shopmelissa.com/32354-vivienne-westwood-anglomania-melissa-brighton-sneaker"
+  },
+  {
+   "id": "N319182b",
+   "ruling": "N319182",
+   "year": "May ",
+   "brand": "Rockport",
+   "style": "SCI7729",
+   "fob": 22.27,
+   "price": 120,
+   "share": 0.18558333333333332,
+   "url": "https://web.archive.org/web/20220816111828/https://www.rockport.com/products/cobb-hill-women-s-skylar-bungee-sneaker-black"
+  },
+  {
+   "id": "N309881d",
+   "ruling": "N309881",
+   "year": "Mar ",
+   "brand": "Melissa",
+   "style": "32568 Melissa Glow Ad",
+   "fob": 15,
+   "price": 79,
+   "share": 0.189873417721519,
+   "url": "https://web.archive.org/web/20200626052200/https://shopmelissa.com/32568-melissa-glow"
+  },
+  {
+   "id": "N333130a",
+   "ruling": "N333130",
+   "year": "Jun ",
+   "brand": "Crocs",
+   "style": "On the Clock Sneaker W 209476-0WC",
+   "fob": 13.61,
+   "price": 69.99,
+   "share": 0.19445635090727248,
+   "url": "https://web.archive.org/web/20240917222529/https://www.crocs.com/p/on-the-clock-work-sneaker/209476.html"
+  },
+  {
+   "id": "N304834b",
+   "ruling": "N304834",
+   "year": "Jul ",
+   "brand": "Nfinity",
+   "style": "Nfinity Flyte",
+   "fob": 22.98,
+   "price": 109.99,
+   "share": 0.2089280843713065,
+   "url": "https://web.archive.org/web/20200810152423/https://www.nfinity.com/products/flyte"
+  },
+  {
+   "id": "N304834a",
+   "ruling": "N304834",
+   "year": "Jul ",
+   "brand": "Nfinity",
+   "style": "Nfinity Beast Mid Top",
+   "fob": 25.75,
+   "price": 119.99,
+   "share": 0.214601216768064,
+   "url": "https://web.archive.org/web/20200804054840/https://www.nfinity.com/products/beast-mid-top"
+  },
+  {
+   "id": "N274418a",
+   "ruling": "N274418",
+   "year": "Apr ",
+   "brand": "People Footwear",
+   "style": "NC-01 The Phillips",
+   "fob": 13.96,
+   "price": 59.99,
+   "share": 0.23270545090848477,
+   "url": "https://www.tillys.com/product/people-footwear-the-phillips-really-black-shoes/353702178.html"
+  },
+  {
+   "id": "N327208a",
+   "ruling": "N327208",
+   "year": "Aug ",
+   "brand": "HOKA",
+   "style": "Anacapa Low GTX 1122017",
+   "fob": 36.37,
+   "price": 155,
+   "share": 0.23464516129032256,
+   "url": "https://ir.deckers.com/news-events/press-releases/detail/584/hoka-one-one-launches-the-all-new-anacapa-mid-low-gtx"
+  },
+  {
+   "id": "N330553a",
+   "ruling": "N330553",
+   "year": "Feb ",
+   "brand": "HMH",
+   "style": "Mousai",
+   "fob": 30.1,
+   "price": 124.95,
+   "share": 0.24089635854341737,
+   "url": "https://web.archive.org/web/20230601214240/https://butorausa.com/products/mousai"
+  },
+  {
+   "id": "N281154a",
+   "ruling": "N281154",
+   "year": "Jan ",
+   "brand": "Skechers",
+   "style": "64943",
+   "fob": 15.75,
+   "price": 65,
+   "share": 0.2423076923076923,
+   "url": "http://web.archive.org/web/20170727145717/http://www.shoezoo.com/skechers-men-s-porter-zevelo-64943-blu.html"
+  },
+  {
+   "id": "N322579d",
+   "ruling": "N322579",
+   "year": "Nov ",
+   "brand": "HMH",
+   "style": "Advance",
+   "fob": 19.5,
+   "price": 79,
+   "share": 0.2468354430379747,
+   "url": "http://web.archive.org/web/20210515181338/https://butorausa.com/products/advance"
+  },
+  {
+   "id": "N320252a",
+   "ruling": "N320252",
+   "year": "Jul ",
+   "brand": "L.L.Bean",
+   "style": "5663484 Eco Bay Knit Sneaker Lace Up Women's",
+   "fob": 24.6,
+   "price": 89,
+   "share": 0.27640449438202247,
+   "url": "https://web.archive.org/web/20220520111425/https://www.llbean.com/llb/shop/126638?page=womens-eco-bay-knit-sneaker-lace-up-womens&bc=474-630&feat=630-GN1&csp=f&pos=20"
+  },
+  {
+   "id": "N322578a",
+   "ruling": "N322578",
+   "year": "Nov ",
+   "brand": "HMH",
+   "style": "Mantra",
+   "fob": 41.65,
+   "price": 149.9,
+   "share": 0.27785190126751164,
+   "url": "http://web.archive.org/web/20210422130923/https://butorausa.com/products/mantra"
+  },
+  {
+   "id": "N322579b",
+   "ruling": "N322579",
+   "year": "Nov ",
+   "brand": "HMH",
+   "style": "Altura",
+   "fob": 45,
+   "price": 159.9,
+   "share": 0.28142589118198874,
+   "url": "http://web.archive.org/web/20210515173049/https://butorausa.com/products/altura"
+  },
+  {
+   "id": "N283764b",
+   "ruling": "N283764",
+   "year": "Mar ",
+   "brand": "Salewa",
+   "style": "63447 Men's Firetail 3",
+   "fob": 39.73,
+   "price": 139,
+   "share": 0.2858273381294964,
+   "url": "https://gearinstitute.com/gear-review/salewa-men-s-firetail-3/"
+  },
+  {
+   "id": "N283764a",
+   "ruling": "N283764",
+   "year": "Mar ",
+   "brand": "Salewa",
+   "style": "64408 Men's Ultra Train",
+   "fob": 43.17,
+   "price": 140,
+   "share": 0.3083571428571429,
+   "url": "https://andrewskurka.com/salewa-ultra-train-review-hiking-running-shoe/"
+  },
+  {
+   "id": "N333210a",
+   "ruling": "N333210",
+   "year": "Jun ",
+   "brand": "L.L.Bean",
+   "style": "5745445 Everywhere Explorer Shoe",
+   "fob": 38.34,
+   "price": 99,
+   "share": 0.3872727272727273,
+   "url": "https://web.archive.org/web/20250117235742/https://www.llbean.com/llb/shop/129193"
+  },
+  {
+   "id": "N340597a",
+   "ruling": "N340597",
+   "year": "Jul ",
+   "brand": "Adidas",
+   "style": "IG1636 Gazelle Indoor Glow Orange Shadow Violet",
+   "fob": 63,
+   "price": 120,
+   "share": 0.525,
+   "url": "https://web.archive.org/web/20240508204903/https://www.adidas.com/us/gazelle-indoor-shoes/IG1636.html"
+  },
+  {
+   "id": "N340597b",
+   "ruling": "N340597",
+   "year": "Jul ",
+   "brand": "Adidas",
+   "style": "IE0419 Gazelle Bold WMNS Purple",
+   "fob": 63,
+   "price": 120,
+   "share": 0.525,
+   "url": "https://web.archive.org/web/20240323232905/https://www.adidas.com/us/gazelle-bold-shoes/IE0419.html"
+  },
+  {
+   "id": "N340597c",
+   "ruling": "N340597",
+   "year": "Jul ",
+   "brand": "Adidas",
+   "style": "ID0493 Samba OG",
+   "fob": 60,
+   "price": 100,
+   "share": 0.6,
+   "url": "https://web.archive.org/web/20240703221107/https://www.adidas.com/us/samba-og-shoes/ID0493.html"
+  }
+ ],
+ "one_seller": [
+  {
+   "id": "N319288a",
+   "ruling": "N319288",
+   "year": "Jun ",
+   "brand": "Macy's",
+   "style": "INC-LORENZO100134275",
+   "fob": 14.9,
+   "price": 79.99,
+   "share": 0.18627328416052008,
+   "url": "https://www.dealdoodle.com/shop/inc-international-concepts-mens-shoes"
+  },
+  {
+   "id": "N318672a",
+   "ruling": "N318672",
+   "year": "Apr ",
+   "brand": "Macy's",
+   "style": "Al-Elston",
+   "fob": 11.75,
+   "price": 59.99,
+   "share": 0.1958659776629438,
+   "url": "https://www.dealdoodle.com/shop/alfani-mens-sneakers"
+  },
+  {
+   "id": "N319553a",
+   "ruling": "N319553",
+   "year": "Jun ",
+   "brand": "Macy's",
+   "style": "SS-Kiva",
+   "fob": 10.75,
+   "price": 49.99,
+   "share": 0.21504300860172035,
+   "url": "https://www.dealdoodle.com/shop/sun-stone-mens-lace-up-shoes"
+  },
+  {
+   "id": "N314396a",
+   "ruling": "N314396",
+   "year": "Sep ",
+   "brand": "REI",
+   "style": "22945 Traverse",
+   "fob": 33.29,
+   "price": 150,
+   "share": 0.22193333333333332,
+   "url": "https://web.archive.org/web/20210922141820/https://gearjunkie.com/footwear/rei-footwear-traverse-hiking-boots-review"
+  },
+  {
+   "id": "N314823a",
+   "ruling": "N314823",
+   "year": "Oct ",
+   "brand": "Bala",
+   "style": "Twelves",
+   "fob": 32.75,
+   "price": 130,
+   "share": 0.2519230769230769,
+   "url": "https://www.formula4media.com/articles/bala-stands-for-the-impossible-balance-nurses-face-every-day"
+  },
+  {
+   "id": "N314396c",
+   "ruling": "N314396",
+   "year": "Sep ",
+   "brand": "REI",
+   "style": "22494 Beyonder",
+   "fob": 29.23,
+   "price": 110,
+   "share": 0.26572727272727276,
+   "url": "https://web.archive.org/web/20220804031901/https://www.rei.com/product/188951/rei-co-op-beyonder-shoes-womens"
+  },
+  {
+   "id": "N327492a",
+   "ruling": "N327492",
+   "year": "Sep ",
+   "brand": "Magellan Outdoors",
+   "style": "175535 JW Signature Boat Performance",
+   "fob": 13.65,
+   "price": 49.99,
+   "share": 0.2730546109221844,
+   "url": "https://web.archive.org/web/20230321214250/https://www.academy.com/p/magellan-outdoors-mens-pro-fish-jw-signature-performance-boat-shoes"
+  },
+  {
+   "id": "N314396b",
+   "ruling": "N314396",
+   "year": "Sep ",
+   "brand": "REI",
+   "style": "22947 Flash",
+   "fob": 40.45,
+   "price": 130,
+   "share": 0.31115384615384617,
+   "url": "https://web.archive.org/web/20211230140506/https://www.rei.com/product/188950/rei-co-op-flash-hiking-boots-mens"
+  }
+ ],
+ "left_out": [
+  {
+   "id": "N279071a",
+   "brand": "Under Armour",
+   "style": "UAPR-022 Speedform Gemini 3 upper",
+   "why": "2: heading 6406.10; 3: closed toe and heel not said; 4: not a shoe"
+  },
+  {
+   "id": "N279071b",
+   "brand": "Under Armour",
+   "style": "Speedform Velociti upper",
+   "why": "2: heading 6406.10; 3: adult not said, closed toe and heel not said; 4: not a shoe"
+  },
+  {
+   "id": "N279073a",
+   "brand": "Under Armour",
+   "style": "1288065 UA W Drift RN Mineral",
+   "why": "replaced by H285615, which revokes it"
+  },
+  {
+   "id": "N321412a",
+   "brand": "Union Way Corp.",
+   "style": "Black Slide",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N321412b",
+   "brand": "Union Way Corp.",
+   "style": "Yellow Slide",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N321614a",
+   "brand": "Calzuro",
+   "style": "Calzuro Buddy",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N314408a",
+   "brand": "CCOCCI",
+   "style": "Zoey Cheetah / Zoey Camouflage boots",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N278831a",
+   "brand": "Edmundo Torner, C.H.B.",
+   "style": "DVP 20421",
+   "why": "3: no laces, closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N278837a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "Children Rubberboot Yellow/Red",
+   "why": "2: heading 6405.90; 3: not for adults, no laces, closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N335438a",
+   "brand": "The North Face",
+   "style": "Summit Sky 2",
+   "why": "3: laces not said"
+  },
+  {
+   "id": "N314688a",
+   "brand": "Jobe",
+   "style": "Discover Sneaker 594620001/2",
+   "why": "no list price found"
+  },
+  {
+   "id": "N314688b",
+   "brand": "Jobe",
+   "style": "Discover Sneaker High 594620003",
+   "why": "no list price found"
+  },
+  {
+   "id": "N314688c",
+   "brand": "Jobe",
+   "style": "Discover Slip-On 594620004/5",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N314688d",
+   "brand": "Jobe",
+   "style": "Discover Slide Sandal 594620007/8",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N335098a",
+   "brand": "The North Face",
+   "style": "A7W5K Summit Vectiv Sky M",
+   "why": "3: laces not said"
+  },
+  {
+   "id": "N314406a",
+   "brand": "Steve Madden",
+   "style": "Run",
+   "why": "no list price found"
+  },
+  {
+   "id": "N305979a",
+   "brand": "Jeanne Pierre",
+   "style": "19086022",
+   "why": "3: no laces, open toe or heel"
+  },
+  {
+   "id": "N305979b",
+   "brand": "Jeanne Pierre",
+   "style": "19086023",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N321350a",
+   "brand": "Caleres",
+   "style": "Moira #495465",
+   "why": "2: heading 6405.90; 3: no laces"
+  },
+  {
+   "id": "N278513a",
+   "brand": "L.L.Bean",
+   "style": "303604 Summer Sneaker",
+   "why": "2: heading 6405.20"
+  },
+  {
+   "id": "N278515a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "Article 1 Ladies Rubberboot Wellies",
+   "why": "2: heading 6405.90; 3: no laces; 4: boot"
+  },
+  {
+   "id": "N305954a",
+   "brand": "Boss",
+   "style": "2NP1001",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N305960a",
+   "brand": "Skechers",
+   "style": "155010",
+   "why": "no list price found"
+  },
+  {
+   "id": "N342162a",
+   "brand": "Clarks",
+   "style": "Breeze Sky 29370",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N304490a",
+   "brand": "Randa Logistics",
+   "style": "71WX670017",
+   "why": "3: no laces, open toe or heel; 4: slipper"
+  },
+  {
+   "id": "N321268a",
+   "brand": "Alexander Wang",
+   "style": "30122S008",
+   "why": "2: heading 6405.90; 3: no laces, open toe or heel"
+  },
+  {
+   "id": "N321264a",
+   "brand": "Macy's",
+   "style": "SS-MS2365",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N321251a",
+   "brand": "Calzuro",
+   "style": "Calzuro Buddy",
+   "why": "replaced by N321614, which lists the same style"
+  },
+  {
+   "id": "N314046a",
+   "brand": "Tiger Grip",
+   "style": "Jack's Grip clog",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N314046b",
+   "brand": "Tiger Grip",
+   "style": "Aqua Grip",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N314046c",
+   "brand": "Tiger Grip",
+   "style": "Skipper Grip sandal",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N289398a",
+   "brand": "CLEARFreight Inc.",
+   "style": "Koosh SP7184002",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N268276a",
+   "brand": "ISA-TRAESKO",
+   "style": "Article # 1",
+   "why": "3: not for adults, laces not said"
+  },
+  {
+   "id": "N268276b",
+   "brand": "ISA-TRAESKO",
+   "style": "Article # 4",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N268276c",
+   "brand": "ISA-TRAESKO",
+   "style": "Article # 2",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N268276d",
+   "brand": "ISA-TRAESKO",
+   "style": "Article # 3",
+   "why": "3: laces not said"
+  },
+  {
+   "id": "N314010a",
+   "brand": "Skechers",
+   "style": "77204",
+   "why": "no list price found"
+  },
+  {
+   "id": "N314041a",
+   "brand": "Tiger Grip",
+   "style": "Visitor Metal Free overshoe",
+   "why": "3: no laces, open toe or heel; 4: not a shoe"
+  },
+  {
+   "id": "N314041b",
+   "brand": "Tiger Grip",
+   "style": "Visitor Comfort overshoe",
+   "why": "3: no laces, open toe or heel; 4: not a shoe"
+  },
+  {
+   "id": "N256935a",
+   "brand": "Capezio",
+   "style": "Capezio Jazz 51",
+   "why": "2: heading 6404.20; 3: adult not said, no laces, closed toe and heel not said"
+  },
+  {
+   "id": "N313969a",
+   "brand": "Jobe",
+   "style": "Discover Sneaker 594620001/2",
+   "why": "replaced by N314688, which lists the same style"
+  },
+  {
+   "id": "N313969b",
+   "brand": "Jobe",
+   "style": "Discover Sneaker High 594620003",
+   "why": "replaced by N314688, which lists the same style"
+  },
+  {
+   "id": "N313969c",
+   "brand": "Jobe",
+   "style": "Discover Slip-On 594620004/5",
+   "why": "replaced by N314688"
+  },
+  {
+   "id": "N313969d",
+   "brand": "Jobe",
+   "style": "Discover Slide Sandal 594620007/8",
+   "why": "replaced by N314688"
+  },
+  {
+   "id": "N305744a",
+   "brand": "Grunfeld, Desiderio, Lebowitz, Silverman & Klestadt LLP",
+   "style": "001",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N305746a",
+   "brand": "Ace Mitchell Bowlers Mart",
+   "style": "TCR-MR-TH bowling shoes",
+   "why": "2: heading 6405.90"
+  },
+  {
+   "id": "N299972a",
+   "brand": "Fourstar Group USA",
+   "style": "green style",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N321018a",
+   "brand": "1200 Corporate Center Dr. Suite 200",
+   "style": "GART AQYB700046",
+   "why": "4: boot"
+  },
+  {
+   "id": "N321059a",
+   "brand": "Columbia",
+   "style": "NL4860",
+   "why": "no list price found"
+  },
+  {
+   "id": "N268296a",
+   "brand": "J.W. Hampton Jr. & Co., Inc.",
+   "style": "516817 CLIFF UL PERF",
+   "why": "no list price found"
+  },
+  {
+   "id": "N268296b",
+   "brand": "J.W. Hampton Jr. & Co., Inc.",
+   "style": "516848 WESLEY HI UL PERF",
+   "why": "no list price found"
+  },
+  {
+   "id": "N268296c",
+   "brand": "J.W. Hampton Jr. & Co., Inc.",
+   "style": "516821 JEFFREY HI CANVAS SPORT",
+   "why": "no list price found"
+  },
+  {
+   "id": "N327492b",
+   "brand": "Magellan Outdoors",
+   "style": "175564 Mesh Boat Performance (slip-on)",
+   "why": "3: no laces, ruling calls it a slip-on, although it has a cord lace with toggle"
+  },
+  {
+   "id": "N327492c",
+   "brand": "Magellan Outdoors",
+   "style": "175565 Realtree Aspect Boat Performance",
+   "why": "no list price found"
+  },
+  {
+   "id": "N327492d",
+   "brand": "Magellan Outdoors",
+   "style": "175566 Moc Toe Boat Performance",
+   "why": "3: laces not said"
+  },
+  {
+   "id": "N320871a",
+   "brand": "Minnetonka",
+   "style": "Venetian Slipper (men's)",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N320871b",
+   "brand": "Minnetonka",
+   "style": "Venetian Slipper (women's)",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N320871c",
+   "brand": "Minnetonka",
+   "style": "Clog Slipper",
+   "why": "3: no laces, open toe or heel; 4: slipper"
+  },
+  {
+   "id": "N320954a",
+   "brand": "Bay Brokerage Inc.",
+   "style": "ICETRAX V5 HEX",
+   "why": "3: no laces, open toe or heel; 4: not a shoe"
+  },
+  {
+   "id": "N320954b",
+   "brand": "Bay Brokerage Inc.",
+   "style": "ICETRAX V5 Tungsten",
+   "why": "3: no laces, open toe or heel; 4: not a shoe"
+  },
+  {
+   "id": "N320954c",
+   "brand": "Bay Brokerage Inc.",
+   "style": "ICETRAX V5 Transitional",
+   "why": "3: no laces, open toe or heel; 4: not a shoe"
+  },
+  {
+   "id": "N320954d",
+   "brand": "Bay Brokerage Inc.",
+   "style": "ICETRAX Mini Grip",
+   "why": "3: no laces, open toe or heel; 4: not a shoe"
+  },
+  {
+   "id": "N313800a",
+   "brand": "Sitka",
+   "style": "600011 Sitka Comfort Boot",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N314833a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95379/95381/95382 Girls Ballet Flats",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N314833b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95240 Men's Hiking Boot",
+   "why": "4: boot"
+  },
+  {
+   "id": "N314833c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95239 Ladies Hiking Boot",
+   "why": "4: boot"
+  },
+  {
+   "id": "N279440a",
+   "brand": "CJCHT",
+   "style": "WMUB27DP040",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N328538a",
+   "brand": "Fourstar",
+   "style": "64409514BD thong",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N290626a",
+   "brand": "Nexstep",
+   "style": "GS mary-01",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N290627a",
+   "brand": "Fourstar Group",
+   "style": "64408753D",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N269594a",
+   "brand": "Ocean State Jobbers",
+   "style": "WAVE15M",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N269594b",
+   "brand": "Ocean State Jobbers",
+   "style": "SOAK",
+   "why": "no list price found"
+  },
+  {
+   "id": "N269594c",
+   "brand": "Ocean State Jobbers",
+   "style": "3TBarefoot",
+   "why": "no list price found"
+  },
+  {
+   "id": "N300704a",
+   "brand": "Pride",
+   "style": "4030W002 receptacles",
+   "why": "2: heading 6406.90; 3: adult not said, laces not said, closed toe and heel not said; 4: not a shoe"
+  },
+  {
+   "id": "N314851a",
+   "brand": "Blundstone",
+   "style": "2115/2116",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N322092a",
+   "brand": "Minnetonka",
+   "style": "Venetian Slipper (men's)",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N322092b",
+   "brand": "Minnetonka",
+   "style": "Venetian Slipper (women's)",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N322092c",
+   "brand": "Minnetonka",
+   "style": "Clog Slipper",
+   "why": "3: no laces, open toe or heel; 4: slipper"
+  },
+  {
+   "id": "H314252a",
+   "brand": "Smaller Footprint",
+   "style": "Rhamani sport sandal",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N322015a",
+   "brand": "Columbia",
+   "style": "NL4861",
+   "why": "no list price found"
+  },
+  {
+   "id": "N306278a",
+   "brand": "Timberland",
+   "style": "A3954 Boondock",
+   "why": "4: boot"
+  },
+  {
+   "id": "N279306a",
+   "brand": "Agra Services Brokerage Co., Inc.",
+   "style": "GQ-7423-18",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N328046a",
+   "brand": "Timberland PRO",
+   "style": "A5QXJ Pac Max",
+   "why": "4: safety shoe"
+  },
+  {
+   "id": "N290098a",
+   "brand": "Skechers",
+   "style": "54504",
+   "why": "4: cleats or spikes"
+  },
+  {
+   "id": "N342456a",
+   "brand": "Steve Madden",
+   "style": "912979A",
+   "why": "3: adult not said, closed toe and heel not said"
+  },
+  {
+   "id": "N314614a",
+   "brand": "Tiger Grip",
+   "style": "Winter Grip overshoe",
+   "why": "3: no laces, open toe or heel; 4: not a shoe"
+  },
+  {
+   "id": "N329217a",
+   "brand": "Alexander Wang",
+   "style": "30123B008 Viola 65 High Hip Boot",
+   "why": "2: heading 6405.90; 3: no laces; 4: boot"
+  },
+  {
+   "id": "N329218a",
+   "brand": "Alexander Wang",
+   "style": "30123B027 Storm Ankle Boot",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N301706a",
+   "brand": "ASICS",
+   "style": "Hyper Sprint 7 1091A015",
+   "why": "2: heading 6402.19; 4: cleats or spikes"
+  },
+  {
+   "id": "N315829a",
+   "brand": "UGG",
+   "style": "1117613 M Neumel Natural",
+   "why": "4: boot"
+  },
+  {
+   "id": "N315829b",
+   "brand": "UGG",
+   "style": "1119597 W Neumel Natural",
+   "why": "4: boot"
+  },
+  {
+   "id": "N280773a",
+   "brand": "CJCHT",
+   "style": "PW7620W Ladies Winter Boot",
+   "why": "4: boot"
+  },
+  {
+   "id": "H285615a",
+   "brand": "Under Armour",
+   "style": "1288065 UA W Drift RN Mineral",
+   "why": "no list price found"
+  },
+  {
+   "id": "N336132a",
+   "brand": "The North Face",
+   "style": "M Pro / M Summit Winter Reboot",
+   "why": "replaced by H338307, which revokes it"
+  },
+  {
+   "id": "N329049a",
+   "brand": "ascena",
+   "style": "612408",
+   "why": "no list price found"
+  },
+  {
+   "id": "N322579a",
+   "brand": "HMH",
+   "style": "Acro Comp",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N322579c",
+   "brand": "HMH",
+   "style": "Endeavor",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N322579e",
+   "brand": "HMH",
+   "style": "Brava (youth)",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N291666a",
+   "brand": "Diesel",
+   "style": "Y01703",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N336129a",
+   "brand": "The North Face",
+   "style": "W Shellista V Mid WP NF0A8ADB",
+   "why": "4: boot"
+  },
+  {
+   "id": "N306918a",
+   "brand": "Bob Barker",
+   "style": "FEVST35 Eva step-in",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N306919a",
+   "brand": "Bob Barker",
+   "style": "EVA-BK",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N306926a",
+   "brand": "Bob Barker",
+   "style": "SEVA-BK",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N343684a",
+   "brand": "Reef",
+   "style": "Lay Day Dawn Proto 2",
+   "why": "3: no laces, ruling calls it a slip-on, its short lace cannot be tied"
+  },
+  {
+   "id": "N328993a",
+   "brand": "HOKA",
+   "style": "M Re-Code Mid GTX",
+   "why": "4: boot"
+  },
+  {
+   "id": "N322578b",
+   "brand": "HMH",
+   "style": "Enoki",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N306867a",
+   "brand": "Azure JSD LLC",
+   "style": "HST279 Sundreamer",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N306867b",
+   "brand": "Azure JSD LLC",
+   "style": "HST117 Shine",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N306867c",
+   "brand": "Azure JSD LLC",
+   "style": "HST308 Malibu",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N329213a",
+   "brand": "Kering",
+   "style": "558944 W4MC2",
+   "why": "no list price found"
+  },
+  {
+   "id": "N336238a",
+   "brand": "Nordstrom",
+   "style": "ABHARLEY-FAB",
+   "why": "no list price found"
+  },
+  {
+   "id": "N315407a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95709 Ladies Flats",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N315407b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95957/95958 Men's Footbed Sandals",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N315407c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95711 Ladies Flat",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N315407d",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95712 Ladies Flats",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N280326a",
+   "brand": "CJCHT",
+   "style": "PW7569GA Missy Winter Boot",
+   "why": "3: not for adults, no laces; 4: boot"
+  },
+  {
+   "id": "N280346a",
+   "brand": "Stacy Adams",
+   "style": "25119 Venice",
+   "why": "2: heading 6404.20; 3: no laces, closed toe and heel not said"
+  },
+  {
+   "id": "N280346b",
+   "brand": "Stacy Adams",
+   "style": "25118 Viva",
+   "why": "2: heading 6404.20; 3: no laces, closed toe and heel not said"
+  },
+  {
+   "id": "N234557a",
+   "brand": "Aerosoles",
+   "style": "W4376-02 Rock Solid",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N234557b",
+   "brand": "Aerosoles",
+   "style": "W4372-01 Summ...",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N281122a",
+   "brand": "Skechers",
+   "style": "65069",
+   "why": "no list price found"
+  },
+  {
+   "id": "N281122b",
+   "brand": "Skechers",
+   "style": "64923",
+   "why": "no list price found"
+  },
+  {
+   "id": "N270081a",
+   "brand": "QS Wholesale, Inc.",
+   "style": "AQYS700018",
+   "why": "replaced by N271428, which lists the same style"
+  },
+  {
+   "id": "N270212a",
+   "brand": "Munro",
+   "style": "IDEAL",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N258664a",
+   "brand": "People Footwear",
+   "style": "NC-08 The Puffy",
+   "why": "no list price found"
+  },
+  {
+   "id": "N335839a",
+   "brand": "Boscov's",
+   "style": "Vandelia/423505",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N335839b",
+   "brand": "Boscov's",
+   "style": "Garcella/523487",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N343443a",
+   "brand": "Red Wing",
+   "style": "Overshoes 77160 / 77159",
+   "why": "2: heading 6405.20; 3: no laces; 4: not a shoe"
+  },
+  {
+   "id": "N315155a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95714 Garden Clogs",
+   "why": "2: heading 6401.99; 3: no laces"
+  },
+  {
+   "id": "N315155b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95387 Children's Canvas Shoes",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N315155c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95384 Children's Canvas Shoes",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N315155d",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95385 Children's Canvas Shoes",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N315155e",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95389 Men's Utility Boots",
+   "why": "2: heading 6405.90; 3: no laces; 4: boot"
+  },
+  {
+   "id": "N315177a",
+   "brand": "Jax & Bard",
+   "style": "Libby Hill",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N258515a",
+   "brand": "Carmichael International Service",
+   "style": "W191742T Women's jogger",
+   "why": "2: heading 6405.20"
+  },
+  {
+   "id": "N315139a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95594 Ladies Ballerina Slippers",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N315139b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95595 Ladies Ballerina Slippers",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N315139c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95495 Ladies Flats",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N315139d",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95497 Ladies Flats",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N315139e",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95072 Ladies Garden Boots",
+   "why": "2: heading 6405.90; 3: no laces; 4: boot"
+  },
+  {
+   "id": "N328706a",
+   "brand": "HMH",
+   "style": "Komet",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N315061a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95168 Ladies Wedge Sneakers",
+   "why": "2: heading 6405.90; 3: no laces; 4: boot"
+  },
+  {
+   "id": "N315061b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95231 Ladies Canvas Sneaker",
+   "why": "no list price found"
+  },
+  {
+   "id": "N315061c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95230 Ladies Canvas Sneakers (slip-on)",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N315061d",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95232 Ladies Canvas Sneaker (elastic lace slip-on)",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N315061e",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95170 Ladies Wedge Sneakers",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N296616a",
+   "brand": "Tiger Grip",
+   "style": "Total Protect overshoes",
+   "why": "2: heading 6401.10; 3: no laces, closed toe and heel not said; 4: not a shoe"
+  },
+  {
+   "id": "N285758a",
+   "brand": "Etters International",
+   "style": "17016",
+   "why": "2: heading 6404.20; 3: no laces, closed toe and heel not said; 4: slipper"
+  },
+  {
+   "id": "N319267a",
+   "brand": "Macy's",
+   "style": "CR-EDWIN100134192",
+   "why": "no list price found"
+  },
+  {
+   "id": "N319270a",
+   "brand": "Macy's",
+   "style": "INC-WES100135403",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N285682a",
+   "brand": "Cabela's",
+   "style": "Cab-S1600F",
+   "why": "2: heading 6405.90; 3: no laces; 4: boot"
+  },
+  {
+   "id": "N296458a",
+   "brand": "Macy's",
+   "style": "AR-MELINA",
+   "why": "no list price found"
+  },
+  {
+   "id": "N285582a",
+   "brand": "Skechers",
+   "style": "81622L",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N304222a",
+   "brand": "Unisa",
+   "style": "Willow",
+   "why": "no list price found"
+  },
+  {
+   "id": "N304222b",
+   "brand": "Unisa",
+   "style": "Bella",
+   "why": "no list price found"
+  },
+  {
+   "id": "N264393a",
+   "brand": "Converse",
+   "style": "G17489-CT756U-15F02 CT AS Tekoa",
+   "why": "4: boot"
+  },
+  {
+   "id": "N311412a",
+   "brand": "Camuto",
+   "style": "VC-SAMPHY",
+   "why": "2: heading 6405.10"
+  },
+  {
+   "id": "N311412b",
+   "brand": "Camuto",
+   "style": "VC-GIGIETTA",
+   "why": "2: heading 6405.10; 3: no laces; 4: boot"
+  },
+  {
+   "id": "N285487a",
+   "brand": "Eddie Bauer",
+   "style": "053-0050 Women's Hunt Pack Mid Boot",
+   "why": "4: boot"
+  },
+  {
+   "id": "N264140a",
+   "brand": "Camuto Group",
+   "style": "0001 Women's Rainboot",
+   "why": "2: heading 6405.90; 3: no laces, closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N319182a",
+   "brand": "Rockport",
+   "style": "CI7810",
+   "why": "no list price found"
+  },
+  {
+   "id": "N318905a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "97325 Girl's Cozy Boots",
+   "why": "2: heading 6405.90; 3: not for adults, no laces; 4: boot"
+  },
+  {
+   "id": "N318905b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "97222 Men's Suede Slipper",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N318905c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "97221 Ladies Suede Slippers",
+   "why": "3: no laces, open toe or heel; 4: slipper"
+  },
+  {
+   "id": "N318905d",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "97326 Girl's Cozy Boots",
+   "why": "3: not for adults, no laces; 4: boot"
+  },
+  {
+   "id": "N318905e",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "97327 Girl's Cozy Boots",
+   "why": "3: not for adults, no laces; 4: boot"
+  },
+  {
+   "id": "N304316a",
+   "brand": "Orvis",
+   "style": "2P92",
+   "why": "4: boot"
+  },
+  {
+   "id": "N304316b",
+   "brand": "Orvis",
+   "style": "2RAB",
+   "why": "4: boot"
+  },
+  {
+   "id": "N275186a",
+   "brand": "Adidas",
+   "style": "AWC78",
+   "why": "2: heading 6402.20; 3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N318926a",
+   "brand": "Veja",
+   "style": "AW21 small V-10 Velcro CX 072271",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N318926b",
+   "brand": "Veja",
+   "style": "AW21 small V-10 lace CXL 072716",
+   "why": "3: not for adults"
+  },
+  {
+   "id": "N318926c",
+   "brand": "Veja",
+   "style": "AW21 small Esplar velcro RSV 052124",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N311257a",
+   "brand": "Tred Safe",
+   "style": "M191170AD",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N311257b",
+   "brand": "Tred Safe",
+   "style": "M201037AD",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N296080a",
+   "brand": "Skechers",
+   "style": "166493",
+   "why": "1: no single exact price; 3: not for adults, no laces; 4: sandal"
+  },
+  {
+   "id": "N296219a",
+   "brand": "Weyco",
+   "style": "25255",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N296243a",
+   "brand": "Weyco",
+   "style": "25256 (textile sequin version)",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N274917a",
+   "brand": "CJCHT",
+   "style": "PB7240G Kids flip flop",
+   "why": "3: not for adults, no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N275371a",
+   "brand": "Skechers",
+   "style": "48265",
+   "why": "2: heading 6404.20; 4: boot"
+  },
+  {
+   "id": "N304082a",
+   "brand": "Orvis",
+   "style": "2P92",
+   "why": "replaced by N304316, which lists the same styles"
+  },
+  {
+   "id": "N304082b",
+   "brand": "Orvis",
+   "style": "2RAB",
+   "why": "replaced by N304316, which lists the same styles"
+  },
+  {
+   "id": "N325373a",
+   "brand": "Georgia Foot Care",
+   "style": "CHK 14/16",
+   "why": "replaced by N326311, which lists the same style"
+  },
+  {
+   "id": "N325373b",
+   "brand": "Georgia Foot Care",
+   "style": "CSSL014/15",
+   "why": "replaced by N326311"
+  },
+  {
+   "id": "N325375a",
+   "brand": "Georgia Foot Care",
+   "style": "CU558",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N325376a",
+   "brand": "Georgia Foot Care",
+   "style": "Mary K 39",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N252366a",
+   "brand": "Jack Lewin Associates TCM International",
+   "style": "140327",
+   "why": "3: closed toe and heel not said"
+  },
+  {
+   "id": "N311218a",
+   "brand": "Mohawk Global Logistics",
+   "style": "The Drive rowing shoe",
+   "why": "2: heading 6402.19; 3: laces not said; 4: cleats or spikes"
+  },
+  {
+   "id": "N212839a",
+   "brand": "Reebok",
+   "style": "J90279 ZigMaze",
+   "why": "3: closed toe and heel not said"
+  },
+  {
+   "id": "N318799a",
+   "brand": "Diesel",
+   "style": "MERLEY S-Merley Low",
+   "why": "no list price found"
+  },
+  {
+   "id": "N318808a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "97010/97011 Neoprene Boots",
+   "why": "2: heading 6405.90; 3: no laces; 4: boot"
+  },
+  {
+   "id": "N318808b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "97007 Men's Slippers Slide",
+   "why": "3: no laces, open toe or heel; 4: slipper"
+  },
+  {
+   "id": "N318808c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "97009 Men's Slippers Plaid",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N318808d",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "97008 Men's Slippers Brown",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N318810a",
+   "brand": "Vera Bradley",
+   "style": "C 13287 Beach Flip Flop",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N212799a",
+   "brand": "Agra-Services Brokerage Co., Inc.",
+   "style": "infant slipper sock",
+   "why": "3: not for adults, laces not said, closed toe and heel not said; 4: slipper"
+  },
+  {
+   "id": "N339689a",
+   "brand": "L.L.Bean",
+   "style": "5765118 Double L Sneaker Canvas Lace",
+   "why": "no list price found"
+  },
+  {
+   "id": "N263940a",
+   "brand": "Carmichael International Service",
+   "style": "Belize",
+   "why": "3: open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N310356a",
+   "brand": "Western Overseas Corporation",
+   "style": "10180",
+   "why": "3: no laces, open toe or heel"
+  },
+  {
+   "id": "N310356b",
+   "brand": "Western Overseas Corporation",
+   "style": "10160",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N310356c",
+   "brand": "Western Overseas Corporation",
+   "style": "10350",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N310356d",
+   "brand": "Western Overseas Corporation",
+   "style": "10250",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N310356e",
+   "brand": "Western Overseas Corporation",
+   "style": "51090",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N318069a",
+   "brand": "Diesel",
+   "style": "Y02546 P4197 H8744",
+   "why": "3: closed toe and heel not said"
+  },
+  {
+   "id": "N318199a",
+   "brand": "Katy Perry",
+   "style": "Half Round Pearl Hotfix",
+   "why": "no list price found"
+  },
+  {
+   "id": "N294836a",
+   "brand": "Kuru",
+   "style": "DRAFT #200110",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N206281a",
+   "brand": "Panalpina, Inc.",
+   "style": "L302",
+   "why": "3: adult not said, no laces; 4: slipper"
+  },
+  {
+   "id": "N207479a",
+   "brand": "Ragg Importing Company Inc. 1710 E. Monticello Ct. Ontario, Canada 91761",
+   "style": "RG3165 The Stacey",
+   "why": "3: not for adults, no laces, closed toe and heel not said"
+  },
+  {
+   "id": "N310281a",
+   "brand": "Melissa",
+   "style": "32762 Melissa Big Heart Chrome",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N310281b",
+   "brand": "Melissa",
+   "style": "32457 Vivienne Westwood Anglomania sandal",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N310281c",
+   "brand": "Melissa",
+   "style": "31525 My First Mini Melissa",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N310281d",
+   "brand": "Melissa",
+   "style": "32619 Mel Furadinha+Minnie",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N310281e",
+   "brand": "Melissa",
+   "style": "32678 Mel Space Love",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N310350a",
+   "brand": "Under Armour",
+   "style": "3023639 UA Victory",
+   "why": "no list price found"
+  },
+  {
+   "id": "N310298a",
+   "brand": "Melissa",
+   "style": "32584 Mel Harmonic Chrome II",
+   "why": "3: not for adults, no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N310298b",
+   "brand": "Melissa",
+   "style": "32603 Mel Harmonic Chrome",
+   "why": "3: not for adults, no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N310298c",
+   "brand": "Melissa",
+   "style": "32578 Mel Harmonic Sweet",
+   "why": "3: not for adults, no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N310298d",
+   "brand": "Melissa",
+   "style": "32570 Mel Flip Flop Info",
+   "why": "3: not for adults, no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N310298e",
+   "brand": "Melissa",
+   "style": "32712 Mel Possession Unicorn",
+   "why": "3: not for adults, no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N262369a",
+   "brand": "Import Commodity Group Ltd.",
+   "style": "51148404 Lucia Lace Flat Espadrille",
+   "why": "2: heading 6405.20; 3: no laces, closed toe and heel not said"
+  },
+  {
+   "id": "N262820a",
+   "brand": "Crocs",
+   "style": "201118 Crocs Duet Sport Mesh-Slip-on GS",
+   "why": "3: not for adults, no laces, closed toe and heel not said"
+  },
+  {
+   "id": "N331302a",
+   "brand": "Alexander Wang",
+   "style": "30223S008 Pom 105 Slingback",
+   "why": "2: heading 6404.20; 3: no laces, open toe or heel"
+  },
+  {
+   "id": "N262372a",
+   "brand": "Crocs",
+   "style": "202368 Swiftwater Leather Clog",
+   "why": "3: no laces, open toe or heel"
+  },
+  {
+   "id": "N283764c",
+   "brand": "Salewa",
+   "style": "63458 Men's Mountain Trainer Mid GTX",
+   "why": "4: boot"
+  },
+  {
+   "id": "N261968a",
+   "brand": "Union Way Corp.",
+   "style": "SH17986-IL Rain boots",
+   "why": "2: heading 6401.92; 3: no laces, closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N261968b",
+   "brand": "Union Way Corp.",
+   "style": "454271 Twin Gore Cement",
+   "why": "3: adult not said, no laces, closed toe and heel not said"
+  },
+  {
+   "id": "N273406a",
+   "brand": "People Footwear",
+   "style": "NC-20 Jasper",
+   "why": "4: boot"
+  },
+  {
+   "id": "N207495a",
+   "brand": "Ragg Importing Company, Inc.",
+   "style": "RG3174 The Mindy",
+   "why": "3: not for adults, closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N207495b",
+   "brand": "Ragg Importing Company, Inc.",
+   "style": "RG3169 The Loni",
+   "why": "3: not for adults, no laces, closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N207495c",
+   "brand": "Ragg Importing Company, Inc.",
+   "style": "RG3175 The Michelle",
+   "why": "3: not for adults, no laces, closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N283629a",
+   "brand": "Puma",
+   "style": "189443 01 Fierce Camo",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N283631a",
+   "brand": "Puma",
+   "style": "189085 03 Fierce Metallic",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N273194a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "Article # 11",
+   "why": "2: heading 6401.92; 3: not for adults, no laces; 4: boot"
+  },
+  {
+   "id": "N273194b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "Article # 13",
+   "why": "3: not for adults"
+  },
+  {
+   "id": "N273194c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "Article # 14",
+   "why": "3: not for adults"
+  },
+  {
+   "id": "N273194d",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "Article # 1",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N273194e",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "Article # 12",
+   "why": "3: not for adults, no laces; 4: boot"
+  },
+  {
+   "id": "N338343a",
+   "brand": "Steve Madden",
+   "style": "Sophia 1",
+   "why": "2: heading 6405.90; 3: no laces"
+  },
+  {
+   "id": "N338343b",
+   "brand": "Steve Madden",
+   "style": "Sophia 2",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N310014a",
+   "brand": "Livie & Luca",
+   "style": "282HOP (child)",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N310014b",
+   "brand": "Livie & Luca",
+   "style": "282HOP-B",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N261860a",
+   "brand": "Tsuyoshima Int’l Co. Ltd.",
+   "style": "T6E8123",
+   "why": "3: not for adults, no laces, closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N309881a",
+   "brand": "Melissa",
+   "style": "32547 Melissa Femme High Ad",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N309881b",
+   "brand": "Melissa",
+   "style": "32421 Mule II",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N309881c",
+   "brand": "Melissa",
+   "style": "32553 Melissa Penelope + Jason Wu AD",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N309881e",
+   "brand": "Melissa",
+   "style": "32625 Melissa Possession Platform",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N309877a",
+   "brand": "Melissa",
+   "style": "32599 Melissa Campana Sneaker A",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N309877b",
+   "brand": "Melissa",
+   "style": "32786 Melissa Ultragirl Bow Chrome A",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N309877d",
+   "brand": "Melissa",
+   "style": "32788 Mel Beach Slide + Mickey",
+   "why": "3: not for adults, no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N309877e",
+   "brand": "Melissa",
+   "style": "32660 Mel Ultragirl + Mickey",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N309878a",
+   "brand": "Melissa",
+   "style": "32545 Melissa Breeze Ad",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N309878b",
+   "brand": "Melissa",
+   "style": "32690 Mel Mar Sandal Inf",
+   "why": "3: not for adults, no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N309878c",
+   "brand": "Melissa",
+   "style": "32708 Mel + Hello Kitty Inf",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N309878d",
+   "brand": "Melissa",
+   "style": "32664 Mel Seduction IV Inf",
+   "why": "3: not for adults, no laces, open toe or heel"
+  },
+  {
+   "id": "N309878e",
+   "brand": "Melissa",
+   "style": "32666 Mel Furadinha Inf",
+   "why": "3: not for adults, no laces, open toe or heel"
+  },
+  {
+   "id": "N309879a",
+   "brand": "Melissa",
+   "style": "32269 D Doll Fem + Jason Wu",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N309879c",
+   "brand": "Melissa",
+   "style": "32556 Melissa Ulitsa Sneaker",
+   "why": "3: laces not said"
+  },
+  {
+   "id": "N309875a",
+   "brand": "Melissa",
+   "style": "32550 Melissa Skin AD",
+   "why": "3: no laces, closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N309875b",
+   "brand": "Melissa",
+   "style": "32585 Melissa Doll IV Ad",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N309875c",
+   "brand": "Melissa",
+   "style": "32560 Melissa Lipstick AD",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N309875d",
+   "brand": "Melissa",
+   "style": "32198 Mini Polibolha",
+   "why": "3: not for adults"
+  },
+  {
+   "id": "N309875e",
+   "brand": "Melissa",
+   "style": "32659 Melissa Ultragirl + Mickey Ad",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N303449a",
+   "brand": "Fourstar Group USA Inc.",
+   "style": "21475322",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N309874a",
+   "brand": "Melissa",
+   "style": "32597 Mini Melissa Sugar Rain Princess",
+   "why": "3: not for adults, no laces; 4: boot"
+  },
+  {
+   "id": "N309874b",
+   "brand": "Melissa",
+   "style": "32592 Mini Melissa Ultragirl Flower",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N309874c",
+   "brand": "Melissa",
+   "style": "32419 Mini Melissa Campana Croc",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N309874d",
+   "brand": "Melissa",
+   "style": "32709 Mini Melissa Ultragirl + Hello",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N309874e",
+   "brand": "Melissa",
+   "style": "32594 Mini Melissa Ultragirl Princess",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N309872a",
+   "brand": "Melissa",
+   "style": "32632 Melissa Harmonic Garden VIII",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N309873a",
+   "brand": "Melissa",
+   "style": "32576 Melissa Riding Low AD",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N309873b",
+   "brand": "Melissa",
+   "style": "32676 Melissa Stellar II Ad",
+   "why": "3: closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N309873c",
+   "brand": "Melissa",
+   "style": "32564 Melissa Disco Ad",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N309873d",
+   "brand": "Melissa",
+   "style": "32233 Mule",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N309869a",
+   "brand": "Melissa",
+   "style": "32577 Melissa Harmonic Sweet Ad",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N309869b",
+   "brand": "Melissa",
+   "style": "32565 Melissa Disco High Ad",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N309869c",
+   "brand": "Melissa",
+   "style": "32552 Vivienne Westwood Anglomania",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N309869d",
+   "brand": "Melissa",
+   "style": "32502 Mel Cosmic Sandal",
+   "why": "3: not for adults, no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N309869e",
+   "brand": "Melissa",
+   "style": "32581 Mel Ultragirl Sweet 6",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N309871a",
+   "brand": "Melissa",
+   "style": "32558 Melissa Polibolha Slide",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N309871b",
+   "brand": "Melissa",
+   "style": "32627 Melissa Big Heart Ad",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N309871c",
+   "brand": "Melissa",
+   "style": "32635 Melissa Pointy + Jason Wu Ad",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N309871d",
+   "brand": "Melissa",
+   "style": "32665 Melissa Space Love Flower Ad",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N309871e",
+   "brand": "Melissa",
+   "style": "32544 Melissa Revolution + Fiorella",
+   "why": "3: no laces, closed toe and heel not said"
+  },
+  {
+   "id": "N303188a",
+   "brand": "Skechers",
+   "style": "Angel",
+   "why": "2: heading 6405.10"
+  },
+  {
+   "id": "N309768a",
+   "brand": "Melissa",
+   "style": "32835 Mini Melissa Chelsea Boot",
+   "why": "2: heading 6401.92; 3: not for adults, no laces; 4: boot"
+  },
+  {
+   "id": "N309768b",
+   "brand": "Melissa",
+   "style": "32829 Melissa Ares Ad",
+   "why": "3: closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N309768c",
+   "brand": "Melissa",
+   "style": "32836 Mini Melissa Alpha Play BB",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N272895a",
+   "brand": "Crocs",
+   "style": "204211 Classic Mammoth Luxe Clog",
+   "why": "3: no laces, open toe or heel"
+  },
+  {
+   "id": "N303149a",
+   "brand": "K-Swiss",
+   "style": "V000051126",
+   "why": "no list price found"
+  },
+  {
+   "id": "N283037a",
+   "brand": "Native",
+   "style": "21105119 AP Zenith LiteKnit",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N310409a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "Article 1 Men's Trekking Sandal",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N310409b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "Article 2 Ladies Side-cut Booties",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N310409c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "Article 3 Ladies Low Ankle Booties",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N310409d",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "Article 4 Orthotic Sneakers",
+   "why": "2: heading 6405.90"
+  },
+  {
+   "id": "N302789a",
+   "brand": "CPC Ardor",
+   "style": "TEX 6548",
+   "why": "3: adult not said, no laces"
+  },
+  {
+   "id": "N309764a",
+   "brand": "Melissa",
+   "style": "32590 Mini Melissa Mar Sandal III BB",
+   "why": "3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+  },
+  {
+   "id": "N309764b",
+   "brand": "Melissa",
+   "style": "32595 Mini Melissa Ultra 13",
+   "why": "3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+  },
+  {
+   "id": "N309764c",
+   "brand": "Melissa",
+   "style": "32636 Mini Melissa Ultra Girl + Jason Wu",
+   "why": "3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+  },
+  {
+   "id": "N309764d",
+   "brand": "Melissa",
+   "style": "32633 Mini Melissa Mar Sandal",
+   "why": "3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+  },
+  {
+   "id": "N309764e",
+   "brand": "Melissa",
+   "style": "32634 Mini Melissa Aranha XIV BB",
+   "why": "3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+  },
+  {
+   "id": "N309765a",
+   "brand": "Melissa",
+   "style": "32551 Melissa Femme Boot Ad",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N309765c",
+   "brand": "Melissa",
+   "style": "32549 Melissa Possession B",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N309765d",
+   "brand": "Melissa",
+   "style": "32563 Melissa Soft Ad",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N309765e",
+   "brand": "Melissa",
+   "style": "32785 Melissa Pointy Heart",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N309767a",
+   "brand": "Melissa",
+   "style": "32537 Papete + Rider",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N309767b",
+   "brand": "Melissa",
+   "style": "32591 Melissa Ultra Girl Alpaca",
+   "why": "3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+  },
+  {
+   "id": "N309767c",
+   "brand": "Melissa",
+   "style": "32621 Mini Melissa Furadinha + Minnie",
+   "why": "3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+  },
+  {
+   "id": "N309767d",
+   "brand": "Melissa",
+   "style": "32713 Mini Melissa Unicorn",
+   "why": "3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+  },
+  {
+   "id": "N309767e",
+   "brand": "Melissa",
+   "style": "32782 Mini Melissa Beach Slide",
+   "why": "3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+  },
+  {
+   "id": "N261913a",
+   "brand": "Omni Cheer",
+   "style": "S1541 ION",
+   "why": "3: closed toe and heel not said"
+  },
+  {
+   "id": "N261913b",
+   "brand": "Omni Cheer",
+   "style": "S1542 CHASSE STAR II",
+   "why": "3: closed toe and heel not said"
+  },
+  {
+   "id": "N331103a",
+   "brand": "Diesel",
+   "style": "D-HAMMER ABT D Y03230 P5657",
+   "why": "4: boot"
+  },
+  {
+   "id": "N294373a",
+   "brand": "ISA-Traesko",
+   "style": "Article 82516 Kids Boots",
+   "why": "3: not for adults; 4: boot"
+  },
+  {
+   "id": "N294373b",
+   "brand": "ISA-Traesko",
+   "style": "Article 87849 Men Trekkingshoes",
+   "why": "no list price found"
+  },
+  {
+   "id": "N294373c",
+   "brand": "ISA-Traesko",
+   "style": "Article 81704 Ladies Softshell Boot",
+   "why": "4: boot"
+  },
+  {
+   "id": "N294373d",
+   "brand": "ISA-Traesko",
+   "style": "Article A Men Slipper Shoes",
+   "why": "3: no laces, open toe or heel; 4: slipper"
+  },
+  {
+   "id": "N294373e",
+   "brand": "ISA-Traesko",
+   "style": "Article B Men Slipper Shoes",
+   "why": "3: no laces, closed toe and heel not said; 4: slipper"
+  },
+  {
+   "id": "N272489a",
+   "brand": "Total Freight Logistics International",
+   "style": "25347 boot upper",
+   "why": "2: heading 6406.10; 3: adult not said, laces not said, open toe or heel; 4: not a shoe"
+  },
+  {
+   "id": "N272489b",
+   "brand": "Total Freight Logistics International",
+   "style": "23708 running shoe upper",
+   "why": "2: heading 6406.10; 3: adult not said, laces not said, open toe or heel; 4: not a shoe"
+  },
+  {
+   "id": "N272489c",
+   "brand": "Total Freight Logistics International",
+   "style": "24331 boot upper",
+   "why": "2: heading 6406.10; 3: adult not said, laces not said, open toe or heel; 4: not a shoe"
+  },
+  {
+   "id": "N272521a",
+   "brand": "International Sales Group",
+   "style": "Hale TS-101",
+   "why": "2: heading 6405.20; 3: no laces, open toe or heel; 4: slipper"
+  },
+  {
+   "id": "N272522a",
+   "brand": "CJCHT",
+   "style": "PW6144W",
+   "why": "4: boot"
+  },
+  {
+   "id": "N304816a",
+   "brand": "Tred Safe",
+   "style": "M151042AU TS Mens Executive II",
+   "why": "list price under $40 or over $250"
+  },
+  {
+   "id": "N286999a",
+   "brand": "Native",
+   "style": "Spencer LiteKnit 61101319",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N304815a",
+   "brand": "Tred Safe",
+   "style": "M171118EU TS Men's Roman",
+   "why": "no list price found"
+  },
+  {
+   "id": "N304813a",
+   "brand": "Tred Safe",
+   "style": "W158004AU Bailey WW",
+   "why": "list price under $40 or over $250"
+  },
+  {
+   "id": "N340414a",
+   "brand": "Libre",
+   "style": "Barefoot boot KTBA901",
+   "why": "4: boot"
+  },
+  {
+   "id": "N340414b",
+   "brand": "Libre",
+   "style": "Barefoot shoes KTLS02",
+   "why": "3: laces not said"
+  },
+  {
+   "id": "N312157a",
+   "brand": "Calson Investment",
+   "style": "GTWN21CA020 (1)",
+   "why": "3: not for adults, no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N312157b",
+   "brand": "Calson Investment",
+   "style": "GTWN21CA017 (1)",
+   "why": "3: not for adults, no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N326311a",
+   "brand": "Georgia Foot Care",
+   "style": "CHK 14/16",
+   "why": "no list price found"
+  },
+  {
+   "id": "N326311b",
+   "brand": "Georgia Foot Care",
+   "style": "CSSL014/15",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N311901a",
+   "brand": "Pashion",
+   "style": "SU20KP",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N265349a",
+   "brand": "H.H. Brown",
+   "style": "FS1279-13 Faye",
+   "why": "3: no laces, closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N319554a",
+   "brand": "Remington",
+   "style": "8500-1507 Fusion Recovery Dress Sandals",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N319554b",
+   "brand": "Remington",
+   "style": "8500-3506 Power Step",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N319554c",
+   "brand": "Remington",
+   "style": "8800-2014 Fusion Recovery Slippers",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N319554d",
+   "brand": "Remington",
+   "style": "Women's Slipper Taupe",
+   "why": "3: no laces, open toe or heel; 4: slipper"
+  },
+  {
+   "id": "N319558a",
+   "brand": "Macy's",
+   "style": "SC-EMELYY-V2",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N304366a",
+   "brand": "Tred Safe",
+   "style": "W158004AU Bailey WW",
+   "why": "replaced by N304813, which lists the same style"
+  },
+  {
+   "id": "N253503a",
+   "brand": "Jack Lewin Associates TCM International",
+   "style": "ISA-017",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N253503b",
+   "brand": "Jack Lewin Associates TCM International",
+   "style": "ISA-016",
+   "why": "3: no laces, closed toe and heel not said"
+  },
+  {
+   "id": "N253503c",
+   "brand": "Jack Lewin Associates TCM International",
+   "style": "ISA-008",
+   "why": "3: closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N253503d",
+   "brand": "Jack Lewin Associates TCM International",
+   "style": "ISA-013",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N253503e",
+   "brand": "Jack Lewin Associates TCM International",
+   "style": "ISA-015",
+   "why": "3: no laces, closed toe and heel not said"
+  },
+  {
+   "id": "N253511a",
+   "brand": "Jack Lewin Associates",
+   "style": "ISA-007",
+   "why": "3: laces not said"
+  },
+  {
+   "id": "N253511b",
+   "brand": "Jack Lewin Associates",
+   "style": "ISA-012",
+   "why": "3: not for adults, no laces, closed toe and heel not said"
+  },
+  {
+   "id": "N253511c",
+   "brand": "Jack Lewin Associates",
+   "style": "ISA-011",
+   "why": "3: laces not said, closed toe and heel not said"
+  },
+  {
+   "id": "N253511d",
+   "brand": "Jack Lewin Associates",
+   "style": "ISA-020",
+   "why": "3: laces not said"
+  },
+  {
+   "id": "N253511e",
+   "brand": "Jack Lewin Associates",
+   "style": "ISA-001",
+   "why": "3: laces not said, closed toe and heel not said"
+  },
+  {
+   "id": "N340133a",
+   "brand": "Red Wing",
+   "style": "Red Wing Cotton Overshoes",
+   "why": "2: heading 6405.20; 3: no laces; 4: not a shoe"
+  },
+  {
+   "id": "N319552a",
+   "brand": "Macy's",
+   "style": "SC-MOIRA-V2",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N304367a",
+   "brand": "Tred Safe",
+   "style": "M171118EU TS Men's Roman",
+   "why": "replaced by N304815, which lists the same style"
+  },
+  {
+   "id": "N304368a",
+   "brand": "Tred Safe",
+   "style": "M151042AU TS Mens Executive II",
+   "why": "replaced by N304816, which lists the same style"
+  },
+  {
+   "id": "N304406a",
+   "brand": "Jeanne Pierre",
+   "style": "Midas",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N304406b",
+   "brand": "Jeanne Pierre",
+   "style": "Zebra-Print Mule",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N319482a",
+   "brand": "Azure",
+   "style": "Savannah",
+   "why": "no list price found"
+  },
+  {
+   "id": "N319581a",
+   "brand": "Columbia",
+   "style": "BL8224",
+   "why": "3: ruling calls it slip-on footwear, the lace is not needed to put it on"
+  },
+  {
+   "id": "N348921a",
+   "brand": "DARCO",
+   "style": "US2309 Pogo Shoe (DARCO Gentle Step)",
+   "why": "3: closed toe and heel not said"
+  },
+  {
+   "id": "N296804a",
+   "brand": "Fourstar Group USA",
+   "style": "64408886B Men's Athletic Shoe",
+   "why": "no list price found"
+  },
+  {
+   "id": "N296804b",
+   "brand": "Fourstar Group USA",
+   "style": "6440888MC Men's Canvas Shoe",
+   "why": "no list price found"
+  },
+  {
+   "id": "N296802a",
+   "brand": "Fourstar Group USA",
+   "style": "6440888MC Ladies Slipper with Bling",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N296802b",
+   "brand": "Fourstar Group USA",
+   "style": "6440888MB Ladies Slipper with Faux Fur",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N264684a",
+   "brand": "Skechers",
+   "style": "Little Ballerina",
+   "why": "3: not for adults"
+  },
+  {
+   "id": "N325900a",
+   "brand": "CST, Inc.",
+   "style": "KNCH-OT",
+   "why": "3: not for adults, no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N325900b",
+   "brand": "CST, Inc.",
+   "style": "KNCH-1",
+   "why": "3: not for adults"
+  },
+  {
+   "id": "N325900c",
+   "brand": "CST, Inc.",
+   "style": "KNCH-OT-TEX",
+   "why": "3: not for adults, no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N325900d",
+   "brand": "CST, Inc.",
+   "style": "KNCH-1-TEX",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N325960a",
+   "brand": "Alexander Wang",
+   "style": "DAHLIA 50 Crystal Sandal 30422S004",
+   "why": "2: heading 6405.90; 3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N319299a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "97126 Ladies Booties",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N319299b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "97127 Ladies Booties",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N319299c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "97128 Ladies Booties",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N319299d",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "97215 Children's Warm Lined Clogs",
+   "why": "3: not for adults, no laces, open toe or heel"
+  },
+  {
+   "id": "N319299e",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "97212 Warm Lined Clogs (unisex)",
+   "why": "3: no laces, open toe or heel"
+  },
+  {
+   "id": "N319318a",
+   "brand": "Mohawk Global",
+   "style": "GCLIProw Drive rowing shoe",
+   "why": "3: no laces, closed toe and heel not said; 4: cleats or spikes"
+  },
+  {
+   "id": "N319290a",
+   "brand": "Macy's",
+   "style": "INC-ANAKIN100134330",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N286088a",
+   "brand": "Native",
+   "style": "Zurich 61105800",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N319271a",
+   "brand": "Macy's",
+   "style": "INC-CONROY100128623",
+   "why": "no list price found"
+  },
+  {
+   "id": "N319287a",
+   "brand": "Macy's",
+   "style": "INC-ZURI100128624",
+   "why": "no list price found"
+  },
+  {
+   "id": "N296801a",
+   "brand": "Fourstar Group USA",
+   "style": "64408886D Youth Fabric Shoe",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N296801b",
+   "brand": "Fourstar Group USA",
+   "style": "6440888MC Boy's Athletic Shoe",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N266869a",
+   "brand": "CJCHT 602 NW B Street",
+   "style": "WMFG26DP008",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N341013a",
+   "brand": "Adidas",
+   "style": "JQ8739 Climacool",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N266633a",
+   "brand": "CJCHT 602 NW B Street",
+   "style": "WMOP1570004",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N327028a",
+   "brand": "HOKA",
+   "style": "M Clifton 9 GTX",
+   "why": "3: laces not said"
+  },
+  {
+   "id": "N287980a",
+   "brand": "L.L.Bean",
+   "style": "503399 Men's Monhegan Sandal",
+   "why": "2: heading 6405.20; 3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N266188a",
+   "brand": "Tory Burch",
+   "style": "Kimble",
+   "why": "3: no laces, closed toe and heel not said"
+  },
+  {
+   "id": "N333736a",
+   "brand": "Steve Madden",
+   "style": "Fame",
+   "why": "no list price found"
+  },
+  {
+   "id": "N333700a",
+   "brand": "Silverstone Design Group Inc.",
+   "style": "Women's Black Ballet Wedge Slipper",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N340954a",
+   "brand": "TOMS",
+   "style": "Oslo Slipper 26271/26272",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N340954b",
+   "brand": "TOMS",
+   "style": "Oslo Slipper 26273",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N340954c",
+   "brand": "TOMS",
+   "style": "Alpargata Espadrille 26042",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N340954d",
+   "brand": "TOMS",
+   "style": "Alpargata Espadrille 26038",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N266630a",
+   "brand": "J.W. Hampton Jr. & Co., Inc.",
+   "style": "516838 Banks UL",
+   "why": "no list price found"
+  },
+  {
+   "id": "N266630b",
+   "brand": "J.W. Hampton Jr. & Co., Inc.",
+   "style": "516846 Cody UL",
+   "why": "no list price found"
+  },
+  {
+   "id": "N326863c",
+   "brand": "Diesel",
+   "style": "S-Prototype Low Y02876 P4462 T1007",
+   "why": "3: laces not said"
+  },
+  {
+   "id": "N320292a",
+   "brand": "Crocs",
+   "style": "207446 Classic Cozzzy Sandal",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N266632a",
+   "brand": "CJCHT 602 NW B Street",
+   "style": "WMOP1570002",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N326847a",
+   "brand": "Diesel",
+   "style": "SA-MAUI Y03191 P5474",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N312695a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "94366 Ladies Bootie",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N312695b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "964367 Ladies Bootie",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N312695c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "94368 Ladies Bootie",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N312695d",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "94344 Ladies Tall Rain Boots",
+   "why": "2: heading 6405.90; 3: no laces; 4: boot"
+  },
+  {
+   "id": "N312695e",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "94599 Kids' Insulated Neoprene Boots",
+   "why": "2: heading 6405.90; 3: not for adults, no laces; 4: boot"
+  },
+  {
+   "id": "N265944a",
+   "brand": "Shoedazzle",
+   "style": "JF-247",
+   "why": "4: boot"
+  },
+  {
+   "id": "N265944b",
+   "brand": "Shoedazzle",
+   "style": "Makenna",
+   "why": "4: boot"
+  },
+  {
+   "id": "N265944c",
+   "brand": "Shoedazzle",
+   "style": "493801-03A",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N265979a",
+   "brand": "The Walking Company",
+   "style": "EM1806 Equos",
+   "why": "3: open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N265981a",
+   "brand": "The American Companies",
+   "style": "CRFG-SL slippers",
+   "why": "2: heading 6405.20; 3: no laces, open toe or heel; 4: slipper"
+  },
+  {
+   "id": "N266300a",
+   "brand": "People Footwear",
+   "style": "NC-10 Rio",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N266300b",
+   "brand": "People Footwear",
+   "style": "NC-11C Charlie",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N312694a",
+   "brand": "ISA-TRAESKO GmbH;",
+   "style": "94593 bootie slipper",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N312694b",
+   "brand": "ISA-TRAESKO GmbH;",
+   "style": "94594 bootie slipper",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N312694c",
+   "brand": "ISA-TRAESKO GmbH;",
+   "style": "94595 bootie slipper",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N312694d",
+   "brand": "ISA-TRAESKO GmbH;",
+   "style": "94589 men's slipper",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N312694e",
+   "brand": "ISA-TRAESKO GmbH;",
+   "style": "94590 men's slipper",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N254617a",
+   "brand": "Jack Lewin Associates",
+   "style": "ISA-014",
+   "why": "3: closed toe and heel not said"
+  },
+  {
+   "id": "N254617b",
+   "brand": "Jack Lewin Associates",
+   "style": "ISA-011",
+   "why": "3: closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N254617c",
+   "brand": "Jack Lewin Associates",
+   "style": "ISA-013",
+   "why": "3: laces not said, closed toe and heel not said"
+  },
+  {
+   "id": "N255031a",
+   "brand": "Cobian",
+   "style": "CAM14 Cambria",
+   "why": "3: no laces, closed toe and heel not said"
+  },
+  {
+   "id": "N255244a",
+   "brand": "Koling Enterprises, LLC",
+   "style": "Cool Aqua Star",
+   "why": "3: not for adults"
+  },
+  {
+   "id": "N340850a",
+   "brand": "Bloch",
+   "style": "Motion Ballet",
+   "why": "2: heading 6405.20; 3: no laces"
+  },
+  {
+   "id": "N340850b",
+   "brand": "Bloch",
+   "style": "Lifeknit Ballet Sox H074",
+   "why": "2: heading 6405.20; 3: no laces"
+  },
+  {
+   "id": "N320072a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "97328/97329 Ladies Lambskin Boots",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N320072b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "97438/97439/97440 Faux Fur Slides",
+   "why": "3: no laces, open toe or heel; 4: slipper"
+  },
+  {
+   "id": "N265736a",
+   "brand": "Jack Lewin Associates",
+   "style": "number six",
+   "why": "no list price found"
+  },
+  {
+   "id": "N265736b",
+   "brand": "Jack Lewin Associates",
+   "style": "number five",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N320057a",
+   "brand": "Macy's",
+   "style": "WP-RIIVERP",
+   "why": "4: boot"
+  },
+  {
+   "id": "N320058a",
+   "brand": "Macy's",
+   "style": "CC-VANDELLE",
+   "why": "4: boot"
+  },
+  {
+   "id": "N320060a",
+   "brand": "Macy's",
+   "style": "SC-MAARIAH",
+   "why": "4: boot"
+  },
+  {
+   "id": "N320061a",
+   "brand": "Macy's",
+   "style": "CC-PALMERR",
+   "why": "no list price found"
+  },
+  {
+   "id": "N320052a",
+   "brand": "Macy's",
+   "style": "WP-ROCKSANN",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N320053a",
+   "brand": "Macy's",
+   "style": "WP-ARRIELEP",
+   "why": "4: boot"
+  },
+  {
+   "id": "N320055a",
+   "brand": "Macy's",
+   "style": "WP-RYLEEP",
+   "why": "4: boot"
+  },
+  {
+   "id": "N320056a",
+   "brand": "Macy's",
+   "style": "WP-RIZO",
+   "why": "4: boot"
+  },
+  {
+   "id": "N265819a",
+   "brand": "CJCHT",
+   "style": "GTUB26DP005 Toddler sandal",
+   "why": "3: not for adults, no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N320042a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "97436/97437 Suede Slippers (sandals)",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N320042b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "97223/97224/97225 Children's Rain Booties",
+   "why": "2: heading 6405.90; 3: not for adults, no laces; 4: boot"
+  },
+  {
+   "id": "N276142a",
+   "brand": "ISA- Traesko",
+   "style": "Article 1 Gardenclog",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N276142b",
+   "brand": "ISA- Traesko",
+   "style": "Article 5 Ladies Watershoes",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N276142c",
+   "brand": "ISA- Traesko",
+   "style": "Article 2 Children Acqua Sandal",
+   "why": "3: not for adults, no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N276142d",
+   "brand": "ISA- Traesko",
+   "style": "Article 3 Ladies Acqua Sandal",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N276142e",
+   "brand": "ISA- Traesko",
+   "style": "Article 4 Ladies Active Sandal",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N276489a",
+   "brand": "People Footwear",
+   "style": "NC-20 Jasper",
+   "why": "4: boot"
+  },
+  {
+   "id": "N326612a",
+   "brand": "Calzuro",
+   "style": "Calzuro Rebel",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N254616a",
+   "brand": "Jack Lewin Associates",
+   "style": "ISA-021",
+   "why": "3: not for adults"
+  },
+  {
+   "id": "N254616b",
+   "brand": "Jack Lewin Associates",
+   "style": "ISA-027",
+   "why": "3: not for adults, laces not said, closed toe and heel not said"
+  },
+  {
+   "id": "N254616c",
+   "brand": "Jack Lewin Associates",
+   "style": "ISA-022",
+   "why": "3: not for adults, no laces, closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N254616d",
+   "brand": "Jack Lewin Associates",
+   "style": "ISA-023",
+   "why": "3: not for adults, no laces, closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N287460a",
+   "brand": "Seventh Avenue",
+   "style": "F17046-KA Stonewash Denim Boot",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N254618a",
+   "brand": "Jack Lewin Associates",
+   "style": "ISA-020",
+   "why": "3: closed toe and heel not said"
+  },
+  {
+   "id": "N254618b",
+   "brand": "Jack Lewin Associates",
+   "style": "ISA-017",
+   "why": "3: laces not said"
+  },
+  {
+   "id": "N254618c",
+   "brand": "Jack Lewin Associates",
+   "style": "ISA-025",
+   "why": "3: closed toe and heel not said"
+  },
+  {
+   "id": "N254618d",
+   "brand": "Jack Lewin Associates",
+   "style": "ISA-026",
+   "why": "3: no laces, open toe or heel"
+  },
+  {
+   "id": "N312260a",
+   "brand": "ISA-TRAESKO GmbH;",
+   "style": "94622 Men's Casual Slippers",
+   "why": "3: no laces, open toe or heel; 4: slipper"
+  },
+  {
+   "id": "N312260b",
+   "brand": "ISA-TRAESKO GmbH;",
+   "style": "94622 Ladies Casual Slippers",
+   "why": "3: no laces, open toe or heel; 4: slipper"
+  },
+  {
+   "id": "N312260c",
+   "brand": "ISA-TRAESKO GmbH;",
+   "style": "94588 Men's Slippers",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N312260d",
+   "brand": "ISA-TRAESKO GmbH;",
+   "style": "94175 Ladies Memory Foam Walking Shoes",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N312260e",
+   "brand": "ISA-TRAESKO GmbH;",
+   "style": "94176 Ladies Memory Foam Walking Shoes",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N319967a",
+   "brand": "",
+   "style": "MLC56",
+   "why": "2: heading 6403.59; 3: no laces"
+  },
+  {
+   "id": "N319968a",
+   "brand": "",
+   "style": "MLC57 loafer",
+   "why": "2: heading 6403.59; 3: no laces"
+  },
+  {
+   "id": "N319969a",
+   "brand": "",
+   "style": "MLC58 high heel",
+   "why": "2: heading 6403.59; 3: no laces"
+  },
+  {
+   "id": "N330039a",
+   "brand": "Alexander Wang",
+   "style": "30123N026 AW Vortex Sneaker",
+   "why": "no list price found"
+  },
+  {
+   "id": "N200135a",
+   "brand": "Kodiak-Terra",
+   "style": "Quadair Strike",
+   "why": "3: adult not said; 4: safety shoe"
+  },
+  {
+   "id": "N261070a",
+   "brand": "Nine West",
+   "style": "Limbo3",
+   "why": "no list price found"
+  },
+  {
+   "id": "N308861a",
+   "brand": "C-Air Int’l",
+   "style": "ACBW0030",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N316681a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95966/95967 Men's Trekking Sandals",
+   "why": "3: open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N316681b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "96522 Ladies Canvas Slip-ons",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N316681c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "96274/96276 Ladies A-Line Shoes",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N198978a",
+   "brand": "Inter-Orient Services",
+   "style": "2002",
+   "why": "3: no laces, closed toe and heel not said"
+  },
+  {
+   "id": "N199302a",
+   "brand": "Macy’s Merchandising Group",
+   "style": "Mansi",
+   "why": "2: heading 6405.90; 3: no laces, open toe or heel"
+  },
+  {
+   "id": "N293070a",
+   "brand": "Native",
+   "style": "Miles Liteknit",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N198833a",
+   "brand": "Excel International of N.Y. Corp.",
+   "style": "GIM1121",
+   "why": "3: closed toe and heel not said"
+  },
+  {
+   "id": "N198833b",
+   "brand": "Excel International of N.Y. Corp.",
+   "style": "GIM1128",
+   "why": "3: closed toe and heel not said"
+  },
+  {
+   "id": "N198833c",
+   "brand": "Excel International of N.Y. Corp.",
+   "style": "GIB1128",
+   "why": "3: not for adults, closed toe and heel not said"
+  },
+  {
+   "id": "N198833d",
+   "brand": "Excel International of N.Y. Corp.",
+   "style": "GIB1129",
+   "why": "3: not for adults, closed toe and heel not said"
+  },
+  {
+   "id": "N198833e",
+   "brand": "Excel International of N.Y. Corp.",
+   "style": "GIB1120",
+   "why": "3: not for adults, closed toe and heel not said"
+  },
+  {
+   "id": "N308742a",
+   "brand": "Global Brands Group",
+   "style": "Fairlee F2253",
+   "why": "no list price found"
+  },
+  {
+   "id": "N308765a",
+   "brand": "Noatum Logistics",
+   "style": "511735 Girl's Snowflake Snow Boot",
+   "why": "3: not for adults; 4: boot"
+  },
+  {
+   "id": "N281527a",
+   "brand": "Skechers",
+   "style": "54358",
+   "why": "no list price found"
+  },
+  {
+   "id": "N281527b",
+   "brand": "Skechers",
+   "style": "14811",
+   "why": "no list price found"
+  },
+  {
+   "id": "N281527c",
+   "brand": "Skechers",
+   "style": "65204",
+   "why": "no list price found"
+  },
+  {
+   "id": "N281527d",
+   "brand": "Skechers",
+   "style": "65215",
+   "why": "no list price found"
+  },
+  {
+   "id": "N281527e",
+   "brand": "Skechers",
+   "style": "65237",
+   "why": "no list price found"
+  },
+  {
+   "id": "N282111a",
+   "brand": "Hot Chocolate Design",
+   "style": "Aristocrat Lolita ZPTARI",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N282111b",
+   "brand": "Hot Chocolate Design",
+   "style": "Carousel ZCHCA",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N282111c",
+   "brand": "Hot Chocolate Design",
+   "style": "Bon Voyage ZCHBV",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N282111d",
+   "brand": "Hot Chocolate Design",
+   "style": "Emma ZDTEMM",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N282111e",
+   "brand": "Hot Chocolate Design",
+   "style": "Spider Web ZDTSPI",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N282111f",
+   "brand": "Hot Chocolate Design",
+   "style": "Best Friends ZMCBF",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N282111g",
+   "brand": "Hot Chocolate Design",
+   "style": "Panda ZMCPAN",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N293050a",
+   "brand": "Fourstar Group",
+   "style": "64408850A Children's Clog Shoe",
+   "why": "replaced by N294414, which lists the same style"
+  },
+  {
+   "id": "N198064a",
+   "brand": "Euro Cargo Express",
+   "style": "VI - Precious",
+   "why": "2: heading 6404.20; 3: no laces, closed toe and heel not said"
+  },
+  {
+   "id": "N197875a",
+   "brand": "Agra-Services Brokerage Co., Inc.",
+   "style": "WS762458",
+   "why": "3: closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N271722a",
+   "brand": "Tory Burch",
+   "style": "51158793 Rhea",
+   "why": "no list price found"
+  },
+  {
+   "id": "N308459a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "966095 Black",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N308459b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "965781 Navy",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N308459c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "966095 Burgundy",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N308459d",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "965781 Beige",
+   "why": "no list price found"
+  },
+  {
+   "id": "N271428a",
+   "brand": "Quiksilver",
+   "style": "AQYS700018",
+   "why": "no list price found"
+  },
+  {
+   "id": "N197295a",
+   "brand": "Parigi Enterprises-Hartstrings, LLC",
+   "style": "J5406",
+   "why": "3: not for adults, no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N197878a",
+   "brand": "Parigi Enterprises-Hartstrings, LLC",
+   "style": "H7436 ballet flat",
+   "why": "3: not for adults, no laces, closed toe and heel not said"
+  },
+  {
+   "id": "N337116a",
+   "brand": "Bing Bing",
+   "style": "JSPTOHI004 boy's hiking shoe",
+   "why": "3: not for adults"
+  },
+  {
+   "id": "N292748a",
+   "brand": "Patricia Green",
+   "style": "94017 Emmie",
+   "why": "2: heading 6405.20; 3: no laces, closed toe and heel not said; 4: slipper"
+  },
+  {
+   "id": "N316791a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95962 Ladies Block Heel",
+   "why": "3: no laces, open toe or heel"
+  },
+  {
+   "id": "N316791b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "96166 Children's Trekking Sandal",
+   "why": "3: not for adults, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N316791c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "96165 Children's Trekking Sandal",
+   "why": "3: not for adults, no laces; 4: sandal"
+  },
+  {
+   "id": "N308621a",
+   "brand": "Balenciaga",
+   "style": "530349 Speed",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N196615a",
+   "brand": "Macy’s Merchandising Group",
+   "style": "C230C035-1",
+   "why": "3: no laces, closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N294301a",
+   "brand": "Nine West",
+   "style": "NWQUESTFORU",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N294443a",
+   "brand": "Skechers",
+   "style": "55461",
+   "why": "no list price found"
+  },
+  {
+   "id": "N358622a",
+   "brand": "Industria Caricia",
+   "style": "A23F0249A-2 Men's Sneakers",
+   "why": "no list price found"
+  },
+  {
+   "id": "N309729a",
+   "brand": "Melissa",
+   "style": "32593 Mini Melissa Ultra",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N309729b",
+   "brand": "Melissa",
+   "style": "32801 Mini Melissa Ultra 20",
+   "why": "3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+  },
+  {
+   "id": "N309729c",
+   "brand": "Melissa",
+   "style": "32582 Mini Melissa Ultragirl Sweet V",
+   "why": "3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+  },
+  {
+   "id": "N309729d",
+   "brand": "Melissa",
+   "style": "32661 Mini Melissa Ultra",
+   "why": "3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+  },
+  {
+   "id": "N309729e",
+   "brand": "Melissa",
+   "style": "32622 Mini Melissa Cosmic",
+   "why": "3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+  },
+  {
+   "id": "N309731a",
+   "brand": "Melissa",
+   "style": "32584 Mel Harmonic Chrome II",
+   "why": "replaced by N310298, which lists the same styles"
+  },
+  {
+   "id": "N309731b",
+   "brand": "Melissa",
+   "style": "325603 Mel Harmonic Chrome",
+   "why": "replaced by N310298, which lists the same styles"
+  },
+  {
+   "id": "N309731c",
+   "brand": "Melissa",
+   "style": "32578 Mel Harmonic Sweet",
+   "why": "replaced by N310298, which lists the same styles"
+  },
+  {
+   "id": "N309731d",
+   "brand": "Melissa",
+   "style": "32570 Mel Flip Flop Info",
+   "why": "replaced by N310298, which lists the same styles"
+  },
+  {
+   "id": "N309731e",
+   "brand": "Melissa",
+   "style": "325712 Mel Possession",
+   "why": "replaced by N310298, which lists the same styles"
+  },
+  {
+   "id": "N294007a",
+   "brand": "Weyco",
+   "style": "25253",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N330552a",
+   "brand": "HMH",
+   "style": "Hexa",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N309524a",
+   "brand": "Bob Barker",
+   "style": "TGPD",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N309530a",
+   "brand": "Puma",
+   "style": "193845 01",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N272455a",
+   "brand": "People Footwear",
+   "style": "NC04V3 The Lennon Chiller",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N293746a",
+   "brand": "Primark",
+   "style": "04070",
+   "why": "no list price found"
+  },
+  {
+   "id": "N294006a",
+   "brand": "Weyco",
+   "style": "25256",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N309521a",
+   "brand": "Bob Barker",
+   "style": "B415",
+   "why": "4: boot"
+  },
+  {
+   "id": "N309518a",
+   "brand": "Bob Barker",
+   "style": "B515E",
+   "why": "4: boot"
+  },
+  {
+   "id": "N309216a",
+   "brand": "Columbia",
+   "style": "NL2913 Women's Black Shoe",
+   "why": "no list price found"
+  },
+  {
+   "id": "N309216b",
+   "brand": "Columbia",
+   "style": "NL3520 Women's Green Shoe",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N309216c",
+   "brand": "Columbia",
+   "style": "3227 Woman's Merlot Shoe",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N309372a",
+   "brand": "Camuto",
+   "style": "JS-SPORTA2",
+   "why": "no list price found"
+  },
+  {
+   "id": "N309426a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "Article 1 Men's Trekking Sandal",
+   "why": "replaced by N310409, which lists the same style"
+  },
+  {
+   "id": "N309426b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "Article 2 Ladies Side-cut Booties",
+   "why": "replaced by N310409, which lists the same style"
+  },
+  {
+   "id": "N309426c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "Article 3 Ladies Low Ankle Booties",
+   "why": "replaced by N310409, which lists the same style"
+  },
+  {
+   "id": "N309426d",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "Article 4 Orthotic Sneakers",
+   "why": "replaced by N310409, which lists the same style"
+  },
+  {
+   "id": "N309110a",
+   "brand": "INC",
+   "style": "INC-SILVANA",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N201502a",
+   "brand": "Macy’s Merchandising Group",
+   "style": "Textile Boot",
+   "why": "3: laces not said, closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N317143a",
+   "brand": "Sung Wook Lee, CHB",
+   "style": "85051 thong sandal",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N294414a",
+   "brand": "Fourstar Group",
+   "style": "64408850A Children's Clog Shoe",
+   "why": "3: not for adults, no laces; 4: sandal"
+  },
+  {
+   "id": "N200815a",
+   "brand": "TaylorMade",
+   "style": "671943",
+   "why": "3: closed toe and heel not said"
+  },
+  {
+   "id": "N330331a",
+   "brand": "DragonSkin",
+   "style": "Achilles heels surfing bootie",
+   "why": "2: heading 6405.20; 3: no laces; 4: boot"
+  },
+  {
+   "id": "N302835a",
+   "brand": "Caleres",
+   "style": "Mayer 432133",
+   "why": "3: closed toe and heel not said"
+  },
+  {
+   "id": "N308899a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "965782 Ladies Rain Boots",
+   "why": "2: heading 6405.90; 3: no laces; 4: boot"
+  },
+  {
+   "id": "N308899b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "965784 Children's Rain Boots",
+   "why": "2: heading 6405.90; 3: not for adults, no laces; 4: boot"
+  },
+  {
+   "id": "N308899c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "965814 Ladies Garden Boots",
+   "why": "2: heading 6405.90; 3: no laces; 4: boot"
+  },
+  {
+   "id": "N308899d",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "965834 Men's Utility Boots",
+   "why": "2: heading 6405.90; 3: no laces; 4: boot"
+  },
+  {
+   "id": "N302756a",
+   "brand": "Native",
+   "style": "Jefferson Baby",
+   "why": "3: not for adults"
+  },
+  {
+   "id": "N272488a",
+   "brand": "CJCHT",
+   "style": "WMUB46DP045",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N261025a",
+   "brand": "AEM",
+   "style": "149798 AEM HARBOR GRY",
+   "why": "no list price found"
+  },
+  {
+   "id": "N235615a",
+   "brand": "Seac",
+   "style": "67900 Basic HD",
+   "why": "3: laces not said, closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N271942a",
+   "brand": "ISA- Traesko GmbH",
+   "style": "Article 4 Kids Boat Shoe",
+   "why": "3: not for adults"
+  },
+  {
+   "id": "N271942b",
+   "brand": "ISA- Traesko GmbH",
+   "style": "Article 3 Ladies Fitness Trainer",
+   "why": "no list price found"
+  },
+  {
+   "id": "N272185a",
+   "brand": "Kohl's",
+   "style": "MDSOPRANO",
+   "why": "4: boot"
+  },
+  {
+   "id": "N200652a",
+   "brand": "Native",
+   "style": "GLM06J Fitzsimmons Junior",
+   "why": "3: not for adults, closed toe and heel not said"
+  },
+  {
+   "id": "N316978a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "96161 Lightweight Slip-on water shoe",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N316978b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "96053/96055 Children's Water Shoe",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N316978c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "96499 Ladies Slip-on Sneaker",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N316978d",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "96501 Ladies Slip-on Sneaker",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N302687a",
+   "brand": "Colpack",
+   "style": "B-18",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N302688a",
+   "brand": "Colpack",
+   "style": "IN-113",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N302689a",
+   "brand": "Colpack",
+   "style": "SN-101",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N302699a",
+   "brand": "Colpack",
+   "style": "HB-14",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N302700a",
+   "brand": "Colpack",
+   "style": "BF-71",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N200452a",
+   "brand": "Steve Madden",
+   "style": "GEMINI-P",
+   "why": "3: closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N308870a",
+   "brand": "Steve Madden",
+   "style": "Cloud",
+   "why": "3: no laces, open toe or heel; 4: slipper"
+  },
+  {
+   "id": "N308870b",
+   "brand": "Steve Madden",
+   "style": "Base",
+   "why": "2: heading 6405.90; 3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N302396a",
+   "brand": "Skechers",
+   "style": "13074",
+   "why": "no list price found"
+  },
+  {
+   "id": "N302397a",
+   "brand": "Skechers",
+   "style": "180872-GOM-MIP-1",
+   "why": "no list price found"
+  },
+  {
+   "id": "N293261a",
+   "brand": "Skechers",
+   "style": "58112QT",
+   "why": "3: not for adults, no laces, closed toe and heel not said"
+  },
+  {
+   "id": "N302239a",
+   "brand": "Bass Pro Shops",
+   "style": "P6064M Oasis III",
+   "why": "3: open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N302239b",
+   "brand": "Bass Pro Shops",
+   "style": "P6064W Oasis III",
+   "why": "3: open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N316772a",
+   "brand": "Under Armour",
+   "style": "3025042 UA Fat Tire Trvl",
+   "why": "no list price found"
+  },
+  {
+   "id": "N190923a",
+   "brand": "J.Crew",
+   "style": "D192895",
+   "why": "3: no laces, closed toe and heel not said"
+  },
+  {
+   "id": "N200257a",
+   "brand": "Adidas",
+   "style": "V20965",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N200257b",
+   "brand": "Adidas",
+   "style": "V22345",
+   "why": "2: heading 6405.10; 3: not for adults, no laces"
+  },
+  {
+   "id": "N200257c",
+   "brand": "Adidas",
+   "style": "V22346",
+   "why": "2: heading 6405.10; 3: not for adults, no laces"
+  },
+  {
+   "id": "N200261a",
+   "brand": "Adidas",
+   "style": "G62247",
+   "why": "3: no laces, closed toe and heel not said"
+  },
+  {
+   "id": "N278842a",
+   "brand": "The TJX Companies. Inc.",
+   "style": "7224",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N261068a",
+   "brand": "Nine West",
+   "style": "Rukkus",
+   "why": "no list price found"
+  },
+  {
+   "id": "N323590a",
+   "brand": "Ariat",
+   "style": "Great at Good",
+   "why": "3: no laces, ruling calls it a slip-on, its textile lace is not said to close the shoe"
+  },
+  {
+   "id": "N308229a",
+   "brand": "Azure JSD LLC",
+   "style": "Pool Slide",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N308386a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "965899 Summer Sandals 01 Tan",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N308386b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "965899 Espadrille 03 Black",
+   "why": "3: open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N308386c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "965899 Espadrille 02 Yellow",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N316410a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95962 Ladies Block Heel",
+   "why": "replaced by N316791, which lists the same style"
+  },
+  {
+   "id": "N316410b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "96166 Children's Trekking Sandal",
+   "why": "replaced by N316791"
+  },
+  {
+   "id": "N316410c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95965 Children's Trekking Sandal (misnumbered)",
+   "why": "replaced by N316791"
+  },
+  {
+   "id": "N259787a",
+   "brand": "Rite Aid Corporation",
+   "style": "9035080 Women's Woven Sandal",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N259441a",
+   "brand": "Capezio",
+   "style": "CG05 Capezio Jazz",
+   "why": "3: adult not said, no laces, closed toe and heel not said"
+  },
+  {
+   "id": "N260053a",
+   "brand": "Nine West",
+   "style": "Widow",
+   "why": "2: heading 6403.59; 3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N308126a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "965875-01 Ladies Flats Tan",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N308126b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "966000 Children's Trekking sandal",
+   "why": "3: not for adults, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N308126c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "966007 Men's Trekking Sandal",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N308126d",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "965875-03 Ladies Flat stripe",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N308126e",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "965875-04 Ladies Flats Maroon",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N308127a",
+   "brand": "Balenciaga",
+   "style": "530349 Speed",
+   "why": "replaced by N308621, which lists the same style"
+  },
+  {
+   "id": "N308127b",
+   "brand": "Balenciaga",
+   "style": "560235 Speed",
+   "why": "replaced by N308621"
+  },
+  {
+   "id": "N308001a",
+   "brand": "Oceanland Service Inc.",
+   "style": "110819",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N307876a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "Girl's Canvas Shoe 01 Silver",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N307876b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "Girl's Canvas Shoe 02 Polka Dots",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N307876c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "Boy's Canvas Shoe 03 Camo",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N307876d",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "Boy's Canvas Shoe 04 Dino",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N307876e",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "965864 Ladies Ballerina Slippers",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N271302a",
+   "brand": "ISA- Traesko",
+   "style": "Artikel 1 Ladies sportshoe",
+   "why": "no list price found"
+  },
+  {
+   "id": "N322921a",
+   "brand": "Macy's",
+   "style": "WP-PHILO",
+   "why": "2: heading 6405.90; 3: laces not said"
+  },
+  {
+   "id": "N270804a",
+   "brand": "Import Commodity Group Ltd.",
+   "style": "51158793 Rhea",
+   "why": "replaced by N271722, which lists the same style"
+  },
+  {
+   "id": "N271046a",
+   "brand": "Meg Joy",
+   "style": "Saxon Equileather paddock boot (women's)",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N329382a",
+   "brand": "Macy's",
+   "style": "ALF-100120988",
+   "why": "2: heading 6405.90; 3: laces not said"
+  },
+  {
+   "id": "N307839a",
+   "brand": "Azure JSD LLC",
+   "style": "HST313 Bella",
+   "why": "3: not for adults"
+  },
+  {
+   "id": "N307627a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "Girl's Ballet Flats 03 Pink / 01 Silver",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N307627b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "Girl's Ballet Flat 02 white",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N307627c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "965831 Men's Hotel Slipper",
+   "why": "3: no laces, open toe or heel; 4: slipper"
+  },
+  {
+   "id": "N307627d",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "Ladies Hotel Slippers 02 Blue",
+   "why": "3: no laces, open toe or heel; 4: slipper"
+  },
+  {
+   "id": "N307724a",
+   "brand": "Azure JSD LLC",
+   "style": "Maithe Leather Sandal",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N307801a",
+   "brand": "Azure JSD LLC",
+   "style": "Toe Loop Sandal Synthetic",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N307801b",
+   "brand": "Azure JSD LLC",
+   "style": "Bush Thong",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N307801c",
+   "brand": "Azure JSD LLC",
+   "style": "Toe Loop Sandal Leather",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N307801d",
+   "brand": "Azure JSD LLC",
+   "style": "Espadrille",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N329311a",
+   "brand": "Ceva International",
+   "style": "Rogue Wave",
+   "why": "2: heading 6401.92; 3: no laces; 4: boot"
+  },
+  {
+   "id": "N307578a",
+   "brand": "Ariat",
+   "style": "Ariat Rebar Low Waterproof",
+   "why": "3: adult not said; 4: safety shoe"
+  },
+  {
+   "id": "N307578b",
+   "brand": "Ariat",
+   "style": "Ariat Rebar Low",
+   "why": "4: safety shoe"
+  },
+  {
+   "id": "N281145a",
+   "brand": "Skechers",
+   "style": "54900",
+   "why": "2: heading 6402.19; 4: cleats or spikes"
+  },
+  {
+   "id": "N280947a",
+   "brand": "CJCHT",
+   "style": "PW7577T",
+   "why": "3: not for adults, no laces; 4: boot"
+  },
+  {
+   "id": "N280948a",
+   "brand": "CJCHT",
+   "style": "PW7585WB Ladies Winter boot",
+   "why": "4: boot"
+  },
+  {
+   "id": "N316015a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95960 Ladies Block Heel",
+   "why": "3: no laces, open toe or heel"
+  },
+  {
+   "id": "N316015b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95963 Ladies Summer Sandal",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N316015c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95965 Ladies Summer Sandal",
+   "why": "3: open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N316015d",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95961 Ladies Block Heel",
+   "why": "3: no laces, open toe or heel"
+  },
+  {
+   "id": "N316015e",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "95964 Ladies Summer Sandal",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N307415a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "965871 Ladies Canvas Sneakers Palm",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N307491a",
+   "brand": "DSV Air & Sea",
+   "style": "570608",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N307501a",
+   "brand": "Jax & Bard",
+   "style": "CN2019 footwear bottom",
+   "why": "2: heading 6406.90; 3: adult not said, laces not said, closed toe and heel not said; 4: not a shoe"
+  },
+  {
+   "id": "N307504a",
+   "brand": "Jax & Bard",
+   "style": "CN-LH2019",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N291910a",
+   "brand": "Hankyu Hanshin Express (USA) Inc.",
+   "style": "290289",
+   "why": "no list price found"
+  },
+  {
+   "id": "N291910b",
+   "brand": "Hankyu Hanshin Express (USA) Inc.",
+   "style": "290290",
+   "why": "no list price found"
+  },
+  {
+   "id": "N280772a",
+   "brand": "Under Armour",
+   "style": "1295961 UA Basher Mid",
+   "why": "3: not for adults"
+  },
+  {
+   "id": "N334665a",
+   "brand": "Agra Services Brokerage",
+   "style": "HFS0130 thong",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N267298a",
+   "brand": "Under Armour",
+   "style": "footwear uppers",
+   "why": "2: heading 6406.10; 3: adult not said, laces not said, closed toe and heel not said; 4: not a shoe"
+  },
+  {
+   "id": "N341830a",
+   "brand": "Jakks Pacific",
+   "style": "Cinderella Light Up",
+   "why": "2: heading 9509.90; 3: not for adults, no laces, open toe or heel"
+  },
+  {
+   "id": "N277967a",
+   "brand": "Under Armour",
+   "style": "1301159 Boy's Infant Road Hugger",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N277967b",
+   "brand": "Under Armour",
+   "style": "1301776 Girls Infant Rivals SuperFlex",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "H338307a",
+   "brand": "The North Face",
+   "style": "M Pro / M Summit Winter Reboot",
+   "why": "2: heading 6402.19; 3: no laces; 4: boot"
+  },
+  {
+   "id": "N305498a",
+   "brand": "Timberland PRO",
+   "style": "A1GVG Powertrain Low",
+   "why": "4: safety shoe"
+  },
+  {
+   "id": "N305498b",
+   "brand": "Timberland PRO",
+   "style": "A1S2Q Disruptor",
+   "why": "4: safety shoe"
+  },
+  {
+   "id": "N255902a",
+   "brand": "The Wet Seal, Inc.",
+   "style": "Style 90875",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N288809a",
+   "brand": "Fourstar Group",
+   "style": "64408753A",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N313551a",
+   "brand": "ISA-TRAESKO GmbH;",
+   "style": "94713 boot",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N313551b",
+   "brand": "ISA-TRAESKO GmbH;",
+   "style": "94714 boot",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N313551c",
+   "brand": "ISA-TRAESKO GmbH;",
+   "style": "94740 men's moccasin",
+   "why": "3: laces not said"
+  },
+  {
+   "id": "N313551d",
+   "brand": "ISA-TRAESKO GmbH;",
+   "style": "94739 slipper",
+   "why": "3: no laces, open toe or heel; 4: slipper"
+  },
+  {
+   "id": "N313551e",
+   "brand": "ISA-TRAESKO GmbH;",
+   "style": "94732 clog",
+   "why": "3: no laces, open toe or heel"
+  },
+  {
+   "id": "N267299a",
+   "brand": "Armani",
+   "style": "B1001",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N267299b",
+   "brand": "Armani",
+   "style": "A1001",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N313474a",
+   "brand": "Smaller Footprint LLC",
+   "style": "Rhamani sport sandal",
+   "why": "modified by H314252, which lists the same style"
+  },
+  {
+   "id": "N267438a",
+   "brand": "Harbor Footwear",
+   "style": "17760",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N255927a",
+   "brand": "Jack Lewin Associates",
+   "style": "0188",
+   "why": "3: closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N255927b",
+   "brand": "Jack Lewin Associates",
+   "style": "0186",
+   "why": "3: not for adults, closed toe and heel not said; 4: boot"
+  },
+  {
+   "id": "N327207a",
+   "brand": "HOKA",
+   "style": "Anacapa Mid GTX 1122018",
+   "why": "4: boot"
+  },
+  {
+   "id": "N313433a",
+   "brand": "Macy's",
+   "style": "SC-HEIDIE",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N320832a",
+   "brand": "Bay Brokerage Inc.",
+   "style": "ICETRAX Hex Grip Pro SG1-Hex",
+   "why": "3: no laces, open toe or heel; 4: not a shoe"
+  },
+  {
+   "id": "N320832b",
+   "brand": "Bay Brokerage Inc.",
+   "style": "ICETRAX Tungsten Grip Pro IT11-T",
+   "why": "3: no laces, open toe or heel; 4: not a shoe"
+  },
+  {
+   "id": "N320832c",
+   "brand": "Bay Brokerage Inc.",
+   "style": "ICETRAX V3 Tungsten Grip IT-V3-T",
+   "why": "3: no laces, open toe or heel; 4: not a shoe"
+  },
+  {
+   "id": "N320832d",
+   "brand": "Bay Brokerage Inc.",
+   "style": "ICETRAX V3 Hex Grip IT-V3-HEX",
+   "why": "3: no laces, open toe or heel; 4: not a shoe"
+  },
+  {
+   "id": "N320832e",
+   "brand": "Bay Brokerage Inc.",
+   "style": "ICETRAX V3 Tungsten Grip with Straps",
+   "why": "3: no laces, open toe or heel; 4: not a shoe"
+  },
+  {
+   "id": "N266631a",
+   "brand": "J.W. Hampton Jr. & Co., Inc.",
+   "style": "516817 CLIFF UL PERF",
+   "why": "replaced by N268296, which lists the same style"
+  },
+  {
+   "id": "N266631b",
+   "brand": "J.W. Hampton Jr. & Co., Inc.",
+   "style": "516848 WESLEY HI UL PERF",
+   "why": "replaced by N268296, which lists the same style"
+  },
+  {
+   "id": "N266631c",
+   "brand": "J.W. Hampton Jr. & Co., Inc.",
+   "style": "516821 JEFFREY HI CANVAS SPORT",
+   "why": "replaced by N268296, which lists the same style"
+  },
+  {
+   "id": "N327175a",
+   "brand": "III D",
+   "style": "SFD-NK",
+   "why": "2: heading 6401.92; 3: no laces; 4: boot"
+  },
+  {
+   "id": "N327175b",
+   "brand": "III D",
+   "style": "SFD-220627BF",
+   "why": "2: heading 6401.92; 3: no laces; 4: boot"
+  },
+  {
+   "id": "N327175c",
+   "brand": "III D",
+   "style": "SFD-12000324",
+   "why": "2: heading 6401.92; 3: not for adults, no laces; 4: boot"
+  },
+  {
+   "id": "N320753a",
+   "brand": "Columbia",
+   "style": "NL4858",
+   "why": "3: laces not said"
+  },
+  {
+   "id": "N334012a",
+   "brand": "Alexander Wang",
+   "style": "30423M005 Delphine Pump",
+   "why": "2: heading 6404.20; 3: no laces"
+  },
+  {
+   "id": "N313167a",
+   "brand": "Pacific Eagle USA",
+   "style": "Neoprene/Breathable Bootfoot Wader",
+   "why": "3: laces not said; 4: boot"
+  },
+  {
+   "id": "N341161b",
+   "brand": "Sam Edelman",
+   "style": "Nora/556833",
+   "why": "no list price found"
+  },
+  {
+   "id": "N267041a",
+   "brand": "Crocs",
+   "style": "202890 Chawaii Chameleons Flip K",
+   "why": "3: not for adults, no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N267087a",
+   "brand": "People Footwear",
+   "style": "NC-09 YOKO",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N327040a",
+   "brand": "Zumba",
+   "style": "Zumba Funk Slide Z1F000025",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N277253a",
+   "brand": "Skechers",
+   "style": "47917",
+   "why": "4: boot"
+  },
+  {
+   "id": "N277253b",
+   "brand": "Skechers",
+   "style": "47917 Alternate Version",
+   "why": "2: heading 6405.90; 4: boot"
+  },
+  {
+   "id": "N311012a",
+   "brand": "Vera Bradley",
+   "style": "27302 Cozy Fleece Slipper",
+   "why": "3: no laces, open toe or heel; 4: slipper"
+  },
+  {
+   "id": "N311012b",
+   "brand": "Vera Bradley",
+   "style": "27119 Teddy Fleece Slide",
+   "why": "3: no laces, open toe or heel; 4: slipper"
+  },
+  {
+   "id": "N311012c",
+   "brand": "Vera Bradley",
+   "style": "27638 Teddy Fleece Booties",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N311012d",
+   "brand": "Vera Bradley",
+   "style": "27505 Cozy Short Booties",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N318731a",
+   "brand": "Edmundo Torner CHB",
+   "style": "000215 Yesenia",
+   "why": "4: boot"
+  },
+  {
+   "id": "N339511a",
+   "brand": "TOMS",
+   "style": "Alpargata Espadrille Tomsalpdf",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N318674a",
+   "brand": "Macy's",
+   "style": "SC-Morgan",
+   "why": "2: heading 6405.90; 4: boot"
+  },
+  {
+   "id": "N260682a",
+   "brand": "Leif J. Ostberg, Incorporated",
+   "style": "B099823 AMORE II",
+   "why": "3: not for adults"
+  },
+  {
+   "id": "N263221a",
+   "brand": "People Footwear",
+   "style": "NC-05C The Senna Child",
+   "why": "3: not for adults, no laces; 4: sandal"
+  },
+  {
+   "id": "N263221b",
+   "brand": "People Footwear",
+   "style": "NC-01C The Phillips Child",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N263221c",
+   "brand": "People Footwear",
+   "style": "NC-02C The Stanley Child",
+   "why": "3: not for adults, no laces"
+  },
+  {
+   "id": "N263221d",
+   "brand": "People Footwear",
+   "style": "NC-08 The Cypress",
+   "why": "no list price found"
+  },
+  {
+   "id": "N263334a",
+   "brand": "Eddie Bauer",
+   "style": "9XX20025 Women's Sedate Sandal",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N263334b",
+   "brand": "Eddie Bauer",
+   "style": "9XX20021 Women's Bering Ballet",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N324988a",
+   "brand": "Rocky",
+   "style": "RKK0386 formed upper",
+   "why": "2: heading none given; 3: adult not said, closed toe and heel not said; 4: not a shoe"
+  },
+  {
+   "id": "N263186a",
+   "brand": "Tory Burch",
+   "style": "22148428 Delancy Printed Sneaker",
+   "why": "no list price found"
+  },
+  {
+   "id": "N318654a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "96835 Ladies Tall Rain Boots",
+   "why": "2: heading 6405.90; 3: no laces; 4: boot"
+  },
+  {
+   "id": "N318654b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "97004/97005 Ladies Bootie Slippers",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N318654c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "97002 Ladies Walking Shoe Bungee (faux laces)",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N318654d",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "97003 Ladies Memory Foam Walking Shoe Black",
+   "why": "no list price found"
+  },
+  {
+   "id": "N211280a",
+   "brand": "Diesel",
+   "style": "Contempo Dack",
+   "why": "3: closed toe and heel not said"
+  },
+  {
+   "id": "N211280b",
+   "brand": "Diesel",
+   "style": "Goodtime Malory",
+   "why": "3: closed toe and heel not said"
+  },
+  {
+   "id": "N284527a",
+   "brand": "Weyco",
+   "style": "72131 Journey II",
+   "why": "1: no single exact price; 2: heading 6401.99; 3: no laces; 4: boot"
+  },
+  {
+   "id": "N318552a",
+   "brand": "Azure",
+   "style": "Variação",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N318552b",
+   "brand": "Azure",
+   "style": "Fiver",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N318559a",
+   "brand": "Azure",
+   "style": "Brooklyn",
+   "why": "no list price found"
+  },
+  {
+   "id": "N274415a",
+   "brand": "CLA-2-64:OT:RR:NC:N3:447 / Mark Hahn/Christian Moller",
+   "style": "garden clogs (Navy, Green, Yellow)",
+   "why": "2: heading 6401.99; 3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N303539a",
+   "brand": "American Eagle",
+   "style": "0214-6917 AEO Knit Sneaker",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N310818a",
+   "brand": "Ariat",
+   "style": "P22893-001 upper",
+   "why": "2: heading 6406.10; 3: closed toe and heel not said; 4: not a shoe"
+  },
+  {
+   "id": "N310818b",
+   "brand": "Ariat",
+   "style": "P22895-001 upper",
+   "why": "2: heading 6406.10; 3: closed toe and heel not said; 4: not a shoe"
+  },
+  {
+   "id": "N310818c",
+   "brand": "Ariat",
+   "style": "P22894-001 upper",
+   "why": "2: heading 6406.10; 3: no laces, closed toe and heel not said; 4: not a shoe"
+  },
+  {
+   "id": "N310744a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "965884 Men Footbed Sandals (93316/93542)",
+   "why": "3: no laces, open toe or heel; 4: sandal"
+  },
+  {
+   "id": "N295262a",
+   "brand": "Jeanne Pierre",
+   "style": "Bootie #1",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N295262b",
+   "brand": "Jeanne Pierre",
+   "style": "Buckle Flat #1",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N284486a",
+   "brand": "International Sales Group",
+   "style": "RWFF101",
+   "why": "2: heading 6405.20; 3: no laces, open toe or heel; 4: slipper"
+  },
+  {
+   "id": "N274335a",
+   "brand": "Justin",
+   "style": "1212",
+   "why": "4: boot"
+  },
+  {
+   "id": "N274337a",
+   "brand": "Justin",
+   "style": "2119",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N211318a",
+   "brand": "JAG Footwear, Accessories & Retail Corp.",
+   "style": "ELLERY",
+   "why": "3: no laces, closed toe and heel not said"
+  },
+  {
+   "id": "N318483a",
+   "brand": "Macy's",
+   "style": "SS-Emelyy",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N318483b",
+   "brand": "Macy's",
+   "style": "SS-Allicee",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N318483c",
+   "brand": "Macy's",
+   "style": "SS-Romina",
+   "why": "4: boot"
+  },
+  {
+   "id": "N318532a",
+   "brand": "Azure",
+   "style": "Travel Jogger",
+   "why": "no list price found"
+  },
+  {
+   "id": "N310640a",
+   "brand": "DSV Air and Sea Inc.",
+   "style": "JMH0528K Boy's Camo Trapper",
+   "why": "3: not for adults, no laces; 4: slipper"
+  },
+  {
+   "id": "N310640b",
+   "brand": "DSV Air and Sea Inc.",
+   "style": "SH20375A Men's Camo Trapper",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N310670a",
+   "brand": "Under Armour",
+   "style": "3022193 UA Spotlight",
+   "why": "4: cleats or spikes"
+  },
+  {
+   "id": "N310544a",
+   "brand": "ISA-Traesko GmbH",
+   "style": "94008 Children's Light Up Shoe black/grey",
+   "why": "3: not for adults"
+  },
+  {
+   "id": "N310544b",
+   "brand": "ISA-Traesko GmbH",
+   "style": "94010 Children's Light Up Shoe pink",
+   "why": "3: not for adults"
+  },
+  {
+   "id": "N310544c",
+   "brand": "ISA-Traesko GmbH",
+   "style": "94003 Neoprene Boot",
+   "why": "2: heading 6405.90; 3: no laces; 4: boot"
+  },
+  {
+   "id": "N310544d",
+   "brand": "ISA-Traesko GmbH",
+   "style": "94004 Ladies Neoprene Boots",
+   "why": "2: heading 6405.90; 3: no laces; 4: boot"
+  },
+  {
+   "id": "N310544e",
+   "brand": "ISA-Traesko GmbH",
+   "style": "94268 Children's Insulated Rain Boots",
+   "why": "2: heading 6405.90; 3: not for adults, no laces; 4: boot"
+  },
+  {
+   "id": "N318456a",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "96670 Ladies Side Cut Out Booties",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N318456b",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "96667/96669 Ladies Side Cut Out Booties (low)",
+   "why": "3: no laces; 4: boot"
+  },
+  {
+   "id": "N318456c",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "97006 Ladies Bootie Slippers",
+   "why": "3: no laces; 4: slipper"
+  },
+  {
+   "id": "N318456d",
+   "brand": "ISA-TRAESKO GmbH",
+   "style": "96832 Ladies Rain Booties",
+   "why": "2: heading 6405.90; 3: no laces; 4: boot"
+  },
+  {
+   "id": "N339054a",
+   "brand": "Eastland",
+   "style": "ALPENGLOW 7665",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N339054b",
+   "brand": "Eastland",
+   "style": "BASECAMP 7661",
+   "why": "no list price found"
+  },
+  {
+   "id": "N339054c",
+   "brand": "Eastland",
+   "style": "UPTACAMP 7667",
+   "why": "3: no laces"
+  },
+  {
+   "id": "N324961a",
+   "brand": "L.L.Bean",
+   "style": "5705921 Active Sports Shoe",
+   "why": "3: no laces, ruling calls it a slip-on, its textile laces are not said to close the shoe"
+  },
+  {
+   "id": "N208541a",
+   "brand": "Reebok",
+   "style": "J94787 Realflex Uform Skin",
+   "why": "3: closed toe and heel not said"
+  },
+  {
+   "id": "N310389a",
+   "brand": "Western Overseas Corporation",
+   "style": "10370",
+   "why": "3: no laces, open toe or heel"
+  },
+  {
+   "id": "N310389b",
+   "brand": "Western Overseas Corporation",
+   "style": "51130",
+   "why": "3: no laces"
+  }
+ ]
+}

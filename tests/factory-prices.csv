@@ -1,0 +1,782 @@
+id,ruling,date,importer,brand,style,line,adult,laces,closed_toe_heel,kind,fob,quote,counts,why_not
+H285615a,H285615,"Nov 23, 2020","Under Armour, Inc.",Under Armour,1288065 UA W Drift RN Mineral,6404.11,yes,yes,yes,shoe,21.41,You provided an FOB value of $21.41 per pair.,yes,
+H314252a,H314252,"Oct 15, 2020",Smaller Footprint,Smaller Footprint,Rhamani sport sandal,6404.19,yes,no,no,sandal,15.71,You provided an FOB value of $15.71 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+H338307a,H338307,"Aug 28, 2025",,The North Face,M Pro / M Summit Winter Reboot,6402.19,yes,no,yes,boot,55,The FOB provided is $55 per pair.,no,2: heading 6402.19; 3: no laces; 4: boot
+N190923a,N190923,"Feb 03, 2012","J.Crew Group, Inc.",J.Crew,D192895,6403.99,yes,no,not said,shoe,53.90,"In a subsequent telephonic communication with our office, you provided an FOB value of $53.90/pair.",no,"3: no laces, closed toe and heel not said"
+N196615a,N196615,"Jan 06, 2012",Macy’s Merchandising Group,,C230C035-1,6402.91,yes,no,not said,boot,8.50,"The boot does not have a foxing or a foxing-like band, is not protective against water, oil, grease, chemicals or cold or inclement weather and has an FOB value of $8.50.",no,"3: no laces, closed toe and heel not said; 4: boot"
+N197295a,N197295,"Jan 13, 2012","Parigi Enterprises-Hartstrings, LLC",,J5406,6403.99,no,no,no,sandal,12.30,"In a subsequent telephonic communication with our office, you provided an FOB value of $12.30/pair.",no,"3: not for adults, no laces, open toe or heel; 4: sandal"
+N197875a,N197875,"Jan 17, 2012","Agra-Services Brokerage Co., Inc.",,WS762458,6402.91,yes,yes,not said,boot,10.80,The boot has neither a foxing nor a foxing-like band and is not “protective.” You provided an FOB value of $10.80/pair.,no,3: closed toe and heel not said; 4: boot
+N197878a,N197878,"Jan 13, 2012","Parigi Enterprises-Hartstrings, LLC",,H7436 ballet flat,6404.19,no,no,not said,shoe,12.70,"In a subsequent telephonic communication with our office, you provided an FOB value of $12.70/pair.",no,"3: not for adults, no laces, closed toe and heel not said"
+N198064a,N198064,"Jan 19, 2012",Euro Cargo Express,,VI - Precious,6404.20,yes,no,not said,shoe,57.50,"In a subsequent communication with our office, you provided an FOB value of $57.50/pair.",no,"2: heading 6404.20; 3: no laces, closed toe and heel not said"
+N198833a,N198833,"Jan 25, 2012",Excel International of N.Y. Corp.,,GIM1121,6402.91,yes,yes,not said,shoe,6.00,You provided an FOB value of $6.00/pair for each of these shoes.,no,3: closed toe and heel not said
+N198833b,N198833,"Jan 25, 2012",Excel International of N.Y. Corp.,,GIM1128,6402.91,yes,yes,not said,shoe,6.00,You provided an FOB value of $6.00/pair for each of these shoes.,no,3: closed toe and heel not said
+N198833c,N198833,"Jan 25, 2012",Excel International of N.Y. Corp.,,GIB1128,6402.91,no,yes,not said,shoe,6.00,You provided an FOB value of $6.00/pair for each of these shoes.,no,"3: not for adults, closed toe and heel not said"
+N198833d,N198833,"Jan 25, 2012",Excel International of N.Y. Corp.,,GIB1129,6402.91,no,yes,not said,shoe,6.00,You provided an FOB value of $6.00/pair for each of these shoes.,no,"3: not for adults, closed toe and heel not said"
+N198833e,N198833,"Jan 25, 2012",Excel International of N.Y. Corp.,,GIB1120,6402.99,no,yes,not said,shoe,6.00,You provided an FOB value of $6.00/pair for this shoe.,no,"3: not for adults, closed toe and heel not said"
+N198978a,N198978,"Jan 27, 2012",Inter-Orient Services,,2002,6402.99,yes,no,not said,shoe,2.00,You provided an FOB value of $2.00 per pair.,no,"3: no laces, closed toe and heel not said"
+N199302a,N199302,"Jan 27, 2012",Macy’s Merchandising Group,,Mansi,6405.90,yes,no,no,shoe,12.50,The shoe features a non-removable ankle strap and has an FOB value of $12.50/pair.,no,"2: heading 6405.90; 3: no laces, open toe or heel"
+N200135a,N200135,"Jan 31, 2012","John L.G. Sharko, CHB",Kodiak-Terra,Quadair Strike,6404.19,not said,yes,yes,safety shoe,26.40,You provided an FOB value of $26.40/pair.,no,3: adult not said; 4: safety shoe
+N200257a,N200257,"Feb 03, 2012",Adidas,Adidas,V20965,6402.99,no,no,yes,shoe,7.00,You provided an FOB value of $7.00 per pair.,no,"3: not for adults, no laces"
+N200257b,N200257,"Feb 03, 2012",Adidas,Adidas,V22345,6405.10,no,no,yes,shoe,7.50,You provided an FOB value of $7.50 per pair for each shoe.,no,"2: heading 6405.10; 3: not for adults, no laces"
+N200257c,N200257,"Feb 03, 2012",Adidas,Adidas,V22346,6405.10,no,no,yes,shoe,7.50,You provided an FOB value of $7.50 per pair for each shoe.,no,"2: heading 6405.10; 3: not for adults, no laces"
+N200261a,N200261,"Feb 03, 2012",Adidas,Adidas,G62247,6404.19,yes,no,not said,shoe,18.72,You provided an FOB value of $18.72/pair.,no,"3: no laces, closed toe and heel not said"
+N200452a,N200452,"Feb 07, 2012","Steve Madden, Ltd.",Steve Madden,GEMINI-P,6402.91,yes,yes,not said,boot,11.25,The boot has neither a foxing nor a foxing-like band and is not “protective.” You provided an FOB value of $11.25/pair.,no,3: closed toe and heel not said; 4: boot
+N200652a,N200652,"Feb 10, 2012",Native Shoes,Native,GLM06J Fitzsimmons Junior,6402.91,no,yes,not said,shoe,7.50,You provided an FOB value of $7.50/pair.,no,"3: not for adults, closed toe and heel not said"
+N200815a,N200815,"Feb 15, 2012","Taylor Made Golf Company, Inc.",TaylorMade,671943,6402.99,yes,yes,not said,shoe,23.00,The sample is a lace-up “athletic” style shoe that does not cover the ankle and has an FOB value of $23.00.,no,3: closed toe and heel not said
+N201502a,N201502,"Feb 17, 2012",Macy’s Merchandising Group,,Textile Boot,6404.19,yes,not said,not said,boot,13.50,You provided an FOB value of $13.50 per pair.,no,"3: laces not said, closed toe and heel not said; 4: boot"
+N206281a,N206281,"Mar 27, 2012","Panalpina, Inc.",,L302,6404.19,not said,no,yes,slipper,31.00,"When converted into U.S. dollars, the FOB value is $31.00 per/pair.",no,"3: adult not said, no laces; 4: slipper"
+N207479a,N207479,"Mar 27, 2012","Ragg Importing Company Inc. 1710 E. Monticello Ct. Ontario, Canada 91761",,RG3165 The Stacey,6404.19,no,no,not said,shoe,6.99,You provided an FOB value of $6.99/pair.,no,"3: not for adults, no laces, closed toe and heel not said"
+N207495a,N207495,"Mar 22, 2012","Ragg Importing Company, Inc.",,RG3174 The Mindy,6402.91,no,yes,not said,boot,5.56,The boot is not “protective.” You provided an FOB value of $5.56/pair.,no,"3: not for adults, closed toe and heel not said; 4: boot"
+N207495b,N207495,"Mar 22, 2012","Ragg Importing Company, Inc.",,RG3169 The Loni,6404.19,no,no,not said,boot,5.70,You provided an FOB value of $5.70/pair.,no,"3: not for adults, no laces, closed toe and heel not said; 4: boot"
+N207495c,N207495,"Mar 22, 2012","Ragg Importing Company, Inc.",,RG3175 The Michelle,6404.19,no,no,not said,boot,8.05,You provided an FOB value of $8.05/pair.,no,"3: not for adults, no laces, closed toe and heel not said; 4: boot"
+N208541a,N208541,"Apr 04, 2012","Adidas Group 1895 JW Foster Blvd. Canton, MA 02021",Reebok,J94787 Realflex Uform Skin,6404.11,yes,yes,not said,shoe,21.70,You provided an FOB value of $21.70/pair.,no,3: closed toe and heel not said
+N211280a,N211280,"Apr 20, 2012","Diesel USA, Inc. 220 West 19th Street, 3rd Flr.",Diesel,Contempo Dack,6404.19,yes,yes,not said,shoe,34.70,You provided an FOB value of $34.70/pair.,no,3: closed toe and heel not said
+N211280b,N211280,"Apr 20, 2012","Diesel USA, Inc. 220 West 19th Street, 3rd Flr.",Diesel,Goodtime Malory,6404.19,yes,yes,not said,shoe,24.00,You provided an FOB value of $24.00/pair.,no,3: closed toe and heel not said
+N211318a,N211318,"Apr 12, 2012","JAG Footwear, Accessories & Retail Corp.",,ELLERY,6404.19,yes,no,not said,shoe,8.50,You provided an FOB value of $8.50/pair.,no,"3: no laces, closed toe and heel not said"
+N212799a,N212799,"May 02, 2012","Agra-Services Brokerage Co., Inc.",,infant slipper sock,6404.19,no,not said,not said,slipper,8.00,You provided an FOB value of $8.00.,no,"3: not for adults, laces not said, closed toe and heel not said; 4: slipper"
+N212839a,N212839,"May 04, 2012","Adidas Group 1895 JW Foster Blvd. Canton, MA 02021",Reebok,J90279 ZigMaze,6402.99,yes,yes,not said,shoe,24.00,You provided an FOB value of $24/pair.,no,3: closed toe and heel not said
+N234557a,N234557,"Nov 16, 2012","Michael R. Spano & Co., Inc.",Aerosoles,W4376-02 Rock Solid,6402.99,yes,no,yes,shoe,12.00,The shoe is not “protective.” You provided an FOB value of $12.00/pair and over $12.00/pair for shoes with a wide width.,no,3: no laces
+N234557b,N234557,"Nov 16, 2012","Michael R. Spano & Co., Inc.",Aerosoles,W4372-01 Summ...,6404.19,yes,no,yes,shoe,12.00,You provided an FOB value of $12.00/pair and over $12.00/pair for shoes with a wide width.,no,3: no laces
+N235615a,N235615,"Feb 11, 2013","Export USA New York, Corp.",Seac,67900 Basic HD,6404.19,yes,not said,not said,boot,6.50,You contend that the boot is not “waterproof” and has an FOB value of $6.50/pair.,no,"3: laces not said, closed toe and heel not said; 4: boot"
+N252366a,N252366,"May 07, 2014",Jack Lewin Associates TCM International,,140327,6404.11,yes,yes,not said,shoe,4.00,You provided an FOB cost of $4.00 per pair.,no,3: closed toe and heel not said
+N253503a,N253503,"Jun 13, 2014",Jack Lewin Associates TCM International,,ISA-017,6402.99,yes,no,no,sandal,3.00,The FOB value is $3.00/pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N253503b,N253503,"Jun 13, 2014",Jack Lewin Associates TCM International,,ISA-016,6402.99,yes,no,not said,shoe,6.00,The FOB value is $6.00/pair.,no,"3: no laces, closed toe and heel not said"
+N253503c,N253503,"Jun 13, 2014",Jack Lewin Associates TCM International,,ISA-008,6403.91,yes,yes,not said,boot,7.00,The FOB value is $7.00/pair.,no,3: closed toe and heel not said; 4: boot
+N253503d,N253503,"Jun 13, 2014",Jack Lewin Associates TCM International,,ISA-013,6403.99,yes,no,no,sandal,5.00,The FOB value is $5.00/pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N253503e,N253503,"Jun 13, 2014",Jack Lewin Associates TCM International,,ISA-015,6403.99,yes,no,not said,shoe,8.00,The FOB value is $8.00/pair.,no,"3: no laces, closed toe and heel not said"
+N253511a,N253511,"Jun 13, 2014",Jack Lewin Associates,,ISA-007,6402.99,yes,not said,yes,shoe,6,You provided an FOB value of $6/pair.,no,3: laces not said
+N253511b,N253511,"Jun 13, 2014",Jack Lewin Associates,,ISA-012,6402.99,no,no,not said,shoe,4,You provided an FOB value of $4/pair.,no,"3: not for adults, no laces, closed toe and heel not said"
+N253511c,N253511,"Jun 13, 2014",Jack Lewin Associates,,ISA-011,6402.99,yes,not said,not said,shoe,7,You provided an FOB value of $7/pair.,no,"3: laces not said, closed toe and heel not said"
+N253511d,N253511,"Jun 13, 2014",Jack Lewin Associates,,ISA-020,6403.99,yes,not said,yes,shoe,12,"rn over, or in lieu of, other footwear as a protection against water, oil, grease or chemicals, or cold or inclement weather; valued over $6.50 but not over $12/pair: other: for women. The rate of dut",no,3: laces not said
+N253511e,N253511,"Jun 13, 2014",Jack Lewin Associates,,ISA-001,6403.99,yes,not said,not said,shoe,8,You provided an FOB value of $8 per pair.,no,"3: laces not said, closed toe and heel not said"
+N254616a,N254616,"Jul 07, 2014",Jack Lewin Associates,,ISA-021,6402.99,no,yes,yes,shoe,5,You provided an FOB value of $5/pair.,no,3: not for adults
+N254616b,N254616,"Jul 07, 2014",Jack Lewin Associates,,ISA-027,6402.99,no,not said,not said,shoe,4,You provided an FOB value of $4/pair.,no,"3: not for adults, laces not said, closed toe and heel not said"
+N254616c,N254616,"Jul 07, 2014",Jack Lewin Associates,,ISA-022,6404.19,no,no,not said,boot,5,You provided an FOB value of $5/pair.,no,"3: not for adults, no laces, closed toe and heel not said; 4: boot"
+N254616d,N254616,"Jul 07, 2014",Jack Lewin Associates,,ISA-023,6404.19,no,no,not said,boot,5,You provided an FOB value of $5/pair.,no,"3: not for adults, no laces, closed toe and heel not said; 4: boot"
+N254617a,N254617,"Jul 17, 2014",Jack Lewin Associates,,ISA-014,6402.99,yes,yes,not said,shoe,7,You provided an FOB value at $7/pair.,no,3: closed toe and heel not said
+N254617b,N254617,"Jul 17, 2014",Jack Lewin Associates,,ISA-011,6403.91,yes,yes,not said,boot,14,You provided an FOB value of $14/pair.,no,3: closed toe and heel not said; 4: boot
+N254617c,N254617,"Jul 17, 2014",Jack Lewin Associates,,ISA-013,6404.11,yes,not said,not said,shoe,7,You provided an FOB value at $7/pair.,no,"3: laces not said, closed toe and heel not said"
+N254618a,N254618,"Jul 03, 2014",Jack Lewin Associates,,ISA-020,6402.99,yes,yes,not said,shoe,8,You provided an FOB value of $8/pair.,no,3: closed toe and heel not said
+N254618b,N254618,"Jul 03, 2014",Jack Lewin Associates,,ISA-017,6403.91,yes,not said,yes,shoe,104,You provided an FOB value of $104/pair.,no,3: laces not said
+N254618c,N254618,"Jul 03, 2014",Jack Lewin Associates,,ISA-025,6403.99,yes,yes,not said,shoe,8,You provided an FOB value of $8/pair.,no,3: closed toe and heel not said
+N254618d,N254618,"Jul 03, 2014",Jack Lewin Associates,,ISA-026,6403.99,yes,no,no,shoe,6,You provided an FOB value of $6/pair.,no,"3: no laces, open toe or heel"
+N255031a,N255031,"Jul 17, 2014","World Exchange, Inc.",Cobian,CAM14 Cambria,6402.99,yes,no,not said,shoe,10.00,The shoe does not have a foxing or a foxing-like band and is not “protective.” You provided an FOB value of $10.00 per pair.,no,"3: no laces, closed toe and heel not said"
+N255244a,N255244,"Jul 17, 2014","Koling Enterprises, LLC",,Cool Aqua Star,6402.99,no,yes,yes,shoe,1.38,It does not have a foxing or a foxing-like band and is not “protective.” You provided a FOB value of $1.38 per pair.,no,3: not for adults
+N255902a,N255902,"Aug 28, 2014","The Wet Seal, Inc.",,Style 90875,6404.19,yes,no,no,sandal,3.10,You state that this sandal will be valued at $3.10 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N255927a,N255927,"Aug 18, 2014",Jack Lewin Associates,,0188,6402.91,yes,yes,not said,boot,9.00,You provided a FOB value of $9.00 per pair.,no,3: closed toe and heel not said; 4: boot
+N255927b,N255927,"Aug 18, 2014",Jack Lewin Associates,,0186,6403.91,no,yes,not said,boot,6.00,You provided a FOB value of $6.00 per pair.,no,"3: not for adults, closed toe and heel not said; 4: boot"
+N256935a,N256935,"Sep 12, 2014",Capezio Ballet Makers,Capezio,Capezio Jazz 51,6404.20,not said,no,not said,shoe,7.93,You provided an FOB value of $7.93 per pair.,no,"2: heading 6404.20; 3: adult not said, no laces, closed toe and heel not said"
+N258515a,N258515,"Nov 06, 2014",Carmichael International Service,,W191742T Women's jogger,6405.20,yes,yes,yes,shoe,2.85,The FOB value is $2.85 per pair.,no,2: heading 6405.20
+N258664a,N258664,"Nov 12, 2014",People Footwear,People Footwear,NC-08 The Puffy,6404.19,yes,yes,yes,shoe,15.00,It has a foxing like band and a FOB value of $15.00 per pair.,yes,
+N259441a,N259441,"Dec 22, 2014",Capezio Ballet Makers,Capezio,CG05 Capezio Jazz,6404.19,not said,no,not said,shoe,7.50,You provided an FOB value of $7.50 per pair.,no,"3: adult not said, no laces, closed toe and heel not said"
+N259787a,N259787,"Dec 23, 2014",Rite Aid Corporation,,9035080 Women's Woven Sandal,6404.19,yes,no,no,sandal,2.37,You provided a FOB value of $2.37 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N260053a,N260053,"Dec 22, 2014","Brenda Bodnar / Nine West Holding, Inc.",Nine West,Widow,6403.59,yes,no,no,sandal,14.80,You provided a FOB value of $14.80 per pair.,no,"2: heading 6403.59; 3: no laces, open toe or heel; 4: sandal"
+N260682a,N260682,"Apr 24, 2015","Leif J. Ostberg, Incorporated",,B099823 AMORE II,6404.11,no,yes,yes,shoe,6.95,You provided an FOB value of $6.95 per pair.,no,3: not for adults
+N261025a,N261025,"Feb 12, 2015",Payless Shoe Source Worldwide,AEM,149798 AEM HARBOR GRY,6404.11,yes,yes,yes,shoe,6.08,You provided an FOB value of $6.08 per pair.,yes,
+N261068a,N261068,"Feb 02, 2015","Nine West Holdings, Inc.",Nine West,Rukkus,6403.99,yes,yes,yes,shoe,17.75,The shoe has a foxing or foxing like band and you provided a FOB value of $17.75 per pair.,yes,
+N261070a,N261070,"Jan 30, 2015","Nine West Holdings, Inc.",Nine West,Limbo3,6402.99,yes,yes,yes,shoe,15.58,There is a foxing or foxing like band and you provided a FOB value of $15.58 per pair.,yes,
+N261860a,N261860,"Mar 19, 2015",Tsuyoshima Int’l Co. Ltd.,,T6E8123,6404.19,no,no,not said,boot,3.50,You provided a FOB value of $3.50 per pair.,no,"3: not for adults, no laces, closed toe and heel not said; 4: boot"
+N261913a,N261913,"Mar 03, 2015",Aloha Custom Services,Omni Cheer,S1541 ION,6402.99,yes,yes,not said,shoe,10.00,You state that the shoes are to be sold as “cheerleading” shoes and have FOB values of $10.00 per pair.,no,3: closed toe and heel not said
+N261913b,N261913,"Mar 03, 2015",Aloha Custom Services,Omni Cheer,S1542 CHASSE STAR II,6402.99,yes,yes,not said,shoe,10.00,You state that the shoes are to be sold as “cheerleading” shoes and have FOB values of $10.00 per pair.,no,3: closed toe and heel not said
+N261968a,N261968,"Mar 23, 2015",Union Way Corp.,,SH17986-IL Rain boots,6401.92,yes,no,not said,boot,6.00,You provided a FOB value of $6.00 per pair.,no,"2: heading 6401.92; 3: no laces, closed toe and heel not said; 4: boot"
+N261968b,N261968,"Mar 23, 2015",Union Way Corp.,,454271 Twin Gore Cement,6402.99,not said,no,not said,shoe,4.50,The shoe does have foxing and foxing like band but is not “protective.” You provided a FOB value of $4.50 per pair.,no,"3: adult not said, no laces, closed toe and heel not said"
+N262369a,N262369,"Mar 25, 2015",Import Commodity Group Ltd.,,51148404 Lucia Lace Flat Espadrille,6405.20,yes,no,not said,shoe,26.90,You provided a FOB value of $26.90 per pair.,no,"2: heading 6405.20; 3: no laces, closed toe and heel not said"
+N262372a,N262372,"Mar 24, 2015",Crocs Inc.,Crocs,202368 Swiftwater Leather Clog,6403.99,yes,no,no,shoe,18.00,You provided a FOB value of $18.00 per pair.,no,"3: no laces, open toe or heel"
+N262820a,N262820,"Mar 25, 2015",Crocs Inc.,Crocs,201118 Crocs Duet Sport Mesh-Slip-on GS,6404.19,no,no,not said,shoe,10.00,You provided an estimated FOB value of $10.00 per pair.,no,"3: not for adults, no laces, closed toe and heel not said"
+N263186a,N263186,"Apr 21, 2015",Import Commodity Group,Tory Burch,22148428 Delancy Printed Sneaker,6404.11,yes,yes,yes,shoe,37.35,You provided an FOB value of $37.35 per pair.,yes,
+N263221a,N263221,"Apr 23, 2015",People Footwear,People Footwear,NC-05C The Senna Child,6402.99,no,no,yes,sandal,4.89,You provided an FOB value of $4.89 per pair.,no,"3: not for adults, no laces; 4: sandal"
+N263221b,N263221,"Apr 23, 2015",People Footwear,People Footwear,NC-01C The Phillips Child,6404.19,no,no,yes,shoe,8.27,"The shoes feature elastic faux laces, have a foxing or foxing-like band, and are not “protective.” You provided an FOB value of $8.27 per pair for style # NC-01C and $8.32 per pair for style # NC-02C.",no,"3: not for adults, no laces"
+N263221c,N263221,"Apr 23, 2015",People Footwear,People Footwear,NC-02C The Stanley Child,6404.19,no,no,yes,shoe,8.32,"The shoes feature elastic faux laces, have a foxing or foxing-like band, and are not “protective.” You provided an FOB value of $8.27 per pair for style # NC-01C and $8.32 per pair for style # NC-02C.",no,"3: not for adults, no laces"
+N263221d,N263221,"Apr 23, 2015",People Footwear,People Footwear,NC-08 The Cypress,6404.11,yes,yes,yes,shoe,14.89,The shoe has a foxing or foxing-like band and is not “protective.” You provided an FOB value of $14.89 per pair.,yes,
+N263334a,N263334,"Apr 23, 2015",Eddie Bauer,Eddie Bauer,9XX20025 Women's Sedate Sandal,6404.19,yes,no,no,sandal,7.42,You provided an FOB value of $7.42 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N263334b,N263334,"Apr 23, 2015",Eddie Bauer,Eddie Bauer,9XX20021 Women's Bering Ballet,6404.19,yes,no,yes,shoe,16.07,You provided an FOB value of $16.07 per pair.,no,3: no laces
+N263940a,N263940,"May 01, 2015",Carmichael International Service,,Belize,6402.99,yes,yes,no,sandal,16.45,The sandal does not have a foxing or a foxing-like band and is not “protective.” You provided an FOB value of $16.45 per pair.,no,3: open toe or heel; 4: sandal
+N264140a,N264140,"May 18, 2015",Camuto Group,,0001 Women's Rainboot,6405.90,yes,no,not said,boot,24,You provided an FOB value of $24 per pair.,no,"2: heading 6405.90; 3: no laces, closed toe and heel not said; 4: boot"
+N264393a,N264393,"May 21, 2015",Converse Inc.,Converse,G17489-CT756U-15F02 CT AS Tekoa,6402.91,yes,yes,yes,boot,12.01,There is a foxing band and you provide an FOB value of $12.01 per pair.,no,4: boot
+N264684a,N264684,"Jun 04, 2015","Skechers, USA",Skechers,Little Ballerina,6402.99,no,yes,yes,shoe,11.35,You provided a FOB value of $11.35 per pair.,no,3: not for adults
+N265349a,N265349,"Jun 16, 2015","Nanette L. DeSanto / H.H. Brown Shoe Co., Inc.",H.H. Brown,FS1279-13 Faye,6402.91,yes,no,not said,boot,13.50,The boot does not have a foxing or a foxing-like band and is not “protective.” You provided a FOB value of $13.50 per pair.,no,"3: no laces, closed toe and heel not said; 4: boot"
+N265736a,N265736,"Jul 14, 2015",Jack Lewin Associates,,number six,6404.11,yes,yes,yes,shoe,4.50,You provided an FOB value of $4.50 per pair.,yes,
+N265736b,N265736,"Jul 14, 2015",Jack Lewin Associates,,number five,6404.19,yes,no,yes,shoe,4.00,You provided an FOB value of $4.00 per pair.,no,3: no laces
+N265819a,N265819,"Jul 10, 2015",CJCHT,,GTUB26DP005 Toddler sandal,6402.99,no,no,no,sandal,2.00,The sandal does not have a foxing or a foxing-like band and is not “protective.” You provided an FOB value of $2.00 per pair.,no,"3: not for adults, no laces, open toe or heel; 4: sandal"
+N265944a,N265944,"Jul 21, 2015",Carmichael International Service,Shoedazzle,JF-247,6402.91,yes,yes,yes,boot,11.00,You provided a FOB value of $11.00 per pair.,no,4: boot
+N265944b,N265944,"Jul 21, 2015",Carmichael International Service,Shoedazzle,Makenna,6404.19,yes,yes,yes,boot,12,You provided a FOB value of $12 per pair.,no,4: boot
+N265944c,N265944,"Jul 21, 2015",Carmichael International Service,Shoedazzle,493801-03A,6404.19,yes,no,yes,shoe,12.50,"The shoe is 10 percent or more, by weight, of rubber or plastics, does not have a foxing or foxing-like band, and is not “protective.” You provided an FOB value of $12.50 per pair.",no,3: no laces
+N265979a,N265979,"Jul 20, 2015","C-Air Int’l, Inc.",The Walking Company,EM1806 Equos,6403.99,yes,yes,no,sandal,26.15,You provided a FOB value of $26.15.,no,3: open toe or heel; 4: sandal
+N265981a,N265981,"Jul 20, 2015",The American Companies,,CRFG-SL slippers,6405.20,yes,no,no,slipper,3.20,You provided a FOB value of $3.20 per pair.,no,"2: heading 6405.20; 3: no laces, open toe or heel; 4: slipper"
+N266188a,N266188,"Jul 27, 2015",Import Commodity Group Ltd.,Tory Burch,Kimble,6404.19,yes,no,not said,shoe,30.00,You provided a FOB value of $30.00 per pair.,no,"3: no laces, closed toe and heel not said"
+N266300a,N266300,"Jul 20, 2015",People Footwear Inc.,People Footwear,NC-10 Rio,6402.99,yes,no,yes,shoe,6.95,You provided an FOB value of $6.95 per pair for the “Rio” (NC-10) and $5.40 for the “Charlie” (NC-11C).,no,3: no laces
+N266300b,N266300,"Jul 20, 2015",People Footwear Inc.,People Footwear,NC-11C Charlie,6402.99,yes,no,yes,shoe,5.40,You provided an FOB value of $6.95 per pair for the “Rio” (NC-10) and $5.40 for the “Charlie” (NC-11C).,no,3: no laces
+N266300c,N266300,"Jul 20, 2015",People Footwear Inc.,People Footwear,NC-01H Phillips High,6404.11,yes,yes,yes,shoe,15.98,You provided an FOB value of $15.98 per pair.,yes,
+N266630a,N266630,"Jul 23, 2015","J.W. Hampton Jr. & Co., Inc.",,516838 Banks UL,6402.91,yes,yes,yes,shoe,6.40,"An FOB value of $6.40 per pair, for both styles, was provided.",yes,
+N266630b,N266630,"Jul 23, 2015","J.W. Hampton Jr. & Co., Inc.",,516846 Cody UL,6402.91,yes,yes,yes,shoe,6.40,"An FOB value of $6.40 per pair, for both styles, was provided.",yes,
+N266631a,N266631,"Aug 13, 2015","J.W. Hampton Jr. & Co., Inc.",,516817 CLIFF UL PERF,6402.91,yes,yes,yes,shoe,6.40,You provided an FOB value of $6.40 for each pair.,no,"replaced by N268296, which lists the same style"
+N266631b,N266631,"Aug 13, 2015","J.W. Hampton Jr. & Co., Inc.",,516848 WESLEY HI UL PERF,6402.91,yes,yes,yes,shoe,6.40,You provided an FOB value of $6.40 for each pair.,no,"replaced by N268296, which lists the same style"
+N266631c,N266631,"Aug 13, 2015","J.W. Hampton Jr. & Co., Inc.",,516821 JEFFREY HI CANVAS SPORT,6404.11,yes,yes,yes,shoe,6.40,You provided an FOB value of $6.40 for each pair.,no,"replaced by N268296, which lists the same style"
+N266632a,N266632,"Jul 22, 2015",CJCHT 602 NW B Street,,WMOP1570002,6404.19,yes,no,no,sandal,2.00,You provided an FOB value of $2.00 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N266633a,N266633,"Jul 30, 2015",CJCHT 602 NW B Street,,WMOP1570004,6404.19,yes,no,no,sandal,5.00,You provided an FOB value of $5.00 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N266869a,N266869,"Jul 31, 2015",CJCHT 602 NW B Street,,WMFG26DP008,6404.19,yes,no,yes,shoe,6.00,You provided an FOB value of $6.00 per pair.,no,3: no laces
+N267041a,N267041,"Aug 05, 2015",Crocs,Crocs,202890 Chawaii Chameleons Flip K,6402.99,no,no,no,sandal,5.00,You provided an FOB value of $5.00 per pair.,no,"3: not for adults, no laces, open toe or heel; 4: sandal"
+N267087a,N267087,"Aug 05, 2015",People Footwear Inc.,People Footwear,NC-09 YOKO,6402.99,yes,no,no,sandal,4.99,You provided an FOB value of $4.99 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N267298a,N267298,"Aug 31, 2015","Under Armour, Inc.",Under Armour,footwear uppers,6406.10,not said,not said,not said,not a shoe,24.87,You provided an FOB value of $24.87/pair for the imported products.,no,"2: heading 6406.10; 3: adult not said, laces not said, closed toe and heel not said; 4: not a shoe"
+N267299a,N267299,"Aug 21, 2015",Air Sea Customs Services Inc.,Armani,B1001,6404.19,yes,no,yes,shoe,6.20,You provided an FOB value of $6.20 per pair.,no,3: no laces
+N267299b,N267299,"Aug 21, 2015",Air Sea Customs Services Inc.,Armani,A1001,6404.19,yes,no,yes,shoe,5.96,You provided an FOB value of $5.96 per pair.,no,3: no laces
+N267438a,N267438,"Aug 20, 2015",Euro Cargo Express,Harbor Footwear,17760,6402.99,yes,no,yes,shoe,12.60,The shoe does not have a foxing or a foxing-like band and is not “protective.” You provided an FOB value of $12.60 per pair.,no,3: no laces
+N268276a,N268276,"Sep 15, 2015",ISA-TRAESKO,,Article # 1,6404.19,no,not said,yes,shoe,4.50,The shoe does not have a foxing or foxing-like band and is not “protective.” You provided an FOB value of $4.50 per pair.,no,"3: not for adults, laces not said"
+N268276b,N268276,"Sep 15, 2015",ISA-TRAESKO,,Article # 4,6404.19,yes,no,yes,shoe,2.50,The shoe does have a foxing or foxing-like band and is not “protective.” You provided an FOB value of $2.50 per pair.,no,3: no laces
+N268276c,N268276,"Sep 15, 2015",ISA-TRAESKO,,Article # 2,6404.19,yes,no,yes,shoe,5.00,You provided an FOB value of $5.00 per pair.,no,3: no laces
+N268276d,N268276,"Sep 15, 2015",ISA-TRAESKO,,Article # 3,6404.19,yes,not said,yes,shoe,5.50,You provided an FOB value of $5.50 per pair.,no,3: laces not said
+N268296a,N268296,"Sep 03, 2015","J.W. Hampton Jr. & Co., Inc.",,516817 CLIFF UL PERF,6402.91,yes,yes,yes,shoe,6.40,You provided an FOB value of $6.40 for each pair.,yes,
+N268296b,N268296,"Sep 03, 2015","J.W. Hampton Jr. & Co., Inc.",,516848 WESLEY HI UL PERF,6402.91,yes,yes,yes,shoe,6.40,You provided an FOB value of $6.40 for each pair.,yes,
+N268296c,N268296,"Sep 03, 2015","J.W. Hampton Jr. & Co., Inc.",,516821 JEFFREY HI CANVAS SPORT,6404.11,yes,yes,yes,shoe,6.40,You provided an FOB value of $6.40 for each pair.,yes,
+N269594a,N269594,"Oct 22, 2015",Ocean State Jobbers,,WAVE15M,6404.19,yes,no,yes,shoe,3.35,You provided an FOB value of $3.35 per pair.,no,3: no laces
+N269594b,N269594,"Oct 22, 2015",Ocean State Jobbers,,SOAK,6404.19,yes,yes,yes,shoe,4.50,You provided an FOB value of $4.50 per pair.,yes,
+N269594c,N269594,"Oct 22, 2015",Ocean State Jobbers,,3TBarefoot,6404.19,yes,yes,yes,shoe,14.00,You provided an FOB value of $14.00 per pair.,yes,
+N270081a,N270081,"Nov 13, 2015","QS Wholesale, Inc.",,AQYS700018,6402.91,yes,yes,yes,shoe,21.46,You provided an FOB value of $21.46 per pair.,no,"replaced by N271428, which lists the same style"
+N270212a,N270212,"Nov 13, 2015",Munro & Company Inc.,Munro,IDEAL,6402.99,yes,no,no,sandal,26.76,The sandal does not have a foxing or foxing-like band and is not “protective.” You provided an FOB value of $26.76 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N270804a,N270804,"Dec 14, 2015",Import Commodity Group Ltd.,,51158793 Rhea,6403.99,yes,yes,yes,shoe,46.00,You provided an FOB value of $46.00 per pair.,no,"replaced by N271722, which lists the same style"
+N271046a,N271046,"Dec 14, 2015",Delmar International Inc.,Meg Joy,Saxon Equileather paddock boot (women's),6402.91,yes,no,yes,boot,10.73,The boot does not have a foxing or a foxing-like band nor is it “protective.” You provided an FOB value of $10.73 per pair.,no,3: no laces; 4: boot
+N271302a,N271302,"Dec 16, 2015",ISA- Traesko,,Artikel 1 Ladies sportshoe,6404.11,yes,yes,yes,shoe,9,You provided an FOB value of $9 per pair.,yes,
+N271428a,N271428,"Jan 13, 2016","QS Wholesale, Inc.",Quiksilver,AQYS700018,6402.91,yes,yes,yes,shoe,21.46,You provided an FOB value of $21.46 per pair.,yes,
+N271722a,N271722,"Jan 15, 2016","Import Commodity Group, Ltd.",Tory Burch,51158793 Rhea,6404.19,yes,yes,yes,shoe,46.00,You provided an FOB value of $46.00 per pair.,yes,
+N271942a,N271942,"Feb 10, 2016",ISA- Traesko GmbH,,Article 4 Kids Boat Shoe,6402.99,no,yes,yes,shoe,5.99,The shoe does not have a foxing or a foxing-like band and is not “protective.” You provided an FOB value of $5.99 per pair.,no,3: not for adults
+N271942b,N271942,"Feb 10, 2016",ISA- Traesko GmbH,,Article 3 Ladies Fitness Trainer,6404.11,yes,yes,yes,shoe,10.69,You provided an FOB value of $10.69 per pair.,yes,
+N272185a,N272185,"Feb 10, 2016","Kohl’s Department Stores, Inc.",Kohl's,MDSOPRANO,6404.19,yes,yes,yes,boot,12.54,You provided an FOB value of $12.54 per pair.,no,4: boot
+N272455a,N272455,"Feb 24, 2016","People Footwear (Canada), Inc.",People Footwear,NC04V3 The Lennon Chiller,6404.19,yes,no,no,sandal,10.75,You provided an FOB value of $10.75 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N272488a,N272488,"Feb 12, 2016",CJCHT,,WMUB46DP045,6402.91,yes,no,yes,boot,10.15,You provided an FOB value of $10.15 per pair.,no,3: no laces; 4: boot
+N272489a,N272489,"Mar 02, 2016",Total Freight Logistics International,,25347 boot upper,6406.10,not said,not said,no,not a shoe,19.36,You provided an FOB value of $19.36 per pair.,no,"2: heading 6406.10; 3: adult not said, laces not said, open toe or heel; 4: not a shoe"
+N272489b,N272489,"Mar 02, 2016",Total Freight Logistics International,,23708 running shoe upper,6406.10,not said,not said,no,not a shoe,7.14,You provided an FOB value of $7.14 per pair.,no,"2: heading 6406.10; 3: adult not said, laces not said, open toe or heel; 4: not a shoe"
+N272489c,N272489,"Mar 02, 2016",Total Freight Logistics International,,24331 boot upper,6406.10,not said,not said,no,not a shoe,21.53,You provided an FOB value of $ 21.53 per pair.,no,"2: heading 6406.10; 3: adult not said, laces not said, open toe or heel; 4: not a shoe"
+N272521a,N272521,"Mar 01, 2016",International Sales Group,,Hale TS-101,6405.20,yes,no,no,slipper,0.95,You provided an FOB value of $0.95 per pair.,no,"2: heading 6405.20; 3: no laces, open toe or heel; 4: slipper"
+N272522a,N272522,"Mar 01, 2016",CJCHT,,PW6144W,6404.19,yes,yes,yes,boot,9.50,You provided an FOB value of $9.50 per pair.,no,4: boot
+N272895a,N272895,"Mar 10, 2016",Crocs,Crocs,204211 Classic Mammoth Luxe Clog,6404.19,yes,no,no,shoe,14.08,You provided an FOB value of $14.08 per pair.,no,"3: no laces, open toe or heel"
+N273194a,N273194,"Mar 21, 2016",ISA-TRAESKO GmbH,,Article # 11,6401.92,no,no,yes,boot,3,You provided an FOB value of $3 per pair.,no,"2: heading 6401.92; 3: not for adults, no laces; 4: boot"
+N273194b,N273194,"Mar 21, 2016",ISA-TRAESKO GmbH,,Article # 13,6402.99,no,yes,yes,shoe,5.50,You provided an FOB value of $5.50 per pair.,no,3: not for adults
+N273194c,N273194,"Mar 21, 2016",ISA-TRAESKO GmbH,,Article # 14,6403.99,no,yes,yes,shoe,6,You provided an FOB value of $6 per pair.,no,3: not for adults
+N273194d,N273194,"Mar 21, 2016",ISA-TRAESKO GmbH,,Article # 1,6404.11,no,no,yes,shoe,4,You provided an FOB value of $4 per pair.,no,"3: not for adults, no laces"
+N273194e,N273194,"Mar 21, 2016",ISA-TRAESKO GmbH,,Article # 12,6404.19,no,no,yes,boot,5.70,You provided an FOB value of $5.70 per pair.,no,"3: not for adults, no laces; 4: boot"
+N273406a,N273406,"Mar 22, 2016",People Footwear,People Footwear,NC-20 Jasper,6404.19,yes,yes,yes,boot,22,You provided an FOB value of $22 per pair.,no,4: boot
+N274335a,N274335,"Apr 12, 2016","Justin Brands, Inc.",Justin,1212,6403.91,yes,yes,yes,boot,80.00,You provided an FOB value of $80.00 per pair.,no,4: boot
+N274337a,N274337,"Apr 12, 2016","Justin Brands, Inc.",Justin,2119,6403.91,yes,no,yes,boot,60.00,You provided an FOB value of $60.00 per pair.,no,3: no laces; 4: boot
+N274415a,N274415,"Apr 18, 2016",CLA-2-64:OT:RR:NC:N3:447 / Mark Hahn/Christian Moller,,"garden clogs (Navy, Green, Yellow)",6401.99,yes,no,no,sandal,3,You provided FOB values of $3 per pair for each style.,no,"2: heading 6401.99; 3: no laces, open toe or heel; 4: sandal"
+N274418a,N274418,"Apr 28, 2016",People Footwear,People Footwear,NC-01 The Phillips,6404.11,yes,yes,yes,shoe,13.96,There is a label on the foxing-like band in a contrasting color with the company name “People.” The FOB price is stated as $13.96/pair.,yes,
+N274917a,N274917,"May 11, 2016",CJCHT,,PB7240G Kids flip flop,6404.19,no,no,no,sandal,1.85,You provided an FOB value of $1.85 per pair.,no,"3: not for adults, no laces, open toe or heel; 4: sandal"
+N275186a,N275186,"May 13, 2016",The Adidas Group,Adidas,AWC78,6402.20,yes,no,no,sandal,4.60,You provided an FOB value of $4.60 per pair.,no,"2: heading 6402.20; 3: no laces, open toe or heel; 4: sandal"
+N275371a,N275371,"May 11, 2016","Skechers USA, Inc",Skechers,48265,6404.20,yes,yes,yes,boot,27.90,You provided an FOB value of $27.90 per pair.,no,2: heading 6404.20; 4: boot
+N275798a,N275798,"Jun 01, 2016",Amer Sports Inc.,Salomon,C1570 XA PRO 3D CSWP,6402.99,yes,yes,yes,shoe,24,You provided an FOB value of $24 per pair.,yes,
+N276142a,N276142,"Jul 08, 2016",ISA- Traesko,,Article 1 Gardenclog,6402.99,yes,no,no,sandal,2.50,The shoes have no foxing or foxing like band and are not “protective.” You provided an FOB value of $2.50 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N276142b,N276142,"Jul 08, 2016",ISA- Traesko,,Article 5 Ladies Watershoes,6402.99,yes,no,yes,shoe,2.50,The shoes have no foxing or foxing like band and are not “protective.” You provided an FOB value of $2.50 per pair.,no,3: no laces
+N276142c,N276142,"Jul 08, 2016",ISA- Traesko,,Article 2 Children Acqua Sandal,6402.99,no,no,no,sandal,2.80,You provided an FOB value of $2.80 per pair.,no,"3: not for adults, no laces, open toe or heel; 4: sandal"
+N276142d,N276142,"Jul 08, 2016",ISA- Traesko,,Article 3 Ladies Acqua Sandal,6402.99,yes,no,no,sandal,3.20,You provided an FOB value of $3.20 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N276142e,N276142,"Jul 08, 2016",ISA- Traesko,,Article 4 Ladies Active Sandal,6404.19,yes,no,no,sandal,4.00,You provided an FOB value of $4.00 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N276489a,N276489,"Jul 08, 2016",People Footwear,People Footwear,NC-20 Jasper,6404.19,yes,yes,yes,boot,23.22,You provided an FOB value of $23.22 per pair.,no,4: boot
+N277253a,N277253,"Aug 01, 2016","Skechers, USA",Skechers,47917,6402.91,yes,yes,yes,boot,20.51,You provided an FOB value of $20.51 per pair.,no,4: boot
+N277253b,N277253,"Aug 01, 2016","Skechers, USA",Skechers,47917 Alternate Version,6405.90,yes,yes,yes,boot,20.51,You provided an FOB value of $20.51 per pair.,no,2: heading 6405.90; 4: boot
+N277967a,N277967,"Aug 30, 2016",Under Armour,Under Armour,1301159 Boy's Infant Road Hugger,6402.99,no,no,yes,shoe,9.01,You provided an FOB value of $9.01 per pair.,no,"3: not for adults, no laces"
+N277967b,N277967,"Aug 30, 2016",Under Armour,Under Armour,1301776 Girls Infant Rivals SuperFlex,6404.19,no,no,yes,shoe,9.01,You provided an FOB value of $9.01 per pair.,no,"3: not for adults, no laces"
+N278513a,N278513,"Sep 21, 2016","L.L. Bean, Inc.",L.L.Bean,303604 Summer Sneaker,6405.20,yes,yes,yes,shoe,27.50,You provided an FOB value of $27.50 per pair.,no,2: heading 6405.20
+N278515a,N278515,"Sep 21, 2016",ISA-TRAESKO GmbH,,Article 1 Ladies Rubberboot Wellies,6405.90,yes,no,yes,boot,7,You provided an FOB value of $7 per pair.,no,2: heading 6405.90; 3: no laces; 4: boot
+N278831a,N278831,"Sep 29, 2016","Edmundo Torner, C.H.B.",,DVP 20421,6404.19,yes,no,not said,boot,4.50,You provided an FOB value of $4.50 per pair.,no,"3: no laces, closed toe and heel not said; 4: boot"
+N278837a,N278837,"Sep 29, 2016",ISA-TRAESKO GmbH,,Children Rubberboot Yellow/Red,6405.90,no,no,not said,boot,5.00,You provided an FOB value of $5.00 per pair.,no,"2: heading 6405.90; 3: not for adults, no laces, closed toe and heel not said; 4: boot"
+N278842a,N278842,"Feb 02, 2017",The TJX Companies. Inc.,,7224,6403.99,yes,no,no,sandal,22.50,You provided an FOB value of $22.50 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N279071a,N279071,"Sep 30, 2016",Under Armour,Under Armour,UAPR-022 Speedform Gemini 3 upper,6406.10,yes,yes,not said,not a shoe,16.88,You provided an FOB value of $16.88 per pair for both styles.,no,2: heading 6406.10; 3: closed toe and heel not said; 4: not a shoe
+N279071b,N279071,"Sep 30, 2016",Under Armour,Under Armour,Speedform Velociti upper,6406.10,not said,yes,not said,not a shoe,16.88,You provided an FOB value of $16.88 per pair for both styles.,no,"2: heading 6406.10; 3: adult not said, closed toe and heel not said; 4: not a shoe"
+N279073a,N279073,"Sep 30, 2016",Under Armour,Under Armour,1288065 UA W Drift RN Mineral,6404.19,yes,no,yes,shoe,21.41,You provided an FOB value of $21.41 per pair.,no,"replaced by H285615, which revokes it"
+N279306a,N279306,"Oct 07, 2016","Agra Services Brokerage Co., Inc.",,GQ-7423-18,6404.19,yes,no,no,sandal,4.00,You provided an FOB value of $4.00 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N279440a,N279440,"Oct 25, 2016",CJCHT,,WMUB27DP040,6402.99,yes,no,no,sandal,5.18,You provided an FOB value of $5.18 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N280326a,N280326,"Nov 16, 2016",CJCHT,,PW7569GA Missy Winter Boot,6402.91,no,no,yes,boot,9.45,You provided an FOB value of $9.45 per pair.,no,"3: not for adults, no laces; 4: boot"
+N280346a,N280346,"Nov 16, 2016",Weyco Group Inc.,Stacy Adams,25119 Venice,6404.20,yes,no,not said,shoe,15.00,You provided an FOB value of $15.00 per pair for both styles.,no,"2: heading 6404.20; 3: no laces, closed toe and heel not said"
+N280346b,N280346,"Nov 16, 2016",Weyco Group Inc.,Stacy Adams,25118 Viva,6404.20,yes,no,not said,shoe,15.00,You provided an FOB value of $15.00 per pair for both styles.,no,"2: heading 6404.20; 3: no laces, closed toe and heel not said"
+N280772a,N280772,"Dec 01, 2016",Under Armour Inc.,Under Armour,1295961 UA Basher Mid,6404.11,no,yes,yes,shoe,10.74,You provided an FOB value of $10.74 per pair.,no,3: not for adults
+N280773a,N280773,"Nov 25, 2016",CJCHT,,PW7620W Ladies Winter Boot,6404.19,yes,yes,yes,boot,14.20,You provided an FOB value of $14.20 per pair.,no,4: boot
+N280947a,N280947,"Dec 07, 2016",CJCHT,,PW7577T,6402.91,no,no,yes,boot,8.75,You provided an FOB value of $8.75 per pair.,no,"3: not for adults, no laces; 4: boot"
+N280948a,N280948,"Dec 06, 2016",CJCHT,,PW7585WB Ladies Winter boot,6404.19,yes,yes,yes,boot,12.95,You provided an FOB value of $12.95 per pair.,no,4: boot
+N281122a,N281122,"Nov 14, 2016","Skechers USA, Inc.",Skechers,65069,6404.19,yes,yes,yes,shoe,14.95,You provided an FOB value of $14.95 per pair.,yes,
+N281122b,N281122,"Nov 14, 2016","Skechers USA, Inc.",Skechers,64923,6404.19,yes,yes,yes,shoe,15.02,You state the shoe is projected to be made in China however the sample is marked “Made in Vietnam.” The FOB value is $15.02 per pair.,yes,
+N281145a,N281145,"Dec 09, 2016","Skechers USA, Inc.",Skechers,54900,6402.19,yes,yes,yes,cleats or spikes,24.50,You provided an FOB value of $24.50 per pair.,no,2: heading 6402.19; 4: cleats or spikes
+N281154a,N281154,"Jan 12, 2017","Skechers USA, Inc.",Skechers,64943,6404.19,yes,yes,yes,shoe,15.75,You provided an FOB value of $15.75 per pair.,yes,
+N281527a,N281527,"Jan 20, 2017",Skechers USA,Skechers,54358,6404.11,yes,yes,yes,shoe,14.70,You provided an FOB value of $ 14.70 per pair.,yes,
+N281527b,N281527,"Jan 20, 2017",Skechers USA,Skechers,14811,6404.11,yes,yes,yes,shoe,13.85,You provided an FOB value of $13.85 per pair.,yes,
+N281527c,N281527,"Jan 20, 2017",Skechers USA,Skechers,65204,6404.19,yes,yes,yes,shoe,18.25,You provided an FOB value of 18.25 per pair.,yes,
+N281527d,N281527,"Jan 20, 2017",Skechers USA,Skechers,65215,6404.19,yes,yes,yes,shoe,19.45,You provided an FOB value of $19.45 per pair.,yes,
+N281527e,N281527,"Jan 20, 2017",Skechers USA,Skechers,65237,6404.19,yes,yes,yes,shoe,18.90,You provided an FOB value of $18.90.,yes,
+N282111a,N282111,"Jan 20, 2017",Gray Robinson Attorneys at Law,Hot Chocolate Design,Aristocrat Lolita ZPTARI,6404.19,yes,no,yes,shoe,13.90,You provided an FOB value of $13.90 per pair.,no,3: no laces
+N282111b,N282111,"Jan 20, 2017",Gray Robinson Attorneys at Law,Hot Chocolate Design,Carousel ZCHCA,6404.19,yes,no,yes,shoe,11.00,You provided FOB values of $11.00 per pair.,no,3: no laces
+N282111c,N282111,"Jan 20, 2017",Gray Robinson Attorneys at Law,Hot Chocolate Design,Bon Voyage ZCHBV,6404.19,yes,no,yes,shoe,11.00,You provided FOB values of $11.00 per pair.,no,3: no laces
+N282111d,N282111,"Jan 20, 2017",Gray Robinson Attorneys at Law,Hot Chocolate Design,Emma ZDTEMM,6404.19,yes,no,yes,shoe,16.50,You provided FOB values of $16.50 per pair.,no,3: no laces
+N282111e,N282111,"Jan 20, 2017",Gray Robinson Attorneys at Law,Hot Chocolate Design,Spider Web ZDTSPI,6404.19,yes,no,yes,shoe,16.50,You provided FOB values of $16.50 per pair.,no,3: no laces
+N282111f,N282111,"Jan 20, 2017",Gray Robinson Attorneys at Law,Hot Chocolate Design,Best Friends ZMCBF,6404.19,no,no,yes,shoe,10.50,You provided FOB values of $10.50 per pair.,no,"3: not for adults, no laces"
+N282111g,N282111,"Jan 20, 2017",Gray Robinson Attorneys at Law,Hot Chocolate Design,Panda ZMCPAN,6404.19,no,no,yes,shoe,10.50,You provided FOB values of $10.50 per pair.,no,"3: not for adults, no laces"
+N283037a,N283037,"Mar 07, 2017",Native Canada Footwear Ltd,Native,21105119 AP Zenith LiteKnit,6404.19,yes,no,yes,shoe,17.08,You provided an FOB value of $17.08 per pair.,no,3: no laces
+N283629a,N283629,"Mar 21, 2017",Vandegrift,Puma,189443 01 Fierce Camo,6404.19,yes,no,yes,shoe,19.28,You provided an FOB value of $ 19.28 per pair.,no,3: no laces
+N283631a,N283631,"Mar 21, 2017",Vandegrift,Puma,189085 03 Fierce Metallic,6402.99,yes,no,yes,shoe,22.39,You provided an FOB value of $ 22.39 per pair.,no,3: no laces
+N283764a,N283764,"Mar 23, 2017",Velody Trade,Salewa,64408 Men's Ultra Train,6402.99,yes,yes,yes,shoe,43.17,You provided an FOB value of $43.17 per pair.,yes,
+N283764b,N283764,"Mar 23, 2017",Velody Trade,Salewa,63447 Men's Firetail 3,6402.99,yes,yes,yes,shoe,39.73,You provided an FOB value of $39.73.,yes,
+N283764c,N283764,"Mar 23, 2017",Velody Trade,Salewa,63458 Men's Mountain Trainer Mid GTX,6403.91,yes,yes,yes,boot,73.79,You provided an FOB value of $73.79 per pair.,no,4: boot
+N284486a,N284486,"Apr 13, 2017",International Sales Group,,RWFF101,6405.20,yes,no,no,slipper,1.31,You provided an FOB value of $1.31 per pair.,no,"2: heading 6405.20; 3: no laces, open toe or heel; 4: slipper"
+N284527a,N284527,"Apr 19, 2017",Weyco Group Inc.,Weyco,72131 Journey II,6401.99,yes,no,yes,boot,,You’ve provided an FOB value of $23.45 or $24.10 per pair depending on color.,no,1: no single exact price; 2: heading 6401.99; 3: no laces; 4: boot
+N285487a,N285487,"May 19, 2017",Eddie Bauer LLC,Eddie Bauer,053-0050 Women's Hunt Pack Mid Boot,6404.19,yes,yes,yes,boot,22.79,You provided an FOB value is $22.79 per pair.,no,4: boot
+N285582a,N285582,"May 22, 2017","Skechers USA, Inc.",Skechers,81622L,6404.19,no,no,yes,shoe,12,You provided an FOB value of $12 per pair.,no,"3: not for adults, no laces"
+N285682a,N285682,"May 25, 2017",Pacific Eagle USA,Cabela's,Cab-S1600F,6405.90,yes,no,yes,boot,20,You have provided an FOB value of $20 per pair.,no,2: heading 6405.90; 3: no laces; 4: boot
+N285758a,N285758,"May 30, 2017",Etters International,,17016,6404.20,yes,no,not said,slipper,12,The FOB value is $12 per pair.,no,"2: heading 6404.20; 3: no laces, closed toe and heel not said; 4: slipper"
+N286088a,N286088,"Jun 02, 2017",Native Canada Footwear Ltd.,Native,Zurich 61105800,6404.19,yes,no,no,sandal,8.25,The FOB value is $8.25 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N286999a,N286999,"Jun 28, 2017",Native Canada Footwear Ltd.,Native,Spencer LiteKnit 61101319,6404.19,yes,no,no,sandal,9.25,You provided an FOB value of $9.25 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N287460a,N287460,"Jul 06, 2017","Seventh Avenue, Inc.",Seventh Avenue,F17046-KA Stonewash Denim Boot,6404.19,yes,no,yes,boot,22.50,The FOB value is $22.50 per pair.,no,3: no laces; 4: boot
+N287980a,N287980,"Jul 28, 2017","L.L. Bean, Inc.",L.L.Bean,503399 Men's Monhegan Sandal,6405.20,yes,no,no,sandal,25.00,You provided an FOB value of $25.00 per pair.,no,"2: heading 6405.20; 3: no laces, open toe or heel; 4: sandal"
+N288809a,N288809,"Aug 23, 2017",Fourstar Group,,64408753A,6404.19,yes,no,yes,shoe,2.36,You provided an FOB value of $2.36 per pair.,no,3: no laces
+N289398a,N289398,"Sep 15, 2017",CLEARFreight Inc.,,Koosh SP7184002,6402.99,yes,no,no,sandal,8.12,Your email correspondence confirms the sandal is for men and has an FOB value of $8.12 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N290098a,N290098,"Oct 06, 2017",Skechers USA Inc.,Skechers,54504,6404.11,yes,yes,yes,cleats or spikes,28.73,You provided an FOB value of $28.73 per pair.,no,4: cleats or spikes
+N290626a,N290626,"Oct 24, 2017","Oct 24, 2017 / Type : Classification • HTSUS : 6404.19.7290",Nexstep,GS mary-01,6404.19,no,no,yes,shoe,4.52,As per your correspondence you state the FOB value is $4.52 per pair.,no,"3: not for adults, no laces"
+N290627a,N290627,"Oct 24, 2017",Fourstar Group,,64408753D,6404.19,no,no,yes,shoe,1.84,You provided an FOB value of $1.84 per pair.,no,"3: not for adults, no laces"
+N291666a,N291666,"Nov 22, 2017",Diesel USA INC,Diesel,Y01703,6404.19,yes,no,yes,shoe,41.00,You provided an FOB value of $41.00 per pair.,no,3: no laces
+N291910a,N291910,"Dec 01, 2017",Hankyu Hanshin Express (USA) Inc.,,290289,6404.11,yes,yes,yes,shoe,2.00,"In an email, you provided an FOB value of $2.00 per pair for both styles.",yes,
+N291910b,N291910,"Dec 01, 2017",Hankyu Hanshin Express (USA) Inc.,,290290,6404.11,yes,yes,yes,shoe,2.00,"In an email, you provided an FOB value of $2.00 per pair for both styles.",yes,
+N292748a,N292748,"Jan 12, 2018",Patricia Green Collection,Patricia Green,94017 Emmie,6405.20,yes,no,not said,slipper,8.40,You provided an FOB value of $8.40 per pair.,no,"2: heading 6405.20; 3: no laces, closed toe and heel not said; 4: slipper"
+N293050a,N293050,"Jan 19, 2018",Fourstar Group,,64408850A Children's Clog Shoe,6402.99,no,no,yes,sandal,1.70,"As per your email, you provided an FOB value of $1.70 per pair.",no,"replaced by N294414, which lists the same style"
+N293070a,N293070,"Jan 26, 2018",Native Canada Footwear Ltd.,Native,Miles Liteknit,6404.19,yes,no,yes,shoe,13.50,You provided an FOB value of $13.50 per pair.,no,3: no laces
+N293261a,N293261,"Feb 06, 2018",Skechers USA Inc.,Skechers,58112QT,6402.99,no,no,not said,shoe,7.08,The FOB value is $7.08 per pair.,no,"3: not for adults, no laces, closed toe and heel not said"
+N293746a,N293746,"Feb 23, 2018",Geodis Trade Consultants,Primark,04070,6404.11,yes,yes,yes,shoe,4.05,You provided an FOB value of $4.05 per pair.,yes,
+N294006a,N294006,"Feb 23, 2018",Weyco Group Inc.,Weyco,25256,6404.19,yes,no,yes,shoe,9.15,You provided an FOB value of $9.15 per pair.,no,3: no laces
+N294007a,N294007,"Feb 26, 2018",Weyco Group Inc.,Weyco,25253,6402.99,yes,no,yes,shoe,10.70,You provided an FOB value of $10.70 per pair.,no,3: no laces
+N294301a,N294301,"Feb 28, 2018",Nine West Holdings,Nine West,NWQUESTFORU,6404.19,yes,no,yes,boot,60,You provided an FOB value of $60 per pair.,no,3: no laces; 4: boot
+N294373a,N294373,"Mar 02, 2018",ISA-Traesko,,Article 82516 Kids Boots,6402.91,no,yes,yes,boot,6.00,The FOB price is $6.00 per pair.,no,3: not for adults; 4: boot
+N294373b,N294373,"Mar 02, 2018",ISA-Traesko,,Article 87849 Men Trekkingshoes,6403.99,yes,yes,yes,shoe,9.50,The FOB value is $9.50 per pair.,yes,
+N294373c,N294373,"Mar 02, 2018",ISA-Traesko,,Article 81704 Ladies Softshell Boot,6404.19,yes,yes,yes,boot,11.10,You state the boot is waterproof and provided an FOB price of $11.10 per pair.,no,4: boot
+N294373d,N294373,"Mar 02, 2018",ISA-Traesko,,Article A Men Slipper Shoes,6404.19,yes,no,no,slipper,3.50,The FOB price is $3.50 per pair.,no,"3: no laces, open toe or heel; 4: slipper"
+N294373e,N294373,"Mar 02, 2018",ISA-Traesko,,Article B Men Slipper Shoes,6404.19,yes,no,not said,slipper,3.50,The FOB price is $3.50 per pair.,no,"3: no laces, closed toe and heel not said; 4: slipper"
+N294414a,N294414,"Feb 16, 2018",Fourstar Group,,64408850A Children's Clog Shoe,6402.99,no,no,yes,sandal,1.70,"As per your email, you provided an FOB value of $1.70 per pair.",no,"3: not for adults, no laces; 4: sandal"
+N294443a,N294443,"Feb 28, 2018",Skechers USA Inc.,Skechers,55461,6404.19,yes,yes,yes,shoe,12.90,You provided an FOB value of $12.90 per pair.,yes,
+N294836a,N294836,"Mar 29, 2018",KURU Footwear,Kuru,DRAFT #200110,6402.99,yes,no,yes,shoe,18,"You have provided an FOB value of $18 per pair and stated, via email, the shoe did not have a foxing-like band.",no,3: no laces
+N295262a,N295262,"Apr 13, 2018","Jeanne Pierre Originals, Inc.",Jeanne Pierre,Bootie #1,6402.91,yes,no,yes,boot,20,"The boot has no foxing or foxing-like band, nor is it considered “protective.” The FOB value of the boot is $20 per pair.",no,3: no laces; 4: boot
+N295262b,N295262,"Apr 13, 2018","Jeanne Pierre Originals, Inc.",Jeanne Pierre,Buckle Flat #1,6402.99,yes,no,yes,shoe,18,"The shoe has no foxing or foxing-like band, nor is it considered “protective.” The FOB value of the boot is $18 per pair.",no,3: no laces
+N296080a,N296080,"May 11, 2018",Skechers USA Inc.,Skechers,166493,6404.19,no,no,yes,sandal,,The FOB value is $8.45 per pair with the “liner” and $6.45 without.,no,"1: no single exact price; 3: not for adults, no laces; 4: sandal"
+N296219a,N296219,"May 11, 2018",Weyco Group Inc.,Weyco,25255,6404.19,yes,no,yes,shoe,8.90,The FOB value is $8.90 per pair.,no,3: no laces
+N296243a,N296243,"May 11, 2018",Weyco Group Inc.,Weyco,25256 (textile sequin version),6404.19,yes,no,yes,shoe,9.15,The FOB value is $9.15 per pair.,no,3: no laces
+N296458a,N296458,"May 22, 2018",Macy’s Merchandising Group,Macy's,AR-MELINA,6404.11,yes,yes,yes,shoe,8.85,The shoe has a foxing-like band and an FOB value of $8.85 per pair.,yes,
+N296616a,N296616,"May 31, 2018",Tiger Grip,Tiger Grip,Total Protect overshoes,6401.10,yes,no,not said,not a shoe,15,The FOB value is $15 per pair.,no,"2: heading 6401.10; 3: no laces, closed toe and heel not said; 4: not a shoe"
+N296801a,N296801,"Jun 01, 2018",Fourstar Group USA,,64408886D Youth Fabric Shoe,6404.19,no,no,yes,shoe,5.66,The FOB values provided are $5.66 and $6.17 per pair.,no,"3: not for adults, no laces"
+N296801b,N296801,"Jun 01, 2018",Fourstar Group USA,,6440888MC Boy's Athletic Shoe,6404.19,no,no,yes,shoe,6.17,The FOB values provided are $5.66 and $6.17 per pair.,no,"3: not for adults, no laces"
+N296802a,N296802,"Jun 04, 2018",Fourstar Group USA,,6440888MC Ladies Slipper with Bling,6402.99,yes,no,no,sandal,2.99,The FOB value is $2.99 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N296802b,N296802,"Jun 04, 2018",Fourstar Group USA,,6440888MB Ladies Slipper with Faux Fur,6404.19,yes,no,no,sandal,2.99,The FOB value is $2.99 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N296804a,N296804,"Jun 06, 2018",Fourstar Group USA,,64408886B Men's Athletic Shoe,6404.19,yes,yes,yes,shoe,4.75,The FOB value is $4.75 per pair.,yes,
+N296804b,N296804,"Jun 06, 2018",Fourstar Group USA,,6440888MC Men's Canvas Shoe,6402.99,yes,yes,yes,shoe,5.90,The FOB value is $5.90 per pair.,yes,
+N299972a,N299972,"Sep 04, 2018",Fourstar Group USA,,green style,6404.19,yes,no,no,sandal,0.50,You provided an FOB value of $0.50 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N300704a,N300704,"Oct 19, 2018","Karen Busenburg, Customs Broker",Pride,4030W002 receptacles,6406.90,not said,not said,not said,not a shoe,0.35,The FOB value is $.35 cents each.,no,"2: heading 6406.90; 3: adult not said, laces not said, closed toe and heel not said; 4: not a shoe"
+N301706a,N301706,"Nov 27, 2018",ASICS America Corporation,ASICS,Hyper Sprint 7 1091A015,6402.19,yes,yes,yes,cleats or spikes,12,The FOB value is $12 per pair.,no,2: heading 6402.19; 4: cleats or spikes
+N302239a,N302239,"Feb 05, 2019",III D Sporting Goods,Bass Pro Shops,P6064M Oasis III,6403.99,yes,yes,no,sandal,11.30,In your email you state that the women’s style P6064W Oasis III has an FOB value of $10.80 while the men’s style # P6064M has an $11.30 value per pair.,no,3: open toe or heel; 4: sandal
+N302239b,N302239,"Feb 05, 2019",III D Sporting Goods,Bass Pro Shops,P6064W Oasis III,6403.99,yes,yes,no,sandal,10.80,In your email you state that the women’s style P6064W Oasis III has an FOB value of $10.80 while the men’s style # P6064M has an $11.30 value per pair.,no,3: open toe or heel; 4: sandal
+N302396a,N302396,"Feb 06, 2019",Skechers USA Inc.,Skechers,13074,6404.11,yes,yes,yes,shoe,12.85,You provided an FOB value of $12.85 per pair.,yes,
+N302397a,N302397,"Feb 06, 2019",Skechers USA Inc.,Skechers,180872-GOM-MIP-1,6404.11,yes,yes,yes,shoe,14.09,You provided an FOB value of $14.09 per pair.,yes,
+N302687a,N302687,"Feb 07, 2019",Colpack Design & Consulting,Colpack,B-18,6402.99,yes,no,yes,shoe,8.00,You provided an FOB value of $8.00 per pair.,no,3: no laces
+N302688a,N302688,"Feb 07, 2019",Colpack Design & Consulting,Colpack,IN-113,6402.99,yes,no,yes,shoe,5.50,You provided an FOB value of $5.50 per pair.,no,3: no laces
+N302689a,N302689,"Feb 07, 2019",Colpack Design & Consulting,Colpack,SN-101,6402.99,yes,no,yes,shoe,8.00,You have provided an FOB value of $8.00 per pair.,no,3: no laces
+N302699a,N302699,"Feb 07, 2019",Colpack Design & Consulting,Colpack,HB-14,6402.99,yes,no,yes,shoe,8.50,"In your email, you provided an FOB value of $8.50 per pair.",no,3: no laces
+N302700a,N302700,"Feb 07, 2019",Colpack Design & Consulting,Colpack,BF-71,6402.99,yes,no,yes,shoe,8.00,You have provided an FOB value of $8.00 per pair.,no,3: no laces
+N302756a,N302756,"Feb 12, 2019",Native Canada Footwear Ltd.,Native,Jefferson Baby,6404.19,no,yes,yes,shoe,7.60,You provided an FOB value of $7.60 per pair.,no,3: not for adults
+N302789a,N302789,"Mar 06, 2019","CBT International, Inc.",CPC Ardor,TEX 6548,6404.11,not said,no,yes,shoe,5.00,You have provided an FOB value of $5.00 per pair.,no,"3: adult not said, no laces"
+N302835a,N302835,"Feb 14, 2019",Caleres *5*,Caleres,Mayer 432133,6404.11,yes,yes,not said,shoe,45.55,"In a voicemail message, you state the FOB value is $45.55 per pair.",no,3: closed toe and heel not said
+N303149a,N303149,"Mar 08, 2019","Norman Krieger, Inc.",K-Swiss,V000051126,6404.11,yes,yes,yes,shoe,19.01,Via email you have provided an FOB value of $19.01 per pair.,yes,
+N303188a,N303188,"Mar 11, 2019",Skechers USA Inc.,Skechers,Angel,6405.10,yes,yes,yes,shoe,12,You have provided an FOB value of $12 per pair.,no,2: heading 6405.10
+N303449a,N303449,"Mar 14, 2019",Fourstar Group USA Inc.,,21475322,6404.19,yes,no,no,sandal,2.50,You have provided an FOB value of $2.50 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N303539a,N303539,"Apr 17, 2019",Blue Star Imports L.P.,American Eagle,0214-6917 AEO Knit Sneaker,6404.19,yes,no,yes,shoe,12.95,You provided an FOB value of $12.95 per pair.,no,3: no laces
+N304082a,N304082,"May 10, 2019",Radix Group International dba,Orvis,2P92,6404.19,yes,yes,yes,boot,39.32,The importer confirms an FOB value is $39.32 per pair.,no,"replaced by N304316, which lists the same styles"
+N304082b,N304082,"May 10, 2019",Radix Group International dba,Orvis,2RAB,6404.19,yes,yes,yes,boot,39.32,The importer confirms an FOB value is $39.32 per pair.,no,"replaced by N304316, which lists the same styles"
+N304222a,N304222,"May 21, 2019",Unisa Diem,Unisa,Willow,6403.99,yes,yes,yes,shoe,18.21,Via email you provided an FOB value of $18.21 per pair.,yes,
+N304222b,N304222,"May 21, 2019",Unisa Diem,Unisa,Bella,6404.19,yes,yes,yes,shoe,16,In your email you provided an FOB value of $16 per pair.,yes,
+N304316a,N304316,"May 13, 2019",Radix Group (for Orvis),Orvis,2P92,6404.19,yes,yes,yes,boot,39.32,The importer confirms an FOB value is $39.32 per pair.,no,4: boot
+N304316b,N304316,"May 13, 2019",Radix Group (for Orvis),Orvis,2RAB,6404.19,yes,yes,yes,boot,39.32,The importer confirms an FOB value is $39.32 per pair.,no,4: boot
+N304366a,N304366,"Jun 13, 2019",Carmichael International Services,Tred Safe,W158004AU Bailey WW,6402.99,yes,yes,yes,shoe,7.64,An FOB value of $7.64/pair was provided.,no,"replaced by N304813, which lists the same style"
+N304367a,N304367,"Jun 10, 2019",Carmichael International Services,Tred Safe,M171118EU TS Men's Roman,6402.99,yes,yes,yes,shoe,9.93,An FOB value of $9.93/pair was provided.,no,"replaced by N304815, which lists the same style"
+N304368a,N304368,"Jun 10, 2019",Carmichael International Services,Tred Safe,M151042AU TS Mens Executive II,6402.99,yes,yes,yes,shoe,8.35,An FOB value of $8.35/pair was provided.,no,"replaced by N304816, which lists the same style"
+N304406a,N304406,"Jun 10, 2019",Jeanne Pierre Originals Inc.,Jeanne Pierre,Midas,6404.19,yes,no,no,sandal,17.07,You have provided an FOB value of $17.07 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N304406b,N304406,"Jun 10, 2019",Jeanne Pierre Originals Inc.,Jeanne Pierre,Zebra-Print Mule,6404.19,yes,no,no,sandal,20,You have provided an FOB value of $20 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N304490a,N304490,"Sep 18, 2019",Randa Logistics,,71WX670017,6404.19,yes,no,no,slipper,3.01,"As per your email correspondence, you provided an FOB value of $3.01 per pair.",no,"3: no laces, open toe or heel; 4: slipper"
+N304813a,N304813,"Jun 26, 2019",Carmichael International Services,Tred Safe,W158004AU Bailey WW,6402.99,yes,yes,yes,shoe,7.64,An FOB value of $7.64/pair was provided.,yes,
+N304815a,N304815,"Jun 27, 2019",Carmichael International Services,Tred Safe,M171118EU TS Men's Roman,6402.99,yes,yes,yes,shoe,9.93,An FOB value of $9.93/pair was provided.,yes,
+N304816a,N304816,"Jun 28, 2019",Carmichael International Services,Tred Safe,M151042AU TS Mens Executive II,6402.99,yes,yes,yes,shoe,8.35,An FOB value of $8.35/pair was provided.,yes,
+N304834a,N304834,"Jul 12, 2019",Future Forwarding Company,Nfinity,Nfinity Beast Mid Top,6402.91,yes,yes,yes,shoe,25.75,The FOB value is $25.75 per pair.,yes,
+N304834b,N304834,"Jul 12, 2019",Future Forwarding Company,Nfinity,Nfinity Flyte,6404.11,yes,yes,yes,shoe,22.98,You provided and FOB value of $22.98 per pair.,yes,
+N305498a,N305498,"Aug 28, 2019",Timberland,Timberland PRO,A1GVG Powertrain Low,6404.19,yes,yes,yes,safety shoe,26.01,The FOB value provided is $26.01 per pair.,no,4: safety shoe
+N305498b,N305498,"Aug 28, 2019",Timberland,Timberland PRO,A1S2Q Disruptor,6404.19,yes,yes,yes,safety shoe,24.79,The FOB cost is $24.79 per pair.,no,4: safety shoe
+N305744a,N305744,"Sep 06, 2019","Grunfeld, Desiderio, Lebowitz, Silverman & Klestadt LLP",,001,6402.99,yes,no,yes,shoe,27.22,The FOB value is $27.22 per pair as per your email response.,no,3: no laces
+N305746a,N305746,"Sep 05, 2019",Ace Mitchell Bowlers Mart,,TCR-MR-TH bowling shoes,6405.90,yes,yes,yes,shoe,5.35,You have provided an FOB value of $5.35 per pair.,no,2: heading 6405.90
+N305954a,N305954,"Sep 20, 2019",Boss Manufacturing Co,Boss,2NP1001,6404.19,yes,no,yes,boot,15.50,The FOB value submitted is $15.50 per pair.,no,3: no laces; 4: boot
+N305960a,N305960,"Sep 20, 2019",Skechers USA Inc.,Skechers,155010,6404.11,yes,yes,yes,shoe,14.78,You provided an estimated FOB price of $14.78 per pair.,yes,
+N305979a,N305979,"Sep 24, 2019",Jeanne Pierre Originals Inc.,Jeanne Pierre,19086022,6404.19,yes,no,no,shoe,16,The FOB value is $16 per pair.,no,"3: no laces, open toe or heel"
+N305979b,N305979,"Sep 24, 2019",Jeanne Pierre Originals Inc.,Jeanne Pierre,19086023,6404.19,yes,no,no,sandal,15.60,You provided an FOB value of $15.60 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N306278a,N306278,"Oct 08, 2019",Timberland,Timberland,A3954 Boondock,6404.19,yes,yes,yes,boot,57,The FOB value provided is $57 per pair.,no,4: boot
+N306867a,N306867,"Nov 18, 2019",Azure JSD LLC,,HST279 Sundreamer,6402.99,yes,no,no,sandal,7.50,You have provided an FOB value of $7.50 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N306867b,N306867,"Nov 18, 2019",Azure JSD LLC,,HST117 Shine,6402.99,yes,no,no,sandal,8.00,You have provided an FOB value of $8.00 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N306867c,N306867,"Nov 18, 2019",Azure JSD LLC,,HST308 Malibu,6402.99,yes,no,no,sandal,9.30,You have provided an FOB value of $9.30 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N306918a,N306918,"Nov 20, 2019",Bob Barker Company,Bob Barker,FEVST35 Eva step-in,6402.99,yes,no,yes,shoe,1.33,"As per your email correspondence, you state the style is unisex and FOB value is $1.33 per pair.",no,3: no laces
+N306919a,N306919,"Nov 20, 2019",Bob Barker Company,Bob Barker,EVA-BK,6402.99,yes,no,no,sandal,1.10,You provided an FOB value of $1.10 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N306926a,N306926,"Nov 20, 2019",Bob Barker Company,Bob Barker,SEVA-BK,6402.99,yes,no,no,sandal,0.99,"You state via email that this style is unisex, and you also provided an FOB value of $ 0.99 per pair.",no,"3: no laces, open toe or heel; 4: sandal"
+N307415a,N307415,"Dec 03, 2019",ISA-TRAESKO GmbH,,965871 Ladies Canvas Sneakers Palm,6404.19,yes,no,yes,shoe,5.00,The FOB price is $5.00 per pair.,no,3: no laces
+N307491a,N307491,"Dec 03, 2019",DSV Air & Sea,,570608,6402.99,yes,no,no,sandal,4.40,You provided an FOB value of $4.40 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N307501a,N307501,"Dec 03, 2019",Jax & Bard,,CN2019 footwear bottom,6406.90,not said,not said,not said,not a shoe,19,You have provided an FOB value of $19 per piece.,no,"2: heading 6406.90; 3: adult not said, laces not said, closed toe and heel not said; 4: not a shoe"
+N307504a,N307504,"Dec 03, 2019",Jax & Bard,,CN-LH2019,6404.19,yes,no,no,sandal,25,The FOB value is $25 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N307578a,N307578,"Dec 09, 2019","Ariat International, Inc.",Ariat,Ariat Rebar Low Waterproof,6404.19,not said,yes,yes,safety shoe,35.00,The FOB price is $35.00 per pair.,no,3: adult not said; 4: safety shoe
+N307578b,N307578,"Dec 09, 2019","Ariat International, Inc.",Ariat,Ariat Rebar Low,6404.19,yes,yes,yes,safety shoe,33.48,This shoe is not considered “protective.” The FOB price is $33.48 per pair.,no,4: safety shoe
+N307627a,N307627,"Dec 10, 2019",ISA-TRAESKO GmbH,,Girl's Ballet Flats 03 Pink / 01 Silver,6402.99,no,no,yes,shoe,3.75,Both styles have an FOB value of $3.75 per pair.,no,"3: not for adults, no laces"
+N307627b,N307627,"Dec 10, 2019",ISA-TRAESKO GmbH,,Girl's Ballet Flat 02 white,6404.19,no,no,yes,shoe,3.75,Both styles have an FOB value of $3.75 per pair.,no,"3: not for adults, no laces"
+N307627c,N307627,"Dec 10, 2019",ISA-TRAESKO GmbH,,965831 Men's Hotel Slipper,6404.19,yes,no,no,slipper,2.55,The FOB price is $2.55 per pair.,no,"3: no laces, open toe or heel; 4: slipper"
+N307627d,N307627,"Dec 10, 2019",ISA-TRAESKO GmbH,,Ladies Hotel Slippers 02 Blue,6404.19,yes,no,no,slipper,2.55,The FOB price is $2.55 per pair.,no,"3: no laces, open toe or heel; 4: slipper"
+N307724a,N307724,"Dec 10, 2019",Azure JSD LLC,,Maithe Leather Sandal,6402.99,yes,no,no,sandal,6,You provided an FOB value of $6 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N307801a,N307801,"Dec 10, 2019",Azure JSD LLC,,Toe Loop Sandal Synthetic,6402.99,yes,no,no,sandal,6,You provided an FOB value of $6 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N307801b,N307801,"Dec 10, 2019",Azure JSD LLC,,Bush Thong,6402.99,yes,no,no,sandal,5,You provided an FOB value of $5 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N307801c,N307801,"Dec 10, 2019",Azure JSD LLC,,Toe Loop Sandal Leather,6403.99,yes,no,no,sandal,9,The FOB value is $9 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N307801d,N307801,"Dec 10, 2019",Azure JSD LLC,,Espadrille,6404.19,yes,no,yes,shoe,10,The FOB value is $10 per pair.,no,3: no laces
+N307839a,N307839,"Dec 11, 2019",Azure JSD LLC,,HST313 Bella,6404.11,no,yes,yes,shoe,13.70,You have provided an FOB value of $13.70 per pair.,no,3: not for adults
+N307876a,N307876,"Dec 17, 2019",ISA-TRAESKO GmbH,,Girl's Canvas Shoe 01 Silver,6404.19,no,no,yes,shoe,4.25,The FOB value is $4.25 per pair.,no,"3: not for adults, no laces"
+N307876b,N307876,"Dec 17, 2019",ISA-TRAESKO GmbH,,Girl's Canvas Shoe 02 Polka Dots,6404.19,no,no,yes,shoe,4.25,The FOB value is $4.25 per pair.,no,"3: not for adults, no laces"
+N307876c,N307876,"Dec 17, 2019",ISA-TRAESKO GmbH,,Boy's Canvas Shoe 03 Camo,6404.19,no,no,yes,shoe,4.25,The FOB value is $4.25 per pair.,no,"3: not for adults, no laces"
+N307876d,N307876,"Dec 17, 2019",ISA-TRAESKO GmbH,,Boy's Canvas Shoe 04 Dino,6404.19,no,no,yes,shoe,4.25,The FOB value is $4.25 per pair.,no,"3: not for adults, no laces"
+N307876e,N307876,"Dec 17, 2019",ISA-TRAESKO GmbH,,965864 Ladies Ballerina Slippers,6404.19,yes,no,yes,slipper,2.42,The FOB value is $2.42 per pair.,no,3: no laces; 4: slipper
+N308001a,N308001,"Dec 18, 2019",Oceanland Service Inc.,,110819,6404.19,yes,no,no,sandal,4.32,"In your email, you provided an FOB value of $4.32 per pair.",no,"3: no laces, open toe or heel; 4: sandal"
+N308126a,N308126,"Dec 19, 2019",ISA-TRAESKO GmbH,,965875-01 Ladies Flats Tan,6402.99,yes,no,yes,shoe,3.89,"The shoes do not have a foxing, or foxing-like band, and are not considered “protective.” The FOB price is $3.89 per pair.",no,3: no laces
+N308126b,N308126,"Dec 19, 2019",ISA-TRAESKO GmbH,,966000 Children's Trekking sandal,6402.99,no,yes,no,sandal,6.08,The FOB value provided is $6.08 per pair.,no,"3: not for adults, open toe or heel; 4: sandal"
+N308126c,N308126,"Dec 19, 2019",ISA-TRAESKO GmbH,,966007 Men's Trekking Sandal,6402.99,yes,no,no,sandal,9.48,The FOB value provided is $9.48 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N308126d,N308126,"Dec 19, 2019",ISA-TRAESKO GmbH,,965875-03 Ladies Flat stripe,6404.19,yes,no,yes,shoe,3.89,"The shoes do not have a foxing, or foxing-like band, and are not considered “protective.” The FOB price is $3.89 per pair.",no,3: no laces
+N308126e,N308126,"Dec 19, 2019",ISA-TRAESKO GmbH,,965875-04 Ladies Flats Maroon,6404.19,yes,no,yes,shoe,3.89,"The shoes do not have a foxing, or foxing-like band, and are not considered “protective.” The FOB price is $3.89 per pair.",no,3: no laces
+N308127a,N308127,"Dec 19, 2019","Grunfeld, Desiderio, Lebowitz, Silverman & Klestadt LLP",Balenciaga,530349 Speed,6404.19,yes,no,yes,shoe,193,Style #530349 W05G0 1000 has an FOB value of $193 per pair.,no,"replaced by N308621, which lists the same style"
+N308127b,N308127,"Dec 19, 2019","Grunfeld, Desiderio, Lebowitz, Silverman & Klestadt LLP",Balenciaga,560235 Speed,6404.19,yes,no,yes,shoe,231,Style # 560235 W1HP0 1000 has non-functional decorative laces and an FOB value of $231 per pair.,no,replaced by N308621
+N308229a,N308229,"Dec 27, 2019",Azure JSD LLC,,Pool Slide,6402.99,yes,no,no,sandal,3.10,The FOB value is $3.10 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N308386a,N308386,"Dec 27, 2019",ISA-TRAESKO GmbH,,965899 Summer Sandals 01 Tan,6402.99,yes,no,no,sandal,4.90,The FOB value is $4.90 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N308386b,N308386,"Dec 27, 2019",ISA-TRAESKO GmbH,,965899 Espadrille 03 Black,6404.19,yes,yes,no,sandal,4.90,The FOB value is $4.90 per pair.,no,3: open toe or heel; 4: sandal
+N308386c,N308386,"Dec 27, 2019",ISA-TRAESKO GmbH,,965899 Espadrille 02 Yellow,6404.19,yes,no,no,sandal,4.90,The FOB value is $4.90 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N308459a,N308459,"Jan 14, 2020",ISA-TRAESKO GmbH,,966095 Black,6402.99,yes,no,yes,shoe,5.99,The FOB value is $5.99 per pair.,no,3: no laces
+N308459b,N308459,"Jan 14, 2020",ISA-TRAESKO GmbH,,965781 Navy,6404.19,yes,no,yes,shoe,5.00,You have provided an FOB value of $5.00 per pair.,no,3: no laces
+N308459c,N308459,"Jan 14, 2020",ISA-TRAESKO GmbH,,966095 Burgundy,6404.19,yes,no,yes,shoe,5.99,The FOB value is $5.99 per pair.,no,3: no laces
+N308459d,N308459,"Jan 14, 2020",ISA-TRAESKO GmbH,,965781 Beige,6404.11,yes,yes,yes,shoe,5.00,You have provided an FOB value of $5.00 per pair.,yes,
+N308621a,N308621,"Jan 10, 2020","Grunfeld, Desiderio, Lebowitz, Silverman & Klestadt LLP",Balenciaga,530349 Speed,6404.19,yes,no,yes,shoe,193,Style #530349 W05G0 1000 has an FOB value of $193 per pair.,no,3: no laces
+N308742a,N308742,"Jan 24, 2020",Global Brands Group,,Fairlee F2253,6404.19,yes,yes,yes,shoe,16.42,"Via email, you provided the FOB value as $16.42 per pair.",yes,
+N308765a,N308765,"Jan 22, 2020",Noatum Logistics,,511735 Girl's Snowflake Snow Boot,6402.91,no,yes,yes,boot,18.10,The FOB value is $18.10 per pair.,no,3: not for adults; 4: boot
+N308861a,N308861,"Jan 28, 2020",C-Air Int’l,,ACBW0030,6404.19,yes,no,yes,shoe,27.09,"Via email, you have provided an FOB value of $27.09 per pair.",no,3: no laces
+N308870a,N308870,"Feb 06, 2020","Steve Madden, Ltd...,",Steve Madden,Cloud,6404.19,yes,no,no,slipper,7.00,The FOB price is $7.00 per pair.,no,"3: no laces, open toe or heel; 4: slipper"
+N308870b,N308870,"Feb 06, 2020","Steve Madden, Ltd...,",Steve Madden,Base,6405.90,yes,no,no,sandal,12,The FOB price is $12 per pair.,no,"2: heading 6405.90; 3: no laces, open toe or heel; 4: sandal"
+N308899a,N308899,"Feb 13, 2020",ISA-TRAESKO GmbH,,965782 Ladies Rain Boots,6405.90,yes,no,yes,boot,6.65,The FOB price is $6.65 per pair.,no,2: heading 6405.90; 3: no laces; 4: boot
+N308899b,N308899,"Feb 13, 2020",ISA-TRAESKO GmbH,,965784 Children's Rain Boots,6405.90,no,no,yes,boot,5.30,The FOB price is $5.30 per pair.,no,"2: heading 6405.90; 3: not for adults, no laces; 4: boot"
+N308899c,N308899,"Feb 13, 2020",ISA-TRAESKO GmbH,,965814 Ladies Garden Boots,6405.90,yes,no,yes,boot,6.19,The FOB price is $6.19 per pair.,no,2: heading 6405.90; 3: no laces; 4: boot
+N308899d,N308899,"Feb 13, 2020",ISA-TRAESKO GmbH,,965834 Men's Utility Boots,6405.90,yes,no,yes,boot,7.85,The FOB price is $7.85 per pair.,no,2: heading 6405.90; 3: no laces; 4: boot
+N309110a,N309110,"Feb 18, 2020",Macy’s Merchandising Group,INC,INC-SILVANA,6402.99,yes,no,no,sandal,17.50,You have provided an FOB value of $17.50 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N309216a,N309216,"Feb 19, 2020",Columbia Sportswear,Columbia,NL2913 Women's Black Shoe,6403.99,yes,yes,yes,shoe,23.14,You have provided an FOB value of $23.14 per pair.,yes,
+N309216b,N309216,"Feb 19, 2020",Columbia Sportswear,Columbia,NL3520 Women's Green Shoe,6403.99,yes,no,yes,shoe,19.95,You have provided an FOB value of $19.95 per pair.,no,3: no laces
+N309216c,N309216,"Feb 19, 2020",Columbia Sportswear,Columbia,3227 Woman's Merlot Shoe,6404.19,yes,no,yes,shoe,19.16,You have provided an FOB value of $19.16 per pair.,no,3: no laces
+N309372a,N309372,"Feb 19, 2020",Camuto Group,Camuto,JS-SPORTA2,6404.19,yes,yes,yes,shoe,15.80,The FOB value is $15.80 per pair.,yes,
+N309426a,N309426,"Feb 19, 2020",ISA-TRAESKO GmbH,,Article 1 Men's Trekking Sandal,6402.99,yes,no,no,sandal,9.48,The FOB value is $9.48 per pair.,no,"replaced by N310409, which lists the same style"
+N309426b,N309426,"Feb 19, 2020",ISA-TRAESKO GmbH,,Article 2 Ladies Side-cut Booties,6402.99,yes,no,yes,shoe,6.62,The shoe has no foxing The FOB value is $6.62 per pair.,no,"replaced by N310409, which lists the same style"
+N309426c,N309426,"Feb 19, 2020",ISA-TRAESKO GmbH,,Article 3 Ladies Low Ankle Booties,6402.99,yes,no,yes,shoe,6.62,The shoe has no foxing The FOB value is $6.62 per pair.,no,"replaced by N310409, which lists the same style"
+N309426d,N309426,"Feb 19, 2020",ISA-TRAESKO GmbH,,Article 4 Orthotic Sneakers,6405.90,yes,yes,yes,shoe,8.99,You have provided an FOB value of $8.99 per pair.,no,"replaced by N310409, which lists the same style"
+N309518a,N309518,"Feb 20, 2020",Bob Barker Company Inc.,Bob Barker,B515E,6403.91,yes,yes,yes,boot,11.43,The FOB value is $11.43 per pair.,no,4: boot
+N309521a,N309521,"Feb 21, 2020",Bob Barker Company,Bob Barker,B415,6402.91,yes,yes,yes,boot,11.43,It is also not considered “protective.” The FOB value is $11.43 per pair.,no,4: boot
+N309524a,N309524,"Feb 24, 2020",Bob Barker Company,Bob Barker,TGPD,6403.91,yes,no,yes,boot,8.44,The FOB value is $8.44 per pair.,no,3: no laces; 4: boot
+N309530a,N309530,"Feb 24, 2020","Vandegrift Forwarding Co., Inc.",Puma,193845 01,6404.19,yes,no,yes,shoe,13.55,The FOB value is $13.55 per pair.,no,3: no laces
+N309729a,N309729,"Feb 26, 2020",Ilhabela Holdings,Melissa,32593 Mini Melissa Ultra,6402.99,no,no,yes,shoe,11.00,"This style has a separately attached padded insole, does not have a foxing or a foxing-like band, and is not “protective.” You have provided an FOB value of $11.00 per pair.",no,"3: not for adults, no laces"
+N309729b,N309729,"Feb 26, 2020",Ilhabela Holdings,Melissa,32801 Mini Melissa Ultra 20,6402.99,no,no,not said,sandal,10.00,"The shoe does not have a foxing, or a foxing-like band, and is not “protective.” You have provided an FOB value of $10.00 per pair.",no,"3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+N309729c,N309729,"Feb 26, 2020",Ilhabela Holdings,Melissa,32582 Mini Melissa Ultragirl Sweet V,6402.99,no,no,not said,sandal,10.00,The shoe does not have a foxing or a foxing-like band and is not “protective.” You have provided an FOB value of $10.00 per pair.,no,"3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+N309729d,N309729,"Feb 26, 2020",Ilhabela Holdings,Melissa,32661 Mini Melissa Ultra,6402.99,no,no,not said,sandal,14.50,The shoe does not have a foxing or a foxing-like band and is not “protective.” You have provided an FOB value of $14.50 per pair.,no,"3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+N309729e,N309729,"Feb 26, 2020",Ilhabela Holdings,Melissa,32622 Mini Melissa Cosmic,6402.99,no,no,not said,sandal,14.50,"The sandal does not have a foxing, or a foxing-like band, and is not “protective.” You have provided an FOB value of $14.50 per pair.",no,"3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+N309731a,N309731,"Feb 26, 2020",Ilhabela Holdings,Melissa,32584 Mel Harmonic Chrome II,6402.99,no,no,no,sandal,9.00,You have provided an FOB value of $9.00 per pair.,no,"replaced by N310298, which lists the same styles"
+N309731b,N309731,"Feb 26, 2020",Ilhabela Holdings,Melissa,325603 Mel Harmonic Chrome,6402.99,no,no,no,sandal,9.00,You have provided an FOB value of $9.00 per pair.,no,"replaced by N310298, which lists the same styles"
+N309731c,N309731,"Feb 26, 2020",Ilhabela Holdings,Melissa,32578 Mel Harmonic Sweet,6402.99,no,no,no,sandal,9.00,You have provided an FOB value of $9.00 per pair.,no,"replaced by N310298, which lists the same styles"
+N309731d,N309731,"Feb 26, 2020",Ilhabela Holdings,Melissa,32570 Mel Flip Flop Info,6402.99,no,no,no,sandal,9.00,"The sandal is not one piece molded, has no foxing or foxing like band and is not considered “protective.” You have provided an FOB value of $9.00 per pair.",no,"replaced by N310298, which lists the same styles"
+N309731e,N309731,"Feb 26, 2020",Ilhabela Holdings,Melissa,325712 Mel Possession,6402.99,no,no,no,sandal,9.12,"The shoe is not one piece molded, has no foxing or foxing like band and is not considered “protective.” You have provided an FOB value of $9.12 per pair.",no,"replaced by N310298, which lists the same styles"
+N309764a,N309764,"Mar 04, 2020",Ilhabela Holdings,Melissa,32590 Mini Melissa Mar Sandal III BB,6402.99,no,no,not said,sandal,10.50,You have provided an FOB value of $10.50 per pair.,no,"3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+N309764b,N309764,"Mar 04, 2020",Ilhabela Holdings,Melissa,32595 Mini Melissa Ultra 13,6402.99,no,no,not said,sandal,9.00,You have provided an FOB value of $9.00 per pair.,no,"3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+N309764c,N309764,"Mar 04, 2020",Ilhabela Holdings,Melissa,32636 Mini Melissa Ultra Girl + Jason Wu,6402.99,no,no,not said,sandal,14.50,You have provided an FOB value of $14.50 per pair.,no,"3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+N309764d,N309764,"Mar 04, 2020",Ilhabela Holdings,Melissa,32633 Mini Melissa Mar Sandal,6402.99,no,no,not said,sandal,10.00,You have provided an FOB value of $10.00 per pair.,no,"3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+N309764e,N309764,"Mar 04, 2020",Ilhabela Holdings,Melissa,32634 Mini Melissa Aranha XIV BB,6402.99,no,no,not said,sandal,11.50,You have provided an FOB value of $11.50 per pair.,no,"3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+N309765a,N309765,"Mar 04, 2020",Ilhabela Holdings,Melissa,32551 Melissa Femme Boot Ad,6402.91,yes,no,yes,boot,22.00,You have provided an FOB value of $22.00 per pair.,no,3: no laces; 4: boot
+N309765b,N309765,"Mar 04, 2020",Ilhabela Holdings,Melissa,32548 Melissa Kick Off,6402.99,yes,yes,yes,shoe,23,You have provided an FOB value of $23 per pair.,yes,
+N309765c,N309765,"Mar 04, 2020",Ilhabela Holdings,Melissa,32549 Melissa Possession B,6402.99,yes,no,no,sandal,11.00,You have provided an FOB value of $11.00 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N309765d,N309765,"Mar 04, 2020",Ilhabela Holdings,Melissa,32563 Melissa Soft Ad,6402.99,yes,no,no,sandal,16.00,You have provided an FOB value of $16.00 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N309765e,N309765,"Mar 04, 2020",Ilhabela Holdings,Melissa,32785 Melissa Pointy Heart,6402.99,yes,no,yes,shoe,12,You have provided an FOB value of $12 per pair.,no,3: no laces
+N309767a,N309767,"Mar 04, 2020",Ilhabela Holdings,Melissa,32537 Papete + Rider,6402.99,yes,no,no,sandal,16.00,You have provided an FOB value of $16.00 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N309767b,N309767,"Mar 04, 2020",Ilhabela Holdings,Melissa,32591 Melissa Ultra Girl Alpaca,6402.99,no,no,not said,sandal,11.00,You have provided an FOB value of $11.00 per pair.,no,"3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+N309767c,N309767,"Mar 04, 2020",Ilhabela Holdings,Melissa,32621 Mini Melissa Furadinha + Minnie,6402.99,no,no,not said,sandal,14.50,You have provided an FOB value of $14.50 per pair.,no,"3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+N309767d,N309767,"Mar 04, 2020",Ilhabela Holdings,Melissa,32713 Mini Melissa Unicorn,6402.99,no,no,not said,sandal,11.00,You have provided an FOB value of $11.00 per pair.,no,"3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+N309767e,N309767,"Mar 04, 2020",Ilhabela Holdings,Melissa,32782 Mini Melissa Beach Slide,6402.99,no,no,not said,sandal,14.50,You have provided an FOB value of $14.50 per pair.,no,"3: not for adults, no laces, closed toe and heel not said; 4: sandal"
+N309768a,N309768,"Mar 10, 2020",Ilhabela Holdings,Melissa,32835 Mini Melissa Chelsea Boot,6401.92,no,no,yes,boot,15.50,You provided an FOB value of $15.50 per pair.,no,"2: heading 6401.92; 3: not for adults, no laces; 4: boot"
+N309768b,N309768,"Mar 10, 2020",Ilhabela Holdings,Melissa,32829 Melissa Ares Ad,6402.91,yes,yes,not said,boot,17,You provided an FOB value of $17 per pair.,no,3: closed toe and heel not said; 4: boot
+N309768c,N309768,"Mar 10, 2020",Ilhabela Holdings,Melissa,32836 Mini Melissa Alpha Play BB,6404.19,no,no,yes,shoe,11.00,You have provided an FOB value of $11.00 per pair.,no,"3: not for adults, no laces"
+N309869a,N309869,"Mar 11, 2020",Ilhabela Holdings,Melissa,32577 Melissa Harmonic Sweet Ad,6402.99,yes,no,no,sandal,10.50,"The sandal does not have a foxing or a foxing-like band, and is not “protective.” The FOB value is $10.50 per pair.",no,"3: no laces, open toe or heel; 4: sandal"
+N309869b,N309869,"Mar 11, 2020",Ilhabela Holdings,Melissa,32565 Melissa Disco High Ad,6402.99,yes,no,no,sandal,21.00,The shoe does not have a foxing or a foxing-like band and is not “protective.” The FOB value is $21.00 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N309869c,N309869,"Mar 11, 2020",Ilhabela Holdings,Melissa,32552 Vivienne Westwood Anglomania,6402.99,yes,no,yes,shoe,28.50,The FOB value is $28.50 per pair.,no,3: no laces
+N309869d,N309869,"Mar 11, 2020",Ilhabela Holdings,Melissa,32502 Mel Cosmic Sandal,6402.99,no,no,no,sandal,11.00,"The sandal does not have a foxing or foxing-like band, and is not “protective.” The FOB value is $11.00 per pair.",no,"3: not for adults, no laces, open toe or heel; 4: sandal"
+N309869e,N309869,"Mar 11, 2020",Ilhabela Holdings,Melissa,32581 Mel Ultragirl Sweet 6,6402.99,no,no,yes,shoe,11.00,The FOB value is $11.00 per pair.,no,"3: not for adults, no laces"
+N309871a,N309871,"Mar 11, 2020",Ilhabela Holdings,Melissa,32558 Melissa Polibolha Slide,6402.99,yes,no,no,sandal,11.00,"The slide does not have a foxing, or a foxing-like band, and is not “protective.” The FOB value is $11.00 per pair.",no,"3: no laces, open toe or heel; 4: sandal"
+N309871b,N309871,"Mar 11, 2020",Ilhabela Holdings,Melissa,32627 Melissa Big Heart Ad,6402.99,yes,no,no,sandal,8.50,"The sandal does not have a foxing, or a foxing-like band, and is not “protective.” The FOB value is $8.50 per pair.",no,"3: no laces, open toe or heel; 4: sandal"
+N309871c,N309871,"Mar 11, 2020",Ilhabela Holdings,Melissa,32635 Melissa Pointy + Jason Wu Ad,6402.99,yes,no,yes,shoe,17.50,"The shoe does not have a foxing, or a foxing-like band, and is not “protective.” The FOB value is $17.50 per pair.",no,3: no laces
+N309871d,N309871,"Mar 11, 2020",Ilhabela Holdings,Melissa,32665 Melissa Space Love Flower Ad,6402.99,yes,no,yes,shoe,12.50,"The shoe does not have a foxing, or a foxing-like band, and is not “protective.” The FOB value is $12.50 per pair.",no,3: no laces
+N309871e,N309871,"Mar 11, 2020",Ilhabela Holdings,Melissa,32544 Melissa Revolution + Fiorella,6402.99,yes,no,not said,shoe,24.00,"The shoe does not have a foxing, or a foxing-like band, and is not “protective.” The FOB value is $24.00 per pair.",no,"3: no laces, closed toe and heel not said"
+N309872a,N309872,"Mar 12, 2020",Ilhabela Holdings,Melissa,32632 Melissa Harmonic Garden VIII,6402.99,yes,no,no,sandal,11.50,The FOB value is $11.50 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N309873a,N309873,"Mar 12, 2020",Ilhabela Holdings,Melissa,32576 Melissa Riding Low AD,6402.91,yes,no,yes,boot,19,The FOB value is $19 per pair.,no,3: no laces; 4: boot
+N309873b,N309873,"Mar 12, 2020",Ilhabela Holdings,Melissa,32676 Melissa Stellar II Ad,6402.91,yes,yes,not said,boot,25.00,The FOB value is $25.00 per pair.,no,3: closed toe and heel not said; 4: boot
+N309873c,N309873,"Mar 12, 2020",Ilhabela Holdings,Melissa,32564 Melissa Disco Ad,6402.99,yes,no,no,sandal,12,The FOB value is $12 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N309873d,N309873,"Mar 12, 2020",Ilhabela Holdings,Melissa,32233 Mule,6402.99,yes,no,no,sandal,15,"There is no foxing, or foxing-like band, and it is not considered “protective.” The FOB value is $15 per pair.",no,"3: no laces, open toe or heel; 4: sandal"
+N309874a,N309874,"Mar 13, 2020",Ilhabela Holdings,Melissa,32597 Mini Melissa Sugar Rain Princess,6402.91,no,no,yes,boot,12.00,The FOB value is $12.00 per pair.,no,"3: not for adults, no laces; 4: boot"
+N309874b,N309874,"Mar 13, 2020",Ilhabela Holdings,Melissa,32592 Mini Melissa Ultragirl Flower,6402.99,no,no,yes,shoe,10.50,The FOB value is $10.50 per pair.,no,"3: not for adults, no laces"
+N309874c,N309874,"Mar 13, 2020",Ilhabela Holdings,Melissa,32419 Mini Melissa Campana Croc,6402.99,no,no,yes,shoe,13.00,The FOB value is $13.00 per pair.,no,"3: not for adults, no laces"
+N309874d,N309874,"Mar 13, 2020",Ilhabela Holdings,Melissa,32709 Mini Melissa Ultragirl + Hello,6402.99,no,no,yes,shoe,11.20,"The FOB value is $11.20 per pair Importations of this product may be subject to the provisions of Section 133 of the Customs Regulations if they copy or simulate a registered trademark, trade name or",no,"3: not for adults, no laces"
+N309874e,N309874,"Mar 13, 2020",Ilhabela Holdings,Melissa,32594 Mini Melissa Ultragirl Princess,6402.99,no,no,yes,shoe,10.00,"The FOB value is $10.00 per pair The applicable subheading for styles 32592 Mini Melissa Ultragirl Flower, 32419 Mini Melissa Campana Croc, 32709 Mini Melissa Ultragirl + Hello, and 32594 Mini Melissa",no,"3: not for adults, no laces"
+N309875a,N309875,"Mar 16, 2020",Ilhabela Holdings,Melissa,32550 Melissa Skin AD,6402.91,yes,no,not said,boot,22,The FOB value is $22 per pair.,no,"3: no laces, closed toe and heel not said; 4: boot"
+N309875b,N309875,"Mar 16, 2020",Ilhabela Holdings,Melissa,32585 Melissa Doll IV Ad,6402.99,yes,no,yes,shoe,14.50,The F.OB. value is $14.50 per pair.,no,3: no laces
+N309875c,N309875,"Mar 16, 2020",Ilhabela Holdings,Melissa,32560 Melissa Lipstick AD,6402.99,yes,no,no,sandal,11.00,The F.OB. value is $11.00 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N309875d,N309875,"Mar 16, 2020",Ilhabela Holdings,Melissa,32198 Mini Polibolha,6402.99,no,yes,yes,shoe,11.00,The FOB value is $11.00 per pair.,no,3: not for adults
+N309875e,N309875,"Mar 16, 2020",Ilhabela Holdings,Melissa,32659 Melissa Ultragirl + Mickey Ad,6402.99,no,no,yes,shoe,23,The FOB value is $23 per pair.,no,"3: not for adults, no laces"
+N309877a,N309877,"Mar 17, 2020",Ilhabela Holdings,Melissa,32599 Melissa Campana Sneaker A,6402.99,yes,no,yes,shoe,20,"There is no foxing, or foxing like band, and it is not considered “protective.” The FOB value is $20 per pair.",no,3: no laces
+N309877b,N309877,"Mar 17, 2020",Ilhabela Holdings,Melissa,32786 Melissa Ultragirl Bow Chrome A,6402.99,yes,no,yes,shoe,13,The FOB value is $13 per pair.,no,3: no laces
+N309877c,N309877,"Mar 17, 2020",Ilhabela Holdings,Melissa,32615 Melissa Be + Hello Kitty,6402.99,yes,yes,yes,shoe,23.00,The FOB value is $23.00 per pair.,yes,
+N309877d,N309877,"Mar 17, 2020",Ilhabela Holdings,Melissa,32788 Mel Beach Slide + Mickey,6402.99,no,no,no,sandal,16.40,The FOB value is $16.40 per pair.,no,"3: not for adults, no laces, open toe or heel; 4: sandal"
+N309877e,N309877,"Mar 17, 2020",Ilhabela Holdings,Melissa,32660 Mel Ultragirl + Mickey,6402.99,no,no,yes,shoe,19.50,The FOB value is $19.50 per pair.,no,"3: not for adults, no laces"
+N309878a,N309878,"Mar 17, 2020",Ilhabela Holdings,Melissa,32545 Melissa Breeze Ad,6402.99,yes,no,no,sandal,12,The FOB value is $12 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N309878b,N309878,"Mar 17, 2020",Ilhabela Holdings,Melissa,32690 Mel Mar Sandal Inf,6402.99,no,no,no,sandal,11,The FOB value is $11 per pair.,no,"3: not for adults, no laces, open toe or heel; 4: sandal"
+N309878c,N309878,"Mar 17, 2020",Ilhabela Holdings,Melissa,32708 Mel + Hello Kitty Inf,6402.99,no,no,yes,shoe,13.25,The FOB value is $13.25 per pair.,no,"3: not for adults, no laces"
+N309878d,N309878,"Mar 17, 2020",Ilhabela Holdings,Melissa,32664 Mel Seduction IV Inf,6402.99,no,no,no,shoe,10.00,The FOB value is $10.00 per pair.,no,"3: not for adults, no laces, open toe or heel"
+N309878e,N309878,"Mar 17, 2020",Ilhabela Holdings,Melissa,32666 Mel Furadinha Inf,6402.99,no,no,no,shoe,9.50,The FOB value is $9.50 per pair.,no,"3: not for adults, no laces, open toe or heel"
+N309879a,N309879,"Mar 17, 2020",Ilhabela Holdings,Melissa,32269 D Doll Fem + Jason Wu,6402.99,yes,no,yes,shoe,15,The FOB value is $15 per pair.,no,3: no laces
+N309879b,N309879,"Mar 17, 2020",Ilhabela Holdings,Melissa,32354 VWA + Brighton Sneaker,6402.99,yes,yes,yes,shoe,28.50,There is no foxing or foxing like band and it is not considered “protective.” The FOB value is $28.50 per pair.,yes,
+N309879c,N309879,"Mar 17, 2020",Ilhabela Holdings,Melissa,32556 Melissa Ulitsa Sneaker,6402.99,yes,not said,yes,shoe,18.50,"There is no foxing or foxing like band, and this style is not considered “protective.” The FOB value is $18.50 per pair.",no,3: laces not said
+N309881a,N309881,"Mar 18, 2020",Ilhabela Holdings,Melissa,32547 Melissa Femme High Ad,6402.91,yes,no,yes,shoe,21.00,"The shoe does not have a foxing, or a foxing-like band, and is not “protective.” The FOB price is $21.00 per pair.",no,3: no laces
+N309881b,N309881,"Mar 18, 2020",Ilhabela Holdings,Melissa,32421 Mule II,6402.99,yes,no,no,sandal,15.00,"The sandal does not have a foxing, or a foxing-like band, and is not “protective.” The FOB price is $15.00 per pair.",no,"3: no laces, open toe or heel; 4: sandal"
+N309881c,N309881,"Mar 18, 2020",Ilhabela Holdings,Melissa,32553 Melissa Penelope + Jason Wu AD,6402.91,yes,no,yes,shoe,17.50,"The shoe does not have a foxing, or a foxing-like band, and is not “protective.” The FOB price is $17.50 per pair.",no,3: no laces
+N309881d,N309881,"Mar 18, 2020",Ilhabela Holdings,Melissa,32568 Melissa Glow Ad,6402.99,yes,yes,yes,shoe,15.00,"The shoe does not have a foxing, or a foxing-like band, and is not “protective.” The FOB price is $15.00 per pair.",yes,
+N309881e,N309881,"Mar 18, 2020",Ilhabela Holdings,Melissa,32625 Melissa Possession Platform,6402.99,yes,no,no,sandal,18.00,"The shoe does not have a foxing, or a foxing-like band, and is not “protective.” The FOB price is $18.00 per pair.",no,"3: no laces, open toe or heel; 4: sandal"
+N310014a,N310014,"Mar 20, 2020","Velody Group, LLC",Livie & Luca,282HOP (child),6404.19,no,no,yes,shoe,10,The FOB price is $10 per pair.,no,"3: not for adults, no laces"
+N310014b,N310014,"Mar 20, 2020","Velody Group, LLC",Livie & Luca,282HOP-B,6404.19,yes,no,yes,shoe,10,The FOB price is $10 per pair.,no,3: no laces
+N310281a,N310281,"Mar 26, 2020",Ilhabela Holdings,Melissa,32762 Melissa Big Heart Chrome,6402.99,yes,no,no,sandal,12.00,You have provided an FOB value of $12.00 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N310281b,N310281,"Mar 26, 2020",Ilhabela Holdings,Melissa,32457 Vivienne Westwood Anglomania sandal,6402.99,yes,no,no,sandal,5.00,You have provided an FOB value of $5.00 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N310281c,N310281,"Mar 26, 2020",Ilhabela Holdings,Melissa,31525 My First Mini Melissa,6402.99,no,no,yes,shoe,12.70,You have provided an FOB value of $12.70 per pair.,no,"3: not for adults, no laces"
+N310281d,N310281,"Mar 26, 2020",Ilhabela Holdings,Melissa,32619 Mel Furadinha+Minnie,6402.99,no,no,yes,shoe,7.00,You have provided an FOB value of $7.00 per pair.,no,"3: not for adults, no laces"
+N310281e,N310281,"Mar 26, 2020",Ilhabela Holdings,Melissa,32678 Mel Space Love,6402.99,no,no,yes,shoe,7.00,You have provided an FOB value of $7.00 per pair.,no,"3: not for adults, no laces"
+N310298a,N310298,"Mar 25, 2020",Ilhabela Holdings,Melissa,32584 Mel Harmonic Chrome II,6402.99,no,no,no,sandal,9.00,You have provided an FOB value of $9.00 per pair.,no,"3: not for adults, no laces, open toe or heel; 4: sandal"
+N310298b,N310298,"Mar 25, 2020",Ilhabela Holdings,Melissa,32603 Mel Harmonic Chrome,6402.99,no,no,no,sandal,9.00,You have provided an FOB value of $9.00 per pair.,no,"3: not for adults, no laces, open toe or heel; 4: sandal"
+N310298c,N310298,"Mar 25, 2020",Ilhabela Holdings,Melissa,32578 Mel Harmonic Sweet,6402.99,no,no,no,sandal,9.00,You have provided an FOB value of $9.00 per pair.,no,"3: not for adults, no laces, open toe or heel; 4: sandal"
+N310298d,N310298,"Mar 25, 2020",Ilhabela Holdings,Melissa,32570 Mel Flip Flop Info,6402.99,no,no,no,sandal,9.00,"The sandal is not one piece molded, has no foxing or foxing like band, and is not considered “protective.” You have provided an FOB value of $9.00 per pair.",no,"3: not for adults, no laces, open toe or heel; 4: sandal"
+N310298e,N310298,"Mar 25, 2020",Ilhabela Holdings,Melissa,32712 Mel Possession Unicorn,6402.99,no,no,no,sandal,9.12,"The shoe is not one piece molded, has no foxing or foxing like band, and is not considered “protective.” You have provided an FOB value of $9.12 per pair.",no,"3: not for adults, no laces, open toe or heel; 4: sandal"
+N310350a,N310350,"Mar 26, 2020","Under Armour, Inc.",Under Armour,3023639 UA Victory,6404.11,yes,yes,yes,shoe,12.43,You provided an FOB value of $12.43 per pair.,yes,
+N310356a,N310356,"Mar 31, 2020",Western Overseas Corporation,,10180,6404.19,yes,no,no,shoe,5.75,The FOB value is $5.75 per pair.,no,"3: no laces, open toe or heel"
+N310356b,N310356,"Mar 31, 2020",Western Overseas Corporation,,10160,6404.19,yes,no,yes,shoe,4.65,"The FOB values are $4.65 and $3.14 per pair, respectively.",no,3: no laces
+N310356c,N310356,"Mar 31, 2020",Western Overseas Corporation,,10350,6404.19,yes,no,yes,shoe,3.14,"The FOB values are $4.65 and $3.14 per pair, respectively.",no,3: no laces
+N310356d,N310356,"Mar 31, 2020",Western Overseas Corporation,,10250,6404.19,yes,no,yes,shoe,10.73,The FOB value is $10.73 per pair on both styles.,no,3: no laces
+N310356e,N310356,"Mar 31, 2020",Western Overseas Corporation,,51090,6404.19,yes,no,yes,shoe,10.73,The FOB value is $10.73 per pair on both styles.,no,3: no laces
+N310389a,N310389,"Apr 02, 2020",Western Overseas Corporation,,10370,6404.19,yes,no,no,shoe,5.50,The FOB value is $5.50 per pair.,no,"3: no laces, open toe or heel"
+N310389b,N310389,"Apr 02, 2020",Western Overseas Corporation,,51130,6404.19,yes,no,yes,shoe,4.50,The FOB value is $4.50 per pair.,no,3: no laces
+N310409a,N310409,"Mar 06, 2020",ISA-TRAESKO GmbH,,Article 1 Men's Trekking Sandal,6402.99,yes,no,no,sandal,9.48,The FOB value is $9.48 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N310409b,N310409,"Mar 06, 2020",ISA-TRAESKO GmbH,,Article 2 Ladies Side-cut Booties,6402.99,yes,no,yes,shoe,6.62,The shoe has no foxing The FOB value is $6.62 per pair.,no,3: no laces
+N310409c,N310409,"Mar 06, 2020",ISA-TRAESKO GmbH,,Article 3 Ladies Low Ankle Booties,6402.99,yes,no,yes,shoe,6.62,The shoe has no foxing The FOB value is $6.62 per pair.,no,3: no laces
+N310409d,N310409,"Mar 06, 2020",ISA-TRAESKO GmbH,,Article 4 Orthotic Sneakers,6405.90,yes,yes,yes,shoe,8.99,You have provided an FOB value of $8.99 per pair.,no,2: heading 6405.90
+N310544a,N310544,"Apr 07, 2020",ISA-Traesko GmbH,,94008 Children's Light Up Shoe black/grey,6404.11,no,yes,yes,shoe,6.96,The FOB value is $6.96 per pair.,no,3: not for adults
+N310544b,N310544,"Apr 07, 2020",ISA-Traesko GmbH,,94010 Children's Light Up Shoe pink,6404.11,no,yes,yes,shoe,6.96,The FOB value is $6.96 per pair.,no,3: not for adults
+N310544c,N310544,"Apr 07, 2020",ISA-Traesko GmbH,,94003 Neoprene Boot,6405.90,yes,no,yes,boot,12.56,The FOB value is $12.56 per pair.,no,2: heading 6405.90; 3: no laces; 4: boot
+N310544d,N310544,"Apr 07, 2020",ISA-Traesko GmbH,,94004 Ladies Neoprene Boots,6405.90,yes,no,yes,boot,12.56,The FOB value is $12.56 per pair.,no,2: heading 6405.90; 3: no laces; 4: boot
+N310544e,N310544,"Apr 07, 2020",ISA-Traesko GmbH,,94268 Children's Insulated Rain Boots,6405.90,no,no,yes,boot,6.10,The FOB value is $6.10 per pair.,no,"2: heading 6405.90; 3: not for adults, no laces; 4: boot"
+N310640a,N310640,"Apr 08, 2020",DSV Air and Sea Inc.,,JMH0528K Boy's Camo Trapper,6404.19,no,no,yes,slipper,6.85,You provided FOB values of $6.85 for the boy’s style and $8.85 for the men’s style.,no,"3: not for adults, no laces; 4: slipper"
+N310640b,N310640,"Apr 08, 2020",DSV Air and Sea Inc.,,SH20375A Men's Camo Trapper,6404.19,yes,no,yes,slipper,8.85,You provided FOB values of $6.85 for the boy’s style and $8.85 for the men’s style.,no,3: no laces; 4: slipper
+N310670a,N310670,"Apr 08, 2020","Under Amour, Inc.",Under Armour,3022193 UA Spotlight,6404.11,yes,yes,yes,cleats or spikes,47.97,You provided an FOB value of $47.97 per pair.,no,4: cleats or spikes
+N310744a,N310744,"Apr 14, 2020",ISA-TRAESKO GmbH,,965884 Men Footbed Sandals (93316/93542),6403.99,yes,no,no,sandal,4.36,The FOB value is $4.36 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N310818a,N310818,"Apr 16, 2020","Mark A. Rave / Ariat International, Inc.",Ariat,P22893-001 upper,6406.10,yes,yes,not said,not a shoe,33.80,"You provided FOB values of $33.80 and 36.98 per pair, respectively.",no,2: heading 6406.10; 3: closed toe and heel not said; 4: not a shoe
+N310818b,N310818,"Apr 16, 2020","Mark A. Rave / Ariat International, Inc.",Ariat,P22895-001 upper,6406.10,yes,yes,not said,not a shoe,36.98,"You provided FOB values of $33.80 and 36.98 per pair, respectively.",no,2: heading 6406.10; 3: closed toe and heel not said; 4: not a shoe
+N310818c,N310818,"Apr 16, 2020","Mark A. Rave / Ariat International, Inc.",Ariat,P22894-001 upper,6406.10,yes,no,not said,not a shoe,27.34,You provided an FOB value of $27.34 per pair.,no,"2: heading 6406.10; 3: no laces, closed toe and heel not said; 4: not a shoe"
+N311012a,N311012,"Apr 29, 2020",Vera Bradley Designs,Vera Bradley,27302 Cozy Fleece Slipper,6404.19,yes,no,no,slipper,3.15,"The FOB values are $3.15/pair and $4.43/pair, respectively.",no,"3: no laces, open toe or heel; 4: slipper"
+N311012b,N311012,"Apr 29, 2020",Vera Bradley Designs,Vera Bradley,27119 Teddy Fleece Slide,6404.19,yes,no,no,slipper,4.43,"The FOB values are $3.15/pair and $4.43/pair, respectively.",no,"3: no laces, open toe or heel; 4: slipper"
+N311012c,N311012,"Apr 29, 2020",Vera Bradley Designs,Vera Bradley,27638 Teddy Fleece Booties,6404.19,yes,no,yes,slipper,6.15,The FOB value is $6.15/pair for style # 27638 “Teddy Fleece Booties” and $6.67/pair for style # 27505 “Cozy Short Booties.” The applicable subheading for item # 27638 “Teddy Fleece Booties” will be 64,no,3: no laces; 4: slipper
+N311012d,N311012,"Apr 29, 2020",Vera Bradley Designs,Vera Bradley,27505 Cozy Short Booties,6404.19,yes,no,yes,slipper,6.67,The FOB value is $6.15/pair for style # 27638 “Teddy Fleece Booties” and $6.67/pair for style # 27505 “Cozy Short Booties.” The applicable subheading for item # 27638 “Teddy Fleece Booties” will be 64,no,3: no laces; 4: slipper
+N311218a,N311218,"May 06, 2020",Mohawk Global Logistics,,The Drive rowing shoe,6402.19,yes,not said,yes,cleats or spikes,24,You have provided an FOB value of $24 per pair.,no,2: heading 6402.19; 3: laces not said; 4: cleats or spikes
+N311257a,N311257,"May 12, 2020",Carmichael International Service,Tred Safe,M191170AD,6402.99,yes,no,yes,shoe,5.55,"The FOB values for styles M191170AD and M201037AD are $5.55 and $5.65 per pair, respectively.",no,3: no laces
+N311257b,N311257,"May 12, 2020",Carmichael International Service,Tred Safe,M201037AD,6402.99,yes,no,yes,shoe,5.65,"The FOB values for styles M191170AD and M201037AD are $5.55 and $5.65 per pair, respectively.",no,3: no laces
+N311412a,N311412,"May 19, 2020",Camuto Group,Camuto,VC-SAMPHY,6405.10,yes,yes,yes,shoe,26.07,The FOB value is $26.07 per pair.,no,2: heading 6405.10
+N311412b,N311412,"May 19, 2020",Camuto Group,Camuto,VC-GIGIETTA,6405.10,yes,no,yes,boot,22.57,The FOB value is $22.57 per pair.,no,2: heading 6405.10; 3: no laces; 4: boot
+N311901a,N311901,"Jun 16, 2020",Pashion Footwear,Pashion,SU20KP,6404.19,yes,no,yes,shoe,37.60,The FOB value is $37.60.,no,3: no laces
+N312157a,N312157,"Jun 25, 2020",Calson Investment,,GTWN21CA020 (1),6402.99,no,no,no,sandal,2.50,The FOB value is $ 2.50 per pair.,no,"3: not for adults, no laces, open toe or heel; 4: sandal"
+N312157b,N312157,"Jun 25, 2020",Calson Investment,,GTWN21CA017 (1),6402.99,no,no,no,sandal,2.50,The FOB value is $ 2.50 per pair.,no,"3: not for adults, no laces, open toe or heel; 4: sandal"
+N312260a,N312260,"Jul 02, 2020",ISA-TRAESKO GmbH;,,94622 Men's Casual Slippers,6404.19,yes,no,no,slipper,2.99,The FOB value is $2.99 per pair.,no,"3: no laces, open toe or heel; 4: slipper"
+N312260b,N312260,"Jul 02, 2020",ISA-TRAESKO GmbH;,,94622 Ladies Casual Slippers,6404.19,yes,no,no,slipper,2.99,The FOB value is $2.99 per pair.,no,"3: no laces, open toe or heel; 4: slipper"
+N312260c,N312260,"Jul 02, 2020",ISA-TRAESKO GmbH;,,94588 Men's Slippers,6404.19,yes,no,yes,slipper,2.59,The FOB value is $2.59 per pair.,no,3: no laces; 4: slipper
+N312260d,N312260,"Jul 02, 2020",ISA-TRAESKO GmbH;,,94175 Ladies Memory Foam Walking Shoes,6404.19,yes,no,yes,shoe,6.34,The FOB value is $6.34 per pair.,no,3: no laces
+N312260e,N312260,"Jul 02, 2020",ISA-TRAESKO GmbH;,,94176 Ladies Memory Foam Walking Shoes,6404.19,yes,no,yes,shoe,6.34,The FOB value is $6.34 per pair.,no,3: no laces
+N312694a,N312694,"Jul 17, 2020",ISA-TRAESKO GmbH;,,94593 bootie slipper,6404.19,yes,no,yes,slipper,4.23,"FOB values for style # 94593-Blush, style # 94594-Beige Applique, and style # 94595-Grey are $4.23 per pair.",no,3: no laces; 4: slipper
+N312694b,N312694,"Jul 17, 2020",ISA-TRAESKO GmbH;,,94594 bootie slipper,6404.19,yes,no,yes,slipper,4.23,"FOB values for style # 94593-Blush, style # 94594-Beige Applique, and style # 94595-Grey are $4.23 per pair.",no,3: no laces; 4: slipper
+N312694c,N312694,"Jul 17, 2020",ISA-TRAESKO GmbH;,,94595 bootie slipper,6404.19,yes,no,yes,slipper,4.23,"FOB values for style # 94593-Blush, style # 94594-Beige Applique, and style # 94595-Grey are $4.23 per pair.",no,3: no laces; 4: slipper
+N312694d,N312694,"Jul 17, 2020",ISA-TRAESKO GmbH;,,94589 men's slipper,6404.19,yes,no,yes,slipper,2.59,The FOB values for style # 94589-Black and style # 94590-Plaid are $2.59 per pair.,no,3: no laces; 4: slipper
+N312694e,N312694,"Jul 17, 2020",ISA-TRAESKO GmbH;,,94590 men's slipper,6404.19,yes,no,yes,slipper,2.59,The FOB values for style # 94589-Black and style # 94590-Plaid are $2.59 per pair.,no,3: no laces; 4: slipper
+N312695a,N312695,"Jul 21, 2020",ISA-TRAESKO GmbH,,94366 Ladies Bootie,6402.91,yes,no,yes,boot,7.99,The FOB value is $7.99 per pair.,no,3: no laces; 4: boot
+N312695b,N312695,"Jul 21, 2020",ISA-TRAESKO GmbH,,964367 Ladies Bootie,6404.19,yes,no,yes,boot,7.99,The FOB value is $7.99 per pair.,no,3: no laces; 4: boot
+N312695c,N312695,"Jul 21, 2020",ISA-TRAESKO GmbH,,94368 Ladies Bootie,6404.19,yes,no,yes,boot,7.99,The FOB value is $7.99 per pair.,no,3: no laces; 4: boot
+N312695d,N312695,"Jul 21, 2020",ISA-TRAESKO GmbH,,94344 Ladies Tall Rain Boots,6405.90,yes,no,yes,boot,9.30,The FOB value is $9.30 per pair.,no,2: heading 6405.90; 3: no laces; 4: boot
+N312695e,N312695,"Jul 21, 2020",ISA-TRAESKO GmbH,,94599 Kids' Insulated Neoprene Boots,6405.90,no,no,yes,boot,9.86,"The FOB value is $9.86 per pair The applicable subheading for style # 94344-Ladies Tall Rain Boots/Dragon Fly and style # 94599- Kids’ Insulated Neoprene Boots/Camping will be 6405.90.9060, HTSUS, whi",no,"2: heading 6405.90; 3: not for adults, no laces; 4: boot"
+N313167a,N313167,"Aug 07, 2020",Pacific Eagle USA,,Neoprene/Breathable Bootfoot Wader,6404.19,yes,not said,yes,boot,74.76,You have provided an FOB value of $74.76 per wader.,no,3: laces not said; 4: boot
+N313433a,N313433,"Aug 14, 2020",Macy’s Merchandising Group,Macy's,SC-HEIDIE,6402.91,yes,no,yes,boot,7.50,The FOB price $7.50 per pair.,no,3: no laces; 4: boot
+N313474a,N313474,"Aug 20, 2020",Smaller Footprint LLC,,Rhamani sport sandal,6404.19,yes,no,no,sandal,15.71,You provided an FOB value of $15.71 per pair.,no,"modified by H314252, which lists the same style"
+N313551a,N313551,"Aug 21, 2020",ISA-TRAESKO GmbH;,,94713 boot,6403.91,yes,no,yes,boot,12.74,The FOB price $12.74 per pair.,no,3: no laces; 4: boot
+N313551b,N313551,"Aug 21, 2020",ISA-TRAESKO GmbH;,,94714 boot,6403.91,yes,no,yes,boot,12.74,The FOB price $12.74 per pair.,no,3: no laces; 4: boot
+N313551c,N313551,"Aug 21, 2020",ISA-TRAESKO GmbH;,,94740 men's moccasin,6403.99,yes,not said,yes,shoe,6.63,The FOB price $6.63 per pair.,no,3: laces not said
+N313551d,N313551,"Aug 21, 2020",ISA-TRAESKO GmbH;,,94739 slipper,6403.99,yes,no,no,slipper,6.63,The FOB price $6.63 per pair.,no,"3: no laces, open toe or heel; 4: slipper"
+N313551e,N313551,"Aug 21, 2020",ISA-TRAESKO GmbH;,,94732 clog,6404.19,yes,no,no,shoe,2.70,The FOB price is $2.70 per pair.,no,"3: no laces, open toe or heel"
+N313800a,N313800,"Sep 01, 2020",W.L. Gore & Associates,Sitka,600011 Sitka Comfort Boot,6402.91,yes,no,yes,boot,100,You provided an FOB value of $100 per pair.,no,3: no laces; 4: boot
+N313969a,N313969,"Sep 09, 2020",Jobe Sports International,Jobe,Discover Sneaker 594620001/2,6404.11,yes,yes,yes,shoe,11.05,You provided an FOB value of $11.05/pair for the below-the-ankle styles.,no,"replaced by N314688, which lists the same style"
+N313969b,N313969,"Sep 09, 2020",Jobe Sports International,Jobe,Discover Sneaker High 594620003,6404.11,yes,yes,yes,shoe,14.11,You provided an FOB value of $14.11 per pair for this above-the-ankle style.,no,"replaced by N314688, which lists the same style"
+N313969c,N313969,"Sep 09, 2020",Jobe Sports International,Jobe,Discover Slip-On 594620004/5,6404.19,yes,no,yes,shoe,9.42,You provided FOB values of $9.42 per pair for these slip-on styles.,no,replaced by N314688
+N313969d,N313969,"Sep 09, 2020",Jobe Sports International,Jobe,Discover Slide Sandal 594620007/8,6404.19,yes,no,no,sandal,9.02,You provided an FOB value $9.02 per pair for these versions.,no,replaced by N314688
+N314010a,N314010,"Sep 14, 2020",Skechers USA Inc.,Skechers,77204,6404.11,yes,yes,yes,shoe,13.96,The FOB value of $13.96 per pair has been provided.,yes,
+N314041a,N314041,"Sep 14, 2020",Tiger Grip Engineering,Tiger Grip,Visitor Metal Free overshoe,6402.99,yes,no,no,not a shoe,9.09,"The FOB values are $9.09 for styles “Visitor Metal Free,” and $10.77, per pair, for the “Visitor Comfort.” The applicable subheading for the “Visitor Comfort” overshoes will be 6402.99.0400, Harmonize",no,"3: no laces, open toe or heel; 4: not a shoe"
+N314041b,N314041,"Sep 14, 2020",Tiger Grip Engineering,Tiger Grip,Visitor Comfort overshoe,6402.99,yes,no,no,not a shoe,10.77,"The FOB values are $9.09 for styles “Visitor Metal Free,” and $10.77, per pair, for the “Visitor Comfort.” The applicable subheading for the “Visitor Comfort” overshoes will be 6402.99.0400, Harmonize",no,"3: no laces, open toe or heel; 4: not a shoe"
+N314046a,N314046,"Sep 15, 2020",Tiger Grip Engineering,Tiger Grip,Jack's Grip clog,6402.99,yes,no,yes,shoe,9.20,The FOB value is $9.20 per pair.,no,3: no laces
+N314046b,N314046,"Sep 15, 2020",Tiger Grip Engineering,Tiger Grip,Aqua Grip,6402.99,yes,no,yes,shoe,9.38,The FOB value is $9.38 per pair.,no,3: no laces
+N314046c,N314046,"Sep 15, 2020",Tiger Grip Engineering,Tiger Grip,Skipper Grip sandal,6404.19,yes,no,no,sandal,6.17,The FOB value is $6.17 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N314396a,N314396,"Sep 18, 2020","Recreational Equipment, Inc.",REI,22945 Traverse,6402.91,yes,yes,yes,shoe,33.29,"The FOB values are $33.29 per pair and $40.45 per pair, respectively.",yes,
+N314396b,N314396,"Sep 18, 2020","Recreational Equipment, Inc.",REI,22947 Flash,6402.91,yes,yes,yes,shoe,40.45,"The FOB values are $33.29 per pair and $40.45 per pair, respectively.",yes,
+N314396c,N314396,"Sep 18, 2020","Recreational Equipment, Inc.",REI,22494 Beyonder,6404.19,yes,yes,yes,shoe,29.23,The FOB value is $29.23 per pair.,yes,
+N314406a,N314406,"Sep 24, 2020","Steve Madden, Ltd.",Steve Madden,Run,6404.19,yes,yes,yes,shoe,15.00,The FOB value is $15.00 per pair.,yes,
+N314408a,N314408,"Sep 29, 2020",Mach 1 Global,CCOCCI,Zoey Cheetah / Zoey Camouflage boots,6404.19,yes,no,yes,boot,6.68,The FOB value is $6.68 per pair.,no,3: no laces; 4: boot
+N314614a,N314614,"Oct 01, 2020",Tiger Grip Engineering,Tiger Grip,Winter Grip overshoe,6402.99,yes,no,no,not a shoe,18.99,The FOB value is $18.99 per pair.,no,"3: no laces, open toe or heel; 4: not a shoe"
+N314688a,N314688,"Sep 28, 2020",Jobe Sports International,Jobe,Discover Sneaker 594620001/2,6404.11,yes,yes,yes,shoe,11.05,You provided an FOB value of $11.05/pair for the below-the-ankle styles.,yes,
+N314688b,N314688,"Sep 28, 2020",Jobe Sports International,Jobe,Discover Sneaker High 594620003,6404.11,yes,yes,yes,shoe,14.11,"Style Discover Sneaker High Black – 594620003 was inadvertently classified under subheading 6404.11.8960, even though the FOB value was stated as $14.11 per pair.",yes,
+N314688c,N314688,"Sep 28, 2020",Jobe Sports International,Jobe,Discover Slip-On 594620004/5,6404.19,yes,no,yes,shoe,9.42,You provided FOB values of $9.42 per pair for these slip-on styles.,no,3: no laces
+N314688d,N314688,"Sep 28, 2020",Jobe Sports International,Jobe,Discover Slide Sandal 594620007/8,6404.19,yes,no,no,sandal,9.02,You provided an FOB value $9.02 per pair for these versions.,no,"3: no laces, open toe or heel; 4: sandal"
+N314823a,N314823,"Oct 23, 2020",C.H. Robinson,Bala,Twelves,6404.11,yes,yes,yes,shoe,32.75,The FOB value is $32.75 per pair.,yes,
+N314833a,N314833,"Oct 27, 2020",ISA-TRAESKO GmbH,,95379/95381/95382 Girls Ballet Flats,6402.99,no,no,yes,shoe,3.70,All styles have FOB values of $3.70 per pair.,no,"3: not for adults, no laces"
+N314833b,N314833,"Oct 27, 2020",ISA-TRAESKO GmbH,,95240 Men's Hiking Boot,6403.91,yes,yes,yes,boot,10.90,The FOB value is $10.90 per pair.,no,4: boot
+N314833c,N314833,"Oct 27, 2020",ISA-TRAESKO GmbH,,95239 Ladies Hiking Boot,6403.91,yes,yes,yes,boot,10.90,The FOB value is $10.90 per pair.,no,4: boot
+N314851a,N314851,"Oct 16, 2020",C.H. Robinson International,Blundstone,2115/2116,6402.91,yes,no,yes,boot,26.19,The boots are not designed to be “protective.” The FOB value is $26.19 per pair.,no,3: no laces; 4: boot
+N315061a,N315061,"Nov 02, 2020",ISA-TRAESKO GmbH,,95168 Ladies Wedge Sneakers,6405.90,yes,no,yes,boot,7.87,The FOB value is $7.87 per pair.,no,2: heading 6405.90; 3: no laces; 4: boot
+N315061b,N315061,"Nov 02, 2020",ISA-TRAESKO GmbH,,95231 Ladies Canvas Sneaker,6404.11,yes,yes,yes,shoe,4.60,The FOB value is $4.60 per pair.,yes,
+N315061c,N315061,"Nov 02, 2020",ISA-TRAESKO GmbH,,95230 Ladies Canvas Sneakers (slip-on),6404.19,yes,no,yes,shoe,4.60,The shoe has a foxing band and an FOB value of $4.60 per pair.,no,3: no laces
+N315061d,N315061,"Nov 02, 2020",ISA-TRAESKO GmbH,,95232 Ladies Canvas Sneaker (elastic lace slip-on),6404.19,yes,no,yes,shoe,4.60,The shoe has a foxing band and an FOB value of $4.60 per pair.,no,3: no laces
+N315061e,N315061,"Nov 02, 2020",ISA-TRAESKO GmbH,,95170 Ladies Wedge Sneakers,6404.19,yes,no,yes,boot,7.87,The FOB value is $7.87 per pair.,no,3: no laces; 4: boot
+N315139a,N315139,"Nov 05, 2020",ISA-TRAESKO GmbH,,95594 Ladies Ballerina Slippers,6404.19,yes,no,yes,slipper,2.39,The FOB value is $2.39 per pair.,no,3: no laces; 4: slipper
+N315139b,N315139,"Nov 05, 2020",ISA-TRAESKO GmbH,,95595 Ladies Ballerina Slippers,6404.19,yes,no,yes,slipper,2.39,The FOB value is $2.39 per pair.,no,3: no laces; 4: slipper
+N315139c,N315139,"Nov 05, 2020",ISA-TRAESKO GmbH,,95495 Ladies Flats,6404.19,yes,no,yes,shoe,4.99,The FOB value is $4.99 per pair.,no,3: no laces
+N315139d,N315139,"Nov 05, 2020",ISA-TRAESKO GmbH,,95497 Ladies Flats,6404.19,yes,no,yes,shoe,4.99,The FOB value is $4.99 per pair.,no,3: no laces
+N315139e,N315139,"Nov 05, 2020",ISA-TRAESKO GmbH,,95072 Ladies Garden Boots,6405.90,yes,no,yes,boot,6.00,The FOB value is $6.00 per pair.,no,2: heading 6405.90; 3: no laces; 4: boot
+N315155a,N315155,"Nov 06, 2020",ISA-TRAESKO GmbH,,95714 Garden Clogs,6401.99,yes,no,yes,shoe,4.24,The FOB value is $4.24 per pair.,no,2: heading 6401.99; 3: no laces
+N315155b,N315155,"Nov 06, 2020",ISA-TRAESKO GmbH,,95387 Children's Canvas Shoes,6404.11,no,no,yes,shoe,4.15,They have foxing or foxing-like bands and are valued at $4.15 per pair.,no,"3: not for adults, no laces"
+N315155c,N315155,"Nov 06, 2020",ISA-TRAESKO GmbH,,95384 Children's Canvas Shoes,6404.19,no,no,yes,shoe,4.15,The shoes have foxing or a foxing-like band and are valued at $4.15 per pair.,no,"3: not for adults, no laces"
+N315155d,N315155,"Nov 06, 2020",ISA-TRAESKO GmbH,,95385 Children's Canvas Shoes,6404.19,no,no,yes,shoe,4.15,The shoes have foxing or foxing-like bands and are valued at $4.15 per pair.,no,"3: not for adults, no laces"
+N315155e,N315155,"Nov 06, 2020",ISA-TRAESKO GmbH,,95389 Men's Utility Boots,6405.90,yes,no,yes,boot,7.61,The FOB value is $7.61 per pair.,no,2: heading 6405.90; 3: no laces; 4: boot
+N315177a,N315177,"Nov 06, 2020",Jax & Bard,Jax & Bard,Libby Hill,6404.19,yes,no,no,sandal,22.75,You provided an FOB value of $22.75 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N315407a,N315407,"Nov 16, 2020",ISA-TRAESKO GmbH,,95709 Ladies Flats,6402.99,yes,no,yes,shoe,3.70,The FOB value is $3.70 per pair.,no,3: no laces
+N315407b,N315407,"Nov 16, 2020",ISA-TRAESKO GmbH,,95957/95958 Men's Footbed Sandals,6403.99,yes,no,no,sandal,4.38,The FOB value is $4.38 per pair for both styles.,no,"3: no laces, open toe or heel; 4: sandal"
+N315407c,N315407,"Nov 16, 2020",ISA-TRAESKO GmbH,,95711 Ladies Flat,6404.19,yes,no,yes,shoe,3.70,The FOB value is $3.70 per pair.,no,3: no laces
+N315407d,N315407,"Nov 16, 2020",ISA-TRAESKO GmbH,,95712 Ladies Flats,6404.19,yes,no,yes,shoe,3.70,The FOB value is $3.70 per pair.,no,3: no laces
+N315829a,N315829,"Nov 25, 2020",Deckers Outdoor Corporation,UGG,1117613 M Neumel Natural,6404.19,yes,yes,yes,boot,34.32,"You have provided FOB values of $34.32 for style 1117613 M Neumel Natural, and $32.84 for style 1119597 W Neumel Natural.",no,4: boot
+N315829b,N315829,"Nov 25, 2020",Deckers Outdoor Corporation,UGG,1119597 W Neumel Natural,6404.19,yes,yes,yes,boot,32.84,"You have provided FOB values of $34.32 for style 1117613 M Neumel Natural, and $32.84 for style 1119597 W Neumel Natural.",no,4: boot
+N316015a,N316015,"Dec 04, 2020",ISA-TRAESKO GmbH,,95960 Ladies Block Heel,6402.99,yes,no,no,shoe,5.43,The FOB value is $5.43 per pair.,no,"3: no laces, open toe or heel"
+N316015b,N316015,"Dec 04, 2020",ISA-TRAESKO GmbH,,95963 Ladies Summer Sandal,6404.19,yes,no,no,sandal,4.89,The FOB value is $4.89 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N316015c,N316015,"Dec 04, 2020",ISA-TRAESKO GmbH,,95965 Ladies Summer Sandal,6404.19,yes,yes,no,sandal,4.89,The FOB value is $4.89 per pair.,no,3: open toe or heel; 4: sandal
+N316015d,N316015,"Dec 04, 2020",ISA-TRAESKO GmbH,,95961 Ladies Block Heel,6404.19,yes,no,no,shoe,5.43,The FOB value is $5.43 per pair.,no,"3: no laces, open toe or heel"
+N316015e,N316015,"Dec 04, 2020",ISA-TRAESKO GmbH,,95964 Ladies Summer Sandal,6404.19,yes,no,no,sandal,4.89,The FOB value is $4.89 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N316410a,N316410,"Dec 23, 2020",ISA-TRAESKO GmbH,,95962 Ladies Block Heel,6402.99,yes,no,no,shoe,5.43,The FOB value is $5.43 per pair.,no,"replaced by N316791, which lists the same style"
+N316410b,N316410,"Dec 23, 2020",ISA-TRAESKO GmbH,,96166 Children's Trekking Sandal,6402.99,no,yes,no,sandal,5.45,The FOB value is $5.45 per pair.,no,replaced by N316791
+N316410c,N316410,"Dec 23, 2020",ISA-TRAESKO GmbH,,95965 Children's Trekking Sandal (misnumbered),6402.99,no,no,yes,sandal,5.45,The FOB value is $5.45 per pair.,no,replaced by N316791
+N316681a,N316681,"Jan 27, 2021",ISA-TRAESKO GmbH,,95966/95967 Men's Trekking Sandals,6402.99,yes,yes,no,sandal,8.28,The FOB value is $8.28 per pair.,no,3: open toe or heel; 4: sandal
+N316681b,N316681,"Jan 27, 2021",ISA-TRAESKO GmbH,,96522 Ladies Canvas Slip-ons,6404.19,yes,no,yes,shoe,2.82,The FOB value is $2.82 per pair.,no,3: no laces
+N316681c,N316681,"Jan 27, 2021",ISA-TRAESKO GmbH,,96274/96276 Ladies A-Line Shoes,6404.19,yes,no,yes,shoe,2.74,The FOB value is $2.74 per pair.,no,3: no laces
+N316772a,N316772,"Feb 03, 2021","Under Armour, Inc.",Under Armour,3025042 UA Fat Tire Trvl,6404.19,yes,yes,yes,shoe,12,The FOB value is $12 per pair.,yes,
+N316791a,N316791,"Jan 11, 2021",ISA-TRAESKO GmbH,,95962 Ladies Block Heel,6402.99,yes,no,no,shoe,5.43,The FOB value is $5.43 per pair.,no,"3: no laces, open toe or heel"
+N316791b,N316791,"Jan 11, 2021",ISA-TRAESKO GmbH,,96166 Children's Trekking Sandal,6402.99,no,yes,no,sandal,5.45,The FOB value is $5.45 per pair.,no,"3: not for adults, open toe or heel; 4: sandal"
+N316791c,N316791,"Jan 11, 2021",ISA-TRAESKO GmbH,,96165 Children's Trekking Sandal,6402.99,no,no,yes,sandal,5.45,The FOB value is $5.45 per pair.,no,"3: not for adults, no laces; 4: sandal"
+N316978a,N316978,"Feb 08, 2021",ISA-TRAESKO GmbH,,96161 Lightweight Slip-on water shoe,6402.99,yes,no,yes,shoe,2.35,The FOB value is $2.35 per pair.,no,3: no laces
+N316978b,N316978,"Feb 08, 2021",ISA-TRAESKO GmbH,,96053/96055 Children's Water Shoe,6402.99,no,no,yes,shoe,2.10,The FOB value is $2.10 per pair for both styles.,no,"3: not for adults, no laces"
+N316978c,N316978,"Feb 08, 2021",ISA-TRAESKO GmbH,,96499 Ladies Slip-on Sneaker,6402.99,yes,no,yes,shoe,5.83,The FOB value is $5.83 per pair.,no,3: no laces
+N316978d,N316978,"Feb 08, 2021",ISA-TRAESKO GmbH,,96501 Ladies Slip-on Sneaker,6404.19,yes,no,yes,shoe,5.83,The FOB value is $5.83 per pair.,no,3: no laces
+N317143a,N317143,"Feb 16, 2021","Sung Wook Lee, CHB",,85051 thong sandal,6404.19,yes,no,no,sandal,12.50,You provided an FOB value of $12.50 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N318069a,N318069,"Mar 29, 2021",Diesel USA,Diesel,Y02546 P4197 H8744,6404.11,yes,yes,not said,shoe,36.90,You provided an FOB value of $36.90 per pair.,no,3: closed toe and heel not said
+N318199a,N318199,"Mar 29, 2021",Jimlar,Katy Perry,Half Round Pearl Hotfix,6404.11,yes,yes,yes,shoe,17.06,You have provided an FOB value of $17.06 per pair.,yes,
+N318456a,N318456,"Apr 05, 2021",ISA-TRAESKO GmbH,,96670 Ladies Side Cut Out Booties,6402.91,yes,no,yes,boot,6.55,The FOB value is $6.55 per pair.,no,3: no laces; 4: boot
+N318456b,N318456,"Apr 05, 2021",ISA-TRAESKO GmbH,,96667/96669 Ladies Side Cut Out Booties (low),6402.99,yes,no,yes,boot,6.55,"There is no foxing or foxing like bands and not considered “protective.” There are approximately 1 ½ heels attached, pull tabs and the FOB values are $6.55 per pair for both styles.",no,3: no laces; 4: boot
+N318456c,N318456,"Apr 05, 2021",ISA-TRAESKO GmbH,,97006 Ladies Bootie Slippers,6404.19,yes,no,yes,slipper,4.15,The FOB value is $4.15 per pair.,no,3: no laces; 4: slipper
+N318456d,N318456,"Apr 05, 2021",ISA-TRAESKO GmbH,,96832 Ladies Rain Booties,6405.90,yes,no,yes,boot,6.06,You provided an FOB value of $6.06 per pair.,no,2: heading 6405.90; 3: no laces; 4: boot
+N318483a,N318483,"Apr 08, 2021",Macy’s Merchandising Group,Macy's,SS-Emelyy,6402.99,yes,no,yes,shoe,11.25,You provided an FOB value of $11.25 per pair.,no,3: no laces
+N318483b,N318483,"Apr 08, 2021",Macy’s Merchandising Group,Macy's,SS-Allicee,6404.19,yes,no,yes,boot,18.65,You provided an FOB value of $18.65 pair.,no,3: no laces; 4: boot
+N318483c,N318483,"Apr 08, 2021",Macy’s Merchandising Group,Macy's,SS-Romina,6404.19,yes,yes,yes,boot,14.25,The FOB value provided is $14.25 per pair.,no,4: boot
+N318532a,N318532,"Apr 08, 2021",Azure JSD LLC,Azure,Travel Jogger,6404.11,yes,yes,yes,shoe,7.95,The FOB value is $7.95 per pair.,yes,
+N318552a,N318552,"Apr 18, 2021",Danny Shahrabani / Azure JSD LLC,Azure,Variação,6404.19,yes,no,yes,shoe,9.00,The FOB value provided is $9.00 per pair.,no,3: no laces
+N318552b,N318552,"Apr 18, 2021",Danny Shahrabani / Azure JSD LLC,Azure,Fiver,6404.19,yes,no,yes,shoe,9.00,The FOB value provided is $9.00 per pair.,no,3: no laces
+N318559a,N318559,"Apr 18, 2021",Azure JSD LLC,Azure,Brooklyn,6404.11,yes,yes,yes,shoe,10.00,The FOB value provided is $10.00 per pair.,yes,
+N318654a,N318654,"Apr 20, 2021",ISA-TRAESKO GmbH,,96835 Ladies Tall Rain Boots,6405.90,yes,no,yes,boot,9.30,You provided an FOB value of $9.30 per pair.,no,2: heading 6405.90; 3: no laces; 4: boot
+N318654b,N318654,"Apr 20, 2021",ISA-TRAESKO GmbH,,97004/97005 Ladies Bootie Slippers,6404.19,yes,no,yes,slipper,4.15,The FOB value for each style is $4.15 per pair.,no,3: no laces; 4: slipper
+N318654c,N318654,"Apr 20, 2021",ISA-TRAESKO GmbH,,97002 Ladies Walking Shoe Bungee (faux laces),6404.19,yes,no,yes,shoe,6.23,The FOB value is $6.23 per pair.,no,3: no laces
+N318654d,N318654,"Apr 20, 2021",ISA-TRAESKO GmbH,,97003 Ladies Memory Foam Walking Shoe Black,6404.19,yes,yes,yes,shoe,6.23,The FOB value provided is $6.23 per pair.,yes,
+N318672a,N318672,"Apr 26, 2021",Macy’s Merchandising Group,Macy's,Al-Elston,6402.99,yes,yes,yes,shoe,11.75,You provided an FOB value of $11.75 pair.,yes,
+N318674a,N318674,"Apr 26, 2021",Macy’s Merchandising Group,Macy's,SC-Morgan,6405.90,yes,yes,yes,boot,16.50,The FOB value is $16.50 per pair.,no,2: heading 6405.90; 4: boot
+N318731a,N318731,"Apr 28, 2021",Edmundo Torner CHB,,000215 Yesenia,6404.19,yes,yes,yes,boot,12.75,The FOB value is $12.75 per pair.,no,4: boot
+N318799a,N318799,"May 03, 2021",Diesel USA,Diesel,MERLEY S-Merley Low,6403.99,yes,yes,yes,shoe,29.50,You have provided an FOB value $29.50 per pair.,yes,
+N318808a,N318808,"May 03, 2021",ISA-TRAESKO GmbH,,97010/97011 Neoprene Boots,6405.90,yes,no,yes,boot,12.56,You provided an FOB value of $12.56 per pair.,no,2: heading 6405.90; 3: no laces; 4: boot
+N318808b,N318808,"May 03, 2021",ISA-TRAESKO GmbH,,97007 Men's Slippers Slide,6404.19,yes,no,no,slipper,2.55,The FOB value is $2.55 per pair.,no,"3: no laces, open toe or heel; 4: slipper"
+N318808c,N318808,"May 03, 2021",ISA-TRAESKO GmbH,,97009 Men's Slippers Plaid,6404.19,yes,no,yes,slipper,2.55,The FOB value is $2.55 per pair.,no,3: no laces; 4: slipper
+N318808d,N318808,"May 03, 2021",ISA-TRAESKO GmbH,,97008 Men's Slippers Brown,6404.19,yes,no,yes,slipper,2.55,The FOB value is $2.55 per pair.,no,3: no laces; 4: slipper
+N318810a,N318810,"May 03, 2021",Vera Bradley Designs,Vera Bradley,C 13287 Beach Flip Flop,6404.19,yes,no,no,sandal,5.12,You provided an FOB value of $5.12 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N318905a,N318905,"May 13, 2021",ISA-TRAESKO GmbH,,97325 Girl's Cozy Boots,6405.90,no,no,yes,boot,6.02,The FOB price $6.02 per pair.,no,"2: heading 6405.90; 3: not for adults, no laces; 4: boot"
+N318905b,N318905,"May 13, 2021",ISA-TRAESKO GmbH,,97222 Men's Suede Slipper,6403.99,yes,no,yes,slipper,6.99,The FOB price is $6.99 per pair.,no,3: no laces; 4: slipper
+N318905c,N318905,"May 13, 2021",ISA-TRAESKO GmbH,,97221 Ladies Suede Slippers,6403.99,yes,no,no,slipper,6.99,The FOB price is $6.99 per pair.,no,"3: no laces, open toe or heel; 4: slipper"
+N318905d,N318905,"May 13, 2021",ISA-TRAESKO GmbH,,97326 Girl's Cozy Boots,6404.19,no,no,yes,boot,6.02,The FOB price is $6.02 per pair.,no,"3: not for adults, no laces; 4: boot"
+N318905e,N318905,"May 13, 2021",ISA-TRAESKO GmbH,,97327 Girl's Cozy Boots,6404.19,no,no,yes,boot,6.02,The FOB price is $6.02 per pair.,no,"3: not for adults, no laces; 4: boot"
+N318926a,N318926,"May 12, 2021","Savino Del Bene USA, Inc.",Veja,AW21 small V-10 Velcro CX 072271,6402.99,no,no,yes,shoe,13.16,The FOB value is $13.16 per pair.,no,"3: not for adults, no laces"
+N318926b,N318926,"May 12, 2021","Savino Del Bene USA, Inc.",Veja,AW21 small V-10 lace CXL 072716,6402.99,no,yes,yes,shoe,13.34,The FOB value is $13.34 per pair.,no,3: not for adults
+N318926c,N318926,"May 12, 2021","Savino Del Bene USA, Inc.",Veja,AW21 small Esplar velcro RSV 052124,6403.99,no,no,yes,shoe,13.16,The FOB value is $13.16 per pair.,no,"3: not for adults, no laces"
+N318926d,N318926,"May 12, 2021","Savino Del Bene USA, Inc.",Veja,AW21 Marlin/LT 102614B,6404.11,yes,yes,yes,shoe,25.69,The FOB value is $25.69 per pair.,yes,
+N318926e,N318926,"May 12, 2021","Savino Del Bene USA, Inc.",Veja,AW21 Condor 2 CL 012658 A,6404.11,yes,yes,yes,shoe,20.16,The FOB value is $20.16 per pair.,yes,
+N319182a,N319182,"May 17, 2021","The Rockport Company, LLC.",Rockport,CI7810,6403.99,yes,yes,yes,shoe,24.50,The FOB value is $24.50 per pair.,yes,
+N319182b,N319182,"May 17, 2021","The Rockport Company, LLC.",Rockport,SCI7729,6404.19,yes,yes,yes,shoe,22.27,The FOB value you provided is $22.27 per pair.,yes,
+N319267a,N319267,"May 28, 2021",Macy’s Merchandising Group,Macy's,CR-EDWIN100134192,6402.99,yes,yes,yes,shoe,14.90,You provided an FOB value of $14.90 pair.,yes,
+N319270a,N319270,"May 28, 2021",Macy’s Merchandising Group,Macy's,INC-WES100135403,6402.91,yes,no,yes,boot,20.00,You provided an FOB value of $20.00 pair.,no,3: no laces; 4: boot
+N319271a,N319271,"Jun 01, 2021",Macy’s Merchandising Group,Macy's,INC-CONROY100128623,6402.91,yes,yes,yes,shoe,14.00,The FOB is value provided is $14.00 per pair.,yes,
+N319287a,N319287,"Jun 01, 2021",Macy’s Merchandising Group,Macy's,INC-ZURI100128624,6402.99,yes,yes,yes,shoe,13.50,You provided an FOB value of $13.50 pair.,yes,
+N319288a,N319288,"Jun 01, 2021",Macy’s Merchandising Group,Macy's,INC-LORENZO100134275,6402.99,yes,yes,yes,shoe,14.90,You provided an FOB value of $14.90 pair.,yes,
+N319290a,N319290,"Jun 02, 2021",Macy’s Merchandising Group,Macy's,INC-ANAKIN100134330,6402.91,yes,no,yes,boot,15.80,You provided an FOB value of $15.80 pair.,no,3: no laces; 4: boot
+N319299a,N319299,"Jun 03, 2021",ISA-TRAESKO GmbH,,97126 Ladies Booties,6402.91,yes,no,yes,boot,7.98,You provided an FOB value of $7.98 per pair.,no,3: no laces; 4: boot
+N319299b,N319299,"Jun 03, 2021",ISA-TRAESKO GmbH,,97127 Ladies Booties,6402.91,yes,no,yes,boot,7.98,You provided an FOB value of $7.98 per pair.,no,3: no laces; 4: boot
+N319299c,N319299,"Jun 03, 2021",ISA-TRAESKO GmbH,,97128 Ladies Booties,6402.91,yes,no,yes,boot,7.98,The FOB value is $7.98 per pair.,no,3: no laces; 4: boot
+N319299d,N319299,"Jun 03, 2021",ISA-TRAESKO GmbH,,97215 Children's Warm Lined Clogs,6402.99,no,no,no,shoe,2.66,The FOB value is $2.66 per pair.,no,"3: not for adults, no laces, open toe or heel"
+N319299e,N319299,"Jun 03, 2021",ISA-TRAESKO GmbH,,97212 Warm Lined Clogs (unisex),6404.19,yes,no,no,shoe,2.70,You provided an FOB value of $2.70 per pair.,no,"3: no laces, open toe or heel"
+N319318a,N319318,"Jun 03, 2021",Mohawk Global,,GCLIProw Drive rowing shoe,6403.99,yes,no,not said,cleats or spikes,21.00,You have provided an FOB value of $21.00 per pair.,no,"3: no laces, closed toe and heel not said; 4: cleats or spikes"
+N319482a,N319482,"Jun 08, 2021",Azure JSD LLC,Azure,Savannah,6402.99,yes,yes,yes,shoe,10.00,The FOB value provided is $10.00 per pair.,yes,
+N319552a,N319552,"Jun 10, 2021",Macy’s Merchandising Group,Macy's,SC-MOIRA-V2,6402.99,yes,no,yes,shoe,11.30,You provided an FOB value of $11.30 per pair.,no,3: no laces
+N319553a,N319553,"Jun 14, 2021",Macy’s Merchandising Group,Macy's,SS-Kiva,6404.11,yes,yes,yes,shoe,10.75,The FOB value is $10.75 per pair.,yes,
+N319554a,N319554,"Jun 14, 2021",Kuehne & Nagel Inc.,Remington,8500-1507 Fusion Recovery Dress Sandals,6402.99,yes,no,no,sandal,14.40,The FOB value is $14.40 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N319554b,N319554,"Jun 14, 2021",Kuehne & Nagel Inc.,Remington,8500-3506 Power Step,6402.99,yes,no,no,sandal,14.19,The FOB value is $14.19 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N319554c,N319554,"Jun 14, 2021",Kuehne & Nagel Inc.,Remington,8800-2014 Fusion Recovery Slippers,6402.99,yes,no,yes,slipper,18,You provided an FOB value of $18 per pair.,no,3: no laces; 4: slipper
+N319554d,N319554,"Jun 14, 2021",Kuehne & Nagel Inc.,Remington,Women's Slipper Taupe,6404.19,yes,no,no,slipper,15.82,The FOB value is $15.82 per pair.,no,"3: no laces, open toe or heel; 4: slipper"
+N319558a,N319558,"Jun 14, 2021",Macy’s Merchandising Group,Macy's,SC-EMELYY-V2,6402.99,yes,no,yes,shoe,11.30,You provided an FOB value of $11.30 pair.,no,3: no laces
+N319581a,N319581,"Jun 07, 2021",Columbia Brands USA,Columbia,BL8224,6404.19,yes,yes,yes,shoe,13.72,The FOB value is $13.72 per pair.,no,"3: ruling calls it slip-on footwear, the lace is not needed to put it on"
+N319967a,N319967,"Jul 01, 2021",,,MLC56,6403.59,yes,no,yes,shoe,59,You provided via email the FOB value of $59 per pair.,no,2: heading 6403.59; 3: no laces
+N319968a,N319968,"Jul 01, 2021",,,MLC57 loafer,6403.59,yes,no,yes,shoe,58.50,The FOB value provided is $58.50 per pair.,no,2: heading 6403.59; 3: no laces
+N319969a,N319969,"Jul 01, 2021",,,MLC58 high heel,6403.59,yes,no,yes,shoe,58.50,The FOB value is $58.50 per pair.,no,2: heading 6403.59; 3: no laces
+N320042a,N320042,"Jul 09, 2021",ISA-TRAESKO GmbH,,97436/97437 Suede Slippers (sandals),6403.99,yes,no,no,sandal,5.89,The FOB price is $5.89 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N320042b,N320042,"Jul 09, 2021",ISA-TRAESKO GmbH,,97223/97224/97225 Children's Rain Booties,6405.90,no,no,yes,boot,5.35,The FOB price $5.35 per pair.,no,"2: heading 6405.90; 3: not for adults, no laces; 4: boot"
+N320052a,N320052,"Jul 12, 2021",Macy’s Merchandising Group,Macy's,WP-ROCKSANN,6402.91,yes,no,yes,boot,16.95,The FOB value is $16.95 per pair.,no,3: no laces; 4: boot
+N320053a,N320053,"Jul 12, 2021",Macy’s Merchandising Group,Macy's,WP-ARRIELEP,6402.91,yes,yes,yes,boot,16.00,The FOB value is $16.00 per pair.,no,4: boot
+N320055a,N320055,"Jul 12, 2021",Macy’s Merchandising Group,Macy's,WP-RYLEEP,6402.91,yes,yes,yes,boot,19.00,The FOB value is $19.00 per pair.,no,4: boot
+N320056a,N320056,"Jul 12, 2021",Macy’s Merchandising Group,Macy's,WP-RIZO,6402.91,yes,yes,yes,boot,16.50,The FOB value is $16.50 per pair.,no,4: boot
+N320057a,N320057,"Jul 13, 2021",Macy’s Merchandising Group,Macy's,WP-RIIVERP,6402.91,yes,yes,yes,boot,14.90,The FOB value is $14.90 per pair.,no,4: boot
+N320058a,N320058,"Jul 13, 2021",Macy’s Merchandising Group,Macy's,CC-VANDELLE,6404.19,yes,yes,yes,boot,18.50,The FOB value is $18.50 per pair.,no,4: boot
+N320060a,N320060,"Jul 13, 2021",Macy’s Merchandising Group,Macy's,SC-MAARIAH,6402.91,yes,yes,yes,boot,16.50,The FOB value is $16.50 per pair.,no,4: boot
+N320061a,N320061,"Jul 13, 2021",Macy’s Merchandising Group,Macy's,CC-PALMERR,6402.99,yes,yes,yes,shoe,14.50,The FOB value is $14.50 per pair.,yes,
+N320072a,N320072,"Jul 15, 2021",ISA-TRAESKO GmbH,,97328/97329 Ladies Lambskin Boots,6403.91,yes,no,yes,boot,12.90,The FOB price is $12.90 per pair.,no,3: no laces; 4: boot
+N320072b,N320072,"Jul 15, 2021",ISA-TRAESKO GmbH,,97438/97439/97440 Faux Fur Slides,6404.19,yes,no,no,slipper,3.20,The FOB value is $3.20 per pair.,no,"3: no laces, open toe or heel; 4: slipper"
+N320252a,N320252,"Jul 21, 2021","LL Bean, Inc.",L.L.Bean,5663484 Eco Bay Knit Sneaker Lace Up Women's,6404.19,yes,yes,yes,shoe,24.60,The FOB value is $24.60 per pair.,yes,
+N320292a,N320292,"Jul 22, 2021","Crocs, Inc.",Crocs,207446 Classic Cozzzy Sandal,6402.99,yes,no,no,sandal,6.25,You provided an FOB value of $6.25 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N320753a,N320753,"Aug 11, 2021",Columbia Sportswear,Columbia,NL4858,6403.99,yes,not said,yes,shoe,21.00,The FOB value is $21.00 per pair.,no,3: laces not said
+N320832a,N320832,"Aug 13, 2021",Bay Brokerage Inc.,,ICETRAX Hex Grip Pro SG1-Hex,6402.99,yes,no,no,not a shoe,4.00,The FOB value is $ 4.00 per pair.,no,"3: no laces, open toe or heel; 4: not a shoe"
+N320832b,N320832,"Aug 13, 2021",Bay Brokerage Inc.,,ICETRAX Tungsten Grip Pro IT11-T,6402.99,yes,no,no,not a shoe,5.70,The FOB value is $5.70 per pair.,no,"3: no laces, open toe or heel; 4: not a shoe"
+N320832c,N320832,"Aug 13, 2021",Bay Brokerage Inc.,,ICETRAX V3 Tungsten Grip IT-V3-T,6402.99,yes,no,no,not a shoe,4.25,The FOB value is 4.25 per pair.,no,"3: no laces, open toe or heel; 4: not a shoe"
+N320832d,N320832,"Aug 13, 2021",Bay Brokerage Inc.,,ICETRAX V3 Hex Grip IT-V3-HEX,6402.99,yes,no,no,not a shoe,4.00,The FOB value is $4.00 per pair.,no,"3: no laces, open toe or heel; 4: not a shoe"
+N320832e,N320832,"Aug 13, 2021",Bay Brokerage Inc.,,ICETRAX V3 Tungsten Grip with Straps,6402.99,yes,no,no,not a shoe,5.20,The FOB value is $ 5.20 per pair.,no,"3: no laces, open toe or heel; 4: not a shoe"
+N320871a,N320871,"Sep 01, 2021",DSV AIR & SEA Address,Minnetonka,Venetian Slipper (men's),6403.99,yes,no,yes,slipper,12.70,It is imported in men’s sizes and valued at $12.70 per pair.,no,3: no laces; 4: slipper
+N320871b,N320871,"Sep 01, 2021",DSV AIR & SEA Address,Minnetonka,Venetian Slipper (women's),6404.19,yes,no,yes,slipper,11.95,The women’s sizes are valued at $11.95 per pair.,no,3: no laces; 4: slipper
+N320871c,N320871,"Sep 01, 2021",DSV AIR & SEA Address,Minnetonka,Clog Slipper,6404.19,yes,no,no,slipper,10.15,The FOB value is $10.15 per pair.,no,"3: no laces, open toe or heel; 4: slipper"
+N320954a,N320954,"Sep 01, 2021",Bay Brokerage Inc.,,ICETRAX V5 HEX,6402.99,yes,no,no,not a shoe,5.50,The FOB value is $5.50 per pair.,no,"3: no laces, open toe or heel; 4: not a shoe"
+N320954b,N320954,"Sep 01, 2021",Bay Brokerage Inc.,,ICETRAX V5 Tungsten,6402.99,yes,no,no,not a shoe,5.85,The FOB price is $5.85 per pair.,no,"3: no laces, open toe or heel; 4: not a shoe"
+N320954c,N320954,"Sep 01, 2021",Bay Brokerage Inc.,,ICETRAX V5 Transitional,6402.99,yes,no,no,not a shoe,5.50,The FOB value is $5.50 per pair.,no,"3: no laces, open toe or heel; 4: not a shoe"
+N320954d,N320954,"Sep 01, 2021",Bay Brokerage Inc.,,ICETRAX Mini Grip,6404.19,yes,no,no,not a shoe,3.00,The FOB value is $3.00 per pair.,no,"3: no laces, open toe or heel; 4: not a shoe"
+N321018a,N321018,"Sep 03, 2021",1200 Corporate Center Dr. Suite 200,,GART AQYB700046,6403.91,yes,yes,yes,boot,22.18,The FOB value is $22.18 per pair.,no,4: boot
+N321059a,N321059,"Sep 03, 2021",Columbia Brands USA,Columbia,NL4860,6404.11,yes,yes,yes,shoe,19.71,An FOB value of $19.71 per pair was provided.,yes,
+N321251a,N321251,"Sep 15, 2021",SMD Wynne Corporation,Calzuro,Calzuro Buddy,6402.99,yes,no,yes,shoe,19.56,The FOB value is $19.56 per pair.,no,"replaced by N321614, which lists the same style"
+N321264a,N321264,"Sep 16, 2021",Macy’s Merchandising Group,Macy's,SS-MS2365,6402.99,yes,no,no,sandal,6.75,The FOB value is $6.75 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N321268a,N321268,"Sep 17, 2021",Alexander Wang,Alexander Wang,30122S008,6405.90,yes,no,no,shoe,77.48,The FOB value is $77.48 per pair.,no,"2: heading 6405.90; 3: no laces, open toe or heel"
+N321350a,N321350,"Sep 22, 2021","Caleres *5* 8300 Maryland Avenue St. Louis, MO 63105-3693",Caleres,Moira #495465,6405.90,yes,no,yes,shoe,10.58,The FOB value is $10.58 per pair.,no,2: heading 6405.90; 3: no laces
+N321412a,N321412,"Sep 29, 2021",Union Way Corp.,,Black Slide,6402.99,yes,no,no,sandal,1.60,The FOB value is $1.60 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N321412b,N321412,"Sep 29, 2021",Union Way Corp.,,Yellow Slide,6402.99,yes,no,no,sandal,1.60,The FOB value is $1.60 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N321614a,N321614,"Sep 29, 2021",SMD Wynne Corporation,Calzuro,Calzuro Buddy,6402.99,yes,no,yes,shoe,19.56,The FOB value is $19.56 per pair.,no,3: no laces
+N322015a,N322015,"Oct 14, 2021",Columbia Brands USA,Columbia,NL4861,6404.19,yes,yes,yes,shoe,19.70,The FOB value is $19.70 per pair.,yes,
+N322092a,N322092,"Oct 15, 2021",DSV AIR & SEA,Minnetonka,Venetian Slipper (men's),6403.99,yes,no,yes,slipper,12.72,"You provided an FOB value for the men’s sizes of $12.72 per pair, and an FOB value for the women’s version as $11.95 per pair.",no,3: no laces; 4: slipper
+N322092b,N322092,"Oct 15, 2021",DSV AIR & SEA,Minnetonka,Venetian Slipper (women's),6404.19,yes,no,yes,slipper,11.95,"You provided an FOB value for the men’s sizes of $12.72 per pair, and an FOB value for the women’s version as $11.95 per pair.",no,3: no laces; 4: slipper
+N322092c,N322092,"Oct 15, 2021",DSV AIR & SEA,Minnetonka,Clog Slipper,6404.19,yes,no,no,slipper,10.15,The FOB value is $10.15 per pair.,no,"3: no laces, open toe or heel; 4: slipper"
+N322578a,N322578,"Nov 18, 2021",HMH Distribution LLC,HMH,Mantra,6403.99,yes,yes,yes,shoe,41.65,The FOB value is $41.65 per pair.,yes,
+N322578b,N322578,"Nov 18, 2021",HMH Distribution LLC,HMH,Enoki,6404.19,yes,no,yes,shoe,17.80,The FOB value is $17.80 per pair.,no,3: no laces
+N322579a,N322579,"Nov 22, 2021",HMH Distribution LLC,HMH,Acro Comp,6402.99,yes,no,yes,shoe,44.64,The FOB value is $44.64 per pair.,no,3: no laces
+N322579b,N322579,"Nov 22, 2021",HMH Distribution LLC,HMH,Altura,6403.91,yes,yes,yes,shoe,45.00,The FOB value is $45.00 per pair.,yes,
+N322579c,N322579,"Nov 22, 2021",HMH Distribution LLC,HMH,Endeavor,6404.19,yes,no,yes,shoe,25.88,The FOB value is $25.88.,no,3: no laces
+N322579d,N322579,"Nov 22, 2021",HMH Distribution LLC,HMH,Advance,6404.19,yes,yes,yes,shoe,19.50,The FOB value is $19.50 per pair.,yes,
+N322579e,N322579,"Nov 22, 2021",HMH Distribution LLC,HMH,Brava (youth),6404.19,no,no,yes,shoe,12.34,The FOB value is $12.34 per pair.,no,"3: not for adults, no laces"
+N322921a,N322921,"Dec 15, 2021",Macy’s Merchandising Group,Macy's,WP-PHILO,6405.90,yes,not said,yes,shoe,14.95,The FOB value is 14.95 per pair.,no,2: heading 6405.90; 3: laces not said
+N323590a,N323590,"Feb 01, 2022","Ariat International, Inc.",Ariat,Great at Good,6404.19,yes,no,yes,shoe,18.75,The FOB value is $18.75 per pair.,no,"3: no laces, ruling calls it a slip-on, its textile lace is not said to close the shoe"
+N324961a,N324961,"Apr 04, 2022","L.L. Bean, Inc.",L.L.Bean,5705921 Active Sports Shoe,6404.19,yes,no,yes,shoe,25.29,The FOB value is $25.29 per pair.,no,"3: no laces, ruling calls it a slip-on, its textile laces are not said to close the shoe"
+N324988a,N324988,"Apr 21, 2022","Rocky Brands, Inc.",Rocky,RKK0386 formed upper,none given,not said,yes,not said,not a shoe,39.37,The FOB value from the DR is $39.37 per pair.,no,"2: heading none given; 3: adult not said, closed toe and heel not said; 4: not a shoe"
+N325373a,N325373,"May 09, 2022",Georgia Foot Care Inc,Georgia Foot Care,CHK 14/16,6404.11,yes,yes,yes,shoe,21.00,The FOB value is $21.00 per pair.,no,"replaced by N326311, which lists the same style"
+N325373b,N325373,"May 09, 2022",Georgia Foot Care Inc,Georgia Foot Care,CSSL014/15,6404.19,yes,no,yes,shoe,21.00,The FOB value is $21.00 per pair.,no,replaced by N326311
+N325375a,N325375,"May 09, 2022",Georgia Foot Care Inc,Georgia Foot Care,CU558,6404.19,yes,no,yes,shoe,18.00,The FOB value is $18.00 per pair.,no,3: no laces
+N325376a,N325376,"May 09, 2022",Georgia Foot Care Inc,Georgia Foot Care,Mary K 39,6403.99,yes,no,yes,shoe,21.00,The FOB value provide is $21.00 per pair.,no,3: no laces
+N325900a,N325900,"Jun 03, 2022","CST, Inc.",,KNCH-OT,6402.99,no,no,no,sandal,6.46,The FOB value is $6.46 per pair.,no,"3: not for adults, no laces, open toe or heel; 4: sandal"
+N325900b,N325900,"Jun 03, 2022","CST, Inc.",,KNCH-1,6402.99,no,yes,yes,shoe,11.40,The FOB value is $11.40 per pair.,no,3: not for adults
+N325900c,N325900,"Jun 03, 2022","CST, Inc.",,KNCH-OT-TEX,6404.19,no,no,no,sandal,6.46,The FOB value is $6.46 per pair.,no,"3: not for adults, no laces, open toe or heel; 4: sandal"
+N325900d,N325900,"Jun 03, 2022","CST, Inc.",,KNCH-1-TEX,6404.19,no,no,yes,shoe,11.40,The FOB value is $11.40 per pair.,no,"3: not for adults, no laces"
+N325960a,N325960,"Jun 03, 2022",Alexander Wang LLC,Alexander Wang,DAHLIA 50 Crystal Sandal 30422S004,6405.90,yes,no,no,sandal,76.57,The FOB value is $76.57 per pair.,no,"2: heading 6405.90; 3: no laces, open toe or heel; 4: sandal"
+N326311a,N326311,"Jun 16, 2022",Georgia Foot Care Inc,Georgia Foot Care,CHK 14/16,6404.11,yes,yes,yes,shoe,21.00,The FOB value is $21.00 per pair.,yes,
+N326311b,N326311,"Jun 16, 2022",Georgia Foot Care Inc,Georgia Foot Care,CSSL014/15,6404.19,yes,no,yes,shoe,21.00,The FOB value is $21.00 per pair.,no,3: no laces
+N326612a,N326612,"Jul 07, 2022",SMD Wynne Corporation,Calzuro,Calzuro Rebel,6402.99,yes,no,yes,shoe,23.04,The FOB value per pair is $23.04.,no,3: no laces
+N326847a,N326847,"Jul 21, 2022","Diesel USA, Inc.",Diesel,SA-MAUI Y03191 P5474,6402.99,yes,no,no,sandal,27.30,You have submitted an FOB value of $27.30 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N326863a,N326863,"Jul 22, 2022","Diesel USA, Inc.",Diesel,S-Serendipity Sport Y02868 P5179 H9440,6402.99,yes,yes,yes,shoe,35,You have provided an FOB value of $35 per pair.,yes,
+N326863b,N326863,"Jul 22, 2022","Diesel USA, Inc.",Diesel,S-Racer LC Y02873 P4438 H8960,6403.99,yes,yes,yes,shoe,27.30,You have provided an FOB value of $27.30 per pair.,yes,
+N326863c,N326863,"Jul 22, 2022","Diesel USA, Inc.",Diesel,S-Prototype Low Y02876 P4462 T1007,6404.11,yes,not said,yes,shoe,53.30,You have provided an FOB value of $53.30 per pair.,no,3: laces not said
+N327028a,N327028,"Jul 28, 2022",Deckers Brands,HOKA,M Clifton 9 GTX,6404.11,yes,not said,yes,shoe,33,The FOB value is $33 per pair.,no,3: laces not said
+N327040a,N327040,"Aug 01, 2022",C.H. Robinson International,Zumba,Zumba Funk Slide Z1F000025,6404.19,yes,no,no,sandal,14.30,The FOB value is $14.30 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N327175a,N327175,"Aug 11, 2022",III D SPORTING GOODS,III D,SFD-NK,6401.92,yes,no,yes,boot,10.05,The FOB value is $10.05 per pair.,no,2: heading 6401.92; 3: no laces; 4: boot
+N327175b,N327175,"Aug 11, 2022",III D SPORTING GOODS,III D,SFD-220627BF,6401.92,yes,no,yes,boot,7.50,The FOB value is $7.50 per pair.,no,2: heading 6401.92; 3: no laces; 4: boot
+N327175c,N327175,"Aug 11, 2022",III D SPORTING GOODS,III D,SFD-12000324,6401.92,no,no,yes,boot,8.20,The FOB value is $8.20 per pair.,no,"2: heading 6401.92; 3: not for adults, no laces; 4: boot"
+N327207a,N327207,"Aug 16, 2022",Deckers Brands,HOKA,Anacapa Mid GTX 1122018,6403.91,yes,yes,yes,boot,41.00,The FOB value is $41.00 per pair.,no,4: boot
+N327208a,N327208,"Aug 16, 2022",Deckers Brands,HOKA,Anacapa Low GTX 1122017,6403.99,yes,yes,yes,shoe,36.37,The FOB value is $36.37 per pair.,yes,
+N327492a,N327492,"Sep 01, 2022",Academy Sports + Outdoors,Magellan Outdoors,175535 JW Signature Boat Performance,6404.19,yes,yes,yes,shoe,13.65,The FOB value is $13.65 per pair.,yes,
+N327492b,N327492,"Sep 01, 2022",Academy Sports + Outdoors,Magellan Outdoors,175564 Mesh Boat Performance (slip-on),6404.19,yes,no,yes,shoe,13.65,The FOB value is $13.65 per pair.,no,"3: no laces, ruling calls it a slip-on, although it has a cord lace with toggle"
+N327492c,N327492,"Sep 01, 2022",Academy Sports + Outdoors,Magellan Outdoors,175565 Realtree Aspect Boat Performance,6404.19,yes,yes,yes,shoe,15.75,The FOB value is $15.75 per pair.,yes,
+N327492d,N327492,"Sep 01, 2022",Academy Sports + Outdoors,Magellan Outdoors,175566 Moc Toe Boat Performance,6404.19,yes,not said,yes,shoe,13.75,The FOB value is $13.75 per pair.,no,3: laces not said
+N328046a,N328046,"Oct 06, 2022","Timberland, A Division of VF Outdoor, LLC.",Timberland PRO,A5QXJ Pac Max,6403.91,yes,yes,yes,safety shoe,75.00,The FOB value of the boot is $75.00 per pair.,no,4: safety shoe
+N328538a,N328538,"Oct 24, 2022","Fourstar Group USA, Inc.",Fourstar,64409514BD thong,6402.99,yes,no,no,sandal,3.00,The FOB value is $3.00 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N328706a,N328706,"Nov 04, 2022",HMH Distribution LLC,HMH,Komet,6404.19,yes,no,yes,shoe,18,The FOB value is $18 per pair.,no,3: no laces
+N328993a,N328993,"Nov 18, 2022",HOKA,HOKA,M Re-Code Mid GTX,6404.19,yes,yes,yes,boot,62.50,The FOB value is $62.50 per pair.,no,4: boot
+N329049a,N329049,"Nov 22, 2022",ascena,ascena,612408,6404.11,yes,yes,yes,shoe,13.60,The FOB value for is $13.60 per pair.,yes,
+N329213a,N329213,"Nov 17, 2022",Geodis USA,Kering,558944 W4MC2,6402.99,yes,yes,yes,shoe,165.00,The FOB value is $165.00 per pair.,yes,
+N329217a,N329217,"Nov 30, 2022",Alexander Wang LLC,Alexander Wang,30123B008 Viola 65 High Hip Boot,6405.90,yes,no,yes,boot,367.40,The stated FOB value is $367.40 per pair.,no,2: heading 6405.90; 3: no laces; 4: boot
+N329218a,N329218,"Nov 30, 2022",Alexander Wang LLC,Alexander Wang,30123B027 Storm Ankle Boot,6402.91,yes,no,yes,boot,116.66,An FOB value of $116.66 per pair was provided.,no,3: no laces; 4: boot
+N329311a,N329311,"Dec 09, 2022",Ceva International,,Rogue Wave,6401.92,yes,no,yes,boot,19.80,You provided an FOB value of $19.80 per pair.,no,2: heading 6401.92; 3: no laces; 4: boot
+N329382a,N329382,"Dec 12, 2022",Macy’s Merchandising Group,Macy's,ALF-100120988,6405.90,yes,not said,yes,shoe,11.00,The FOB value is 11.00 per pair.,no,2: heading 6405.90; 3: laces not said
+N330039a,N330039,"Jan 31, 2023",Alexander Wang LLC,Alexander Wang,30123N026 AW Vortex Sneaker,6404.19,yes,yes,yes,shoe,137.79,The FOB value is $137.79 per pair.,yes,
+N330331a,N330331,"Feb 14, 2023",DragonSkin LLC,DragonSkin,Achilles heels surfing bootie,6405.20,yes,no,yes,boot,20,The FOB value is $20 per pair which includes the inner and outer layer of the booties.,no,2: heading 6405.20; 3: no laces; 4: boot
+N330552a,N330552,"Feb 24, 2023",HMH Outdoors LLC,HMH,Hexa,6404.19,yes,no,yes,shoe,20.50,The FOB value is $20.50 per pair.,no,3: no laces
+N330553a,N330553,"Feb 27, 2023",HMH Outdoors LLC,HMH,Mousai,6403.99,yes,yes,yes,shoe,30.10,The FOB value is $30.10 per pair.,yes,
+N331103a,N331103,"Mar 02, 2023",Diesel USA,Diesel,D-HAMMER ABT D Y03230 P5657,6403.91,yes,yes,yes,boot,66.50,The FOB value provided is $66.50 per pair.,no,4: boot
+N331302a,N331302,"Mar 24, 2023",CLA-2-64:OT:RR:NC:N2 247 / Evgeniya Teplova,Alexander Wang,30223S008 Pom 105 Slingback,6404.20,yes,no,no,shoe,161,You have provided an FOB value of $161 per pair.,no,"2: heading 6404.20; 3: no laces, open toe or heel"
+N333130a,N333130,"Jun 20, 2023",Crocs,Crocs,On the Clock Sneaker W 209476-0WC,6402.99,yes,yes,yes,shoe,13.61,You provided an FOB value of $13.61 per pair.,yes,
+N333210a,N333210,"Jun 15, 2023",L.L.Bean Inc.,L.L.Bean,5745445 Everywhere Explorer Shoe,6404.11,yes,yes,yes,shoe,38.34,You provided an FOB value of $38.34 per pair.,yes,
+N333700a,N333700,"Jul 24, 2023",Silverstone Design Group Inc.,,Women's Black Ballet Wedge Slipper,6402.99,yes,no,yes,shoe,16.50,You provided an FOB value of $16.50 per pair.,no,3: no laces
+N333736a,N333736,"Jul 26, 2023","Steve Madden, Ltd.",Steve Madden,Fame,6402.99,yes,yes,yes,shoe,13,The FOB value is $13 per pair.,yes,
+N334012a,N334012,"Aug 08, 2023",Alexander Wang LLC,Alexander Wang,30423M005 Delphine Pump,6404.20,yes,no,yes,shoe,181,You have provided an FOB value of $181 per pair.,no,2: heading 6404.20; 3: no laces
+N334665a,N334665,"Aug 31, 2023",Agra Services Brokerage,,HFS0130 thong,6402.99,yes,no,no,sandal,8.00,You submitted an FOB price of $8.00 per pair.,no,"3: no laces, open toe or heel; 4: sandal"
+N335098a,N335098,"Sep 27, 2023","The North Face, Division of VF Corporation LLC",The North Face,A7W5K Summit Vectiv Sky M,6404.11,yes,not said,yes,shoe,30,The FOB provided is $30 per pair.,no,3: laces not said
+N335438a,N335438,"Sep 28, 2023","The North Face, Division of VF Corporation LLC",The North Face,Summit Sky 2,6404.11,yes,not said,yes,shoe,44.81,The FOB provided is $44.81 per pair.,no,3: laces not said
+N335839a,N335839,"Nov 07, 2023",Boscov's Department Store,Boscov's,Vandelia/423505,6404.19,yes,no,no,sandal,12.95,The FOB value is $12.95.,no,"3: no laces, open toe or heel; 4: sandal"
+N335839b,N335839,"Nov 07, 2023",Boscov's Department Store,Boscov's,Garcella/523487,6404.19,yes,no,yes,boot,11.85,The FOB value is $11.85.,no,3: no laces; 4: boot
+N336129a,N336129,"Nov 21, 2023","The North Face, Division of VF Corporation LLC",The North Face,W Shellista V Mid WP NF0A8ADB,6403.91,yes,yes,yes,boot,38,The FOB value is $38 per pair.,no,4: boot
+N336132a,N336132,"Nov 22, 2023","The North Face, Division of VF Corporation LLC",The North Face,M Pro / M Summit Winter Reboot,6402.91,yes,no,yes,boot,55,The FOB provided is $55 per pair.,no,"replaced by H338307, which revokes it"
+N336238a,N336238,"Nov 16, 2023","Nordstrom, Inc.",Nordstrom,ABHARLEY-FAB,6404.11,yes,yes,yes,shoe,15,The FOB value is $15 per pair.,yes,
+N337116a,N337116,"Jan 12, 2024",Bing Bing Investments LLC,Bing Bing,JSPTOHI004 boy's hiking shoe,6402.99,no,yes,yes,shoe,8.20,The leather material on the outer sole is not thick and will be treated as a “similar attachment.” The FOB value is $8.20 per pair.,no,3: not for adults
+N338343a,N338343,"Mar 20, 2024","Steve Madden, Ltd.",Steve Madden,Sophia 1,6405.90,yes,no,yes,shoe,7.50,The FOB value of both styles is said to be $7.50 per pair.,no,2: heading 6405.90; 3: no laces
+N338343b,N338343,"Mar 20, 2024","Steve Madden, Ltd.",Steve Madden,Sophia 2,6402.99,yes,no,yes,shoe,7.50,The FOB value of both styles is said to be $7.50 per pair.,no,3: no laces
+N339054a,N339054,"Apr 04, 2024",Eastland Shoe Company,Eastland,ALPENGLOW 7665,6404.19,yes,no,yes,shoe,19.60,You have provided an FOB value of $19.60.,no,3: no laces
+N339054b,N339054,"Apr 04, 2024",Eastland Shoe Company,Eastland,BASECAMP 7661,6404.19,yes,yes,yes,shoe,21.01,You have provided an FOB value of $21.01.,yes,
+N339054c,N339054,"Apr 04, 2024",Eastland Shoe Company,Eastland,UPTACAMP 7667,6404.19,yes,no,yes,shoe,21.70,You have provided an FOB value of $21.70.,no,3: no laces
+N339511a,N339511,"Apr 26, 2024","TOMS Shoes, LLC",TOMS,Alpargata Espadrille Tomsalpdf,6404.19,yes,no,yes,shoe,4.27,You provided an FOB value of $4.27 per pair.,no,3: no laces
+N339689a,N339689,"May 01, 2024","L.L.Bean, Inc.",L.L.Bean,5765118 Double L Sneaker Canvas Lace,6404.11,yes,yes,yes,shoe,25.00,You have provided an FOB value of $25.00 per pair.,yes,
+N340133a,N340133,"Jun 10, 2024","Red Wing Shoe Company, Inc.",Red Wing,Red Wing Cotton Overshoes,6405.20,yes,no,yes,not a shoe,1.50,The FOB value is $1.50 per pair.,no,2: heading 6405.20; 3: no laces; 4: not a shoe
+N340414a,N340414,"Jun 25, 2024",Libre Shoes LLC.,Libre,Barefoot boot KTBA901,6402.91,yes,yes,yes,boot,16,The FOB value is $16 per pair.,no,4: boot
+N340414b,N340414,"Jun 25, 2024",Libre Shoes LLC.,Libre,Barefoot shoes KTLS02,6402.99,yes,not said,yes,shoe,15.30,You have provided an FOB value of $15.30 per pair.,no,3: laces not said
+N340597a,N340597,"Jul 09, 2024",Solepromo LLC,Adidas,IG1636 Gazelle Indoor Glow Orange Shadow Violet,6403.99,yes,yes,yes,shoe,63,The FOB value is $63 per pair.,yes,
+N340597b,N340597,"Jul 09, 2024",Solepromo LLC,Adidas,IE0419 Gazelle Bold WMNS Purple,6403.91,yes,yes,yes,shoe,63,"The shoe has a foxing band, and the FOB value is $63 per pair.",yes,
+N340597c,N340597,"Jul 09, 2024",Solepromo LLC,Adidas,ID0493 Samba OG,6403.99,yes,yes,yes,shoe,60,The footwear has a foxing band and an FOB value of $60 per pair.,yes,
+N340850a,N340850,"Jul 16, 2024",Ballet Makers Inc.,Bloch,Motion Ballet,6405.20,yes,no,yes,shoe,9.00,You have provided an FOB value of $9.00 per pair.,no,2: heading 6405.20; 3: no laces
+N340850b,N340850,"Jul 16, 2024",Ballet Makers Inc.,Bloch,Lifeknit Ballet Sox H074,6405.20,yes,no,yes,shoe,8.00,You have provided an FOB value of $8.00 per pair.,no,2: heading 6405.20; 3: no laces
+N340954a,N340954,"Jul 23, 2024","TOMS Shoes, LLC",TOMS,Oslo Slipper 26271/26272,6404.19,yes,no,yes,slipper,11.97,The FOB value for styles WNFH25-SL-26271-1 (black) and WNFH25-SL-26272-1 (Oatmeal multi) is $11.97 per pair.,no,3: no laces; 4: slipper
+N340954b,N340954,"Jul 23, 2024","TOMS Shoes, LLC",TOMS,Oslo Slipper 26273,6404.19,yes,no,yes,slipper,12.44,The FOB value for the WNFH25-SL-26273-1 (Pink) is $12.44 per pair.,no,3: no laces; 4: slipper
+N340954c,N340954,"Jul 23, 2024","TOMS Shoes, LLC",TOMS,Alpargata Espadrille 26042,6404.19,yes,no,yes,shoe,8.01,The FOB value for the ALPARGATA ESPADRILLE WNFH24-ES-26042-1 (SMS) is $8.01 per pair.,no,3: no laces
+N340954d,N340954,"Jul 23, 2024","TOMS Shoes, LLC",TOMS,Alpargata Espadrille 26038,6404.19,yes,no,yes,shoe,9.19,The FOB value ALPARGATA ESPADRILLE WNFH24-ES-26038-1 (LOOKSEE) is $9.19 per pair.,no,3: no laces
+N341013a,N341013,"Jul 30, 2024",Adidas,Adidas,JQ8739 Climacool,6402.99,yes,no,yes,shoe,28,The FOB value is $28 per pair.,no,3: no laces
+N341161a,N341161,"Aug 06, 2024",Caleres,Sam Edelman,Nash/556824,6403.99,yes,yes,yes,shoe,14.50,The FOB value of each style is $14.50 per pair.,yes,
+N341161b,N341161,"Aug 06, 2024",Caleres,Sam Edelman,Nora/556833,6403.99,yes,yes,yes,shoe,14.50,The FOB value of each style is $14.50 per pair.,yes,
+N341830a,N341830,"Aug 30, 2024",Jakks Pacific,Jakks Pacific,Cinderella Light Up,9509.90,no,no,no,shoe,5.00,An FOB value of $5.00 per pair was submitted.,no,"2: heading 9509.90; 3: not for adults, no laces, open toe or heel"
+N341987a,N341987,"Sep 04, 2024",Eastland Shoe Company,Eastland,Beacon,6404.19,yes,yes,yes,shoe,14.32,The FOB value submitted is $14.32 per pair.,yes,
+N342162a,N342162,"Sep 18, 2024","Clarks America, Inc.",Clarks,Breeze Sky 29370,6402.99,yes,no,yes,shoe,10.73,"The Breeze Sky - 29370 is a woman’s, closed toe/closed heel, below-the-ankle, slip-on shoe, valued at $10.73 per pair, FOB The constituent material of shoe’s upper is rubber or plastics with elastic g",no,3: no laces
+N342456a,N342456,"Oct 04, 2024","Steve Madden, Ltd.",Steve Madden,912979A,6402.99,not said,yes,not said,shoe,11.80,"The value of the completed imported footwear for both scenarios is $11.80 per pair FOB The applicable subheading for the athletic footwear identified as # 912979A will be 6402.99.8005, Harmonized Tari",no,"3: adult not said, closed toe and heel not said"
+N343443a,N343443,"Nov 06, 2024","Red Wing Shoe Company, Inc.",Red Wing,Overshoes 77160 / 77159,6405.20,yes,no,yes,not a shoe,1.50,The FOB value is $1.50 per pair.,no,2: heading 6405.20; 3: no laces; 4: not a shoe
+N343684a,N343684,"Nov 19, 2024","Reef Lifestyle, LLC",Reef,Lay Day Dawn Proto 2,6404.19,yes,no,yes,shoe,12.01,You have provided an FOB value of $12.01 per pair.,no,"3: no laces, ruling calls it a slip-on, its short lace cannot be tied"
+N348921a,N348921,"Jun 06, 2025","Mark Cooper / DARCO International, Inc.",DARCO,US2309 Pogo Shoe (DARCO Gentle Step),6404.11,yes,yes,not said,shoe,35.54,You provided an FOB value of $35.54 per pair.,no,3: closed toe and heel not said
+N358622a,N358622,"Feb 27, 2026",Industria Caricia,,A23F0249A-2 Men's Sneakers,6402.99,yes,yes,yes,shoe,10.03,The FOB price per pair of the completed footwear is $10.03.,yes,
