@@ -4,6 +4,8 @@ Who gets your $120? Here a sneaker made of glass holds the price of a pair, with
 
 **[Open the site](https://kerimlahmar-creator.github.io/landed/)**
 
+This is one of my two projects about tariffs. The other is [Bale](https://github.com/kerimlahmar-creator/bale), a 3D globe of the world's used clothes, with a model of what a tariff does to that trade.
+
 [![A sneaker made of glass, filled with layers of colored liquid. The red knob goes up from 32.5% to 146.8%. The red layer, the US tariff, swells, and what no longer fits runs over the top onto the table.](docs/pictures/landed.gif)](https://kerimlahmar-creator.github.io/landed/film/landed.mp4)
 
 This is a part of [a silent film](https://kerimlahmar-creator.github.io/landed/film/landed.mp4) of 50 seconds.
