@@ -56,7 +56,7 @@ test("the pictures in the README show what the tests found, and the site has one
   assert.ok(readme.includes(`${Math.min(...early)}% to ${Math.max(...early)}% in 2017 to 2024, ${close.at(-2)}% in 2025 and ${close.at(-1)}% in 2026, and 90% was needed`));
   assert.ok(readme.includes(`It goes from ${Math.min(...ratios).toFixed(0)} to ${Math.max(...ratios).toFixed(2)}, and only two are close enough`)); assert.equal(bills.hits, 2);
   const page = readFileSync(join(root, "index.html"), "utf8"), address = page.match(/<link rel="canonical" href="([^"]+)"/)![1]!;
-  assert.ok(readme.includes(`**[Open the site](${address})**`)); assert.equal(page.match(/property="og:url" content="([^"]+)"/)![1], address); assert.ok(page.match(/property="og:image" content="([^"]+)"/)![1]!.startsWith(address));
+  assert.ok(readme.includes(`**[Open the site](${address})**`)); assert.ok(readme.includes(`[a silent film](${address}film/landed.mp4)`) && existsSync(join(root, "public/film/landed.mp4"))); assert.equal(page.match(/property="og:url" content="([^"]+)"/)![1], address); assert.ok(page.match(/property="og:image" content="([^"]+)"/)![1]!.startsWith(address));
 });
 
 test("the README and the site say how much code there is, and in which languages", () => {

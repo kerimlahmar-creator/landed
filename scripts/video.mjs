@@ -1,5 +1,5 @@
 // The film: seven short scenes of the real site.   node scripts/video.mjs [scene ...] [--draft] [--one]
-// It writes docs/video/landed.mp4 and docs/pictures/landed.gif, or with names of scenes or --draft a film to look at in test-results/.
+// It writes public/film/landed.mp4, which plays on the site because GitHub doesn't show a film of this size, and docs/pictures/landed.gif, or with names of scenes or --draft a film to look at in test-results/.
 // With --one it films one scene at a time, for a computer that is busy. With --gif it only cuts the moving picture of the README out of the film again.
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -51,14 +51,14 @@ if (unknown.length) throw new Error(`No scene is called ${unknown.join(" or ")}.
 function cut() {
   const scene = scenes.findIndex((s) => s.name === "knob"), from = scenes.slice(0, scene).reduce((sum, s) => sum + s.seconds, 0);
   const colors = "fps=10,scale=880:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=200:stats_mode=full[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle";
-  const { status } = spawnSync("ffmpeg", ["-v", "error", "-y", "-ss", from, "-t", scenes[scene].seconds, "-i", join(root, "docs/video/landed.mp4"), "-vf", colors, join(root, "docs/pictures/landed.gif")].map(String), { stdio: "inherit" });
+  const { status } = spawnSync("ffmpeg", ["-v", "error", "-y", "-ss", from, "-t", scenes[scene].seconds, "-i", join(root, "public/film/landed.mp4"), "-vf", colors, join(root, "docs/pictures/landed.gif")].map(String), { stdio: "inherit" });
   if (status !== 0) throw new Error("ffmpeg could not make the moving picture.");
 }
 if (process.argv.includes("--gif")) { cut(); process.exit(0); }
 
 const site = await serve();
 try {
-  await shoot({ address: site.url, style, scenes: asked.length ? scenes.filter((s) => asked.includes(s.name)) : scenes, to: join(root, asked.length || draft ? "test-results/draft.mp4" : "docs/video/landed.mp4"), every: draft ? 6 : 2, crf: 23, atOnce: process.argv.includes("--one") ? 1 : 3 });
+  await shoot({ address: site.url, style, scenes: asked.length ? scenes.filter((s) => asked.includes(s.name)) : scenes, to: join(root, asked.length || draft ? "test-results/draft.mp4" : "public/film/landed.mp4"), every: draft ? 6 : 2, crf: 23, atOnce: process.argv.includes("--one") ? 1 : 3 });
   if (!asked.length && !draft) cut();
 } finally { await site.close(); }
 process.exit(0);
