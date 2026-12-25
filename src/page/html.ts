@@ -122,8 +122,6 @@ const NOTICES: Record<Choice["country"], string> = { VNM: "2026-24545", CHN: "20
 const notice = (country: Choice["country"]) => `https://www.federalregister.gov/documents/2026/12/03/${NOTICES[country]}/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301`;
 /** The case about the forced labor duty (US Court of International Trade, 26-cv-03555), and shoppers who want back what a brand gets back. */
 const CASE = "https://www.troutman.com/insights/getting-duties-back-where-recovery-stands-under-ieepa-section-122-and-section-301-forced-labor-tariffs/", SUIT = "https://www.thefashionlaw.com/nike-faces-class-action-over-alleged-double-recovery-of-tariff-costs/";
-/** The data file names the text that was read. A person is better off with the page about the paper. */
-const PAGE: Record<string, string> = { "https://www.imf.org/-/media/files/publications/wp/2026/english/wpiea2026149-source-pdf.pdf.md": "https://www.imf.org/en/publications/wp/issues/2026/07/17/tariff-pass-through-and-import-reallocation-577819" };
 type Of = "factory" | "shopper";
 interface Study { share: number; same_percent?: number; who: string; published: number; about: string; url: string }
 /** What studies found, the smallest first, and who found it. Some have two results: the second assumes that shoes go up by the same percent as the goods in the study. */
@@ -142,7 +140,7 @@ export const source = (of: Of, m: Money) => {
   const means = `<b>${v}%${of === "factory" ? "" : " of the rest"}${m.rise ? ` is ${usd(cents)}` : ""}.</b> `;
   if (!hits) return `${means}No study found just that.`;
   return means + hits.map(({ study: s, again }) =>
-    `${again ? `As at ${Math.round(s.share * 100)}%, but with shoes going up by the same percent as the goods in that study` : safe(s.about)}. <a href="${safe(PAGE[s.url] ?? s.url)}">${safe(s.who)}, ${s.published}${/cbo\.gov/.test(s.url) ? ", PDF page 38" : ""}</a>`).join(". ");
+    `${again ? `As at ${Math.round(s.share * 100)}%, but with shoes going up by the same percent as the goods in that study` : safe(s.about)}. <a href="${safe(s.url)}">${safe(s.who)}, ${s.published}${/cbo\.gov/.test(s.url) ? ", PDF page 38" : ""}</a>`).join(". ");
 };
 
 // ---------- the straight glass ----------

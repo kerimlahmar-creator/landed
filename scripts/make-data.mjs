@@ -107,7 +107,7 @@ const costs = {
       { share: 1, who: "Amiti, Heise, Weinstein (New York Fed)", published: 2026, about: "Consumer goods, official prices of 2025. 26% in percent, which is about all in dollars", url: "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1201.pdf" },
     ],
     factory_share: [
-      { share: 0, who: "Ahn, Rotunno, Ruta (IMF)", published: 2026, about: "All goods, 2025, for the same variety", url: "https://www.imf.org/-/media/files/publications/wp/2026/english/wpiea2026149-source-pdf.pdf.md" },
+      { share: 0, who: "Ahn, Rotunno, Ruta (IMF)", published: 2026, about: "All goods, 2025, for the same variety", url: "https://www.imf.org/en/publications/wp/issues/2026/07/17/tariff-pass-through-and-import-reallocation-577819" },
       { share: 0.05, who: "Congressional Budget Office", published: 2026, about: "All goods. An assumption for a budget forecast, not a measurement", url: "https://web.archive.org/web/20260211194322id_/https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf" },
       { share: 0.08, who: "Gopinath, Neiman", published: 2026, about: "All goods, 2025. For clothing, the nearest thing to shoes, they get 16%", url: "https://www.aeaweb.org/articles?id=10.1257/jep.20251486" },
       { share: 0.1, who: "Fajgelbaum, Khandelwal", published: 2026, about: "All goods, 2025, by quarter", url: "https://www.brookings.edu/wp-content/uploads/2026/03/1_Fajgelbaum-Khandelwal_unembargoed.pdf" },

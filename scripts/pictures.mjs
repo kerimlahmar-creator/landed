@@ -23,11 +23,8 @@ const around = (page, air, ...parts) => page.evaluate(([air, parts]) => {
   return { x: Math.max(0, left), y: Math.max(0, top), width: Math.max(...all.map((r) => r.right)) + air - Math.max(0, left), height: Math.max(...all.map((r) => r.bottom)) + air - top };
 }, [air, parts]);
 
-const first = await open([1440, 860]);
-await save(first, "docs/pictures/landed.jpg");
-
 // The three charts, side by side
-const charts = await open([1500, 700]);
+const charts = await open([1500, 700], "#row .rack s { display: none } #row .rack span::before { content: '’' }"); // short years, as on a phone
 await charts.evaluate(() => {
   const row = Object.assign(document.createElement("div"), { id: "row" });
   row.append(...["rack", "swarm", "ledger"].map((name) => document.querySelector(`#tests .${name}`))); document.querySelector("#tests").append(row);

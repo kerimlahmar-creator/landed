@@ -50,6 +50,15 @@ test("the README says what the tests found", () => {
   ]) assert.ok(readme.includes(said), said);
 });
 
+test("the pictures in the README show what the tests found, and the site has one address", () => {
+  const years = result("customs").by_year as { year: string; quiet: { close: number } }[], close = years.map((y) => Math.round(100 * y.quiet.close)), early = close.slice(0, -2), bills = result("companies"), ratios = bills.companies.map((c: { ratio: number }) => c.ratio) as number[];
+  assert.deepEqual([years[0]!.year, years.at(-1)!.year], ["2017", "2026"]);
+  assert.ok(readme.includes(`${Math.min(...early)}% to ${Math.max(...early)}% in 2017 to 2024, ${close.at(-2)}% in 2025 and ${close.at(-1)}% in 2026, and 90% was needed`));
+  assert.ok(readme.includes(`It goes from ${Math.min(...ratios).toFixed(0)} to ${Math.max(...ratios).toFixed(2)}, and only two are close enough`)); assert.equal(bills.hits, 2);
+  const page = readFileSync(join(root, "index.html"), "utf8"), address = page.match(/<link rel="canonical" href="([^"]+)"/)![1]!;
+  assert.ok(readme.includes(`**[Open the site](${address})**`)); assert.equal(page.match(/property="og:url" content="([^"]+)"/)![1], address); assert.ok(page.match(/property="og:image" content="([^"]+)"/)![1]!.startsWith(address));
+});
+
 test("every command in the README is there", () => {
   const { scripts } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
   for (const [, name] of readme.matchAll(/npm (?:run )?(?!install)([a-z:]+)/g)) assert.ok(name! in scripts, name);

@@ -2,6 +2,12 @@
 
 Who gets your $120? Here a sneaker made of glass holds the price of a pair, with a layer of liquid for everyone who gets a part of it. Change the country, the shoe or the US tariff, and see who pays.
 
+**[Open the site](https://kerimlahmar-creator.github.io/landed/)**
+
+[![A sneaker made of glass, filled with layers of colored liquid. The red knob goes up from 32.5% to 146.8%. The red layer, the US tariff, swells, and what no longer fits runs over the top onto the table.](docs/pictures/landed.gif)](docs/video/landed.mp4)
+
+This is a part of [a silent film](docs/video/landed.mp4) of 50 seconds.
+
 A shoe's landed cost is what it has cost once it is through customs. That's where the name comes from.
 
 ## What it says
@@ -30,6 +36,8 @@ What counts as a pass was fixed before anyone opened a result.
 - **What shoe companies say tariffs cost them: missed.** The model worked out the tariff bill of ten shoe companies before anyone working on it saw what they say themselves. Only 2 of the 10 bills came within about a third of the company's own figure, and 7 had to. So don't use it for a whole company. The AI that wrote the rules may have seen some of these figures in training, so this test counts for less than the other two.
 - **Factory prices that customs made public: passed, but only just.** In the middle of 30 real shoes, the factory got 21.2% of the list price. The model says 23.3%, and 20% to 26.7% was a pass. It hangs on a few shoes. Three from Adidas look like wholesale prices, and three others are for rock climbing. Without either three, the middle is 19.4%, a miss. And some of the list prices are best guesses.
 - **What customs records show: passed, for all years together.** In months with one steady rate, 93% of the tariff table's rates are within half a point of the records, on $168 billion worth of shoes in all. That is easy where no extra duty is due: there it is 98.5%, and with one it is 75.0%. In 2026, it is only 64%. By value it would be 90%, and 48% in 2026. The shoe that the site opens with is one of the misses: in all 11 steady months since October 2025, the table was 0.5 to 2.4 points too high for it.
+
+![Three charts. First: how many of the table's rates are within half a point of customs records. 96% to 99% in 2017 to 2024, 76% in 2025 and 64% in 2026, and 90% was needed. Second: what the factory got of the list price of 30 shoes. The middle is 21.2%, and the model says 23.3%. Third: the model's tariff bill of ten companies, divided by what they say. It goes from 0 to 5.23, and only two are close enough.](docs/pictures/tests.jpg)
 
 **The tariff here is probably a little too high.** The customs records show that clearly: in 2026 they hold 2.7% less duty than the table expects. The other two tests lean the same way, but 30 shoes and ten companies are few, so that can be chance. Put together, the last two tests allow for a tariff from 23% smaller to 1% bigger. The numbers stay as they are, because they were fixed before the tests.
 
