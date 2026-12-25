@@ -104,7 +104,7 @@ const VISITS: Record<string, () => Promise<void>> = {
   async "the shoe"() {
     const p = await open("1470x860"), r = await box(p, "#turn"), x = r.x + r.width / 2, y = r.y + r.height * 0.6, dots = () => p.evaluate(() => [...document.querySelectorAll("#lines circle")].slice(0, 8).map((c) => [+c.getAttribute("cx")!, +c.getAttribute("cy")!] as [number, number]));
     const still = await dots(), back = async () => { const now = await dots(); return now.every(([a, b], i) => Math.hypot(a - still[i]![0], b - still[i]![1]) < 1.5); };
-    const rests = async () => { for (let i = 0; i < 60 && !(await back()); i++) await p.waitForTimeout(250); return back(); }; // a busy computer takes longer
+    const rests = async () => { for (let i = 0; i < 140 && !(await back()); i++) await p.waitForTimeout(250); return back(); }; // while other visits use the graphics chip too, this takes longer
     await p.mouse.move(x, y); await p.mouse.down(); for (let i = 1; i <= 15; i++) await p.mouse.move(x + i * 22, y);
     await p.waitForTimeout(600); check("the shoe turns with the hand", Math.abs((await dots())[3]![0] - still[3]![0]) > 40);
     await p.mouse.up(); check("it swings back to where it stood, and so do its lines", await rests()); check("turning it changes nothing else", (await search(p)) === "");
@@ -167,12 +167,13 @@ const VISITS: Record<string, () => Promise<void>> = {
     await type(p, price, "80", false); check("a typed price counts at once", (await title()) === "Who gets your $80?", await title()); await p.keyboard.press("Enter"); await honest(p, "for $80");
     check("the pair that is shown is the one that cost this in 2024", (await words(p, "#list .was")) === "It was $80 in 2024", await words(p, "#list .was"));
     await type(p, price, "89.99", false); check("nothing is written into the field while somebody types", (await p.locator(price).inputValue()) === "89.99", await p.locator(price).inputValue());
-    await p.keyboard.press("Enter"); check("$89.99 is $90, and no reason to complain", (await title()) === "Who gets your $90?" && (await p.locator(price).inputValue()) === "90" && (await note("#list")) === "" && !/asked/.test(await words(p, "#changed")), [await title(), await note("#list")]);
+    await p.keyboard.press("Enter"); check("$89.99 is $90, and no reason to complain", (await title()) === "Who gets your $90?" && (await p.locator(price).inputValue()) === "90" && (await note("#list")) === "" && /^You changed/.test(await words(p, "#changed")), [await title(), await note("#list")]);
     await type(p, price, "", false); await p.keyboard.press("Delete"); await p.locator(price).blur(); check("an empty field goes back to its number", (await p.locator(price).inputValue()) === "90");
     // too much, and the reason right where it was typed
-    await type(p, price, "1000"); check("a price that is too high is cut, and that is said beside it", (await p.locator(price).inputValue()) === "200" && (await note("#list")) === "You asked for a list price of $1,000. This page goes from $40 to $200, so it shows $200." && (await inside(p, '#list [data-pick="price"] .note')), await note("#list"));
+    await type(p, price, "1000"); check("a price that is too high is cut, and that is said beside it", (await p.locator(price).inputValue()) === "250" && (await note("#list")) === "This page goes from $40 to $250, so it shows $250." && (await inside(p, '#list [data-pick="price"] .note')), await note("#list"));
+    await p.keyboard.press("Escape"); check("Escape takes the note away", (await note("#list")) === "", await note("#list")); await type(p, price, "1000"); await p.mouse.click(...(await middle(p, "#short"))); check("and so does a click elsewhere", (await note("#list")) === "", await note("#list")); await type(p, price, "1000");
     await pick("#list", "country", "VNM"); check("the next change takes the note away", (await note("#list")) === "", await note("#list"));
-    await into(p, "#straight"); await type(p, '#choices [data-pick="price"] input', "20"); check("further down it stands beside the field there", (await note("#choices")) === "You asked for a list price of $20. This page goes from $40 to $200, so it shows $40." && (await inside(p, '#choices [data-pick="price"] .note')) && (await note("#list")) === "", await note("#choices"));
+    await into(p, "#straight"); await type(p, '#choices [data-pick="price"] input', "20"); check("further down it stands beside the field there", (await note("#choices")) === "This page goes from $40 to $250, so it shows $40." && (await inside(p, '#choices [data-pick="price"] .note')) && (await note("#list")) === "", await note("#choices"));
     // back to the start, from every section
     for (const [where, goes] of [["#straight", "select in choices"], ["#who", "select in who"], ["#bottle", "turn"]] as const) {
       await pick("#list", "country", "IND"); await into(p, where); check(`${where} says what was changed, and has a way back`, /the country.*Start over$/.test(await words(p, `${where} .changed`)), await words(p, `${where} .changed`));
@@ -184,15 +185,19 @@ const VISITS: Record<string, () => Promise<void>> = {
     await into(p, "#who"); await pick("#who", "day", "today"); await pick("#who", "day", "own"); check("“Your own” further down leads to the number", (await focused(p)) === "input in who", await focused(p));
     await p.keyboard.type("32.5"); await p.keyboard.press("Enter"); check("whoever types 32.5% gets 32.5%", /^32\.5% /.test(await words(p, "#rate")) && (await words(p, "#list .tariff b")) === "$9.17", [await words(p, "#rate"), await words(p, "#list .tariff b")]); await honest(p, "with 32.5%");
     await into(p, "#who"); await type(p, '#who [data-pick="own"] input', "500"); const own = await words(p, '#who [data-pick="own"] .note');
-    check("and a tariff that is too high is cut to what the knob can do", own === "You asked for a tariff of 500%. This page goes from 20% to 220%, so it shows 220%." && (await words(p, "#rate")) === "220% Your own", own); await honest(p, "with 200 points"); await shut(p);
+    check("and a tariff that is too high is cut to what the knob can do", own === "This page goes from 20% to 220%, so it shows 220%." && (await words(p, "#rate")) === "220% Your own", own); await honest(p, "with 200 points"); await shut(p);
   },
   async "an address that asks for too much, or for what isn't there"() {
     const p = await open("1280x800", { search: "?price=1000&country=XYZ&tariff=2025-10&factory=99" }), said = await words(p, "#changed");
-    for (const s of ["You asked for a list price of $1,000. This page goes from $40 to $200, so it shows $200.", "The address asks for “XYZ” as a country, and this page doesn’t have that.", "You asked for a factory’s part of 99%."]) check("the page says what it can't show", said.includes(s), said);
+    for (const s of ["This link asks for a list price of $1,000. This page goes from $40 to $250, so it shows $250.", "This link asks for “XYZ” as a country, and this page doesn’t have that.", "This link asks for a factory’s part of 99%."]) check("the page says what it can't show", said.includes(s), said);
     check("and puts the address right", !/1000|99|XYZ/.test(await search(p)), await search(p)); await honest(p, "from an address"); await shut(p);
     // a phone shows it above the list, and the list stays where it is when the words change
     const f = await open("390x844", { search: "?price=1000&country=XYZ" }), high = (await box(f, "#list")).y; check("on a phone it can be read at once", (await inside(f, "#changed")) && /XYZ/.test(await words(f, "#changed")), await box(f, "#changed"));
-    await f.locator('#list [data-pick="upper"] select').selectOption("leather"); await f.waitForTimeout(400); check("and nothing jumps when it goes", (await box(f, "#list")).y === high && /^You changed/.test(await words(f, "#changed")), [(await box(f, "#list")).y, high]); await shut(f);
+    await f.locator('#list [data-pick="upper"] select').selectOption("leather"); await f.waitForTimeout(400); check("and nothing jumps when it goes", (await box(f, "#list")).y === high && /^Changed: the price and the shoe\. /.test(await words(f, "#changed")), [(await box(f, "#list")).y, high]); await shut(f);
+    // choices that came with a link aren't the visitor's own
+    const l = await open("1280x800", { search: "?price=90&country=CHN" }), says = () => words(l, "#changed"); check("a link with changes says so", (await says()) === "This link comes with changes: the price and the country. Start over", await says());
+    await l.locator('#list [data-pick="upper"] select').selectOption("leather"); check("and then nobody is named", (await says()) === "Changed: the price, the country and the shoe. Start over", await says());
+    await l.locator("#changed [data-reset]").click(); await l.locator('#list [data-pick="country"] select').selectOption("IND"); check("from the start on, it is the visitor again", (await says()) === "You changed the country. Start over", await says()); await shut(l);
   },
   async "the finish"() {
     // the paper behind the shoe is one piece, without the edges of the box that the shoe is drawn in
@@ -233,21 +238,26 @@ const VISITS: Record<string, () => Promise<void>> = {
   },
   async "only the keyboard"() {
     const p = await open("1470x860"), stops: string[] = [];
-    for (let i = 0; i < 90; i++) {
+    for (let i = 0; i < 150; i++) {
       await p.keyboard.press("Tab"); await p.waitForTimeout(25);
       const s = await p.evaluate(() => { const e = document.activeElement!, r = e.getBoundingClientRect(), ring = getComputedStyle(e, "::after").borderColor === "rgb(20, 102, 216)" || [e, e.closest(".pick, .field"), e.querySelector("i")].some((x) => x && getComputedStyle(x).outlineStyle !== "none" && parseFloat(getComputedStyle(x).outlineWidth) >= 2); return { what: e.id || (e as HTMLAnchorElement).href || e.closest("[data-pick]")?.getAttribute("data-pick") || e.textContent!.slice(0, 30), seen: r.bottom > 0 && r.top < innerHeight, ring, name: e.getAttribute("aria-label") || e.getAttribute("aria-labelledby") || e.textContent!.trim() }; });
       if (await p.evaluate(() => document.activeElement === document.body)) break;
       stops.push(s.what); check("whatever has the keyboard is in view, has a ring and a name", s.seen && s.ring && !!s.name, s);
     }
-    for (const id of ["turn", "pull", "upper", "country", "day", "price", "factory-part", "shopper-part", "All twelve studies", "All eight studies"]) check(`the keyboard reaches ${id}`, stops.includes(id), stops); await shut(p);
+    for (const id of ["turn", "pull", "upper", "country", "day", "price", "factory-part", "shopper-part", "All twelve studies", "All ten studies", "All 30 shoes"]) check(`the keyboard reaches ${id}`, stops.includes(id), stops); await shut(p);
   },
   async "the straight glass"() {
-    const p = await open("1280x800"); await into(p, "#straight"); const shown = () => p.locator("details.block[open]").evaluateAll((l) => l.map((e) => e.className.replace("block ", "")).join());
+    const p = await open("1280x800"); await into(p, "#straight"); const shown = () => p.locator("details.block[open]").evaluateAll((l) => l.map((e) => e.id.slice(3)).join());
     check("the store is open at first", (await shown()) === "store", await shown()); await p.locator("details.tariff summary").click(); await p.waitForTimeout(300);
     check("a click opens the tariff and shuts the store", (await shown()) === "tariff", await shown());
     const [glass, list] = [await box(p, "#glass"), await box(p, "#open")]; check("glass and list fit into the window", glass.height < 800 && list.height < 800, [glass.height, list.height]);
-    const ends = await p.evaluate(() => [...document.querySelectorAll("#threads path")].map((e) => { const id = e.getAttribute("class")!, a = (e as SVGPathElement).getPointAtLength(0), s = document.querySelector("#threads")!.getBoundingClientRect(), r = document.querySelector(`#glass .${id}`)!.getBoundingClientRect(); return [id, a.y + s.top - r.top, r.height] as const; }));
+    const ends = await p.evaluate(() => [...document.querySelectorAll("#threads path")].map((e) => { const id = e.classList[0]!, a = (e as SVGPathElement).getPointAtLength(0), s = document.querySelector("#threads")!.getBoundingClientRect(), r = document.querySelector(`#glass .${id}`)!.getBoundingClientRect(); return [id, a.y + s.top - r.top, r.height] as const; }));
     check("every line starts in its own layer", ends.length === 8 && ends.every(([, y, h]) => y >= -1 && y <= h + 1), ends);
+    // whichever of the three somebody points at, the layer, its line and its row light up together
+    const lit = () => p.locator(".stage .lit").evaluateAll((l) => l.map((e) => `${e.tagName.toLowerCase()} ${["materials", "brand", "store"].find((id) => e.classList.contains(id))}`).sort().join());
+    await p.locator("#glass .stand.brand").hover(); check("a layer lights up with its line and its row", (await lit()) === "details brand,i brand,path brand", await lit()); await p.locator("#open .store summary").hover(); check("and so does a row", (await lit()) === "details store,i store,path store", await lit());
+    await p.locator("#straight-title").hover(); check("and nothing stays lit", (await lit()) === "", await lit());
+    const from = await p.evaluate(() => scrollY), there = await inside(p, "#open .brand summary"); await p.locator("#glass .stand.brand").click(); await p.waitForTimeout(400); check("the page stays where it is when the row is in view", there && (await p.evaluate(() => scrollY)) === from, [there, from]);
     for (const id of ["materials", "brand"]) { await p.locator(`#glass .stand.${id}`).click(); await p.waitForTimeout(200); check(`a click on a layer in the glass opens its row: ${id}`, (await shown()) === id && (await inside(p, `#open .${id} summary`)), await shown()); }
     await p.evaluate(() => scrollTo(0, 0)); await p.locator("#list .workers .name a").first().click(); await p.waitForTimeout(700);
     check("a name beside the shoe leads to its row, and that is open", (await shown()) === "workers" && (await inside(p, "#open .workers summary")), await shown()); await shut(p);
@@ -317,6 +327,7 @@ const VISITS: Record<string, () => Promise<void>> = {
       const p = await open(size, { quiet: true, ready: ".still", before: (x) => x.route(/assets\/index.*\.js/, (r) => r.abort()) }), hint = await words(p, "#hint");
       check(`without its code the page has a picture and a reason at ${size}`, (await seen(p, ".still")) && /^The code of this page didn’t start.*Try again$/.test(hint) && !(await seen(p, "#wait")), hint); check(`and all its amounts at ${size}`, (await seen(p, "#list .total b")) && (await words(p, "#list .total b")) === "$122.29"); await shut(p);
     }
+    const p = await open("1280x800", { search: "?country=CHN", quiet: true, ready: ".still", before: (x) => x.route(/assets\/index.*\.js/, (r) => r.abort()) }); check("and with a link it says that the amounts aren't for that pair", /not for the one in this link/.test(await words(p, "#hint")), await words(p, "#hint")); await shut(p);
   },
   async "the style sheet doesn't come"() {
     const p = await open("1280x800", { quiet: true, ready: "#bottle.plain", before: (x) => x.route(/assets\/.*\.css/, (r) => r.abort()) });
@@ -332,29 +343,32 @@ const VISITS: Record<string, () => Promise<void>> = {
   async "a browser without scripts"() {
     for (const size of ["1280x800", "390x844"]) {
       const p = await open(size, { javaScriptEnabled: false, ready: "#list" }), m = money(readAddress("")), text = plainly(await p.content());
-      check(`without scripts the page still says everything at ${size}`, [html.list(m), html.first(m), html.blocks(m, html.likely(m)), html.asks(m), html.who(m), html.payers(m), html.source("factory", m), html.source("shopper", m), "All twelve studies", "All eight studies"].every((part) => text.includes(plainly(part)))); check(`and shows the shoe at ${size}`, await seen(p, ".still")); await shut(p);
+      check(`without scripts the page still says everything at ${size}`, [html.list(m), html.first(m), html.blocks(m, html.likely(m)), html.asks(m), html.who(m), html.payers(m), html.source("factory", m), html.source("shopper", m), "All twelve studies", "All ten studies", "All 30 shoes"].every((part) => text.includes(plainly(part)))); check(`and shows the shoe at ${size}`, await seen(p, ".still")); await shut(p);
     }
   },
 };
 // Nothing may lie on something else, or stick out of the window, whatever the window and the choice.
-const LONG = ["", "?country=CHN&tariff=own&own=200&upper=leather", "?price=1000&country=KHM&tariff=2025-10&shopper=0&factory=0", "?country=CHN&tariff=proposed&upper=plastic&band=0&factory=36", "?country=IDN&tariff=2024&price=40", "?price=40&country=IND&use=casual&tariff=own&own=0"];
+const LONG = ["", "?country=CHN&tariff=own&own=200&upper=leather", "?upper=plastic&price=250", "?price=1000&country=KHM&tariff=2025-10&shopper=0&factory=0", "?country=CHN&tariff=proposed&upper=plastic&band=0&factory=36", "?country=IDN&tariff=2024&price=40", "?price=40&country=IND&use=casual&tariff=own&own=0"];
 for (const size of ["320x640", "390x844", "600x960", "768x1024", "820x1180", "900x700", "1024x768", "1280x650", "1440x900", "1920x1080"]) VISITS[`every part has its place at ${size}`] = async () => {
   const p = await open(size), wide = Number(size.split("x")[0]);
   for (const s of LONG) {
     if (s) { await p.goto(site.url + s); await p.waitForSelector(`${DRAWN}, #bottle.plain`, { timeout: 25_000 }); await p.waitForTimeout(350); }
-    const at = `at ${size}${s}`, bad = await p.evaluate(() => {
+    const at = `at ${size}${s}`, bad = await p.evaluate((wide) => { // a phone zooms out when something is too wide, and then its innerWidth grows too
       const rect = (e: Element) => e.getBoundingClientRect(), out: string[] = [], shown = (q: string) => [...document.querySelectorAll(q)].filter((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && e.textContent!.trim());
-      const across = document.documentElement.scrollWidth - innerWidth; if (across > 0) out.push(`the page is ${across} px too wide`);
+      const across = document.documentElement.scrollWidth - wide; if (across > 0) out.push(`the page is ${across} px too wide`);
       const name = (e: Element) => `${e.id || e.getAttribute("class") || e.tagName} "${e.textContent!.trim().slice(0, 24)}"`;
       // on the first screen, and in each chart: the parts with words, against each other
       const apart = (parts: Element[], most = 3) => parts.forEach((a, i) => parts.slice(i + 1).forEach((b) => { if (a.contains(b) || b.contains(a)) return; const r = rect(a), s = rect(b), x = Math.min(r.right, s.right) - Math.max(r.left, s.left), y = Math.min(r.bottom, s.bottom) - Math.max(r.top, s.top); if (x > 1 && y > most) out.push(`${name(a)} lies on ${name(b)} by ${Math.round(x)} x ${Math.round(y)} px`); }));
-      apart(shown("#short, #list .row, #list .was, #list .over, #by, #changed, #hint, #base, #rate b, #rate small, #scale span:not(.off)"));
+      apart(shown("#short, #list .about, #list .row, #list .was, #list .over, #by, #changed, #hint, #base, #rate b, #rate small, #scale span:not(.off)"));
+      apart(shown("#choices dt, #choices dd, #straight-title, #straight .lead, #straight .changed, #glass, #open"));
       for (const chart of document.querySelectorAll(".chart")) apart([...chart.querySelectorAll("figcaption, .key, .axis *, .marks *, li > span, li > b")].filter((e) => e.textContent!.trim() && !e.children.length && e.checkVisibility()), 4);
-      for (const e of shown("#title span, #short, #list *, #by, .changed, .note, #base, #scale span:not(.off), #payers li, .knob span, .set button, .found, #open summary *, .chart *, .big, .verdict, h2, h3")) { const r = rect(e); if (r.right > innerWidth + 1 || r.left < -1) out.push(`${name(e)} sticks out: ${Math.round(r.left)} to ${Math.round(r.right)}`); }
+      for (const e of shown("#title span, #short, #list *, #by, .changed, .note, #base, #scale span:not(.off), #payers li, .knob span, .set button, .found, #open summary *, #choices *, .all li, .chart *, .big, .verdict, h2, h3")) { const r = rect(e); if (r.right > wide + 1 || r.left < -1) out.push(`${name(e)} sticks out: ${Math.round(r.left)} to ${Math.round(r.right)}`); }
       // in every row: the name and its amount
       for (const e of document.querySelectorAll("#list .row, #open summary")) { const n = e.querySelector(".name")!, b = e.querySelector("b")!, r = document.createRange(); r.selectNodeContents(n); if (r.getBoundingClientRect().right > rect(b).left + 0.5 && rect(b).top < r.getBoundingClientRect().bottom && !n.querySelector("small")) out.push(`the name runs into the amount: ${n.textContent}`); }
+      const small = document.querySelector("#list .materials small")!, letters = (e: Element) => { const words = document.createRange(); words.selectNodeContents(e); return words.getBoundingClientRect(); };
+      { const r = letters(small), b = letters(document.querySelector("#list .materials b")!), next = letters(document.querySelector("#list .row.workers .name")!); if ((r.right > b.left && r.top < b.bottom - 3) || (r.bottom > next.top + 4 && next.top > r.top)) out.push(`the line under the material has no room: ${small.textContent}`); }
       return out;
-    });
+    }, wide);
     check(`${at}: nothing overlaps or sticks out`, bad.length === 0, bad.slice(0, 5));
   }
   if (wide >= 880 && Number(size.split("x")[1]) < wide) {

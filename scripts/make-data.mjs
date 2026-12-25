@@ -92,14 +92,14 @@ const costs = {
     brand_costs: { marketing: 0.3, warehouses: 0.2, design: 0.04, other: 0.46 },
     store_costs: { staff: 0.4, rent: 0.25, other: 0.35 },
   },
-  sliders: { price: [40, 120, 200], shopper_share: [0, 0.7, 1], factory_share: [0, 0.05, 0.5], own_tariff: [0, 200] },
+  sliders: { price: [40, 120, 250], shopper_share: [0, 0.7, 1], factory_share: [0, 0.05, 0.5], own_tariff: [0, 200] },
   // What studies found, for the buttons beside the two sliders. Only the 12% is about shoes. Details: duties 4.
   // same_percent: the share of the dollars if shoe prices rose by the same percent as in the study. For the pair at the start,
   // with $108 paid and $28 of customs value: 0.7% x 108 / (20% x 28), and 25% x 108 x ln(1.3297 / 1.2047) / (12.5% x 28).
   studies: {
     shopper_share: [
       { share: 0.07, same_percent: 0.14, who: "Cavallo, Gopinath, Neiman, Tang", published: 2021, about: "Two big stores, 2018 to 2020. Worked out from their 0.7% rise, if import cost is half of the shelf price. A newer study of the same tariffs disagrees, and says almost all", url: "https://www.hbs.edu/ris/Publication%20Files/aeri.20190536_7e3e09a3-dc15-4bae-b042-c6519f7e1ef5.pdf" },
-      { share: 0.12, who: "Minton, Ray, Somale (Federal Reserve)", published: 2026, about: "Shoes alone, January 2025 to February 2026. A hint at most: it is one row of 58, and some rows are below −1,000% or above 1,000%", url: "https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-accessible-20260408.htm" },
+      { share: 0.12, who: "Minton, Ray, Somale (Federal Reserve)", published: 2026, about: "Shoes alone, January 2025 to February 2026. A hint at most, and probably too low by now. It is worked out here from one row of 58, and some rows are below −1,000% or above 1,000%", url: "https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-accessible-20260408.htm" },
       { share: 0.45, same_percent: 0.76, who: "Cavallo, Llamas, Vazquez", published: 2026, about: "Five big stores, to October 2025, seven months after the first big tariffs. The authors call it a lower bound. Hardly any of the goods are clothes or shoes", url: "https://www.pricinglab.org/files/TrackingTariffs_Cavallo_Llamas_Vazquez-2026.pdf" },
       { share: 0.7, who: "Congressional Budget Office", published: 2026, about: "All goods in the near term. An assumption for a budget forecast, not a measurement", url: "https://web.archive.org/web/20260211194322id_/https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf" },
       { share: 1, who: "Minton, Ray, Somale (Federal Reserve)", published: 2026, about: "All goods, official prices of 2025 after seven months. The authors call it tentative", url: "https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-20260408.html" },

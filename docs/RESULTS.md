@@ -8,17 +8,19 @@ Written by `check/results.ts` from the numbers in `tests/results`. Nobody edits 
 - **Test 3 doesn't miss because of one choice.** The rules left some points open. Read 5 other ways, it still misses, with 1 to 3 hits.
 - **The model may get the timing wrong.** The bills of Birkenstock, Weyco and Rocky Brands are too low, and these are the companies whose stock lasts longest, 170 days or more. The rules take it that every shoe was brought in that long before it was sold. But that is a guess made after the test, and bills that are too high begin at 168 days. Why the other 7 are too high, this test can't say.
 - **Test 2 passed only just.** 3 of its 30 shoes, all Adidas, were to come [from Dubai](https://rulings.cbp.gov/ruling/N340597), for a company that isn't Adidas. It paid more than half the list price, which looks like a wholesale price and not what a factory gets. The rules didn't foresee that, so they count. Without them the factory gets 19.4% in the middle, and the test would have missed.
-- **Test 2 also hangs on climbing shoes.** 3 of its shoes, the Advance, Altura and Mantra by HMH, are made for rock climbing, and aren't what most people would call a sneaker. The rules let them in. Without them the middle is 19.4%, and without them and the Adidas shoes 18.8%. Both would have been a miss.
-- **All three tests lean the same way.** In 2026 customs charged 2.7% less than the table expects. Real factories get 21.2% of the list price, not 23.3%. And the middle bill of a company is 1.38 times its own figure. So the tariff in dollars on the site is probably a little too high. Going by tests 1 and 2 alone, it would be about 12% smaller, or 19% without the 3 Adidas shoes that look like wholesale prices.
+- **Test 2 also hangs on climbing shoes.** 3 of its shoes, the Advance, Altura and Mantra by Butora, are made for rock climbing, and aren't what most people would call a sneaker. The rules let them in. Without them the middle is 19.4%, and without them and the Adidas shoes 18.8%. Both would have been a miss.
+- **The tariff in dollars on the site is probably a little too high.** The customs records show that clearly: for 2026 they hold 2.7% less duty than the table expects. The other two tests lean the same way, but that can be chance. In the middle, real factories get 21.2% of the list price and not 23.3%, but the true middle could be anything from 18.4% to 24.2%. And the middle bill of 10 companies is 1.38 times their own figure. Put together, tests 1 and 2 allow for a tariff from 23% smaller to 1% bigger. One thing points the other way: in the US national accounts of 2017, shoes had cost 35.5% of the shoppers' price once they were through customs, and in the model it is 31.9%.
 - **None of the three looks at who pays.** That the factory pays 5% of the rise and shoppers 70% of the rest is an assumption. The nearest thing to a check is the official price index for shoes, at the end of this page.
 - **The tariff table is worst in the years that matter most.** In 2025, only 76.3% of the quiet cases are within half a point. In 2026, only 63.9% of the quiet cases are within half a point. The 93.1% for all years together comes from the calm ones.
-- **When it is off, it is nearly always too high:** in 925 of 982 quiet cases. In 2026 customs charged 2.7% less than the table expects.
+- **When it is off, it is nearly always too high:** in 925 of 982 quiet cases. In 2026 the records hold 2.7% less duty than the table expects.
+- **Most of the 93.1% is the easy part.** In 10,909 of the quiet cases no extra duty is due, so the rate is just the one in the law, and there 98.5% are within half a point. In the 3,257 with an extra duty it is 75.0%, and by value 68.4% of $39.14 billion. Before 2025, when only China had one, it was 93.2%. Since then it is 65.7%.
 - **The shoe that the site opens with is one of the misses.** It is line 6404.11.90 from Vietnam. In all 11 quiet months since October 2025 the table was 0.5 to 2.4 points too high for it. In the 70 quiet months before February 2025 it missed 3 times.
 - **Counted in dollars, the table does worse.** The test counts each case once, however many shoes came in. By value, 89.8% are within half a point and not 93.1%, and in 2026 it is 47.6% and not 63.9%.
-- **In 982 of 14,166 quiet cases** the table is off by more than half a point. The biggest by value: 6404.11.90 from Vietnam in 2026 (customs charged 31.1%, the table says 32.2%); 6404.11.90 from Vietnam in 2025 (customs charged 36.0%, the table says 36.9%); 6404.11.90 from China in 2018 (customs charged 19.4%, the table says 20.0%).
+- **In 982 of 14,166 quiet cases** the table is off by more than half a point. The biggest by value: 6404.11.90 from Vietnam in 2026 (the records say 31.1%, the table 32.2%); 6404.11.90 from Vietnam in 2025 (the records say 36.0%, the table 36.9%); 6404.11.90 from China in 2018 (the records say 19.4%, the table 20.0%).
 - **The worst month is 2025-05,** with a middle miss of 2.36 points.
+- **30 shoes are few for test 2.** If they were drawn at random from all shoes, the true middle would lie between 18.4% and 24.2% 9 times in 10. Those are number 11 and number 20 of the 30. So the true middle could be the model's 23.3%, and it could also be under the 20% that was needed.
 - **Some list prices in test 2 are best guesses.** For 5 of the 30 shoes, the note beside the price says that it may be for another version or another year. Without them the middle is 23.5%. For one of them, The Phillips by People Footwear, a price of $85.00 was reported too, on a page that nobody could open. With that, the middle is 20.2%. And 2 shoes by L.L.Bean count only because a second look found that other shops sell them too. Without them it is 20.2%, and with both changes 19.2%, a miss.
-- **A lot hangs on single brands in test 2.** With any one of the 16 brands left out, the middle lies between 19.2% and 23.4%. Without Adidas, or without HMH, the test would have missed. Without any one of the other 14, it still passes.
+- **A lot hangs on single brands in test 2.** With any one of the 16 brands left out, the middle lies between 19.2% and 23.4%. Without Adidas, or without Butora, the test would have missed. Without any one of the other 14, it still passes.
 - **The factory's part in the model is probably a little too high.** The model says 23.3%, and the middle of the real shoes is 21.2%. If each brand counts once, it is 20.0%. The model stays as it is, because its numbers were fixed before the test.
 - **Single shoes are far from the middle.** Only 7 of 30 lie in the range that the model shows. The factory's part goes from 12.1% to 60.0%.
 - **The bill that is furthest off:** Birkenstock. The model says €0, the company €6.3 million.
@@ -53,7 +55,7 @@ The rival is the rate printed in the law on the 15th of the month. Its middle mi
 
 The last two columns weren't judged. They show whether the misses cancel out in dollars.
 
-| Year | Quiet cases | Within half a point | Worth of the shoes | Tariff charged | Tariff by the table |
+| Year | Quiet cases | Within half a point | Worth of the shoes | Duty in the records | Duty by the table |
 |---|---:|---:|---:|---:|---:|
 | 2017 | 1,655 | 98.6% | $19.67 billion | $2.37 billion | $2.39 billion |
 | 2018 | 1,444 | 97.0% | $16.81 billion | $2.04 billion | $2.06 billion |
@@ -68,9 +70,9 @@ The last two columns weren't judged. They show whether the misses cancel out in 
 
 ### Month by month, while rates were moving
 
-The last column is above zero when customs charged more than the table expects.
+The last column is above zero when the records hold more duty than the table expects.
 
-| Month | Cases | Middle miss | The rival's | Customs above the table |
+| Month | Cases | Middle miss | The rival's | Records above the table |
 |---|---:|---:|---:|---:|
 | 2025-02 | 41 | 0.72 | 8.59 | 0.36 |
 | 2025-03 | 37 | 1.88 | 4.00 | -1.72 |
@@ -86,7 +88,7 @@ The last column is above zero when customs charged more than the table expects.
 
 The 20 biggest by value, out of 291. All of them are in `tests/results/customs.json`.
 
-| Tariff line | Country | Year | Months | Worth | Charged | By the table |
+| Tariff line | Country | Year | Months | Worth | In the records | By the table |
 |---|---:|---:|---:|---:|---:|---:|
 | 6404.11.90 | Vietnam | 2026 | 8 | $1.71 billion | 31.1% | 32.2% |
 | 6404.11.90 | Vietnam | 2025 | 4 | $764.9 million | 36.0% | 36.9% |
@@ -122,13 +124,13 @@ Of those last cases, 85.0% are within half a point. Their middle miss is 0.00 po
 
 ### Looked at afterwards, so not a test
 
-Why is the table too high? In 2026, 341 of the 465 quiet cases that missed are right if only the shoes count that paid an extra duty. So some shoes came in with nothing but the base duty: 9.3% of the worth in those cases. The records don't say why. In 2025 that explains only 93 of 305. What is behind the others is not known.
+Why is the table too high? In 2026, 341 of the 465 quiet cases that missed are right if only the shoes count that came in with an extra duty. So for some shoes only the base duty was worked out: 9.3% of the worth in those cases. The records don't say why. In 2025 that explains only 93 of 305. What is behind the others is not known.
 
 Most of these misses are small. Within 1 point are 83.7% of the quiet cases in 2025 and 79.6% in 2026, and within 2 points 91.0% and 92.5%.
 
 ## Test 2: factory prices that customs made public
 
-Does the factory get 20% to 27% of the list price? Some customs rulings print a shoe's factory price. One AI agent took those out of the rulings. Others looked for the list prices without knowing them. One more went through all the links, put some prices right, and dropped those that it couldn't confirm anywhere. A few that stayed are best guesses. The notes in `tests/list-prices.csv` say which.
+Does the factory get 20% to 27% of the list price? Some customs rulings print a shoe's factory price. One AI agent took those out of the rulings. Others looked for the list prices without knowing them. One more went through all the links, put some prices right, and dropped those that it couldn't confirm anywhere. A few that stayed are best guesses. The notes in `tests/list-prices.csv` say which. The records name the company that asked customs. For four shoes that is HMH, which only distributed them, so they stand here under their brand, Butora.
 
 **Passed.** In the middle of 30 shoes, the factory gets 21.2% of the list price. The rules allow 20% to 26.7%, from at least 12 shoes.
 
@@ -156,12 +158,12 @@ Half of the shoes lie between 18.0% and 27.7%. The model says 23.3%, the best-kn
 | Nfinity Nfinity Beast Mid Top | [N304834](https://rulings.cbp.gov/ruling/N304834) | 2019 | $25.75 | [$119.99](https://web.archive.org/web/20200804054840/https://www.nfinity.com/products/beast-mid-top) | 21.5% |
 | People Footwear NC-01 The Phillips | [N274418](https://rulings.cbp.gov/ruling/N274418) | 2016 | $13.96 | [$59.99](https://www.tillys.com/product/people-footwear-the-phillips-really-black-shoes/353702178.html) | 23.3% |
 | HOKA Anacapa Low GTX 1122017 | [N327208](https://rulings.cbp.gov/ruling/N327208) | 2022 | $36.37 | [$155.00](https://ir.deckers.com/news-events/press-releases/detail/584/hoka-one-one-launches-the-all-new-anacapa-mid-low-gtx) | 23.5% |
-| HMH Mousai | [N330553](https://rulings.cbp.gov/ruling/N330553) | 2023 | $30.10 | [$124.95](https://web.archive.org/web/20230601214240/https://butorausa.com/products/mousai) | 24.1% |
+| Butora Mousai | [N330553](https://rulings.cbp.gov/ruling/N330553) | 2023 | $30.10 | [$124.95](https://web.archive.org/web/20230601214240/https://butorausa.com/products/mousai) | 24.1% |
 | Skechers 64943 | [N281154](https://rulings.cbp.gov/ruling/N281154) | 2017 | $15.75 | [$65.00](http://web.archive.org/web/20170727145717/http://www.shoezoo.com/skechers-men-s-porter-zevelo-64943-blu.html) | 24.2% |
-| HMH Advance | [N322579](https://rulings.cbp.gov/ruling/N322579) | 2021 | $19.50 | [$79.00](http://web.archive.org/web/20210515181338/https://butorausa.com/products/advance) | 24.7% |
+| Butora Advance | [N322579](https://rulings.cbp.gov/ruling/N322579) | 2021 | $19.50 | [$79.00](http://web.archive.org/web/20210515181338/https://butorausa.com/products/advance) | 24.7% |
 | L.L.Bean 5663484 Eco Bay Knit Sneaker Lace Up Women's | [N320252](https://rulings.cbp.gov/ruling/N320252) | 2021 | $24.60 | [$89.00](https://web.archive.org/web/20220520111425/https://www.llbean.com/llb/shop/126638?page=womens-eco-bay-knit-sneaker-lace-up-womens&bc=474-630&feat=630-GN1&csp=f&pos=20) | 27.6% |
-| HMH Mantra | [N322578](https://rulings.cbp.gov/ruling/N322578) | 2021 | $41.65 | [$149.90](http://web.archive.org/web/20210422130923/https://butorausa.com/products/mantra) | 27.8% |
-| HMH Altura | [N322579](https://rulings.cbp.gov/ruling/N322579) | 2021 | $45.00 | [$159.90](http://web.archive.org/web/20210515173049/https://butorausa.com/products/altura) | 28.1% |
+| Butora Mantra | [N322578](https://rulings.cbp.gov/ruling/N322578) | 2021 | $41.65 | [$149.90](http://web.archive.org/web/20210422130923/https://butorausa.com/products/mantra) | 27.8% |
+| Butora Altura | [N322579](https://rulings.cbp.gov/ruling/N322579) | 2021 | $45.00 | [$159.90](http://web.archive.org/web/20210515173049/https://butorausa.com/products/altura) | 28.1% |
 | Salewa 63447 Men's Firetail 3 | [N283764](https://rulings.cbp.gov/ruling/N283764) | 2017 | $39.73 | [$139.00](https://gearinstitute.com/gear-review/salewa-men-s-firetail-3/) | 28.6% |
 | Salewa 64408 Men's Ultra Train | [N283764](https://rulings.cbp.gov/ruling/N283764) | 2017 | $43.17 | [$140.00](https://andrewskurka.com/salewa-ultra-train-review-hiking-running-shoe/) | 30.8% |
 | L.L.Bean 5745445 Everywhere Explorer Shoe | [N333210](https://rulings.cbp.gov/ruling/N333210) | 2023 | $38.34 | [$99.00](https://web.archive.org/web/20250117235742/https://www.llbean.com/llb/shop/129193) | 38.7% |

@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { parse } from "./csv.ts";
+import { middleRange } from "./prices-after.ts";
 import { MODEL, readFactory, readListed, score, type Factory, type Listed } from "./prices.ts";
 
 let seed = 11;
@@ -64,6 +65,16 @@ test("the marks are the ones in the rules, ends included", () => {
   assert.deepEqual([0.199, 0.2, 0.267, 0.268].map((s) => one(s).verdict), ["missed", "passed", "passed", "missed"]);
   assert.equal(one(0.24).closer, "model");
   assert.equal(one(0.245).closer, "rival");
+});
+
+test("the range of the middle holds the true middle nine times in ten, however the shoes spread", () => {
+  assert.deepEqual(middleRange(Array.from({ length: 30 }, (_, i) => i + 1)).ranks, [11, 20]); // as in the tables of statistics books
+  assert.deepEqual(middleRange(Array.from({ length: 12 }, (_, i) => i + 1)).ranks, [3, 10]);
+  for (const [draw, middle] of [[() => bell(), 0], [() => random() ** 3, 0.125], [() => Math.exp(bell()), 1]] as const) {
+    let held = 0;
+    for (let i = 0; i < 4000; i++) { const { low, high } = middleRange(Array.from({ length: 30 }, draw)); if (low <= middle && middle <= high) held++; }
+    assert.ok(held / 4000 > 0.885 && held / 4000 < 0.918, `${held / 4000}`);
+  }
 });
 
 test("the lists are read as they were written", () => {

@@ -38,7 +38,7 @@ await save(charts, "docs/pictures/tests.jpg", await around(charts, 0, "#row"));
 
 // Only the question and the shoe: a list of small amounts can't be read in a chat
 const card = await open([1440, 860], "#list, #short, #foot, #base, #scale, #pull, #lines, #hint { visibility: hidden !important }"), shoe = await around(card, 0, "#title", "#turn");
-const width = shoe.width * 1.2, height = (width * 630) / 1200;
-await save(card, "public/preview.jpg", { x: Math.max(0, shoe.x + shoe.width / 2 - width / 2), y: Math.max(0, shoe.y - height * 0.07), width, height });
+const width = shoe.width * 1.34, height = (width * 630) / 1200;
+await save(card, "public/preview.jpg", { x: Math.max(0, shoe.x + shoe.width / 2 - width / 2), y: Math.max(0, shoe.y - height * 0.05), width, height });
 await browser.close(); await site.close();
 process.exit(0);

@@ -1,5 +1,4 @@
 // One choice, worked out in whole cents. Every amount on the page comes from here, so that no two places differ by a cent.
-import { shareCents } from "../model/cents.ts";
 import { answer } from "../model/model.ts";
 import type { Answer, Settings } from "../model/types.ts";
 import { BOXES, cents, type BoxId } from "./boxes.ts";
@@ -28,15 +27,23 @@ export interface Money {
 
 const known = new WeakMap<Choice, Money>();
 const add = (list: number[]) => list.reduce((a, b) => a + b, 0);
+/** These dollars in whole cents that add up to `goal`, which is less than a cent away from their sum. Whoever was rounded the most gives or takes a cent. If two are equal, the first one has more. */
+function among(dollars: number[], goal: number): number[] {
+  const exact = dollars.map((d) => +(d * 100).toFixed(6)), made = exact.map(Math.round); // or two equal amounts could differ in the last digit
+  for (let off = goal - add(made); off; off = goal - add(made)) {
+    const gap = exact.map((c, i) => +((c - made[i]!) * off).toFixed(6));
+    const most = Math.max(...gap); made[off > 0 ? gap.indexOf(most) : gap.lastIndexOf(most)]! += Math.sign(off);
+  }
+  return made;
+}
 
 export function money(choice: Choice): Money {
   const old = known.get(choice);
   if (old) return old;
   const settings = toSettings(choice), found = answer(settings), now = cents(found.after);
-  // The shoppers' part is the step from the price of 2024 to this one, as both are shown. The others are rounded among themselves.
-  const list = add(now), shoppers = list - choice.price * 100, { pays } = found;
-  const others = shareCents([pays.factory, pays.brand, pays.store], pays.factory + pays.brand + pays.store), [factory, brand, store] = others.parts as [number, number, number];
-  const rise = shoppers + others.total;
+  // The rise is one amount, however it is split. The shoppers' part of it is the step from the price of 2024 to this one, as both are shown, and the others have the rest.
+  const list = add(now), shoppers = list - choice.price * 100, { pays } = found, rise = Math.round(100 * (pays.shopper + pays.factory + pays.brand + pays.store));
+  const [factory, brand, store] = among([pays.factory, pays.brand, pays.store], rise - shoppers) as [number, number, number];
   const { after } = found, extra = add(found.rate.after.extras.map((x) => x.percent)), percent = (100 * after.duty) / after.factory_price;
   const made: Money = {
     choice, settings, answer: found, list, rise, extra, paid: list - now.at(-1)!, percent: +percent.toFixed(1), base: +(percent - extra).toFixed(1), fees: Math.round(after.fees * 100),

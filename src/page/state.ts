@@ -32,7 +32,7 @@ export const OPENS: Choice = {
   day: "today", own: 50, shopper: START.shopper_share * 100, factory: START.factory_share * 100,
 };
 /** The cheapest and the dearest shoe, and so on. A number outside is cut to fit, and the page says so. */
-export const LIMITS = { price: [40, 200], own: [0, 200], shopper: [0, 100], factory: [0, 50] } as const;
+export const LIMITS = { price: [40, 250], own: [0, 200], shopper: [0, 100], factory: [0, 50] } as const;
 
 const oneOf = <T>(list: { id: T }[]) => (v: string) => list.find((x) => String(x.id) === v)?.id;
 /** Whole dollars and percents. Only a tariff of one's own has tenths, because some base rates do. */
@@ -52,10 +52,12 @@ export function readAddress(search = location.search): Choice {
 }
 
 const UNIT: Record<keyof typeof LIMITS, [what: string, before: string, after: string]> = { price: ["a list price of", "$", ""], own: ["a tariff of", "", "%"], shopper: ["a shoppers’ part of", "", "%"], factory: ["a factory’s part of", "", "%"] };
+const inWords = (id: keyof typeof LIMITS, n: number) => `${n < 0 ? "−" : ""}${UNIT[id][1]}${Math.abs(+n.toFixed(1)).toLocaleString("en-US")}${UNIT[id][2]}`;
 /** What to say about a number that this page can't show. base: what stands under a tariff of one's own, so that the page speaks of the whole rate everywhere. */
 export function outside(id: keyof typeof LIMITS, asked: number, base = 0): string | null {
-  const [low, high] = LIMITS[id], got = fit(id, asked), [what, a, b] = UNIT[id], say = (n: number) => `${n + base < 0 ? "−" : ""}${a}${Math.abs(+(n + base).toFixed(1)).toLocaleString("en-US")}${b}`;
-  return asked >= low - 0.5 && asked <= high + 0.5 ? null : `You asked for ${what} ${say(asked)}. This page goes from ${say(low)} to ${say(high)}, so it shows ${say(got)}.`;
+  const [low, high] = LIMITS[id], say = (n: number) => inWords(id, n + base);
+  if (asked >= low - 0.5 && asked <= high + 0.5) return null;
+  return id === "own" && asked < low ? `This pair pays ${say(low)} without any new tariff, so this page starts there.` : `This page goes from ${say(low)} to ${say(high)}, so it shows ${say(fit(id, asked))}.`;
 }
 const CALLED: Record<keyof Choice, string> = { price: "a price", country: "a country", upper: "a material", use: "a kind of shoe", band: "a kind of plastic shoe", day: "a tariff", own: "a tariff", shopper: "a shoppers’ part", factory: "a factory’s part" };
 /** Everything that the address asks for and the page can't show. */
@@ -64,20 +66,24 @@ export function outsideOfAddress(search = location.search, base = 0): string[] {
   return keys.flatMap((k) => {
     const v = q.get(READ[k][0]);
     if (!v?.trim() || (k === "own" && !own)) return []; // without tariff=own the number isn't used
-    if (READ[k][1](v) === undefined) return `The address asks for “${v.slice(0, 20)}” as ${CALLED[k]}, and this page doesn’t have that.`;
-    return k in LIMITS ? (outside(k as keyof typeof LIMITS, +v, k === "own" ? base : 0) ?? []) : [];
+    if (READ[k][1](v) === undefined) return `This link asks for “${v.slice(0, 20)}” as ${CALLED[k]}, and this page doesn’t have that.`;
+    if (!(k in LIMITS)) return [];
+    const id = k as keyof typeof LIMITS, under = id === "own" ? base : 0, says = outside(id, +v, under);
+    return says ? `This link asks for ${UNIT[id][0]} ${inWords(id, +v + under)}. ${says}` : [];
   });
 }
 
-export function writeAddress(c: Choice): void {
+/** What stands behind the ? in the address. */
+export function toAddress(c: Choice): string {
   const q = new URLSearchParams();
   for (const k of keys) {
     if (k === "own" ? c.day !== "own" : c[k] === OPENS[k]) continue;
     const v = c[k];
     q.set(READ[k][0], typeof v === "boolean" ? (v ? "1" : "0") : String(v));
   }
-  history.replaceState(null, "", `${location.pathname}${q.size ? `?${q}` : ""}${location.hash}`);
+  return q.size ? `?${q}` : "";
 }
+export const writeAddress = (c: Choice): void => history.replaceState(null, "", `${location.pathname}${toAddress(c)}${location.hash}`);
 
 /** The pair is compared with itself in 2024: the same shoe from the same country, at the list price that the visitor set. So only the tariff differs. */
 export const toSettings = (c: Choice): Settings => {

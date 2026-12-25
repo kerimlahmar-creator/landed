@@ -3,11 +3,11 @@ import { makeBottle, type Bottle } from "../glass/bottle.js";
 import { LINES } from "../glass/dyes.ts";
 import { BOXES, usd } from "./boxes.ts";
 import { drag, keys, sideways } from "./hands.ts";
-import { along, first, over, points, pulled as whose, rail, rate, round, was } from "./html.ts";
+import { along, builds, first, over, points, pulled as whose, rail, rate, round, tag, was } from "./html.ts";
 import { money } from "./money.ts";
 import { patch } from "./patch.ts";
 import { fitPicks, standing } from "./pick.ts";
-import { fit, LIMITS, NARROW, type Store } from "./state.ts";
+import { DAYS, fit, LIMITS, NARROW, type Store } from "./state.ts";
 import { resting, restless, settle, speed, step, type Motion } from "./swing.ts";
 
 const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!;
@@ -30,7 +30,7 @@ async function seen(): Promise<{ waited: boolean; left: () => boolean }> {
 export async function startShoe(store: Store): Promise<void> {
   const main = $("#bottle"), canvas = $<HTMLCanvasElement>("#bottle canvas"), svg = $<SVGSVGElement>("#lines"), title = $("h1"), second = title.children[1] as HTMLElement, turn = $("#turn"), pull = $("#pull"), list = $("#list"), slide = $<HTMLInputElement>("#slide"), way = $("#list .way"), above = $("#short"), hint = $("#hint"), base = $("#base"), scale = $("#scale"), wait = $("#wait");
   const calm = matchMedia("(prefers-reduced-motion: reduce)"), upright = matchMedia(NARROW);
-  const rows = BOXES.map((b) => $(`#list .${b.id}`)), amounts = rows.map((r) => r.querySelector("b")!), total = $("#list .total b"), tag = $("#tag b"), pay = $("#list .pay b"), spilled = $("#list .over");
+  const rows = BOXES.map((b) => $(`#list .${b.id}`)), amounts = rows.map((r) => r.querySelector("b")!), total = $("#list .total b"), pay = $("#list .pay b"), spilled = $("#list .over");
   const goal = () => money(store.now).layers.map((l) => l.cents), brim = () => store.now.price * 100;
   const m: Motion = resting(goal());
   let bottle: Bottle | null = null;
@@ -48,7 +48,7 @@ export async function startShoe(store: Store): Promise<void> {
   function tellAmounts(): void {
     const cents = m.goal, sum = usd(cents.reduce((a, b) => a + b, 0));
     amounts.forEach((e, i) => say(e, usd(cents[i]!)));
-    say(total, sum); say(tag, sum); say(pay, usd(cents.slice(0, -1).reduce((a, b) => a + b, 0))); patch(spilled, over(money(store.now)));
+    say(total, sum); patch($("#tag"), tag(money(store.now))); say(pay, usd(cents.slice(0, -1).reduce((a, b) => a + b, 0))); patch(spilled, over(money(store.now)));
   }
   function measure(): void {
     const em = parseFloat(getComputedStyle(list).fontSize);
@@ -126,13 +126,19 @@ export async function startShoe(store: Store): Promise<void> {
   }
   /** Where the headline and the shoe go. It doesn't need the shoe yet, so the headline stands where it belongs from the start. */
   const seat = { scale: 1, x: 0, y: 0, drop: 0 };
-  /** The sentences stand beside the headline if the list leaves room for that. In a low window they get smaller until they fit. */
-  function squeeze(): void {
-    above.style.marginTop = above.style.fontSize = "";
-    const room = () => list.getBoundingClientRect().top - above.getBoundingClientRect().bottom - 10;
+  /** The sentences stand beside the headline if the list leaves room for that. In a low window they get smaller until they fit.
+   *  What is measured is the longest of them for any tariff, so while the tariff moves they keep their size and their place. */
+  let squeezed = "";
+  function squeeze(again = true): void {
+    const { day, own, ...pair } = store.now, now = JSON.stringify([pair, box.w, box.h, seat.drop, upright.matches]);
+    if (!again && now === squeezed) return;
+    squeezed = now; above.style.marginTop = above.style.fontSize = "";
     if (upright.matches) return;
-    for (let size = parseFloat(getComputedStyle(above).fontSize); room() < 0 && size > 12; ) above.style.fontSize = `${size -= 0.6}px`;
-    above.style.marginTop = `${Math.max(0, Math.min(seat.drop, room()))}px`;
+    const says = [...DAYS.map((d) => ({ ...store.now, day: d.id, own: 200 })), { ...store.now, day: "own" as const, own: 0 }].map((c) => first(money(c)));
+    const top = list.getBoundingClientRect().top, room = () => Math.min(...says.map((text) => { above.innerHTML = text; return top - above.getBoundingClientRect().bottom - 10; }));
+    let left = room();
+    for (let size = parseFloat(getComputedStyle(above).fontSize); left < 0 && size > 12; left = room()) above.style.fontSize = `${size -= 0.6}px`;
+    above.innerHTML = first(money(store.now)); above.style.marginTop = `${Math.max(0, Math.min(seat.drop, left))}px`;
   }
   function place(): void {
     say(second, `your ${round(brim())}?`); fitPicks(); tellAmounts();
@@ -176,13 +182,13 @@ export async function startShoe(store: Store): Promise<void> {
   const own = (v: number) => store.set({ day: "own", own: fit("own", v) });
   function tell(): void {
     const m = money(store.now), extra = standing(store.now), words = `${m.percent}% of what the factory is paid. The list price is ${usd(m.list)}`;
-    patch(above, first(m)); patch($("#list .was"), was(m)); patch(told, whose(m)); patch($("#share"), rate(m)); patch(base, rate(m));
+    patch(above, first(m)); patch($("#list .was"), was(m)); patch($("#list .materials small"), builds(m)); patch(told, whose(m)); patch($("#share"), rate(m)); patch(base, rate(m));
     slide.value = String(extra); way.style.setProperty("--at", `${(along(extra) * 100).toFixed(2)}%`); slide.ariaValueText = words; pull.ariaValueNow = String(extra); pull.ariaValueText = words;
     marks = rail(m); names.forEach((e, i) => { const k = marks.marks[i]; say(e, k ? `${k.name} ${k.percent}%` : i === marks.marks.length ? marks.low : marks.high); wide[i] = e.offsetWidth; });
     say(way.previousElementSibling!, marks.low); say(way.nextElementSibling!, marks.high);
   }
   store.listen((now, old) => {
-    m.goal = goal(); tell(); tellAmounts(); squeeze();
+    m.goal = goal(); tell(); tellAmounts(); squeeze(false);
     if (!bottle) { m.cents = [...m.goal]; say(second, `your ${round(brim())}?`); return; }
     if (calm.matches || now.price !== old.price) m.cents = [...m.goal];
     if (now.price !== old.price) lay(); else if (calm.matches) { pose(bottle); route(bottle); }
@@ -205,13 +211,17 @@ export async function startShoe(store: Store): Promise<void> {
     clearTimeout(back); m.want = home() + 1.1; wake(); shaken(); back = setTimeout(() => { m.want = home(); wake(); }, 260);
   });
 
+  // whoever points at a row sees which line is its own
+  const point = (e?: Event) => { const row = (e?.target as Element | undefined)?.closest(".row"); lines.forEach(([path], k) => path.setAttribute("stroke-width", row && rows[k] === row ? "3.5" : "1.5")); };
+  list.addEventListener("pointerover", point); list.addEventListener("pointerleave", () => point());
+
   // ---------- start ----------
   tell(); tellAmounts();
   /** Without the shoe there is still the list, and the slider of the phone in place of the knob. The page says why, and never that the browser can't if it only didn't. */
   const WHY = { cannot: "This browser can’t draw the glass shoe", lost: "The glass shoe didn’t load", slow: "The glass shoe is too much for this computer right now", gone: "The graphics chip let go of the glass shoe" };
   const plain = (why: keyof typeof WHY) => {
     if (main.classList.contains("plain")) return;
-    bottle = null; canvas.hidden = true; main.classList.remove("drawn"); main.classList.add("plain", "placed"); second.style.marginLeft = title.style.marginTop = title.style.fontSize = ""; seat.drop = 0; fitPicks(); squeeze();
+    bottle = null; canvas.hidden = true; main.classList.remove("drawn"); main.classList.add("plain", "placed"); say(second, `your ${round(brim())}?`); second.style.marginLeft = title.style.marginTop = title.style.fontSize = ""; seat.drop = 0; fitPicks(); squeeze();
     title.insertAdjacentHTML("afterend", $("#bottle noscript").textContent); patch(hint, `${WHY[why]}, so this is a picture of how it starts. The amounts are right.${why === "cannot" ? "" : ' <a href="">Try again</a>'}`);
   };
   canvas.addEventListener("webglcontextlost", () => plain("gone"));

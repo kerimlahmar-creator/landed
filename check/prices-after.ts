@@ -15,6 +15,17 @@ const REPORTED = { id: "N274418a", price: 85 };
 /** The first look put these two down as sold by the brand alone, and the second as sold by other shops too. Only then do they count. */
 const MOVED = ["N320252a", "N333210a"];
 
+/**
+ * How sure is the middle of so few shoes? If they were drawn at random from all shoes, the true middle lies between these two of them 9 times in 10.
+ * That needs no guess about how prices spread: each shoe is above the true middle or below it, like a coin.
+ */
+export function middleRange(shares: number[], sure = 0.9) {
+  const sorted = [...shares].sort((a, b) => a - b), n = sorted.length;
+  let k = 0, below = 0;
+  for (let p = 0.5 ** n; 2 * (below + p) <= 1 - sure; k++) { below += p; p *= (n - k) / (k + 1); }
+  return { ranks: [k, n + 1 - k], sure: 1 - 2 * below, low: sorted[k - 1]!, high: sorted[n - k]! };
+}
+
 export function after(factory: Factory[], listed: Listed[]) {
   const all = score(factory, listed), theirs = all.shoes.filter((s) => s.ruling === OUTSIDER);
   const leave = (...rulings: string[]) => { const r = score(factory.filter((f) => !rulings.includes(f.ruling)), listed); return { verdict: r.verdict, ...r.all, closer: r.closer }; };
@@ -30,6 +41,7 @@ export function after(factory: Factory[], listed: Listed[]) {
   const priced = new Map(listed.map((l) => [l.id, l.year]));
   const gaps = all.shoes.map((s) => (priced.get(s.id) ? Math.abs(Number(priced.get(s.id)) - Number(s.year)) : null));
   return {
+    middle_range: middleRange(all.shoes.map((s) => s.share)),
     outsider: { ruling: OUTSIDER, shoes: theirs.length, brands: [...new Set(theirs.map((s) => s.brand))], lowest: Math.min(...theirs.map((s) => s.share)) },
     without_outsider: leave(OUTSIDER),
     climbing: { rulings: CLIMBING, shoes: climbing.length, styles: climbing.map((s) => s.style).sort(), brands: [...new Set(climbing.map((s) => s.brand))] },

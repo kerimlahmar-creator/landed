@@ -20,11 +20,11 @@ const cases = [
   ["the start", settings()],
   ["nothing changes", settings({ after: shoe() })],
   ["cheapest", settings({ price: 40 })],
-  ["dearest", settings({ price: 200 })],
+  ["dearest", settings({ price: 250 })],
   ["no tariff at all", settings({ before: shoe({ tariff: 0 }), after: shoe({ tariff: 0 }) })],
   ["highest tariff, factory pays half", settings({ after: shoe({ tariff: 200 }), factory_share: 0.5 })],
   ["highest tariff, shopper pays all", settings({ after: shoe({ tariff: 200 }), shopper_share: 1, factory_share: 0 })],
-  ["highest tariff, shopper pays nothing", settings({ price: 200, after: shoe({ country: "CHN", tariff: 200 }), shopper_share: 0, factory_share: 0 })],
+  ["highest tariff, shopper pays nothing", settings({ price: 250, after: shoe({ country: "CHN", tariff: 200 }), shopper_share: 0, factory_share: 0 })],
   ["a tariff taken away", settings({ before: shoe({ country: "CHN", tariff: "2025-10" }), after: shoe({ country: "CHN", tariff: 0 }), factory_share: 0.5 })],
   ["everything changes", settings({ price: 65, before: shoe({ country: "IND", upper: "leather", use: "casual", tariff: "2025-10" }), after: shoe({ country: "KHM", upper: "plastic", band: true, tariff: "proposed" }), shopper_share: 0.33, factory_share: 0.21 })],
   ...COUNTRIES.flatMap((country) => SETTINGS.map((tariff) => [`${country} ${tariff}`, settings({ after: shoe({ country, tariff }) })])),
@@ -33,10 +33,11 @@ const cases = [
   ...[50, 51.4, 51.43, 52, 60].map((price) => [`near $12, ${price}`, settings({ price, after: shoe({ upper: "plastic", band: true, country: "CHN", tariff: "today" }) })]),
   ...Array.from({ length: 60 }, (_, i) => {
     const any = () => shoe({ country: pick(COUNTRIES), upper: pick(["textile", "plastic", "leather"]), use: pick(["sport", "casual"]), band: random() < 0.5, tariff: random() < 0.25 ? Math.round(random() * 2000) / 10 : pick(SETTINGS) });
-    return [`random ${i + 1}`, { price: Math.round(4000 + random() * 16000) / 100, before: any(), after: any(), shopper_share: random(), factory_share: random() / 2 }];
+    return [`random ${i + 1}`, { price: Math.round(4000 + random() * 21000) / 100, before: any(), after: any(), shopper_share: random(), factory_share: random() / 2 }];
   }),
   // Settings that both must refuse
   ["price too low", settings({ price: 39 })],
+  ["price too high", settings({ price: 251 })],
   ["share over 1", settings({ shopper_share: 1.2 })],
   ["unknown country", settings({ after: shoe({ country: "USA" }) })],
   ["tariff over 200", settings({ after: shoe({ tariff: 201 }) })],
@@ -54,7 +55,7 @@ for (const country of Object.keys(duties.sea_days)) {
   for (const line of LINES) for (let i = 0; i < 8; i++) { const entered = FROM + Math.floor(random() * ((TO - FROM) / DAY + 1)) * DAY; rates.push({ line, country, value: worth(), entered: iso(entered), loaded: iso(entered - Math.floor(random() * 61) * DAY) }); }
 }
 
-const ask = (list, ...flag) => { const input = JSON.stringify(list), run = (command, file) => JSON.parse(execFileSync(command, [join(here, file), ...flag], { input, cwd: here, maxBuffer: 1 << 28 })); return [run(process.execPath, "run.ts"), run("python3", "landed.py")]; };
+const ask = (list, ...flag) => { const input = JSON.stringify(list), run = (command, file) => JSON.parse(execFileSync(command, [join(here, file), ...flag], { input, cwd: here, maxBuffer: 1 << 28, timeout: 180_000 })); return [run(process.execPath, "run.ts"), run("python3", "landed.py")]; };
 
 let compared = 0, worst = 0, worstAt = "";
 const wrong = [];

@@ -13,7 +13,7 @@ const numbers = (): Plugin => ({
       list: () => html.list(m), first: () => html.first(m), choices: () => html.choices(m), glass: () => html.glass(m), blocks: () => html.blocks(m, likely),
       tariff: () => html.tariff(m), rise: () => html.rise(m), who: () => html.who(m), parts: () => html.parts(m), payers: () => html.payers(m), reach: () => html.reach(m), asks: () => html.asks(m),
       factoryKnob: () => html.knob("factory", m), factoryChips: () => html.chips("factory", m), factorySource: () => html.source("factory", m),
-      shopperKnob: () => html.knob("shopper", m), shopperChips: () => html.chips("shopper", m), shopperSource: () => html.source("shopper", m), more: () => html.more(m), liquids: () => `<style>${html.liquids()}</style>`, tubes: charts.tubes, drops: charts.drops, bills: charts.bills,
+      shopperKnob: () => html.knob("shopper", m), shopperChips: () => html.chips("shopper", m), shopperSource: () => html.source("shopper", m), more: () => html.more(m), liquids: () => `<style>${html.liquids()}</style>`, tubes: charts.tubes, drops: charts.drops, shoes: charts.shoes, bills: charts.bills,
     };
     return page
       .replace(/<!--(\w+)-->/g, (all, name: string) => { if (!parts[name]) throw new Error(`index.html asks for ${all}, and nothing makes that.`); return parts[name](); })

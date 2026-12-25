@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
+import { after } from "./customs-after.ts";
 import { predict, read, score, sift, type Row } from "./customs.ts";
 import { asTheTable, ships } from "./invented.ts";
 
@@ -61,6 +62,15 @@ test("the parts of a case are put together, whatever their rate code, and one hi
 test("of the months in which the rate changed, only those since February 2025 are judged", () => {
   const { cases, by_month } = score([row({ month: "2020-02", line: "6402.91.90", country: "CHN" }), row({ month: "2025-08" })]);
   assert.deepEqual(cases, { quiet: 0, moving: 1, moving_before: 1 }); assert.deepEqual(by_month.map((m) => m.month), ["2025-08"]);
+});
+
+test("the months with an extra duty and those without one are told apart", () => {
+  const months = [row({}), row({ country: "CHN", value: 300_000, duty: 82_500 }), row({ country: "CHN", month: "2024-08", duty: 50_000 }), row({ month: "2025-11", duty: 100_000 }), row({ month: "2025-12", duty: 90_000 })];
+  // knit from China has paid 7.5 points more since 2020, and Vietnam 20 more in late 2025. Of these five, the third and the last are off
+  const { without_extra: free, with_extra: due } = after(months);
+  assert.deepEqual([free.cases, free.close, free.value], [1, 1, 250_000]);
+  assert.deepEqual([due.cases, due.close, due.value], [4, 0.5, 1_050_000]); assert.ok(Math.abs(due.close_by_value - 550 / 1050) < 1e-9);
+  assert.deepEqual([due.before_2025.cases, due.before_2025.close, due.before_2025.countries, due.since_2025.cases, due.since_2025.close], [2, 0.5, ["CHN"], 2, 0.5]);
 });
 
 test("a file is read back as it was written", () => {

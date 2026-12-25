@@ -87,6 +87,9 @@ function field(box: HTMLElement, id: FieldId, store: Store): void {
   input.addEventListener("change", done);
   input.addEventListener("blur", done);
   input.addEventListener("keydown", (e) => { if (e.key === "Enter") input.blur(); });
+  // the note goes when it has been read
+  document.addEventListener("pointerdown", (e) => { if (!box.contains(e.target as Node)) note.textContent = ""; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") note.textContent = ""; });
   box.replaceChildren(before, input, after, note);
   show();
   store.listen(show);

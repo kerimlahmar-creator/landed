@@ -1,11 +1,12 @@
 // The glass shoe and its light. Everything here is millimetres and seconds; what the layers mean is up to the page.
 import { DYES } from "./dyes.ts";
+import { measure, unpack } from "./shape.ts";
 import { COPY, FULL_V, NET_F, NET_V, PHOTO, PRINT, RAYS } from "./shaders.js";
 
 const radical = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
 const MIDDLE = 149, SUM = 1024, SUM_LOW = 8, SUM_HIGH = 94;
 
-/** shoe.bin: a line of facts, then two grids of distances and a picture of how much sky the table sees. */
+/** Fetches the shape of the shoe, and says why if it doesn't come. */
 async function readShape() {
   let raw, quiet;
   // A slow line may take its time. The page only gives up when nothing at all has come for a while, because one that waits for ever looks broken.
@@ -18,18 +19,7 @@ async function readShape() {
     raw = await new Response(heard.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
   } catch (why) { throw Object.assign(new Error("The glass shoe didn’t load.", { cause: why }), { why: "lost" }); }
   finally { clearTimeout(quiet); }
-  const long = new DataView(raw).getUint32(0, true), facts = JSON.parse(new TextDecoder().decode(new Uint8Array(raw, 4, long)));
-  const [nx, ny, nz] = facts.n, count = nx * ny * nz, grid = new Float32Array(count * 2);
-  let at = 4 + long;
-  for (let part = 0; part < 2; part++) {
-    const low = new Uint8Array(raw, at, count), high = new Int8Array(raw, at + count, count);
-    for (let r = 0, i = 0; r < ny * nz; r++) for (let x = 0, a = 0, b = 0; x < nx; x++, i++) {
-      const step = low[i] + high[i] * 256, v = x === 0 ? step : x === 1 ? step + b : step + 2 * b - a;
-      a = b; b = v; grid[i * 2 + part] = v / 64;
-    }
-    at += count * 2;
-  }
-  return { facts, grid, sky: new Uint8Array(raw, at, facts.sky.w * facts.sky.h) };
+  return unpack(raw);
 }
 
 export async function makeBottle(canvas, { small = false } = {}) {
@@ -84,13 +74,7 @@ export async function makeBottle(canvas, { small = false } = {}) {
   let shot = null, sum = null, quick = null, trail = null, ticks = 0, type = texture(gl.TEXTURE_2D, gl.RGBA8, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
 
   // ---------- volume to height ----------
-  const { vol, volStep, brim, full, floor: FLOOR } = facts;
-  const volumeAt = (y) => { const k = Math.min(vol.length - 2, Math.max(0, y / volStep)), i = Math.floor(k); return vol[i] + (vol[i + 1] - vol[i]) * (k - i); };
-  const heightOf = (v) => {
-    if (v >= full) return brim;
-    let a = 0, b = vol.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (vol[m] < v) a = m; else b = m; }
-    return Math.max(FLOOR, Math.min(brim, (a + (v - vol[a]) / Math.max(vol[b] - vol[a], 1e-6)) * volStep));
-  };
+  const { brim, full, floor: FLOOR } = facts, { volumeAt, heightOf, pour } = measure(facts);
 
   const view = { w: 1, h: 1, ratio: 1, scale: 2.4, x: 0, y: 0, lean: 0.2, fov: 0.3 };
   const now = { yaw: 0, tilt: [0, 0], sway: [0, 0], wave: [0, 0], ripple: [0, 0], edges: [], over: 0, top: 0 };
@@ -101,9 +85,8 @@ export async function makeBottle(canvas, { small = false } = {}) {
   const turned = () => Math.abs(Math.sin(now.yaw)) ** 1.4; // 0 from the side, 1 from the toe or the heel
   /** parts: how much of the bottle each layer fills, from the bottom up, 1 = full to the brim. */
   function fill(parts) {
-    let v = 0; const edges = [FLOOR], ends = turned();
-    for (const p of parts) { v += p * full; edges.push(heightOf(v)); }
-    now.edges = edges; now.over = Math.max(0, v - full); now.top = edges.at(-1); now.spilled = [0, 0, 0];
+    const { edges, over } = pour(parts), ends = turned();
+    now.edges = edges; now.over = over; now.top = edges.at(-1); now.spilled = [0, 0, 0];
     for (let k = parts.length - 1, left = now.over; k >= 0 && left > 1e-6; k--) { const from = Math.min(left, parts[k] * full); left -= from; for (let c = 0; c < 3; c++) now.spilled[c] += (DYES[k].ink[c] * from) / now.over; }
     // running totals of what dims and what scatters, over height
     const sumA = [0, 0, 0], sumS = [0, 0, 0, 0], dy = (SUM_HIGH - SUM_LOW) / (SUM - 1);

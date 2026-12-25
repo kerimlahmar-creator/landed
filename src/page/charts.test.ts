@@ -4,9 +4,12 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { MARKS as BILL } from "../../check/companies.ts";
 import { MARKS, MODEL } from "../../check/prices.ts";
-import { bills, drops, tubes } from "./charts.ts";
+import { brandOf, NAMES } from "../../check/names.ts";
+import { bills, drops, shoes, tubes } from "./charts.ts";
 
 const read = (name: string) => JSON.parse(readFileSync(new URL(`../../tests/results/${name}.json`, import.meta.url), "utf8"));
+interface Shoe { id: string; brand: string; style: string; share: number; fob: number; price: number }
+const usd = (x: number) => `$${Number.isInteger(x) ? x : x.toFixed(2)}`;
 const near = (a: number, b: number, slack: number, what: string) => assert.ok(Math.abs(a - b) <= slack, `${what}: ${a} for ${b}`);
 
 test("ten tubes, each as full as that year's share", () => {
@@ -17,16 +20,16 @@ test("ten tubes, each as full as that year's share", () => {
 });
 
 test("every shoe is a drop in its place, none lies on another, and the marks are the ones that were judged", () => {
-  const { shoes, all } = read("prices") as { shoes: { share: number; fob: number; price: number }[]; all: { middle: number; inside: number } }, html = drops();
+  const { shoes: list, all } = read("prices") as { shoes: Shoe[]; all: { middle: number; inside: number } }, html = drops();
   const share = (left: number) => 0.1 + (left / 100) * 0.52; // the axis goes from 10% to 62%
   const axis = [...html.matchAll(/<li style="left:([\d.]+)%">(\d+)%<\/li>/g)];
   assert.ok(axis.length >= 5);
   for (const [, left, percent] of axis) near(share(+left!), +percent! / 100, 1e-4, `axis at ${percent}%`);
   const shown = [...html.matchAll(/<li class="drop([^"]*)" style="--x:([\d.]+)%;left:var\(--x\);--n:(\d+)" data-tip="([^"]+)"><\/li>/g)].map(([, kind, left, n, tip]) => ({ odd: /odd/.test(kind!), share: share(+left!), n: +n!, tip: tip! }));
-  assert.equal(shown.length, shoes.length);
+  assert.equal(shown.length, list.length);
   shown.forEach((d, i) => {
-    near(d.share, shoes[i]!.share, 1e-4, d.tip);
-    assert.ok(d.tip.endsWith(`: $${shoes[i]!.fob.toFixed(2)} of $${shoes[i]!.price}`), d.tip);
+    near(d.share, list[i]!.share, 1e-4, d.tip);
+    assert.equal(d.tip, `${NAMES[list[i]!.id]}: ${usd(list[i]!.fob)} of ${usd(list[i]!.price)}`);
   });
   shown.forEach((a, i) => shown.slice(i + 1).forEach((b) => assert.ok(a.n !== b.n || Math.abs(a.share - b.share) > 0.017, `${a.tip} lies on ${b.tip}`)));
   assert.equal(shown.filter((d) => d.odd).length, read("prices-after").outsider.shoes);
@@ -38,6 +41,26 @@ test("every shoe is a drop in its place, none lies on another, and the marks are
   near(share(+html.match(/class="got" style="right:calc\(100% - ([\d.]+)%\)"/)![1]!), all.middle, 1e-4, "the middle");
   near(share(+html.match(/class="says" style="left:([\d.]+)%"/)![1]!), MODEL, 1e-4, "the model");
   assert.ok(html.includes(`Middle <b>${(100 * all.middle).toFixed(1)}%</b>`) && html.includes(`Model <b>${(100 * MODEL).toFixed(1)}%</b>`));
+});
+
+test("every shoe is also there in words, with its share, both prices and what is doubtful about it", () => {
+  const { shoes: list } = read("prices") as { shoes: Shoe[] }, { doubts, outsider } = read("prices-after") as { doubts: { ids: string[] }; outsider: { shoes: number } }, html = shoes();
+  const rows = [...html.matchAll(/<li><b>([\d.]+)%<\/b> <span>(.+?), (\$[\d.]+) of (\$\d+(?:\.\d\d)?)(, maybe a wholesale price|, a best guess)?<\/span><\/li>/g)];
+  assert.equal(rows.length, list.length);
+  assert.ok(html.includes(`<summary>All ${list.length} shoes</summary>`));
+  rows.forEach(([, share, name, fob, price, doubt], i) => {
+    const s = list[i]!;
+    assert.deepEqual([share, name, fob, price], [(100 * s.share).toFixed(1), NAMES[s.id], usd(s.fob), usd(s.price)]);
+    assert.equal(doubt === ", a best guess", doubts.ids.includes(s.id), name);
+  });
+  assert.equal(rows.filter((r) => r[5] === ", maybe a wholesale price").length, outsider.shoes);
+  // The short name is made of words from the records, and leaves out only numbers and colors.
+  const words = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  for (const s of list) {
+    const known = words(`${brandOf(s.brand)} ${s.style}`);
+    for (const word of words(NAMES[s.id]!)) assert.ok(known.includes(word), `${NAMES[s.id]}: "${word}" isn't in ${s.brand} ${s.style}`);
+  }
+  assert.deepEqual(Object.keys(NAMES).sort(), list.map((s) => s.id).sort());
 });
 
 test("each company that counts has its ratio, and just the hits lie in the band", () => {

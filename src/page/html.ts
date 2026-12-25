@@ -39,7 +39,7 @@ export const choices = (m: Money) =>
     // customs tells two kinds of knit shoes apart, and two kinds of plastic ones
     .map((id) => `<div${(id === "use" && m.choice.upper !== "textile") || (id === "band" && m.choice.upper !== "plastic") ? " hidden" : ""}><dt>${MENUS[id]}</dt><dd>${id === "day" ? tariff(m) : menu(id, m)}</dd></div>`)
     .join("")
-  + (m.choice.upper === "leather" ? '<div class="off"><dt>Customs calls it</dt><dd>a men’s shoe</dd></div>' : ""); // so that the list keeps its places
+  + (m.choice.upper === "leather" ? '<div class="fixed"><dt>Customs calls it</dt><dd>a men’s shoe</dd></div>' : ""); // so that the list keeps its places
 
 // ---------- the shoe ----------
 /** What the rate is taken on. With the port fees it makes the amount in the row. */
@@ -56,20 +56,29 @@ export const rail = (m: Money) => {
 export const pulled = (m: Money) => { const here = rail(m).marks.find((k) => k.name === DAYS.find((d) => d.id === m.choice.day)!.name || Math.abs(k.extra - m.extra) < 0.05); return `${m.percent}% <small>${here?.name ?? "Your own"}</small>`; };
 /** The price that the visitor sets: what this pair listed for in 2024. */
 export const was = (m: Money) => `It was ${field("price", m)} in 2024`;
+/** The same under the slider of a phone, where the list price is far away. */
+export const tag = (m: Money) => `List price <b>${usd(m.list)}</b>, and ${round(m.choice.price * 100)} in 2024`;
+/** What the material does. Customs goes by it, and the model leaves the cost of the materials as it is. */
+export const builds = (m: Money) => {
+  if (m.choice.upper === "textile") return "Changes only the tariff";
+  const knit = money({ ...m.choice, upper: "textile" }).base;
+  return m.base === knit ? "The same tariff as knit" : `Its base tariff is ${m.base}%, and knit’s ${knit}%`;
+};
 /** What lies on the table. It is part of the list price, and not one more cost. */
 export const over = (m: Money) => { const more = m.list - m.choice.price * 100; return more === 0 ? "" : more > 0 ? `<b>${usd(more)}</b> of the list price runs over the top` : `The shoe is <b>${usd(-more)}</b> short of full`; };
 /** The rows beside the shoe, the first to be paid first. What the buyer pays is the sum of the seven who get something. */
 export function list(m: Money): string {
-  const more: Partial<Record<string, string>> = { materials: ` ${menu("upper", m)}<small>Changes only the tariff</small>`, factory: ` in ${menu("country", m)}`, tariff: ` ${menu("day", m)}` };
+  const more: Partial<Record<string, string>> = { materials: ` ${menu("upper", m)}<small>${builds(m)}</small>`, factory: ` in ${menu("country", m)}`, tariff: ` ${menu("day", m)}` };
   const row = (name: string, text: string, cents: number, i?: number) => `<li class="row ${name}"${i === undefined ? "" : ` style="--i:${i}"`}><span class="name">${text}</span><b>${usd(cents)}</b></li>`;
   const { low, high } = rail(m);
-  const knob = `<li id="knob"><div class="rail"><span>${low}</span><div class="way"><input id="slide" type="range" min="${LIMITS.own[0]}" max="${LIMITS.own[1]}" step="1" aria-label="${FIELDS.own[2]}"><i></i></div><span>${high}</span></div><p id="share">${rate(m)}</p><p id="tag">List price <b>${usd(m.list)}</b></p></li>`;
-  return m.layers.map((l, i) => row(l.id, `<a href="#in-${l.id}">${l.name}</a>${more[l.id] ?? ""}`, l.cents, i) + (l.id === "tariff" ? knob : "") + (l.id === "store" ? row("pay", "You pay, on average", m.paid) : "")).join("")
+  const knob = `<li id="knob"><div class="rail"><span>${low}</span><div class="way"><input id="slide" type="range" min="${LIMITS.own[0]}" max="${LIMITS.own[1]}" step="1" aria-label="${FIELDS.own[2]}"><i></i></div><span>${high}</span></div><p id="share">${rate(m)}</p><p id="tag">${tag(m)}</p></li>`;
+  return '<li class="about">Estimates for an average pair</li>' + m.layers.map((l, i) => row(l.id, `<a href="#in-${l.id}">${l.name}</a>${more[l.id] ?? ""}`, l.cents, i) + (l.id === "tariff" ? knob : "") + (l.id === "store" ? row("pay", "You pay, on average", m.paid) : "")).join("")
     + row("total", "List price", m.list) + `<li class="was">${was(m)}</li><li class="over">${over(m)}</li>`;
 }
-/** That something isn't as the page opened, and the way back. notes: what the page couldn't show, which matters more. */
-export const changed = (m: Money, notes: string[] = []) => {
-  const list = changes(m.choice), words = notes.length ? notes.join(" ") : list.length ? `You changed ${list.length === 1 ? list[0] : `${list.slice(0, -1).join(", ")} and ${list.at(-1)}`}.` : "";
+/** That something isn't as the page opens, and the way back. notes: what the page couldn't show, which matters more. by: who changed it, the link that opened the page, the visitor, or both. */
+export const changed = (m: Money, notes: string[] = [], by: "you" | "link" | "both" = "you") => {
+  const list = changes(m.choice), what = list.length === 1 ? list[0] : `${list.slice(0, -1).join(", ")} and ${list.at(-1)}`;
+  const words = notes.length ? notes.join(" ") : !list.length ? "" : by === "you" ? `You changed ${what}.` : by === "link" ? `This link comes with changes: ${what}.` : `Changed: ${what}.`;
   return words && `${safe(words)} <button type="button" data-reset>Start over</button>`;
 };
 export const first = (m: Money) => `<span>${say(holds(m))}</span> <span>${say(short(m))}${m.rise ? ' <a href="#who">Change the split</a>' : ""}</span>`;
@@ -101,10 +110,18 @@ export const asks = (m: Money) => (m.rise < 0 ? "Who saves when it falls?" : "Wh
 export const knob = (of: Of, m: Money) => { const pay = m.rise < 0 ? "save" : "pay"; return of === "factory" ? `The factory <small>${pay}s <b>${m.choice.factory}%</b></small>` : `Shoppers ${pay} <b>${m.choice.shopper}%</b> <small>of the rest</small>`; };
 /** The rise in large letters, beside the menu that sets it. */
 export const rise = (m: Money) => (m.choice.day === "2024" ? "No rise yet: this is the tariff of 2024" : m.rise === 0 ? "The same as in 2024" : `<b>${m.choice.day === "proposed" && m.rise > 0 ? "Up to " : ""}${usd(Math.abs(m.rise))}</b> ${m.rise > 0 ? "more" : "less"} than in 2024`);
-export const who = (m: Money) => say(whoPays(m)) + (m.choice.day === "proposed" ? ` ${say(otherProposal(m.choice))} <a href="${PROPOSED}">The announcement</a>` : "");
+export const who = (m: Money) => {
+  const { day, country } = m.choice, link = (to: string, name: string) => ` <a href="${to}">${name}</a>`;
+  return say(whoPays(m)) + (day === "proposed" ? ` ${say(otherProposal(m.choice))}${link(PROPOSED, "The announcement")},${link(notice(country), `the notice for ${COUNTRIES.find((c) => c.id === country)!.name}`)}` : day === "today" ? link(CASE, "The case") : day === "2025-10" && m.rise > 0 ? link(SUIT, "The one against Nike") : "");
+};
 export const loss = (m: Money) => losses(m) ?? "";
 export const more = (m: Money) => say(percentMarkups(m));
 const PROPOSED = "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural";
+/** The notices of the proposed rates, one for each country, all of December 3, 2026. */
+const NOTICES: Record<Choice["country"], string> = { VNM: "2026-24545", CHN: "2026-24549", IDN: "2026-24544", KHM: "2026-24559", IND: "2026-24550" };
+const notice = (country: Choice["country"]) => `https://www.federalregister.gov/documents/2026/12/03/${NOTICES[country]}/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301`;
+/** The case about the forced labor duty (US Court of International Trade, 26-cv-03555), and shoppers who want back what a brand gets back. */
+const CASE = "https://www.troutman.com/insights/getting-duties-back-where-recovery-stands-under-ieepa-section-122-and-section-301-forced-labor-tariffs/", SUIT = "https://www.thefashionlaw.com/nike-faces-class-action-over-alleged-double-recovery-of-tariff-costs/";
 /** The data file names the text that was read. A person is better off with the page about the paper. */
 const PAGE: Record<string, string> = { "https://www.imf.org/-/media/files/publications/wp/2026/english/wpiea2026149-source-pdf.pdf.md": "https://www.imf.org/en/publications/wp/issues/2026/07/17/tariff-pass-through-and-import-reallocation-577819" };
 type Of = "factory" | "shopper";
@@ -147,7 +164,8 @@ export function glass(m: Money): string {
 export const blocks = (m: Money, likely: string[]) =>
   split(m).map((l, i) => {
     const rows = l.rows.map((name, k) => `<div><dt>${safe(name)}</dt><dd>${usd(l.cut[k]!)}</dd></div>`).join("");
-    const tested = l.id === "tariff" ? '<p>The real amount is probably a little lower. <a href="#lean">What the tests say</a></p>' : "";
+    const from = m.choice.day === "proposed" ? `<p>The US Trade Representative proposed the new rate on November 25, 2026, and it isn’t in force. <a href="${PROPOSED}">The announcement</a></p>` : "";
+    const tested = l.id === "tariff" ? `${from}<p>The real amount is probably a little lower. <a href="#lean">What the tests say</a></p>` : "";
     return `<details class="block ${l.id}" id="in-${l.id}" name="layer"${l.id === "store" ? " open" : ""}><summary><i></i><span class="name">${l.name}</span> <b>${usd(l.cents)}</b> <small class="likely">${likely[i]}</small></summary><div class="inside">${rows ? `<dl>${rows}</dl>` : ""}${l.note ? `<p>${safe(l.note)}</p>` : ""}${tested}</div></details>`;
   }).reverse().join("");
 export const likely = (m: Money): string[] =>
@@ -168,5 +186,5 @@ export const cup = (m: Money, stop: Stop) =>
 export const liquids = () => {
   // Saffron gets darker with depth faster than the others, so there is less of it. The milk is a little gray, or it would look like a gap.
   const pour = (i: number, along: "x" | "y") => { const id = BOXES[i]!.id, dye = DYES[i]!; return across(id === "shipping" ? { ...dye, glow: toLight("#c9d2d7") } : dye, along, id === "workers" ? 17 : 60); };
-  return `:root{${BOXES.map((b, i) => `--line-${b.id}:${LINES[i]};--stand-${b.id}:${pour(i, "y")};`).join("")}${PAYERS.map((p) => `--lie-${p.id}:${p.dye < 0 ? across(INK, "x") : pour(p.dye, "x")};`).join("")}--line-shoppers:#1f292f;--stand-air:${across("air", "y")};--stand-foot:${across("glass", "y")};--lie-air:${across("air", "x")}}`;
+  return `:root{${BOXES.map((b, i) => `--line-${b.id}:${LINES[i]};--stand-${b.id}:${pour(i, "y")};`).join("")}${PAYERS.map((p) => `--lie-${p.id}:${p.dye < 0 ? across(INK, "x") : pour(p.dye, "x")};`).join("")}--line-shoppers:#1f292f;--stand-ink:${across(INK, "y")};--stand-air:${across("air", "y")};--stand-foot:${across("glass", "y")};--lie-air:${across("air", "x")}}`;
 };

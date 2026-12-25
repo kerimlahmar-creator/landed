@@ -21,7 +21,7 @@ A shoe's landed cost is what it has cost once it is through customs. That's wher
 
 This is a knit running shoe from Vietnam that a store buys and sells on, before sales tax. **Only the tariff is that of December 23, 2026.** Pay, freight and the accounts of companies are of 2024, and some of the shares behind them are older. So the second column isn't what a pair costs today. All amounts are estimates, and the site shows a likely range for each.
 
-**Who pays for the rise is an assumption.** In the second column the factory pays 5% of the rise and shoppers pay 70% of the rest. The US [Congressional Budget Office](https://web.archive.org/web/20260211194322id_/https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf) assumes that for all goods in its budget forecast. Studies of prices in shops go from 7% to more than all of it. For shoes alone there is only [a hint](https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-accessible-20260408.htm), and it is much lower, 12%. So you can change both.
+**Who pays for the rise is an assumption.** In the second column the factory pays 5% of the rise and shoppers pay 70% of the rest. The US [Congressional Budget Office](https://web.archive.org/web/20260211194322id_/https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf) assumes that US importers pass on that much at first. For all goods together it expects 95%, because US makers raise their prices too. Studies of prices in shops go from 7% to more than all of it. For shoes alone there is only [a hint](https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-accessible-20260408.htm): 12% by February 2026, worked out here from one row of a table. It is probably too low by now. So you can change both.
 
 ## How good is it?
 
@@ -29,9 +29,9 @@ What counts as a pass was fixed before anyone opened a result.
 
 - **What shoe companies say tariffs cost them: missed.** The model worked out the tariff bill of ten shoe companies before anyone working on it saw what they say themselves. Only 2 of the 10 bills came within about a third of the company's own figure, and 7 had to. So don't use it for a whole company. The AI that wrote the rules may have seen some of these figures in training, so this test counts for less than the other two.
 - **Factory prices that customs made public: passed, but only just.** In the middle of 30 real shoes, the factory got 21.2% of the list price. The model says 23.3%, and 20% to 26.7% was a pass. It hangs on a few shoes. Three from Adidas look like wholesale prices, and three others are for rock climbing. Without either three, the middle is 19.4%, a miss. And some of the list prices are best guesses.
-- **What customs records show: passed, for all years together.** In months with one steady rate, 93% of the tariff table's rates are within half a point of the records, on $168 billion worth of shoes in all. In 2026, only 64% are. By value it would be 90%, and 48% in 2026. The shoe that the site opens with is one of the misses: in all 11 steady months since October 2025, the table was 0.5 to 2.4 points too high for it.
+- **What customs records show: passed, for all years together.** In months with one steady rate, 93% of the tariff table's rates are within half a point of the records, on $168 billion worth of shoes in all. That is easy where no extra duty is due: there it is 98.5%, and with one it is 75.0%. In 2026, it is only 64%. By value it would be 90%, and 48% in 2026. The shoe that the site opens with is one of the misses: in all 11 steady months since October 2025, the table was 0.5 to 2.4 points too high for it.
 
-All three lean the same way, so the tariff here is probably a little too high. Going by the last two alone, it would be about 12% smaller, or 19% without the three odd prices from Adidas. The numbers stay as they are, because they were fixed before the tests.
+**The tariff here is probably a little too high.** The customs records show that clearly: in 2026 they hold 2.7% less duty than the table expects. The other two tests lean the same way, but 30 shoes and ten companies are few, so that can be chance. Put together, the last two tests allow for a tariff from 23% smaller to 1% bigger. The numbers stay as they are, because they were fixed before the tests.
 
 None of the three tests can say who pays for the rise.
 
@@ -41,7 +41,7 @@ None of the three tests can say who pays for the rise.
 
 The model follows one pair from the factory to you. The factory asks for a part of the list price. Freight, the tariff and small port fees come on top, and the tariff is a percentage of the factory's price. Then the brand and the store add their parts. When the tariff goes up, the factory cuts its price a little, shoppers pay a part of the rest, and the brand and the store split what is left in half.
 
-- **It was written twice**, in TypeScript for the site and in Python, by two AI agents who shared only [the rules](docs/SPEC.md) and [the data](data/). For 100 made-up pairs and 7,956 made-up shipments, the two give the same 47,308 numbers.
+- **It was written twice**, in TypeScript for the site and in Python, by two AI agents who shared only [the rules](docs/SPEC.md) and [the data](data/). For 101 made-up pairs and 7,956 made-up shipments, the two give the same 47,308 numbers.
 - **The likely ranges** come from 2,000 runs, each with another mix of the low and high costs in the sources.
 - **Every cost has its source** in [the note on costs](docs/research/costs.md), and every tariff in [the note on duties](docs/research/duties.md). The weakest one is the average discount: nobody publishes it.
 - **The page loads no library.** The glass, the liquid and their light are worked out by [its own shaders](src/glass/shaders.js).
@@ -52,18 +52,19 @@ The model follows one pair from the factory to you. The factory asks for a part 
 - **Who pays for shoes in particular.** Nobody has measured it well.
 - **What happens if markups are percentages.** Here the brand and the store add dollars. If they add a percentage, shoppers pay for the tariff and more.
 - **When prices move,** or how many pairs are sold after they do.
+- **How the court case ends.** At the end of 2026 a US court was still deciding whether the newest duty is legal, and that duty is all of the rise since 2024.
 - **Whether a tariff is a good idea.** Jobs, trade talks and what other countries do are not in it.
 
 [All the limits](docs/SPEC.md#6-what-it-cant-tell-you)
 
 ## Run it yourself
 
-You need [Node.js](https://nodejs.org) 24 or newer, and Python 3 for the second version of the model.
+You need [Node.js](https://nodejs.org) 24.2 or newer, and Python 3 for the second version of the model.
 
 ```sh
 npm install
 npm run dev          # the site
-npm test             # the model, the numbers on the page, and the three tests on made-up cases
+npm test             # the model, the glass shoe, the numbers on the page, and the three tests on made-up cases
 npm run test:twice   # both versions of the model against each other
 npm run test:page    # the finished page, used the way visitors use it. Needs Google Chrome
 ```

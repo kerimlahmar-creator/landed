@@ -1,5 +1,5 @@
 // Is tests/imports.csv whole? Test 1 itself reads what it gets: an empty field counts as 0, and a missing year isn't missed.
-// So results.ts and imports.test.ts ask this first.
+// So results.ts and records.test.ts ask this first.
 import type { Row } from "./customs.ts";
 
 export const FROM = "2017-01", TO = "2026-10";

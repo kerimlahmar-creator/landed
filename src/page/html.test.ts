@@ -9,12 +9,12 @@ import { answer, rangeOf } from "../model/model.ts";
 import type { Pair } from "../model/types.ts";
 import * as html from "./html.ts";
 import { money, pointsFor } from "./money.ts";
-import { BANDS, changes, COUNTRIES, DAYS, LIMITS, OPENS, outside, outsideOfAddress, readAddress, toSettings, UPPERS, USES, type Choice } from "./state.ts";
+import { BANDS, changes, COUNTRIES, DAYS, LIMITS, OPENS, outside, outsideOfAddress, readAddress, toAddress, toSettings, UPPERS, USES, type Choice } from "./state.ts";
 
 const page = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
 const choices: Choice[] = [];
 for (const { id: country } of COUNTRIES) for (const { id: upper } of UPPERS) for (const { id: use } of USES) for (const { id: band } of BANDS) for (const { id: day } of DAYS)
-  for (const [price, own, shopper, factory] of [[120, 50, 70, 5], [40, 0, 0, 50], [200, 200, 100, 0], [77, 13, 7, 36], [90, 4, 100, 25]] as const) choices.push({ ...OPENS, country, upper, use, band, day, price, own, shopper, factory });
+  for (const [price, own, shopper, factory] of [[120, 50, 70, 5], [40, 0, 0, 50], [250, 200, 100, 0], [77, 13, 7, 36], [90, 4, 100, 25]] as const) choices.push({ ...OPENS, country, upper, use, band, day, price, own, shopper, factory });
 const pick = (part: Partial<Choice>): Choice => ({ ...OPENS, ...part });
 
 const strip = (s: string) => s.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
@@ -118,7 +118,7 @@ test("there is one button for every result, and under it stand this pair's amoun
 
 test("what the page says about the studies is what its two lists and the data hold", () => {
   const lists = [...page.matchAll(/<details class="all">([\s\S]*?)<\/details>/g)].map(([, s]) => ({ title: strip(s!.match(/<summary>(.*?)<\/summary>/)![1]!), items: [...s!.matchAll(/<li><b>([^<]+)<\/b> <span>(.*?)<\/span><\/li>/g)].map(([, found, text]) => ({ found: found!, text: strip(text!), link: /<a href="https:/.test(text!) })) }));
-  assert.deepEqual(lists.map((l) => [l.title, l.items.length]), [["All twelve studies", 12], ["All eight studies", 8]]);
+  assert.deepEqual(lists.map((l) => [l.title, l.items.length]), [["All twelve studies", 12], ["All ten studies", 10]]);
   const [factory, shopper] = lists as [typeof lists[0], typeof lists[0]];
   assert.ok(lists.every((l) => l.items.every((i) => i.link)));
   // every study behind a button stands in its list. The budget office only assumes, so it isn't one
@@ -127,24 +127,25 @@ test("what the page says about the studies is what its two lists and the data ho
   const most = (s: string) => Math.max(0, ...[...s.matchAll(/(\d+)%/g)].map((m) => +m[1]!));
   assert.deepEqual(factory.items.filter((i) => most(i.found) > 20).map((i) => i.found), ["36%", "47%"]);
   assert.ok(page.includes("Ten of the twelve studies we found put it between nothing and a fifth. Two found more, so the knob stops at 50%.")); assert.equal(LIMITS.factory[1], 50);
-  const kind = (found: string) => (/^(7%|45% or more)$/.test(found) ? "less than a half" : found === "Half to all" ? "between a half and all" : /^(Almost all|About all)$/.test(found) || most(found) >= 100 ? "about all or more" : assert.fail(found));
+  const kind = (found: string) => (/^(7%|35% so far|45% or more)$/.test(found) ? "less than a half" : /^(Half to all|61% to 80%)$/.test(found) ? "between a half and all" : /^(Almost all|About all)$/.test(found) || most(found) >= 100 ? "about all or more" : assert.fail(found));
   const count = (what: string) => shopper.items.filter((i) => kind(i.found) === what).length;
-  assert.deepEqual(["less than a half", "between a half and all", "about all or more"].map(count), [2, 1, 5]);
-  assert.ok(page.includes("Eight studies looked at prices in shops, but none at shoes alone. Two say less than a half, one says between a half and all, and five say about all or more. The page starts at 70%, as the US budget office assumes for all goods."));
+  assert.deepEqual(["less than a half", "between a half and all", "about all or more"].map(count), [3, 2, 5]);
+  assert.ok(page.includes("We found ten studies of prices in shops, and none of shoes alone. Three found less than a half. One of these counts only the first months, and one is a lower bound. Two found between a half and all, and five about all or more. The page starts at 70%, because the US budget office assumes that importers pass on that much at first. For all goods together it expects 95%"));
   assert.equal(OPENS.shopper, 70);
-  assert.ok(STUDIES.shopper.some((s) => s.share === 0.12 && /shoes alone/i.test(s.about)) && page.includes("For shoes alone there is only a hint, 12%."));
+  const shoes = STUDIES.shopper.find((s) => /shoes alone/i.test(s.about))!; assert.equal(shoes.share, 0.12); assert.match(shoes.about, /to February 2026.*probably too low by now.*worked out here/);
+  assert.ok(page.includes("For shoes alone there is only a hint: 12% by February 2026, worked out here from one row of a table. It is probably too low by now."));
   assert.ok(page.includes("This page stops at 100%")); assert.equal(LIMITS.shopper[1], 100);
 });
 
 test("what the page says about the costs is what the data hold", () => {
   const n = (id: string) => costs.numbers.find((x) => x.id === id)!, dollars = (x: number) => `$${x.toFixed(2)}`;
-  assert.ok(page.includes(`The model takes ${(100 * n("fob").mid).toFixed(1)}%, and allows for up to ${(100 * n("fob").high).toFixed(1)}%.`));
+  assert.ok(page.includes(`The factory gets ${(100 * n("fob").mid).toFixed(1)}% of the list price, and up to ${(100 * n("fob").high).toFixed(1)}% in the runs behind “Likely”.`));
   assert.deepEqual([n("wholesale").low, n("wholesale").mid, n("wholesale").high], [0.45, 0.5, 0.55]);
-  assert.ok(page.includes(`At 45% or 55%, about $${Math.round(OPENS.price * 0.05)} would move between the brand and the store.`));
+  assert.ok(page.includes(`At 45% or 55%, $${OPENS.price * 0.05} of every $${OPENS.price} would move between the brand and the store.`));
   assert.ok(page.includes("5.7% dearer to import") && page.includes(`On a $${OPENS.price} pair that would be about ${dollars(0.057 * n("fob").mid * OPENS.price)}.`));
   // the hint for shoes: 1% in the shops, and what this shoe would have done
   const autumn = answer(toSettings(pick({ day: "2025-10" }))).after.list / OPENS.price - 1;
-  assert.ok(page.includes(`With 70%, the shoe on this page would have gone up by about ${Math.round(100 * autumn)}%.`), String(autumn));
+  assert.ok(page.includes(`With 70%, the shoe that this page opens with would have gone up by about ${Math.round(100 * autumn)}%.`), String(autumn));
 });
 
 test("the straight glass is tall enough for every price, with a little room", () => {
@@ -174,20 +175,26 @@ test("the straight glass has the same amounts, every layer's parts add up, and t
 });
 
 test("the words inside a layer say what the model used", () => {
-  for (const c of choices.filter((x) => x.shopper !== 0)) {
+  let over = 0;
+  for (const c of [...choices.filter((x) => x.shopper !== 0), ...(["textile", "leather"] as const).flatMap((upper) => [5, 36].map((factory) => pick({ upper, price: 52, factory })))]) {
     const { after, rate } = answer(toSettings(c)), blocks = html.blocks(money(c), []).split("</details>"), of = (id: string) => blocks.find((b) => b.includes(`class="block ${id}"`))!;
     const { hour, name } = costs.countries[c.country], work = strip(of("workers"));
-    assert.ok(work.includes(`An hour costs $${hour.toFixed(2)} in ${name}, so this would pay for about ${Math.round((60 * after.workers) / hour)} minutes.`), work);
-    assert.equal(work.includes("A pair costs the same to make in every country here"), c.country !== "VNM"); // that is an assumption, and it has to be said where it matters
+    assert.ok(work.includes(`An hour costs $${hour.toFixed(2)} in ${name}, on average in Japanese-owned factories of all kinds, so this would pay for about ${Math.round((60 * after.workers) / hour)} minutes.`), work);
+    assert.equal(work.includes("This page assumes that a pair costs the same to make in every country."), c.country !== "VNM"); // that is an assumption, and it has to be said where it matters
     const tariff = of("tariff"), lines = [...tariff.matchAll(/<dt>([^<]+)<\/dt><dd>([^<]+)<\/dd>/g)].map(([, what, x]) => [what!, toCents(x!)] as const), base = duties.lines.find((l) => l.line === rate.after.line)!;
     assert.equal(lines[0]![0], `Base rate ${+base.percent.toFixed(1)}%${base.cents ? ` and ${base.cents}¢ a pair` : ""}`);
     near(lines[0]![1], (after.factory_price * base.percent) + base.cents, 1, "the base duty"); assert.equal(lines.at(-1)![0], c.country === "KHM" ? "Harbor fee" : "Port fees");
     lines.slice(1, -1).forEach(([what, cents]) => near(cents, after.factory_price * +what.match(/ ([\d.]+)%$/)![1]!, 1, what));
     assert.ok(strip(tariff).includes(`Taken on the factory’s $${(Math.round(after.factory_price * 100) / 100).toFixed(2)}, not on the store’s price.`), strip(tariff));
-    assert.ok(tariff.includes({ textile: "Customs calls any light shoe with a flexible sole a sneaker.", plastic: `Only 6% is due if ${c.band ? "a shoe" : "the shoe"} is more than 90% rubber or plastic on the outside`, leather: "This base rate is for men’s leather shoes. Women’s and unisex ones pay 10%." }[c.upper]), tariff);
+    assert.ok(tariff.includes({ textile: `To customs, a light and flexible shoe is a sneaker if it could be used for running or fast footwork.${c.use === "casual" ? " This one couldn’t." : ""}`, plastic: `Only 6% is due if ${c.band ? "a shoe" : "the shoe"} is more than 90% rubber or plastic on the outside`, leather: "This base rate is for men’s leather shoes. Women’s and unisex ones pay 10%." }[c.upper]), tariff);
     assert.equal(/forced labor duty is on nearly all goods/.test(tariff), lines.some(([what]) => /^Forced labor/.test(what))); // nobody should read it as something about this shoe
     assert.ok(tariff.includes('href="#lean"')); // the warning stands beside the amount
+    assert.equal(/proposed the new rate on November 25, 2026, and it isn’t in force\. <a href="https:\/\/ustr\.gov\//.test(tariff), c.day === "proposed");
+    // A knit pair, or a plastic one with a band, has cheaper lines at $12, $6.50 and $3. The model picks the line before the factory cuts its price.
+    const steps = c.upper === "textile" || (c.upper === "plastic" && c.band), crossed = steps && [12, 6.5, 3].some((s) => after.cost > s && after.factory_price <= s);
+    assert.equal(/takes this pair to a cheaper group/.test(tariff), crossed, JSON.stringify(c)); if (crossed) over++;
   }
+  assert.ok(over >= 1, String(over));
 });
 
 test("each stop on the way has the model's sum, and its glass holds just the layers that are in it", () => {
@@ -209,19 +216,28 @@ test("who gets a refund, for how much, and what else the notice names", () => {
     const { factory_price } = answer(toSettings(pick({ country, day: "2025-10" }))).after;
     assert.ok(says({ country, day: "2025-10" }).includes(`Importers can claim $${((factory_price * struck) / 100).toFixed(2)} a pair back`), says({ country, day: "2025-10" }));
   }
+  const notices = new Set<string>();
   for (const { id, name } of COUNTRIES) {
     const { percent, agreement } = duties.proposed.other[id], text = says({ country: id, day: "proposed" });
     assert.ok(text.includes(`It also names ${percent}% for ${name}${agreement ? ", if it signs an agreement" : " as an alternative"}.`), text);
     assert.match(text, /proposed it on November 25, 2026, and it isn’t in force/);
-    assert.match(html.who(money(pick({ country: id, day: "proposed" }))), /<a href="https:\/\/ustr\.gov\//);
+    const said = html.who(money(pick({ country: id, day: "proposed" }))); assert.match(said, /<a href="https:\/\/ustr\.gov\//);
+    notices.add(said.match(/<a href="(https:\/\/www\.federalregister\.gov\/documents\/2026\/12\/03\/[^"]+)">the notice for (\w+)<\/a>$/)!.slice(1).join(" ")); assert.ok([...notices].at(-1)!.endsWith(` ${name}`));
   }
+  assert.equal(notices.size, COUNTRIES.length); // each country has its own
+  // a court may still take back what is new, and shoppers have gone to court for their part of what was taken back
+  assert.match(html.who(money(OPENS)), /a US court was still deciding whether what is new in it is legal\. <a href="https:\/\/www\.troutman\.com\/[^"]+">The case<\/a>$/);
+  assert.match(html.who(money(pick({ day: "2025-10" }))), /some are suing brands for it\. <a href="https:\/\/www\.thefashionlaw\.com\/[^"]+">The one against Nike<\/a>$/);
 });
 
 test("the page says what was changed, and what it couldn't show", () => {
   assert.equal(html.changed(money(OPENS)), "");
   assert.equal(strip(html.changed(money(pick({ country: "CHN" })))), "You changed the country. Start over");
   assert.equal(strip(html.changed(money(pick({ price: 90, use: "casual", day: "2024", factory: 9 })))), "You changed the price, the shoe, the tariff and who pays. Start over");
-  assert.equal(strip(html.changed(money(pick({ price: 200 })), [outside("price", 1000)!])), "You asked for a list price of $1,000. This page goes from $40 to $200, so it shows $200. Start over");
+  // a link that somebody else made isn't what this visitor did
+  assert.equal(strip(html.changed(money(pick({ country: "CHN", price: 90 })), [], "link")), "This link comes with changes: the price and the country. Start over");
+  assert.equal(strip(html.changed(money(pick({ country: "CHN", price: 90 })), [], "both")), "Changed: the price and the country. Start over"); assert.equal(html.changed(money(OPENS), [], "link"), "");
+  assert.equal(strip(html.changed(money(pick({ price: 250 })), [outside("price", 1000)!])), "This page goes from $40 to $250, so it shows $250. Start over");
   assert.deepEqual(changes(OPENS), []);
 });
 
@@ -229,6 +245,7 @@ test("the price that a visitor sets is that of the pair they see, whichever it i
   for (const c of choices) {
     const { before, after } = answer(toSettings({ ...c, day: "2024" }));
     near(before.list, c.price, 1e-9, "in 2024"); near(after.list, c.price, 1e-9, "and without a new tariff nothing runs over");
+    const { list } = answer(toSettings(c)).after; assert.equal(strip(html.tag(money(c))), `List price $${(Math.floor(list * 100 + 0.5) / 100).toFixed(2)} , and $${c.price} in 2024`);
     assert.equal(strip(html.was(money(c))), `It was $${c.price} in 2024`); assert.ok(strip(html.choices(money(c))).startsWith(`List price in 2024 $${c.price} `));
   }
   // another country changes the tariff and the freight, and nothing else that a pair costs
@@ -242,7 +259,8 @@ test("a tariff lower than that of 2024 is something to save, and every place say
   const m = money(pick({ country: "CHN", day: "own", own: 0 })); // in 2024 a pair from China paid 7.5 points more
   assert.ok(m.rise < 0); assert.equal(html.asks(m), "Who saves when it falls?"); assert.match(strip(html.rise(m)), /^\$\d\.\d\d less than in 2024$/);
   assert.equal(strip(html.knob("factory", m)), "The factory saves 5%"); assert.equal(strip(html.knob("shopper", m)), "Shoppers save 70% of the rest");
-  assert.match(strip(html.first(m)), /you would save \$\d\.\d\d of that, and the shoe wouldn’t be full\. The factory, the brand and the store would save the rest\./);
+  const [, saved, now] = strip(html.first(m)).match(/you would save \$(\d\.\d\d) of that, so the tag would go from \$120 to \$(\d+\.\d\d) , and the shoe wouldn’t be full\. The factory, the brand and the store would save the rest\./)!;
+  near(+saved! + +now!, 120, 0.001, `${saved} and ${now}`);
   let some = 0;
   for (const c of choices) {
     const m = money(c), falls = answer(toSettings(c)).since_2024.bill.total < -0.005, all = [html.asks(m), html.knob("factory", m), html.knob("shopper", m)].map(strip).join(" "); if (falls) some++;
@@ -261,24 +279,45 @@ test("what runs over is the list price less the price that was set", () => {
 
 test("a number outside the limits is cut to fit, and the page says so", () => {
   for (const [search, id, got, says] of [
-    ["?price=1000", "price", 200, "You asked for a list price of $1,000. This page goes from $40 to $200, so it shows $200."],
-    ["?price=-5", "price", 40, "You asked for a list price of −$5. This page goes from $40 to $200, so it shows $40."],
-    ["?factory=80", "factory", 50, "You asked for a factory’s part of 80%. This page goes from 0% to 50%, so it shows 50%."],
-    ["?shopper=134", "shopper", 100, "You asked for a shoppers’ part of 134%. This page goes from 0% to 100%, so it shows 100%."],
+    ["?price=1000", "price", 250, "This link asks for a list price of $1,000. This page goes from $40 to $250, so it shows $250."],
+    ["?price=-5", "price", 40, "This link asks for a list price of −$5. This page goes from $40 to $250, so it shows $40."],
+    ["?factory=80", "factory", 50, "This link asks for a factory’s part of 80%. This page goes from 0% to 50%, so it shows 50%."],
+    ["?shopper=134", "shopper", 100, "This link asks for a shoppers’ part of 134%. This page goes from 0% to 100%, so it shows 100%."],
     // a tariff is always the whole rate, so on the knit pair with its 20% the 200 points are 220%
-    ["?tariff=own&own=500", "own", 200, "You asked for a tariff of 520%. This page goes from 20% to 220%, so it shows 220%."],
-    ["?tariff=own&own=-30", "own", 0, "You asked for a tariff of −10%. This page goes from 20% to 220%, so it shows 20%."],
+    ["?tariff=own&own=500", "own", 200, "This link asks for a tariff of 520%. This page goes from 20% to 220%, so it shows 220%."],
+    ["?tariff=own&own=-30", "own", 0, "This link asks for a tariff of −10%. This pair pays 20% without any new tariff, so this page starts there."],
   ] as const) { assert.equal(readAddress(search)[id], got); assert.deepEqual(outsideOfAddress(search, money(readAddress(search)).base), [says]); }
   // what the page doesn't know is said too, and not just replaced
   for (const [search, id, says] of [
-    ["?country=BGD", "country", "The address asks for “BGD” as a country, and this page doesn’t have that."], ["?tariff=2025", "day", "The address asks for “2025” as a tariff, and this page doesn’t have that."],
-    ["?price=cheap", "price", "The address asks for “cheap” as a price, and this page doesn’t have that."], ["?band=yes", "band", "The address asks for “yes” as a kind of plastic shoe, and this page doesn’t have that."],
+    ["?country=BGD", "country", "This link asks for “BGD” as a country, and this page doesn’t have that."], ["?tariff=2025", "day", "This link asks for “2025” as a tariff, and this page doesn’t have that."],
+    ["?price=cheap", "price", "This link asks for “cheap” as a price, and this page doesn’t have that."], ["?band=yes", "band", "This link asks for “yes” as a kind of plastic shoe, and this page doesn’t have that."],
   ] as const) { assert.equal(readAddress(search)[id], OPENS[id], search); assert.deepEqual(outsideOfAddress(search), [says]); }
   assert.doesNotMatch(html.changed(money(OPENS), outsideOfAddress("?country=<img src=x>")), /<img/); // whatever stands in the address stays text
   // nothing was asked for, or the number isn't used: without tariff=own the page said that it shows 200 points, and showed December 2026
   for (const search of ["?price=", "?price=%20", "", "?own=500", "?tariff=today&own=500", "?utm=1"]) { assert.deepEqual(money(readAddress(search)).list, money(OPENS).list, search); assert.deepEqual(outsideOfAddress(search), [], search); }
   assert.equal(outside("price", 120), null);
   assert.doesNotThrow(() => answer(toSettings(readAddress("?price=1e9&own=-3&tariff=own&factory=99&shopper=900"))));
+});
+
+test("a link opens the page that it was copied from, and names only what differs from the start", () => {
+  assert.equal(toAddress(OPENS), "");
+  for (const c of choices) {
+    const link = toAddress(c), back = readAddress(link), names = [...new URLSearchParams(link).keys()];
+    assert.deepEqual(back, { ...c, own: c.day === "own" ? c.own : OPENS.own }, link); // a tariff of one's own only counts while it is chosen
+    assert.deepEqual(outsideOfAddress(link), [], link); assert.equal(toAddress(back), link);
+    assert.equal(names.length, (["price", "country", "upper", "use", "band", "day", "shopper", "factory"] as const).filter((k) => c[k] !== OPENS[k]).length + (c.day === "own" ? 1 : 0), link);
+  }
+});
+
+test("under the material stands what it does to the tariff, and that is so", () => {
+  for (const c of choices) {
+    // a few cheap pairs owe cents too, and those are more of a percent when the factory has cut its price
+    const base = (upper: Choice["upper"]) => { const { after, rate } = answer(toSettings({ ...c, upper })); return rate.after.base_percent + rate.after.base_cents / after.factory_price; };
+    const said = html.list(money(c)).match(/<li class="row materials"[^>]*>.*?<small>([^<]+)<\/small>/)![1]!, here = base(c.upper), knit = base("textile");
+    if (c.upper === "textile") assert.equal(said, "Changes only the tariff");
+    else if (/same/.test(said)) assert.ok(Math.abs(here - knit) < 0.11, `${said}: ${here} and ${knit}`);
+    else { const [, own, other] = said.match(/^Its base tariff is ([\d.]+)%, and knit’s ([\d.]+)%$/)!; near(+own!, here, 0.11, said); near(+other!, knit, 0.11, said); }
+  }
 });
 
 test("whoever types a rate gets that rate", () => {

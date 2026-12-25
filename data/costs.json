@@ -156,7 +156,7 @@
   "price": [
    40,
    120,
-   200
+   250
   ],
   "shopper_share": [
    0,
@@ -187,7 +187,7 @@
     "share": 0.12,
     "who": "Minton, Ray, Somale (Federal Reserve)",
     "published": 2026,
-    "about": "Shoes alone, January 2025 to February 2026. A hint at most: it is one row of 58, and some rows are below −1,000% or above 1,000%",
+    "about": "Shoes alone, January 2025 to February 2026. A hint at most, and probably too low by now. It is worked out here from one row of 58, and some rows are below −1,000% or above 1,000%",
     "url": "https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-accessible-20260408.htm"
    },
    {

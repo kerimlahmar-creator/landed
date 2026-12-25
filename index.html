@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Landed: who gets your $120?</title>
     <meta name="description" content="A $120 pair of sneakers as a glass shoe, filled with the money and who gets it. Raise the tariff, and it runs over." />
+    <link rel="canonical" href="https://kerimlahmar-creator.github.io/landed/" />
+    <!-- what chats and feeds show beside a link to this page -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kerimlahmar-creator.github.io/landed/" />
+    <meta property="og:title" content="Who gets your $120?" />
+    <meta property="og:description" content="A $120 pair of sneakers as a glass shoe, filled with the money and who gets it. Raise the tariff, and it runs over." />
+    <meta property="og:image" content="https://kerimlahmar-creator.github.io/landed/preview.jpg" />
+    <meta property="og:image:alt" content="The question “Who gets your $120?” behind a sneaker made of glass, which is filled with layers of colored liquid." />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#eff0f0" />
     <meta name="color-scheme" content="light" />
     <script>
@@ -15,7 +24,7 @@
         if (!still || root.className !== "js" || (e.target !== window && !(e.target instanceof HTMLScriptElement))) return;
         root.className = "";
         still.outerHTML = still.textContent;
-        document.querySelector("#hint").innerHTML = 'The code of this page didn’t start, so nothing here can be changed. The amounts are right. <a href="">Try again</a>';
+        document.querySelector("#hint").innerHTML = `The code of this page didn’t start, so nothing here can be changed. ${location.search ? "The amounts are for the pair that the page opens with, not for the one in this link." : "The amounts are right."} <a href="">Try again</a>`;
       }, true);
     </script>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3CclipPath id='a'%3E%3Crect x='8' y='2' width='16' height='28' rx='4'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23a)'%3E%3Cpath fill='%23dfe8ec' d='M0 0h32v32H0z'/%3E%3Cpath fill='%2393d8bf' d='M0 7h32v9H0z'/%3E%3Cpath fill='%230a5596' d='M0 16h32v5H0z'/%3E%3Cpath fill='%23d3121d' d='M0 21h32v3H0z'/%3E%3Cpath fill='%236b30a4' d='M0 24h32v2H0z'/%3E%3Cpath fill='%232a7d42' d='M0 26h32v6H0z'/%3E%3C/g%3E%3Crect x='8' y='2' width='16' height='28' rx='4' fill='none' stroke='%2310171b' stroke-width='1.5'/%3E%3C/svg%3E" />
@@ -38,7 +47,7 @@
         <p id="short"><!--first--></p>
         <div id="foot">
           <p id="changed" class="changed" role="status"></p>
-          <p id="hint"></p>
+          <p id="hint"><noscript>Without JavaScript nothing here can be changed. The amounts are for the pair that the page opens with, whatever the link says.</noscript></p>
           <p id="by">Kerim Lahmar’s project, made with Claude. The amounts are estimates, and the tariff is <a href="#lean">probably a little too high</a>. <a href="#sources">Sources</a></p>
         </div>
       </section>
@@ -46,7 +55,7 @@
       <section id="straight" aria-labelledby="straight-title">
         <div class="intro">
           <h2 id="straight-title">Where every dollar goes</h2>
-          <p class="lead">The same money in a straight glass. Here, height is money. Pick a layer to see what is in it.</p>
+          <p class="lead">The shoe is wider in front, so its layers are hard to compare. In a straight glass, height is money. Pick a layer to see what is in it.</p>
           <dl id="choices"><!--choices--></dl>
           <p class="changed"></p>
         </div>
@@ -102,58 +111,63 @@
                   <li><b>10%</b> <span>2025. It could be 0% to 20%. <a href="https://www.brookings.edu/wp-content/uploads/2026/03/1_Fajgelbaum-Khandelwal_unembargoed.pdf">Fajgelbaum, Khandelwal, 2026</a></span></li>
                   <li><b>Nothing</b> <span>2025, for the same kind of good. At most 18%. <a href="https://www.imf.org/en/publications/wp/issues/2026/07/17/tariff-pass-through-and-import-reallocation-577819">Ahn, Rotunno, Ruta (IMF), 2026</a></span></li>
                   <li><b>36%</b> <span>2018 to 2019, counting discounts for big orders. <a href="https://www.sganapati.com/files/Ganapati_Hottman_2026_Did_Foreigners_Pay_Americas_Tariffs.pdf">Ganapati, Hottman, 2026</a></span></li>
-                  <li><b>47%</b> <span>2025. Big sellers paid more than small ones. <a href="https://taxfoundation.org/blog/exporters-bore-higher-share-2025-tariffs-than-previously-estimated/">Freund, 2026, in a review by the Tax Foundation</a></span></li>
+                  <li><b>47%</b> <span>2025. Big sellers paid more than small ones. <a href="https://cepr.org/publications/dp21798">Freund, 2026</a>. The 47% is from the <a href="https://taxfoundation.org/blog/exporters-bore-higher-share-2025-tariffs-than-previously-estimated/">Tax Foundation’s review</a> of it</span></li>
                 </ul>
               </details>
             </div>
             <div>
               <h3>What shoppers pay of the rest</h3>
-              <p>Eight studies looked at prices in shops, but none at shoes alone. Two say less than a half, one says between a half and all, and five say about all or more. The page starts at 70%, as the US budget office assumes for all goods.</p>
+              <p>We found ten studies of prices in shops, and none of shoes alone. Three found less than a half. One of these counts only the first months, and one is a lower bound. Two found between a half and all, and five about all or more. The page starts at 70%, because the US budget office assumes that importers pass on that much at first. For all goods together it expects 95%, because US makers raise their prices too. Hardly any shoes are made in the US.</p>
               <div id="shopper-set" class="set"><!--shopperChips--></div>
               <p id="shopper-found" class="found"><!--shopperSource--></p>
-              <p>For shoes alone there is only a hint, 12%. In shops they cost about 1% more in late 2025 than a year before. With 70%, the shoe on this page would have gone up by about 3%. By November 2026 shoes had gone up another 3.6%. <a href="https://fred.stlouisfed.org/series/CUUR0000SEAE">US price index for shoes</a></p>
+              <p>For shoes alone there is only a hint: 12% by February 2026, worked out here from one row of a table. It is probably too low by now. In late 2025 shoes cost 0.9% more than a year before. With 70%, the shoe that this page opens with would have gone up by about 3%. From July to November 2026 they cost 3.5% more than a year before, and all goods without food and energy only 0.7%. <a href="https://fred.stlouisfed.org/series/CUUR0000SEAE">US price index for shoes</a>. The <a href="https://www.minneapolisfed.org/article/2026/initially-delayed-the-pass-through-of-tariffs-to-consumer-prices-has-arrived">Minneapolis Fed</a> thinks that the tariffs came late to clothes and shoes.</p>
               <details class="all">
-                <summary>All eight studies</summary>
+                <summary>All ten studies</summary>
                 <ul role="list">
                   <li><b>7%</b> <span>Two big stores, 2018 to 2020. <a href="https://www.hbs.edu/ris/Publication%20Files/aeri.20190536_7e3e09a3-dc15-4bae-b042-c6519f7e1ef5.pdf">Cavallo, Gopinath, Neiman, Tang, 2021</a></span></li>
+                  <li><b>35% so far</b> <span>Official prices up to August 2025, against what a model expects in the end. <a href="https://www.stlouisfed.org/on-the-economy/2025/oct/how-tariffs-are-affecting-prices-2025">Dvorkin, Leibovici, Santacreu (St. Louis Fed), 2025</a></span></li>
                   <li><b>45% or more</b> <span>Five big stores, to October 2025. <a href="https://www.pricinglab.org/files/TrackingTariffs_Cavallo_Llamas_Vazquez-2026.pdf">Cavallo, Llamas, Vazquez, 2026</a></span></li>
                   <li><b>Half to all</b> <span>What households bought in 2025. <a href="https://www.federalreserve.gov/econres/feds/files/2026035r1pap.pdf">Hacıoğlu-Hoke, Feler (Federal Reserve), 2026</a></span></li>
+                  <li><b>61% to 80%</b> <span>Official prices of June 2025, goods without food and energy. <a href="https://budgetlab.yale.edu/research/short-run-effects-2025-tariffs-so-far">Yale Budget Lab, 2025</a></span></li>
                   <li><b>Almost all</b> <span>Packaged goods, 2018 to 2019. It looks at the same tariffs as the study with the 7%, and also counts goods that were replaced by dearer ones. <a href="https://conference.nber.org/conf_papers/f243685.pdf">Bai, Jaccard, Stumpner, 2026</a></span></li>
                   <li><b>About all</b> <span>Official prices of 2025. Tentative, say the authors. <a href="https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-20260408.html">Minton, Ray, Somale (Federal Reserve), 2026</a></span></li>
                   <li><b>About all</b> <span>Official prices of 2025. <a href="https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1201.pdf">Amiti, Heise, Weinstein (New York Fed), 2026</a></span></li>
-                  <li><b>134%</b> <span>Wine, 2019. <a href="https://bfi.uchicago.edu/insights/who-pays-for-tariffs-along-the-supply-chain-evidence-from-european-wine-tariffs/">Flaaen and others, 2025</a></span></li>
-                  <li><b>108% to 225%</b> <span>Washing machines, 2018. <a href="https://www.aeaweb.org/research/washing-machines-2018-tariffs-effect">Flaaen, Hortaçsu, Tintelnot, 2020</a></span></li>
+                  <li><b>134%</b> <span>Wine, 2019. The authors are 90% sure that it is more than 68%. <a href="https://bfi.uchicago.edu/insights/who-pays-for-tariffs-along-the-supply-chain-evidence-from-european-wine-tariffs/">Flaaen and others, 2025</a></span></li>
+                  <li><b>108% to 225%</b> <span>Washing machines, 2018, with dryers, which got dearer too although they had no tariff. Without them it is 57% or 125%, depending on how the tariff is averaged. <a href="https://www.aeaweb.org/research/washing-machines-2018-tariffs-effect">Flaaen, Hortaçsu, Tintelnot, 2020</a></span></li>
                 </ul>
               </details>
-              <p>It can be more than 100%, when stores raise their markups along with the tariff. This page stops at 100%. <span id="more"><!--more--></span></p>
+              <p>It can be more than 100%, when companies on the way earn more on each piece, as they did with wine. This page stops at 100%. <span id="more"><!--more--></span></p>
             </div>
           </div>
         </div>
       </section>
 
       <section id="how" aria-labelledby="how-title">
-        <h2 id="how-title">How it works</h2>
-        <p class="lead">One pair on its way from the factory to you, and what it has cost by then.</p>
+        <h2 id="how-title">How the model works</h2>
+        <p class="lead">Landed follows one pair from the factory to you, and adds up what it has cost by then.</p>
         <ol class="way-of">
-          <li><div class="cup" data-cup="factory_price"></div><h3>What the factory asks <b data-sum="factory_price"></b></h3><p>For materials, workers, running the factory and its profit. No big brand publishes it. Seven published breakdowns from 1993 to 2019 say 20% to 25% of the list price. Two others say 31% and 32%, but they count one markup where this page counts two. The model takes 23.3%, and allows for up to 26.7%.</p></li>
-          <li><div class="cup" data-cup="landed"></div><h3>After US customs <b data-sum="landed"></b></h3><p>Sea freight, the tariff and small port fees come on top. The importer, usually the brand, pays the tariff to US customs. It is a percentage of the factory’s price, not of the price in the store.</p></li>
-          <li><div class="cup" data-cup="wholesale"></div><h3>What the store pays <b data-sum="wholesale"></b></h3><p>The brand’s part pays for marketing, design, warehouses, offices and tax. What is left is its profit. That a store pays half of the list price is a custom of the trade, and no company confirms it. At 45% or 55%, about $6 would move between the brand and the store.</p></li>
+          <li><div class="cup" data-cup="factory_price"></div><h3>What the factory asks <b data-sum="factory_price"></b></h3><p>For materials, workers, running the factory and its profit. No big brand publishes it, so it comes from published breakdowns of single shoes.</p></li>
+          <li><div class="cup" data-cup="landed"></div><h3>After US customs <b data-sum="landed"></b></h3><p>Sea freight, the tariff and small port fees come on top. The tariff is a percentage of the factory’s price, and the importer pays it, usually the brand. The trade calls this sum the landed cost.</p></li>
+          <li><div class="cup" data-cup="wholesale"></div><h3>What the store pays <b data-sum="wholesale"></b></h3><p>The brand’s part pays for marketing, design, warehouses, offices and tax. What is left is its profit.</p></li>
           <li><div class="cup" data-cup="paid"></div><h3>What you pay <b data-sum="paid"></b></h3><p>The store’s part pays for staff and rent. What is left is its profit. A brand that sells you the pair itself keeps this part too. Sales tax would come on top.</p></li>
           <li><div class="cup" data-cup="list"></div><h3>What the tag says <b data-sum="list"></b></h3><p>The average pair sells below its list price, and nobody gets the difference. Pay the full price, and the store gets it.</p></li>
         </ol>
         <div class="notes">
+          <p><strong>Two shares carry the most.</strong> The factory gets 23.3% of the list price, and up to 26.7% in the runs behind “Likely”. Seven published breakdowns from 1993 to 2019 say 20% to 25%. Two others say 31% and 32%, but they count one markup where this page counts two.</p>
+          <p><strong>The other one is the store’s.</strong> It pays half of the list price, a custom of the trade. Nike’s cost sheet of 2014 has it too, but no yearly report does. At 45% or 55%, $6 of every $120 would move between the brand and the store.</p>
           <p><strong>When the tariff goes up,</strong> the factory cuts its price a little and shoppers pay a part. The brand and the store split the rest in half. All three parts are assumptions. The first two are yours to set. Real price tags move by $5 or $10, or <a href="https://finance.yahoo.com/news/footwear-brands-keep-promise-doing-202509082.html">not at all</a>, so read every amount as an average.</p>
-          <p><strong>Only the tariff is of December 2026.</strong> Pay, freight and the accounts of companies are of 2024. The shares behind them come from sources of 1993 to 2022, because nobody publishes newer ones. Since July 2024 shoes have become <a href="https://fred.stlouisfed.org/series/IP64">5.7% dearer to import</a>, before any tariff. On a $120 pair that would be about $1.60.</p>
-          <p><strong>The tariff table</strong> has every extra US duty on these shoes since 2017, for eight countries. “Dec 2026” is December 23.</p>
+          <p><strong>Only the tariff is of December 2026.</strong> Pay, freight and the accounts of companies are of 2024. The shares behind them come from sources of 1993 to 2022. The one newer breakdown we found, of 2025, counts one markup. Since July 2024 shoes have become <a href="https://fred.stlouisfed.org/series/IP64">5.7% dearer to import</a>, before any tariff. On a $120 pair that would be about $1.60.</p>
+          <p><strong>The tariff table</strong> has every extra US duty on these shoes since 2017, for eight countries. “Dec 2026” is December 23. The newest duty, for forced labor, is being fought in court.</p>
           <p><strong>“Likely”</strong> comes from 2,000 runs, each with another mix of the low and high costs in the sources. One run in twenty was lower than the range, and one in twenty was higher.</p>
         </div>
       </section>
 
       <section id="tests" aria-labelledby="tests-title">
-        <h2 id="tests-title">How it was tested</h2>
+        <h2 id="tests-title">How the model was tested</h2>
         <div id="lean">
           <p class="big">The tariff on this page is probably a little too high.</p>
-          <p>Three tests against the real world all lean that way. Going by the first two, it would be about 12% smaller, or 19% if three odd prices are left out. For the shoe that this page opens with, both are under the range that it calls likely. The numbers stay as they are, because they were fixed before the tests.</p>
+          <p>Customs records show that clearly: in 2026 customs worked out 2.7% less duty than the table gives. The factory prices and the companies’ bills lean the same way, but 30 shoes and ten companies are few, so that can be chance. Put together, the first two tests allow for a tariff from 23% smaller to 1% bigger. The numbers stay as they are, because they were fixed before the tests.</p>
+          <p>One thing leans the other way. In the US national accounts of 2017, shoes had cost 35.5% of the shoppers’ price once they were through customs. In this model it is 31.9%.</p>
           <p>None of the tests can say who pays for the rise.</p>
         </div>
         <ol class="trials">
@@ -161,9 +175,9 @@
             <div>
               <h3>What customs records show</h3>
               <p class="verdict">Passed, for all years together</p>
-              <p>US import records say how much duty was worked out for each kind of shoe, country and month: $168 billion worth of shoes since 2017. In months with one steady rate, 93% of the table’s rates are within half a point. While rates were changing, the table is typically off by 1.1 points, and the rate printed in the law by 4.0.</p>
+              <p>US import records say how much duty was worked out for each kind of shoe, country and month: $168 billion worth of shoes since 2017. In months with one steady rate, 93% of the table’s rates are within half a point. That is easy where no extra duty is due: there it is 98.5%, and with one it is 75.0%. While rates were changing, the table is typically off by 1.1 points, and the rate printed in the law by 4.0.</p>
               <p><strong>Weak spot:</strong> the newest years. Alone, 2025 and 2026 would have failed, nearly always because the table was too high. The shoe that this page opens with is one of the misses. In all 11 steady months since October 2025, the table was 0.5 to 2.4 points too high for it.</p>
-              <p class="fine">Each kind of shoe from each country counts once a month, however many came in. By value, the 93% would be 90%, and the 64% of 2026 would be 48%. From October 2018 to December 2020, 24 of the 54 kinds are left out, because Congress had cut the duty on some shoes among them.</p>
+              <p class="fine">Each kind of shoe from each country counts once a month, however many came in. By value, the 93.1% would be 89.8%, and the 64% of 2026 would be 48%. From October 2018 to December 2020, 24 of the 54 kinds are left out, because Congress had cut the duty on some shoes among them.</p>
             </div>
             <!--tubes-->
           </li>
@@ -172,7 +186,8 @@
               <h3>Factory prices that customs made public</h3>
               <p class="verdict">Passed, but only just</p>
               <p>When a company asks how a shoe will be taxed, the answer sometimes prints the factory price. For 30 such shoes we found the list price too. In the middle of them, the factory got 21.2%. The model says 23.3%, and anything from 20% to 26.7% was a pass.</p>
-              <p><strong>Weak spot:</strong> it hangs on a few shoes. Three from Adidas look like wholesale prices. Three others are for rock climbing. Without either three, the middle is 19.4%, a miss. Single shoes vary a lot, too: only 7 of the 30 lie in the gray band.</p>
+              <p><strong>Weak spot:</strong> it hangs on a few shoes. Three from Adidas look like wholesale prices. Three others are for rock climbing. Without either three, the middle is 19.4%, a miss. Without five whose list price is a best guess, it is 23.5%. Single shoes vary a lot, too: only 7 of the 30 lie in the gray band.</p>
+              <!--shoes-->
             </div>
             <!--drops-->
           </li>
@@ -187,13 +202,13 @@
           </li>
         </ol>
         <div class="notes two">
-          <p><strong>What counts as a pass</strong> was written down before anyone opened a result, and hasn’t changed since.</p>
-          <p><strong>The model was written twice,</strong> in two languages, by two AI agents who shared only the rules and the data. For 100 made-up pairs and 7,956 made-up shipments, they give the same 47,308 numbers.</p>
+          <p><strong>What counts as a pass</strong> was written down in <a href="https://github.com/kerimlahmar-creator/landed/blob/main/docs/SPEC.md#5-how-it-is-judged">the rules</a> before anyone opened a result, and hasn’t changed since. <a href="https://github.com/kerimlahmar-creator/landed/blob/main/docs/RESULTS.md">Every shoe, every company and every miss</a></p>
+          <p><strong>The model was written twice,</strong> in two languages, by two AI agents who shared only the rules and the data. For 101 made-up pairs and 7,956 made-up shipments, they give the same 47,308 numbers.</p>
         </div>
       </section>
 
       <section id="limits" aria-labelledby="limits-title">
-        <h2 id="limits-title">What it can’t tell you</h2>
+        <h2 id="limits-title">What the model can’t tell you</h2>
         <ul role="list">
           <li><strong>What any real shoe costs to make.</strong> Brands keep that secret, and one model can be far from the middle.</li>
           <li><strong>What a pair costs today.</strong> Only the tariff is new. The other costs are of 2024 and before.</li>
@@ -202,7 +217,8 @@
           <li><strong>What happens if markups are percentages.</strong> Here the brand and the store add dollars. If they add a percentage, shoppers pay for the tariff and more.</li>
           <li><strong>Shoes that a brand sells itself.</strong> The split is for a pair that a store buys and sells on.</li>
           <li><strong>Cheap and very expensive shoes.</strong> The shares are the same at every price, so it gets rougher the further you go from $120.</li>
-          <li><strong>What another country does to the cost.</strong> Here it changes only the tariff and the freight, because people who buy in several countries say that prices are about equal. Moving a factory costs money, too.</li>
+          <li><strong>What another country does to the cost.</strong> Here it changes only the tariff and the freight. That is an assumption. The head of Steve Madden said <a href="https://www.investing.com/news/transcripts/earnings-call-transcript-steve-madden-q1-2025-beats-eps-forecasts-stock-surges-93CH-4028871">in May 2025</a> that shoes from Vietnam and Cambodia had cost slightly more than from China. Moving a factory costs money, too.</li>
+          <li><strong>How the court case ends.</strong> Importers and states are fighting the forced labor duty, which is all of the rise since 2024. If they win, importers may get it back.</li>
           <li><strong>What the dollar does.</strong> When it gets stronger, imports get cheaper, and that can hide a part of a tariff.</li>
           <li><strong>When prices move.</strong> It can’t say how long that takes.</li>
           <li><strong>How many pairs are sold.</strong> Dearer shoes sell less, and the model leaves that out.</li>
@@ -215,16 +231,16 @@
       <h2 id="sources-title">Sources</h2>
       <div class="text">
         <dl>
-          <div><dt>Factory and materials</dt><dd>The 2024 accounts of three companies that make shoes for the big brands: <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0422/2025042201167.pdf">Yue Yuen</a>, <a href="https://static.cninfo.com.cn/finalpage/2025-04-11/1223057126.PDF">Huali</a> and <a href="https://www.fengtay.com/uploads/images/ir/financial-report/2024Q4.pdf">Feng Tay</a>. Seven published breakdowns of single shoes, such as the <a href="https://weartesters.com/cost-breakdown-100-nike-sneaker/">cost sheet that a Nike director showed in 2014</a>. A sneaker blog keeps a photo of it. The two that say more are by AlixPartners for CNBC (2025) and by the brand Everlane (2019).</dd></div>
+          <div><dt>Factory and materials</dt><dd>The 2024 accounts of three companies that make shoes for the big brands: <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0422/2025042201167.pdf">Yue Yuen</a>, <a href="https://static.cninfo.com.cn/finalpage/2025-04-11/1223057126.PDF">Huali</a> and <a href="https://www.fengtay.com/uploads/images/ir/financial-report/2024Q4.pdf">Feng Tay</a>. Seven published breakdowns of single shoes, such as <a href="https://weartesters.com/cost-breakdown-100-nike-sneaker/">Nike’s cost sheet of 2014</a>, which one of its directors showed, <a href="https://www.complex.com/sneakers/a/brendan-dunne/how-much-it-costs-nike-to-make-a-100-shoe">according to Complex</a>. The two that say more are by <a href="https://www.nbcsandiego.com/news/business/money-report/heres-how-tariffs-could-affect-the-price-of-goods-like-shoes-and-sweaters/3840967/">AlixPartners for CNBC</a> (2025) and by the brand <a href="https://money.com/everyones-obsessed-with-these-98-sneakers-from-everlane-heres-why/">Everlane</a> (2019).</dd></div>
           <div><dt>Workers</dt><dd>What an hour costs the factory: a <a href="https://www.jetro.go.jp/ext_images/en/reports/survey/pdf/2024/EN_Asia_and_Oceania_2024_r4.pdf">2024 survey</a> by Japan’s trade office. Their share of a pair: <a href="https://pdf.dfcfw.com/pdf/H2_AN202104181486194045_1.pdf">Huali’s prospectus</a>.</dd></div>
           <div><dt>Shipping</dt><dd>US import records for 2024, from <a href="https://comtrade.un.org/en/">UN Comtrade</a>.</dd></div>
-          <div><dt>US tariff</dt><dd>The <a href="https://hts.usitc.gov/">US tariff schedule</a>, and the notice behind each extra duty. The one in force now is <a href="https://www.federalregister.gov/documents/2026/07/28/2026-15181/notice-of-actions-in-section-301-investigations-of-acts-policies-and-practices-of-various-economies">91 FR 47318</a>.</dd></div>
+          <div><dt>US tariff</dt><dd>The <a href="https://hts.usitc.gov/">US tariff schedule</a>, and the notice behind each extra duty. The one in force now is <a href="https://www.federalregister.gov/documents/2026/07/28/2026-15181/notice-of-actions-in-section-301-investigations-of-acts-policies-and-practices-of-various-economies">91 FR 47318</a>. The proposed rates are from the <a href="https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural">announcement of November 25, 2026</a>.</dd></div>
           <div><dt>Brand</dt><dd>Annual reports for 2024: <a href="https://www.sec.gov/Archives/edgar/data/320187/000032018724000044/nke-20240531.htm">Nike</a>, <a href="https://www.sec.gov/Archives/edgar/data/1065837/000095017025030016/skx-20241231.htm">Skechers</a>, <a href="https://www.sec.gov/Archives/edgar/data/910521/000091052124000017/deck-20240331.htm">Deckers</a>, <a href="https://report.adidas-group.com/2024/en/group-management-report-financial-review/business-performance/income-statement.html">adidas</a>, <a href="https://annual-report.puma.com/2024/en/combined-management-report/economic-report/results-of-operations/index.html">Puma</a> and <a href="https://investors.on-running.com/files/doc_financials/2024/ar/Ex-99-3_Annual-Report_FY2024-Website.pdf">On</a>.</dd></div>
           <div><dt>Store</dt><dd>All US shoe stores in the <a href="https://www2.census.gov/programs-surveys/arts/tables/2022benchmarked/gmper.xlsx">Census retail survey</a>, and the accounts of <a href="https://www.sec.gov/Archives/edgar/data/850209/000143774924009866/floc20240203_10k.htm">Foot Locker</a>, <a href="https://www.sec.gov/Archives/edgar/data/14707/000001470724000012/cal-20240203x10k.htm">Famous Footwear</a> and <a href="https://www.sec.gov/Archives/edgar/data/895447/000095017024035337/scvl-20240203.htm">Shoe Carnival</a>.</dd></div>
           <div><dt>Discount</dt><dd>Nobody publishes it. The 10% is a judgment between methods that give 4% to 19%, and the weakest number on this page.</dd></div>
           <div><dt>How prices moved</dt><dd>The US price indexes for shoes, <a href="https://data.bls.gov/timeseries/CUUR0000SEAE">in shops</a> and <a href="https://data.bls.gov/timeseries/EIUIP64">at the border</a>, from the Bureau of Labor Statistics. No prices were collected from October 1 to November 12, 2025.</dd></div>
         </dl>
-        <p>Landed is Kerim Lahmar’s project. Claude, an AI model, wrote the code, the model and this page. Its reviewers were AI too, so no human economist has checked it yet.</p>
+        <p>Landed is Kerim Lahmar’s project. Claude, an AI model, wrote the code, the model and this page. Its reviewers were AI too, so no human economist has checked it yet. <a href="https://github.com/kerimlahmar-creator/landed">Everything is open</a>, and if you find a mistake, please say so there.</p>
         <p>The shoe began as <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe">Materials Variants Shoe</a> by Shopify, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. It lost every logo and was cast in glass.</p>
       </div>
     </footer>

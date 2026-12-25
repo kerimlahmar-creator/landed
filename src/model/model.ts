@@ -82,7 +82,7 @@ const oneOf = (name: string, value: unknown, allowed: readonly unknown[]) => {
 
 /** A setting outside its limits is an error, never a guess. */
 export function check(s: Settings): void {
-  between("price", s.price, 40, 200);
+  between("price", s.price, 40, 250);
   between("shopper_share", s.shopper_share, 0, 1);
   between("factory_share", s.factory_share, 0, 0.5);
   for (const [when, shoe] of [["before", s.before], ["after", s.after]] as const) {

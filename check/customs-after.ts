@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { answer, START } from "../src/model/model.ts";
+import { rateOn } from "../src/model/tariff.ts";
 import { MARKS, read, sift, type Case, type Row } from "./customs.ts";
 
 /** Rows that paid an extra duty have this rate code in the records. Rows with only the base duty have 61. */
@@ -38,12 +39,17 @@ export function after(rows: Row[]) {
   const of = (year: string) => quiet.filter((c) => c.month.startsWith(year)), years = [...new Set(quiet.map((c) => c.month.slice(0, 4)))].sort();
   /** The test counts each case once, however many shoes came in. This counts dollars. */
   const byValue = (list: Case[]) => worth(list.filter((c) => !off(c))) / worth(list);
+  /** Without an extra duty the rate is just the one in the law, and that is easy to get right. So how does the table do where it adds something? */
+  const adds = (c: Case) => rateOn(c.line, c.country, 1e9, `${c.month}-15`).extras.some((x) => x.percent > 0);
+  const part = (list: Case[]) => ({ cases: list.length, value: worth(list), close: 1 - list.filter(off).length / list.length, close_by_value: byValue(list) });
+  const due = quiet.filter(adds), free = quiet.filter((c) => !adds(c)), old = due.filter((c) => c.month < "2025");
   /** The shoe that the site opens with. */
   const { line } = answer(START).rate.after, { country } = START.after, own = quiet.filter((c) => c.line === line && c.country === country);
   const since = own.filter((c) => c.month >= "2025-10"), before = own.filter((c) => c.month < "2025-02"), high = since.map((c) => c.table - c.real);
   return {
     all: look(quiet), calm: look(quiet.filter((c) => c.month < "2025")), y2025: look(of("2025")), y2026: look(of("2026")),
     by_value: { all: byValue(quiet), by_year: Object.fromEntries(years.map((y) => [y, byValue(of(y))])) },
+    without_extra: part(free), with_extra: { ...part(due), before_2025: { ...part(old), countries: [...new Set(old.map((c) => c.country))].sort() }, since_2025: part(due.filter((c) => c.month >= "2025")) },
     this_shoe: { line, country, months: since.length, missed: since.filter(off).length, least: Math.min(...high), most: Math.max(...high), before: { months: before.length, missed: before.filter(off).length } },
   };
 }

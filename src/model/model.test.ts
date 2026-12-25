@@ -11,7 +11,7 @@ const slices = (p: Pair) => SLICES.reduce((sum, k) => sum + p[k], 0);
 
 /** Every mix of country, shoe and tariff, at three prices and with extreme shares. */
 function* everything(): Generator<Settings> {
-  for (const price of [40, 120, 200])
+  for (const price of [40, 120, 250])
     for (const country of ["VNM", "CHN", "IDN", "KHM", "IND"] as Country[])
       for (const [upper, use, band] of [["textile", "sport", false], ["textile", "casual", false], ["plastic", "sport", true], ["plastic", "casual", false], ["leather", "sport", false]] as const)
         for (const tariff of ["2024", "2025-10", "today", "proposed", 0, 200] as Tariff[])
@@ -140,12 +140,13 @@ test("a lower tariff than in 2024 leaves the factory better off", () => {
 
 test("settings outside their limits are refused", () => {
   const bad: unknown[] = [
-    { ...START, price: 39.99 }, { ...START, price: 201 }, { ...START, price: "120" }, { ...START, price: NaN },
+    { ...START, price: 39.99 }, { ...START, price: 251 }, { ...START, price: "120" }, { ...START, price: NaN },
     { ...START, shopper_share: 1.01 }, { ...START, factory_share: 0.51 },
     change({ tariff: 201 }), change({ tariff: -1 }), change({ tariff: "2023" as Tariff }),
     change({ country: "USA" as Country }), change({ band: 1 as unknown as boolean }),
   ];
   for (const s of bad) assert.throws(() => answer(s as Settings), RangeError);
+  for (const price of [40, 250]) assert.doesNotThrow(() => answer({ ...START, price }));
 });
 
 test("a main number is never outside its range, also next to a value step", () => {

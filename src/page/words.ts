@@ -15,9 +15,9 @@ const amount = (cents: number): Piece => (cents === 0 ? "nothing" : { b: usd(Mat
 const NAMES = { "2025-10": "The tariff of October 2025", today: "The tariff of December 2026", proposed: "The proposed tariff", own: "Your tariff" };
 
 /** The first words about the tariff: how much more it takes than in 2024. */
-function begins({ choice: c, rise }: Money): Piece[] {
+function begins({ choice: c, rise, percent: rate }: Money): Piece[] {
   const past = c.day === "2025-10", would = c.day === "proposed" || c.day === "own";
-  if (rise === 0) return [`${NAMES[c.day as keyof typeof NAMES]} ${past ? "was" : would ? "would be" : "is"} the same as in 2024, so nobody ${past ? "paid" : would ? "would pay" : "pays"} more.`];
+  if (rise === 0) return [`${NAMES[c.day as keyof typeof NAMES]} ${past ? "was" : would ? "would be" : "is"} the same as in 2024${c.day === "own" ? `, when this pair already paid ${percent(rate)}` : ""}, so nobody ${past ? "paid" : would ? "would pay" : "pays"} more.`];
   return [`${NAMES[c.day as keyof typeof NAMES]} ${past ? "took" : would ? "would take" : "takes"} ${c.day === "proposed" && rise > 0 ? "up to " : ""}`, amount(rise), ` ${rise > 0 ? "more" : "less"} than in 2024. `];
 }
 
@@ -29,13 +29,13 @@ function assumed({ choice: c, rise }: Money): string {
   return c.factory === 0 ? `If shoppers ${pay} ${part} of that` : `If the factory ${pays} ${c.factory}% of that and shoppers ${part} of the rest`;
 }
 
-const MOST = { store: "If you buy it in a store, the store gets the most", brand: "The brand gets the most", tariff: "US customs gets the most", materials: "Materials cost the most", factory: "The factory gets the most" };
-/** The first screen in words: who gets the money. The workers' part is what their work costs the factory, and not what they take home. */
+const MOST = { store: "If they buy it in a store, the store gets the biggest part", brand: "The brand gets the biggest part", tariff: "US customs gets the biggest part", materials: "Materials are the biggest part", factory: "The factory gets the biggest part" };
+/** The first screen in words: what people pay, and who gets the most of it. The workers' part is only for the people on the production line, and it is what they cost the factory, not what they take home. */
 export function holds(m: Money): Piece[] {
   const of = (id: string) => m.layers.find((l) => l.id === id)!, most = (Object.keys(MOST) as (keyof typeof MOST)[]).reduce((a, b) => (of(b).cents > of(a).cents ? b : a));
-  return ["This shoe holds your ", { b: usd(m.choice.price * 100).replace(".00", "") }, `. ${MOST[most]}, `, amount(of(most).cents), ". The work of making it costs ", amount(of("workers").cents), "."];
+  return ["People pay ", { b: usd(m.paid) }, ` for this pair on average. ${MOST[most]}, `, amount(of(most).cents), ". The people who put it together cost ", amount(of("workers").cents), "."];
 }
-/** And what the tariff does to it: how much of it the visitor pays, and who pays the rest. */
+/** And what the tariff does to it: how much of it the visitor pays, what that does to the tag, and who pays the rest. */
 export function short(m: Money): Piece[] {
   const { choice: c, rise, pays } = m;
   if (c.day === "2024") return ["This is the price of 2024, before the new tariffs."];
@@ -47,7 +47,7 @@ export function short(m: Money): Piece[] {
   const usual = c.factory === OPENS.factory && c.shopper === OPENS.shopper;
   return [
     ...begins(m), `If it splits the way ${usual ? "the US budget office assumes" : "you set it below"}, `,
-    ...(pays.shoppers === 0 ? [`the price ${does("stays", "stayed", "would stay")} the same.`] : [`you ${pay} `, amount(pays.shoppers), " of that, and ", up ? `it ${does("runs", "ran", "would run")} over the top.` : `the shoe ${does("isn’t", "wasn’t", "wouldn’t be")} full.`]),
+    ...(pays.shoppers === 0 ? [`the price ${does("stays", "stayed", "would stay")} the same.`] : [`you ${pay} `, amount(pays.shoppers), ` of that, so the tag ${does("goes", "went", "would go")} from `, { b: usd(c.price * 100).replace(".00", "") }, " to ", { b: usd(m.list) }, up ? ` and the shoe ${does("runs", "ran", "would run")} over.` : `, and the shoe ${does("isn’t", "wasn’t", "wouldn’t be")} full.`]),
     ...(rest > 0 ? [` ${others} ${theirs} ${pays.shoppers === 0 ? "it" : "the rest"}.`] : []),
   ];
 }
@@ -67,16 +67,18 @@ export function whoPays(m: Money): Piece[] {
 
   const cents = (n: number) => amount(Math.round(n * 100));
   if (up) out.push(` At ${Math.round(100 * LOWEST_FOUND)}%, the lowest result below, shoppers ${past ? "would have paid" : "would pay"} `, cents(pays_low_share.shopper), ", and at 100% ", cents(pays_high_share.shopper), ".");
-  if (c.day === "own") out.push(` Read this as a tariff on every country. If only ${countryName(c.country)} paid it, brands would order elsewhere, and shops couldn’t raise prices as much.`);
+  if (up && c.day === "own") out.push(` Read this as a tariff on every country. If only ${countryName(c.country)} paid it, brands would order elsewhere, and shops couldn’t raise prices as much.`);
+  if (!up) out.push(" But prices in shops come down more slowly than they go up, so shoppers may get less than that, or get it later.");
+  if (c.day === "today") out.push(" At the end of 2026 a US court was still deciding whether what is new in it is legal.");
   if (past) {
     // The Supreme Court struck down the tariffs that were set under IEEPA, an emergency law.
     const back = rate.after.extras.filter((x) => x.name.includes("(IEEPA)")).reduce((sum, x) => sum + x.percent, 0);
-    if (back > 0) out.push(" The Supreme Court has since struck down what was new in it. Importers can claim ", cents((after.factory_price * back) / 100), " a pair back. Shoppers can’t.");
+    if (back > 0) out.push(" The Supreme Court has since struck down what was new in it. Importers can claim ", cents((after.factory_price * back) / 100), " a pair back. Shoppers can’t claim it from customs, but some are suing brands for it.");
   }
   return out;
 }
 
-/** The other rate that the notice of the proposal names. */
+/** Who proposed it, and the other rate that the notice names. */
 export function otherProposal(c: Choice): Piece[] {
   const { percent: rate, agreement } = duties.proposed.other[c.country];
   return [`The US Trade Representative proposed it on November 25, 2026, and it isn’t in force. The notice says “up to”. It also names ${rate}% for ${countryName(c.country)}${agreement ? ", if it signs an agreement" : " as an alternative"}.`];
