@@ -47,7 +47,7 @@ The order is that of the questions: the shoe, where every dollar goes, who pays 
 Things move when the visitor moves them: turning the shoe swings the liquid, pulling the red knob swells the red layer. When it is let go, the shoe swings back to where it stood, so its lines never end up crossed. A choice never moves the other choices or the paragraph below it. Nothing slides in by itself. With reduced motion the liquid stays level. Each hint goes once it has been followed. As soon as something was changed, the page says what, and offers the way back. If the changes came with a link, it says that too.
 
 ## Words
-Short and plain. The page speaks about the pair, the factory and the shopper, and nobody says "I": the work was done by an AI model, and the first screen and the last lines say so. What rests on an assumption starts with "if". What the workers' layer holds is what they cost, and never what they get, because the factory also pays their social insurance.
+Short and plain. The page speaks about the pair, the factory and the shopper, and nobody says "I": the work was done by AI agents, and the first screen and the last lines say so. What rests on an assumption starts with "if". What the workers' layer holds is what they cost, and never what they get, because the factory also pays their social insurance.
 
 ## Without the picture
 A browser that can't draw the shoe gets a picture of how it starts, with the same list, choices and sentences, and the page says why. Without JavaScript the page still says who gets what at the tariff of December 2026.

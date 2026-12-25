@@ -96,7 +96,7 @@ To write the results again instead, run `check/customs.ts`, `check/prices.ts` an
 
 ## How it was made
 
-I picked the question and the look. Claude, Anthropic's AI model, wrote the code, the model and the documents. Its reviewers were AI too, so no human economist has checked it yet. If you find a mistake, please open an issue.
+I picked the question and the look. AI agents wrote the code, the model and the documents. That is about 8,000 lines of code, not counting empty ones: 4,100 in TypeScript, 2,200 in Python, 1,100 in JavaScript, and the rest in CSS and HTML. The first version took 39 commits. The reviewers were AI agents too, so no human economist has checked it yet. If you find a mistake, please open an issue.
 
 ## Data and licenses
 

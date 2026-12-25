@@ -1,7 +1,7 @@
 // What README.md says has to be what the model and the tests say.
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { extname, join } from "node:path";
 import { test } from "node:test";
 import { BOXES, cents, usd } from "../src/page/boxes.ts";
 import costs from "../data/costs.json" with { type: "json" };
@@ -57,6 +57,18 @@ test("the pictures in the README show what the tests found, and the site has one
   assert.ok(readme.includes(`It goes from ${Math.min(...ratios).toFixed(0)} to ${Math.max(...ratios).toFixed(2)}, and only two are close enough`)); assert.equal(bills.hits, 2);
   const page = readFileSync(join(root, "index.html"), "utf8"), address = page.match(/<link rel="canonical" href="([^"]+)"/)![1]!;
   assert.ok(readme.includes(`**[Open the site](${address})**`)); assert.equal(page.match(/property="og:url" content="([^"]+)"/)![1], address); assert.ok(page.match(/property="og:image" content="([^"]+)"/)![1]!.startsWith(address));
+});
+
+test("the README and the site say how much code there is, and in which languages", () => {
+  const languages: Record<string, string> = { ".ts": "TypeScript", ".py": "Python", ".mjs": "JavaScript", ".js": "JavaScript", ".css": "CSS", ".html": "HTML" }, lines: Record<string, number> = {};
+  const files = ["index.html", "vite.config.ts", ...["src", "check", "scripts"].flatMap((folder) => readdirSync(join(root, folder), { recursive: true, encoding: "utf8" }).map((file) => join(folder, file)))];
+  for (const file of files) { const name = languages[extname(file)]; if (name) lines[name] = (lines[name] ?? 0) + readFileSync(join(root, file), "utf8").split("\n").filter((line) => line.trim()).length; }
+  const page = readFileSync(join(root, "index.html"), "utf8"), all = Object.values(lines).reduce((a, b) => a + b, 0), number = (text: string, pattern: RegExp) => Number(text.match(pattern)![1]!.replace(",", ""));
+  const near = (said: number, counted: number) => assert.ok(Math.abs(said - counted) <= 0.03 * all, `says ${said}, and there are ${counted}`);
+  for (const text of [readme, page]) near(number(text, /about (\d[\d,]*) lines/), all);
+  for (const name of ["TypeScript", "Python", "JavaScript"]) near(number(readme, new RegExp(`(\\d[\\d,]*) in ${name}`)), lines[name]!);
+  for (const name of Object.keys(lines)) assert.ok(readme.includes(name) && page.includes(name), name);
+  assert.equal(number(readme, /first version took (\d+) commits/), number(page, /first version took (\d+) commits/));
 });
 
 test("every command in the README is there", () => {
